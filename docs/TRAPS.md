@@ -56,3 +56,13 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 
 - **What happened:** GS-703 needed per-slot campaign state. Adding it as a required `SlotData` field would have made `emptySlot` and every parsed v3 slot gain a key, so `save-v3.json` would no longer round-trip and the empty-slot checks in `saves.test.ts` would fail.
 - **Rule:** a new slot field that does not need a schema bump is optional, left out of `emptySlot`, and set by `slotOf` only when the stored record has it (`campaign` is the pattern). Read it through a default (`slotCampaign`). Anything that changes existing fields still needs a new schema version and a new golden save.
+
+## Wall-clock limits tuned on a fast laptop
+
+- **What happened:** the playtest smoke bot asserted its 52 full store runs finish in under 2000ms. On the shared GitHub runner during GS-703 CI the same loop ran past 2s with no regression in the code, and the build went red on timing alone.
+- **Rule:** a wall-clock assertion is a smoke alarm for a runaway loop, not a benchmark. Give it about 3x headroom over the slowest CI run you have seen (the bot is now under 6000ms, GS-704) and never tighten it to what a local machine does. Real performance budgets belong in the Lab (`elapsedMs`) or a dedicated perf check, not in the correctness suite.
+
+## Stakeholders feeding back into the engine
+
+- **What happened:** GS-704 added stakeholder trust. Storing trust on the Run, or letting it adjust odds, would move the locked Monte Carlo fingerprints and break replay.
+- **Rule:** trust is derived, never stored: `src/engine/stakeholders.ts` folds it from the Run's scenario, checkpoint, role context and turn records. Nothing in `Run.step`, `backtest` or the tornado reads it. STAKEHOLDER_SHIFT is emitted in `resolveTurn` before `finishRun`, so it always lands before RUN_COMPLETED. Council concept IDs go through `KB_IDS` (`sanitizeBrief`) before any view sees them.
