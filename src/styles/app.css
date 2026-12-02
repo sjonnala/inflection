@@ -45,6 +45,14 @@ a { color: var(--gs-text-strong); }
 .chip { min-height: var(--gs-tap); padding: 0 var(--gs-space-4); border-radius: 999px; border: 1px solid var(--gs-hairline-strong); background: transparent; color: var(--gs-text-muted); font: inherit; font-size: var(--gs-text-sm); cursor: pointer; transition: transform var(--gs-press-ms) var(--gs-ease-out); }
 .chip:active { transform: scale(var(--gs-press-scale)); }
 .chip[aria-pressed="true"] { color: var(--gs-text-strong); background: var(--gs-surface-raised); border-color: var(--gs-text-muted); }
+/* GS-404 lobby: crisp mono counts on the track pills and an instant search box. */
+.chip__count { font-size: var(--gs-text-xs); color: var(--gs-text-muted); margin-left: var(--gs-space-1); }
+.chip[aria-pressed="true"] .chip__count { color: var(--gs-text); }
+.search { display: flex; align-items: center; gap: var(--gs-space-3); width: 100%; max-width: 65ch; }
+.search__input { flex: 1 1 auto; min-width: 0; min-height: var(--gs-tap); padding: 0 var(--gs-space-4); border-radius: var(--gs-radius-sm); border: 1px solid var(--gs-hairline-strong); background: var(--gs-surface-raised); color: var(--gs-text-strong); font: inherit; font-size: var(--gs-text-sm); }
+.search__input::placeholder { color: var(--gs-text-muted); }
+.search__input:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.search__count { flex: 0 0 auto; font-size: var(--gs-text-xs); color: var(--gs-text-muted); }
 
 .badge { display: inline-flex; align-items: center; gap: var(--gs-space-1); padding: 2px var(--gs-space-2); border-radius: var(--gs-radius-sm); font-family: var(--gs-font-mono); font-size: var(--gs-text-xs); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--gs-hairline-strong); color: var(--gs-text-muted); }
 .badge--radical { color: var(--gs-radical); border-color: var(--gs-radical); background: var(--gs-amber-soft); }
@@ -82,7 +90,11 @@ a { color: var(--gs-text-strong); }
 .pills { display: flex; flex-wrap: wrap; gap: var(--gs-space-1); }
 .pill { position: relative; display: inline-flex; }
 .pill > button { min-height: 28px; padding: 0 var(--gs-space-2); border-radius: 999px; border: 1px solid var(--gs-hairline-strong); background: transparent; color: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: var(--gs-text-xs); cursor: pointer; }
-.popover { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 20; display: flex; flex-direction: column; gap: var(--gs-space-1); width: 280px; max-width: min(280px, calc(100vw - 32px)); overflow-wrap: anywhere; background: var(--gs-surface-raised); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: var(--gs-space-3); box-shadow: var(--gs-shadow); font-size: var(--gs-text-sm); }
+/* GS-404 popover fix (PR #2 browser QA): long concept titles and rule-of-thumb text wrap inside the box, never past its right border. */
+.popover { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 20; display: flex; flex-direction: column; gap: var(--gs-space-1); box-sizing: border-box; width: 280px; max-width: min(280px, calc(100vw - 32px)); min-width: 0; white-space: normal; overflow-wrap: break-word; word-break: normal; hyphens: auto; text-align: left; background: var(--gs-surface-raised); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: var(--gs-space-3); box-shadow: var(--gs-shadow); font-size: var(--gs-text-sm); }
+.popover > * { display: block; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+.popover__title { color: var(--gs-text-strong); line-height: 1.3; }
+.popover__body { line-height: 1.45; }
 .pressure { display: flex; justify-content: space-between; align-items: center; gap: var(--gs-space-3); padding: var(--gs-space-3) 0; border-top: 1px solid var(--gs-hairline); }
 .tokens { display: flex; gap: var(--gs-space-1); }
 .token { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--gs-text-muted); }

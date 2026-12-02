@@ -2,7 +2,7 @@
 import { getNarrative, SCENARIO_REGISTRY, type RegistryEntry } from "../data/registry";
 import type { MoveNarrative, TurnNarrative } from "../domain/narrative";
 import { getConcept } from "../domain/kb";
-import type { Difficulty, EventCard, MacroPeriod, MoveDef, Resolution, Scenario } from "../domain/types";
+import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty, type EventCard, type MacroPeriod, type MoveDef, type Resolution, type Scenario } from "../domain/types";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { mulberry32 } from "../engine/prng";
 import { canAfford, isMoveAvailable, meterOf, moveTarget, Run, runwayTurns } from "../engine/run";
@@ -14,8 +14,38 @@ export const TRACKS: readonly { id: TrackFilter; label: string }[] = [
   { id: "contrarian_gauntlet", label: "Contrarian Gauntlets" },
 ];
 
-export function lobbyEntries(track: TrackFilter): RegistryEntry[] {
-  return SCENARIO_REGISTRY.filter((e) => track === "all" || e.meta.archetype === track);
+/** Lower-case, dash-folded text so "2011-2014" finds "2011–2014" and case never matters. */
+function fold(s: string): string {
+  return s.toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
+}
+
+/** Everything a Lobby search can hit for one case: name, years, era, format, lesson, track, mode and lesson concept. */
+export function searchText(e: RegistryEntry): string {
+  const m = e.meta;
+  const concept = m.lessonConceptId ? getConcept(m.lessonConceptId) : undefined;
+  return fold([m.name, m.years, m.era, m.format, m.lesson, ARCHETYPE_LABEL[m.archetype], MODE_LABEL[m.mode], m.lessonConceptId ?? "", concept?.title ?? ""].join(" "));
+}
+
+/** Every whitespace-separated term of the query must appear somewhere in the case's search text. */
+export function matchesSearch(e: RegistryEntry, query: string): boolean {
+  const terms = fold(query).split(" ").filter((x) => x.length > 0);
+  if (terms.length === 0) return true;
+  const hay = searchText(e);
+  return terms.every((t) => hay.includes(t));
+}
+
+export function lobbyEntries(track: TrackFilter, query = ""): RegistryEntry[] {
+  return SCENARIO_REGISTRY.filter((e) => (track === "all" || e.meta.archetype === track) && matchesSearch(e, query));
+}
+
+/** Case counts per track pill (the whole archive, independent of the search box). */
+export function trackCounts(): Record<TrackFilter, number> {
+  const counts: Record<TrackFilter, number> = { all: 0, graveyard_reversal: 0, contrarian_gauntlet: 0 };
+  for (const e of SCENARIO_REGISTRY) {
+    counts.all += 1;
+    counts[e.meta.archetype] += 1;
+  }
+  return counts;
 }
 
 export type MeterTone = "calm" | "watch" | "tense";

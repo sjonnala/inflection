@@ -61,8 +61,10 @@ describe("scenario registry", () => {
     expect(PRODUCT_NAME).toBe("Inflection");
     expect(PRODUCT_TAGLINE).toMatch(/inflection points/);
   });
-  it("ships all 6 scenarios as playable, with no locked previews left (GS-303)", () => {
-    expect(SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id)).toEqual(["reader", "quibi", "amazon", "fedex", "uber", "stadia"]);
+  it("ships all 13 scenarios as playable, with no locked previews left (GS-303, GS-404)", () => {
+    expect(SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id)).toEqual([
+      "reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb",
+    ]);
     expect(SCENARIO_REGISTRY.filter((e) => !e.meta.playable)).toHaveLength(0);
   });
   it("loads Uber and Stadia with their fixture and narrative", () => {
@@ -77,9 +79,9 @@ describe("scenario registry", () => {
     expect(ARCHETYPE_LABEL.contrarian_gauntlet).toBe("Contrarian Gauntlet");
   });
   it("filters the lobby by track", () => {
-    expect(lobbyEntries("all")).toHaveLength(6);
-    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id)).toEqual(["reader", "quibi", "stadia"]);
-    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id)).toEqual(["amazon", "fedex", "uber"]);
+    expect(lobbyEntries("all")).toHaveLength(13);
+    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id)).toEqual(["reader", "quibi", "stadia", "nokia", "glass", "blockbuster"]);
+    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id)).toEqual(["amazon", "fedex", "uber", "netflix", "apple", "tesla", "airbnb"]);
   });
   it("sets difficulty bonuses to +10 / 0 / -10", () => {
     expect(DIFFICULTY_BONUS).toEqual({ tutorial: 10, standard: 0, historian: -10 });

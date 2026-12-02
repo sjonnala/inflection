@@ -205,10 +205,10 @@ describe.each(["uber", "stadia"])("%s narrative in narrative.json", (id) => {
   });
 });
 
-describe("Lobby tracks with all six scenarios playable", () => {
+describe("Lobby tracks keep the first six scenarios playable", () => {
   it("puts Reader, Quibi, Stadia in Turnaround Cases and Amazon, FedEx, Uber in Contrarian Gauntlets", () => {
     const byTrack = (a: string) => SCENARIO_REGISTRY.filter((e) => e.meta.archetype === a && e.meta.playable).map((e) => e.meta.id);
-    expect(byTrack("graveyard_reversal")).toEqual(["reader", "quibi", "stadia"]);
-    expect(byTrack("contrarian_gauntlet")).toEqual(["amazon", "fedex", "uber"]);
+    expect(byTrack("graveyard_reversal").slice(0, 3)).toEqual(["reader", "quibi", "stadia"]);
+    expect(byTrack("contrarian_gauntlet").slice(0, 3)).toEqual(["amazon", "fedex", "uber"]);
   });
 });

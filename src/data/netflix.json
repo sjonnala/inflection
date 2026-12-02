@@ -1,0 +1,736 @@
+{
+ "id": "netflix",
+ "title": "Netflix (2011-2014) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 8,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 44,
+    "engagement": 46,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 82,
+    "trust": 72,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 600,
+    "boardConfidence": 80
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 48,
+    "engagement": 52,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 60,
+    "trust": 48,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 700,
+    "boardConfidence": 42
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 5,
+   "state": {
+    "users": 54,
+    "engagement": 60,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 66,
+    "trust": 56,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 560,
+    "boardConfidence": 50
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 7,
+   "state": {
+    "users": 62,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 70,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 480,
+    "boardConfidence": 58
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H1 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H2 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 65,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H1 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 70,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H2 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 50,
+   "competitorPulse": 65,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H1 2013",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 60,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H2 2013",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H1 2014",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H2 2014",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 55,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-zirp-2011",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC target range held at 0-0.25% (in force since 2008-12-16)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-price-split",
+   "turn": 2,
+   "tier": "locked",
+   "title": "DVD and streaming split into separate plans: $9.99 hybrid becomes at least $15.98 (announced 2011-07-12)",
+   "deltas": {
+    "users": -4,
+    "trust": -8,
+    "cashM": 40
+   },
+   "sourceTag": "V",
+   "source": "CNNMoney, 'Netflix hikes prices for DVDs + streaming', 2011-07-12; Netflix release via PR Newswire, 2011-07-12"
+  },
+  {
+   "id": "L-qwikster",
+   "turn": 2,
+   "tier": "locked",
+   "title": "DVD rentals to move to a separate 'Qwikster' brand (announced 2011-09-19)",
+   "deltas": {
+    "trust": -8,
+    "boardConfidence": -6,
+    "users": -2
+   },
+   "sourceTag": "V",
+   "source": "NPR, 'Netflix Won't Send You DVDs Anymore', 2011-09-19"
+  },
+  {
+   "id": "L-q3-2011-sub-loss",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Q3 2011 letter: unique US subscribers fall by about 810,000 to 23.8 million (2011-10-24)",
+   "deltas": {
+    "users": -4,
+    "boardConfidence": -10
+   },
+   "sourceTag": "V",
+   "source": "Netflix Q3 2011 letter to shareholders, Form 8-K Ex. 99.1 (sec.gov), 2011-10-24"
+  },
+  {
+   "id": "L-stock-crash",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Shares lose more than half their value since July; all-time high was 304.79 (2011)",
+   "deltas": {
+    "boardConfidence": -10
+   },
+   "sourceTag": "V",
+   "source": "TechCrunch 2011-09-20; NPR The Two-Way 2011-10-10"
+  },
+  {
+   "id": "L-latam-launch",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Streaming launches in 43 countries in Latin America and the Caribbean (September 2011)",
+   "deltas": {
+    "cashM": -30
+   },
+   "sourceTag": "V",
+   "source": "Netflix release via PR Newswire, 2011-10-24"
+  },
+  {
+   "id": "L-uk-ireland",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Streaming launches in the UK and Ireland (January 2012)",
+   "deltas": {
+    "cashM": -30
+   },
+   "sourceTag": "V",
+   "source": "Netflix release via PR Newswire, 2011-10-24 (launch 'in early 2012')"
+  },
+  {
+   "id": "I-studio-renewals",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Studios reprice streaming renewals sharply upward",
+   "deltas": {
+    "cashM": -60,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "I-activist-stake",
+   "turn": 4,
+   "tier": "influenceable",
+   "title": "An activist investor builds a stake and pushes for a sale of the company",
+   "deltas": {
+    "boardConfidence": -12,
+    "morale": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-nordics",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Streaming launches in four Nordic markets (Q4 2012)",
+   "deltas": {
+    "cashM": -20,
+    "users": 1
+   },
+   "sourceTag": "V",
+   "source": "Netflix Q4 2013 letter to shareholders, 2014-01-22 (sec.gov)"
+  },
+  {
+   "id": "L-hoc-release",
+   "turn": 5,
+   "tier": "locked",
+   "title": "All 13 episodes of House of Cards released at once in every market (set for 2013-02-01)",
+   "deltas": {
+    "engagement": 3
+   },
+   "sourceTag": "V",
+   "source": "Netflix Q4 2012 letter to shareholders, 2013-01-23 (sec.gov)"
+  },
+  {
+   "id": "L-44m-members",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Year-end 2013: over 44 million members; Emmy and Golden Globe recognition for originals",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Netflix Q4 2013 letter to shareholders, 2014-01-22 (sec.gov)"
+  },
+  {
+   "id": "L-europe-2014",
+   "turn": 8,
+   "tier": "locked",
+   "title": "Streaming launches in France, Germany, Austria, Switzerland, Belgium and Luxembourg (Q3 2014)",
+   "deltas": {
+    "cashM": -30,
+    "users": 2
+   },
+   "sourceTag": "V",
+   "source": "Netflix Q4 2014 letter to shareholders, 2015-01-20 (sec.gov)"
+  },
+  {
+   "id": "I-isp-congestion",
+   "turn": 7,
+   "tier": "influenceable",
+   "title": "Peering disputes congest streaming on large ISPs",
+   "deltas": {
+    "engagement": -6,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 60,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-street-review",
+   "turn": 8,
+   "tier": "locked",
+   "title": "Full-year 2014 results: the Street's verdict on the streaming-first company",
+   "deltas": {},
+   "sourceTag": "D",
+   "source": "design calibration (the review date is the scenario's horizon)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "N1",
+   "title": "Commit up front to two seasons (26 episodes) of House of Cards before an episode is shot",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 100
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 12,
+    "users": 8,
+    "boardConfidence": 6,
+    "cashM": 150
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "m502-06-helmer-7-powers"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 2
+  },
+  {
+   "id": "N2",
+   "title": "Kill Qwikster within weeks: one site, one account, one password",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "trust": 12,
+    "boardConfidence": 8,
+    "users": 4
+   },
+   "onFailure": {
+    "trust": -4,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "mk501-03-brand-equity-iconic-brands"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 2
+  },
+  {
+   "id": "N3",
+   "title": "Expand streaming abroad ahead of profits (Nordics, Netherlands, then Europe)",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 50
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 5,
+    "boardConfidence": 6,
+    "cashM": 90
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "f502-07-roic-vs-wacc"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "N4",
+   "title": "Raise the price for new members and grandfather existing ones",
+   "earliestTurn": 7,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 200,
+    "boardConfidence": 6,
+    "users": -1
+   },
+   "onFailure": {
+    "users": -6,
+    "boardConfidence": -4,
+    "trust": -3
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "mk554-04-pricing-wtp-packaging"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "N5",
+   "title": "Raise about $400M in stock and convertible notes while the window is open",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "cashM": 400,
+    "boardConfidence": -3
+   },
+   "onFailure": {
+    "cashM": 150,
+    "boardConfidence": -8
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "f502-05-capital-structure",
+    "e557-10-safe-caps-discounts"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "N6",
+   "title": "CEO apology and a plain explanation of the price change to members",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "trust": 6,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "m504-01-crisis-response-stakeholder-trust"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "N7",
+   "title": "Build an own content-delivery network and place servers inside ISPs",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 6,
+    "cashM": 80,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "op502-01-process-flow-bottleneck"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "N8",
+   "title": "Use viewing data to choose, price and promote originals",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "engagement": 7,
+    "users": 4,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "is500-01-sql-data-quality-decisions",
+    "qm500-01-hypothesis-testing-regression"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "N9",
+   "title": "Run DVD-by-mail as a declining cash generator, not a growth line",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "cashM": 150,
+    "trust": -1
+   },
+   "onFailure": {
+    "users": -2,
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "a501-02-contribution-margin-breakeven",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "N10",
+   "title": "Widen the originals slate beyond one show",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 8,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "m502-03-competitive-advantage-wtp-cost-vrio",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "N11",
+   "title": "Buy back stock near the top with spare cash",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 200
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "N12",
+   "title": "Cut streaming content spend to show margin",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 80,
+    "boardConfidence": -5,
+    "users": -8,
+    "engagement": -8
+   },
+   "onFailure": {
+    "users": -5,
+    "engagement": -5
+   },
+   "conceptIds": [
+    "a500-03-income-statement-gross-margin",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "N13",
+   "title": "Spin DVD out as Qwikster with its own site, account and billing",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "cashM": 40,
+    "boardConfidence": 2,
+    "users": -4
+   },
+   "onFailure": {
+    "trust": -10,
+    "boardConfidence": -10,
+    "users": -6
+   },
+   "conceptIds": [
+    "mk501-04-value-based-pricing-price-communication",
+    "m502-01-strategy-vs-operational-effectiveness"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "N14",
+   "title": "Outbid pay-TV for every studio output deal",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 150
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 5,
+    "engagement": 3
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "e557-12-unit-economics-ltv-cac",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 8,
+  "runway": {
+   "burnPerTurnM": 100,
+   "boardSensitivity": 5,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

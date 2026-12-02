@@ -79,6 +79,97 @@
       "lesson": "Prove serving-cost payback and a platform path before the sponsor review.",
       "lessonConceptId": "mk554-05-ai-product-unit-economics-payback",
       "featured": false
+    },
+    {
+      "id": "netflix",
+      "playable": true,
+      "name": "Netflix",
+      "years": "2011–2014",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "2011–2014 · Qwikster backlash and the zero-rate streaming race",
+      "format": "8 half-year turns · 4 radical bets",
+      "lesson": "Reverse a broken call fast, then commit to owned content before the numbers prove it.",
+      "lessonConceptId": "m504-01-crisis-response-stakeholder-trust",
+      "featured": false
+    },
+    {
+      "id": "apple",
+      "playable": true,
+      "name": "Apple",
+      "years": "1997–2001",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "1997–2001 · 90-day cash crisis, then the dot-com bust",
+      "format": "8 half-year turns · 4 radical bets",
+      "lesson": "Focus beats breadth: cut the line to four boxes and run inventory to days before you build again.",
+      "lessonConceptId": "m502-01-strategy-vs-operational-effectiveness",
+      "featured": false
+    },
+    {
+      "id": "nokia",
+      "playable": true,
+      "name": "Nokia Mobile",
+      "years": "2007–2013",
+      "archetype": "graveyard_reversal",
+      "mode": "corporate_gm",
+      "era": "2007–2013 · iPhone, Android and the 2008 GFC",
+      "format": "12 half-year turns · 3 radical bets",
+      "lesson": "The contest moved from devices to ecosystems; open the platform before the share curve turns.",
+      "lessonConceptId": "m502-07-disruption-platforms-network-effects",
+      "featured": false
+    },
+    {
+      "id": "glass",
+      "playable": true,
+      "name": "Google Glass",
+      "years": "2012–2015",
+      "archetype": "graveyard_reversal",
+      "mode": "corporate_gm",
+      "era": "2012–2015 · Zero-rate era and the public privacy backlash",
+      "format": "7 half-year turns · 3 radical bets",
+      "lesson": "Find the customer whose job pays for the hardware, and design for the bystander's trust.",
+      "lessonConceptId": "mk501-01-three-cs-stp-positioning",
+      "featured": false
+    },
+    {
+      "id": "blockbuster",
+      "playable": true,
+      "name": "Blockbuster",
+      "years": "2000–2010",
+      "archetype": "graveyard_reversal",
+      "mode": "startup_ceo",
+      "era": "2000–2010 · Split-off debt, then the 2008 credit freeze",
+      "format": "10 turns · 3 radical bets",
+      "lesson": "No single bet saves the chain; shrink the store base and keep leverage low while you move customers.",
+      "lessonConceptId": "a500-09-debt-leases-leverage",
+      "featured": false
+    },
+    {
+      "id": "tesla",
+      "playable": true,
+      "name": "Tesla",
+      "years": "2008–2013",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "2008–2013 · GFC, auto bankruptcies and zero rates",
+      "format": "10 half-year turns · 4 radical bets",
+      "lesson": "Retire technical risk in stages and lock the bridge capital before each milestone.",
+      "lessonConceptId": "e532-03-mikesell-deep-tech-risk-retirement",
+      "featured": false
+    },
+    {
+      "id": "airbnb",
+      "playable": true,
+      "name": "Airbnb",
+      "years": "2020–2021",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "2020–2021 · COVID-19 travel collapse",
+      "format": "8 quarterly turns · 4 radical bets",
+      "lesson": "Buy solvency early, even at a steep price, then cut back to the core business.",
+      "lessonConceptId": "e557-13-runway-bridge",
+      "featured": false
     }
   ]
 }

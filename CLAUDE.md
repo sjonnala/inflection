@@ -16,7 +16,7 @@ Work arrives as task-board items (GS-xxx). A finished task goes to DONE_AWAITING
 
 ## Domain vocabulary
 
-- Archetypes: `graveyard_reversal` (Turnaround Cases: Google Reader, Quibi, Stadia) and `contrarian_gauntlet` (Contrarian Gauntlets: Amazon, FedEx, Uber). Every scenario fixture must declare one.
+- Archetypes: `graveyard_reversal` (6 Turnaround Cases: Google Reader, Quibi, Stadia, Nokia Mobile, Google Glass, Blockbuster) and `contrarian_gauntlet` (7 Contrarian Gauntlets: Amazon, FedEx, Uber, Netflix, Apple, Tesla, Airbnb). Every scenario fixture must declare one.
 - Modes: `corporate_gm` (kill meter is Sponsor Support = EVA residual + fit - macro drag) and `startup_ceo` (kill meter is min(Board Confidence, Runway Turns x 20)).
 - Move risk tiers: `riskTier: "radical"` marks the amber RADICAL BET; everything else is a standard move.
 - Variable tiers: Locked World (sourced events, cannot change), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.

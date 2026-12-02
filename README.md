@@ -8,14 +8,23 @@ Live site (once GitHub Pages is enabled): https://sjonnala.github.io/inflection/
 
 ## Scenarios
 
-| Track | Scenario | Mode | Status |
-| --- | --- | --- | --- |
-| Turnaround Cases | Google Reader (2005–2013) | Corporate GM | Playable |
-| Turnaround Cases | Quibi 2020 | Startup CEO | Playable |
-| Turnaround Cases | Google Stadia (2019–2023) | Corporate GM | Playable |
-| Contrarian Gauntlets | Amazon (1999–2002) | Startup CEO | Playable |
-| Contrarian Gauntlets | FedEx (1973–1976) | Startup CEO | Playable |
-| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | Playable |
+Thirteen playable cases: 6 Turnaround Cases and 7 Contrarian Gauntlets. The Lobby filters them by track and by a search over names, years, eras and lessons.
+
+| Track | Scenario | Mode | Turns | Status |
+| --- | --- | --- | --- | --- |
+| Turnaround Cases | Google Reader (2005–2013) | Corporate GM | 16 half-years | Playable |
+| Turnaround Cases | Quibi 2020 (2019–2020) | Startup CEO | 6 | Playable |
+| Turnaround Cases | Google Stadia (2019–2023) | Corporate GM | 8 half-years | Playable |
+| Turnaround Cases | Nokia Mobile (2007–2013) | Corporate GM | 12 half-years | Playable |
+| Turnaround Cases | Google Glass (2012–2015) | Corporate GM | 7 half-years | Playable |
+| Turnaround Cases | Blockbuster (2000–2010) | Startup CEO | 10 | Playable |
+| Contrarian Gauntlets | Amazon (1999–2002) | Startup CEO | 8 | Playable |
+| Contrarian Gauntlets | FedEx (1973–1976) | Startup CEO | 7 | Playable |
+| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | 10 half-years | Playable |
+| Contrarian Gauntlets | Netflix (2011–2014) | Startup CEO | 8 half-years | Playable |
+| Contrarian Gauntlets | Apple (1997–2001) | Startup CEO | 8 half-years | Playable |
+| Contrarian Gauntlets | Tesla (2008–2013) | Startup CEO | 10 half-years | Playable |
+| Contrarian Gauntlets | Airbnb (2020–2021) | Startup CEO | 8 quarters | Playable |
 
 To add a scenario, drop a validated JSON fixture in `src/data/`, add one import in `src/data/registry.ts`, one row in `src/data/registry.json` and its briefings, weak signals, inbox crises, move assumptions and comparables in `src/data/narrative.json` (fixtures stay pure engine data). No screen changes are needed.
 
@@ -41,7 +50,7 @@ npm run dev       # local dev server
 npm run verify    # typecheck + tests + production build
 ```
 
-Engine numbers reproduce the Director-approved dossiers exactly (seed 20051007, checkpoint C1, 1,000 trials): Reader 0.0% / 38.4%, Quibi 3.8% / 21.3%, Amazon disciplined radical 31.9%, FedEx disciplined radical 25.4%.
+Engine numbers reproduce the Director-approved dossiers exactly (seed 20051007, checkpoint C1, 1,000 trials). Sourced-strategy survival: Reader 38.4%, Quibi 21.3%, Amazon 31.9%, FedEx 25.4%, Uber 35.8%, Stadia 39.9%, Netflix 37.8%, Apple 36.5%, Nokia 35.1%, Glass 36.3%, Blockbuster 35.4%, Tesla 40.1%, Airbnb 42.0%. Fingerprints are pinned in `src/test/parity.test.ts`, `src/test/gs303.test.ts` and `src/test/wave4.test.ts`.
 
 ## Deploy
 

@@ -1,0 +1,760 @@
+{
+  "id": "nokia",
+  "title": "Nokia Mobile (2007-2013) Turnaround Case",
+  "archetype": "graveyard_reversal",
+  "mode": "corporate_gm",
+  "turns": 12,
+  "turnLength": "half-year (T1 covers 2007 and T12 covers 2013)",
+  "checkpoints": [
+    {
+      "id": "C1",
+      "turn": 1,
+      "state": {
+        "users": 70,
+        "engagement": 55,
+        "strategicValue": 45,
+        "team": 12,
+        "budget": 6,
+        "morale": 75,
+        "trust": 70,
+        "sponsorSupport": 80,
+        "politicalCapital": 3,
+        "cashM": 0,
+        "boardConfidence": 0
+      }
+    },
+    {
+      "id": "C2",
+      "turn": 4,
+      "state": {
+        "users": 62,
+        "engagement": 48,
+        "strategicValue": 36,
+        "team": 14,
+        "budget": 5,
+        "morale": 62,
+        "trust": 60,
+        "sponsorSupport": 62,
+        "politicalCapital": 3,
+        "cashM": 0,
+        "boardConfidence": 0
+      }
+    },
+    {
+      "id": "C3",
+      "turn": 7,
+      "state": {
+        "users": 55,
+        "engagement": 40,
+        "strategicValue": 29,
+        "team": 14,
+        "budget": 4,
+        "morale": 50,
+        "trust": 50,
+        "sponsorSupport": 44,
+        "politicalCapital": 2,
+        "cashM": 0,
+        "boardConfidence": 0
+      }
+    },
+    {
+      "id": "C4",
+      "turn": 9,
+      "state": {
+        "users": 45,
+        "engagement": 35,
+        "strategicValue": 26,
+        "team": 13,
+        "budget": 4,
+        "morale": 40,
+        "trust": 42,
+        "sponsorSupport": 32,
+        "politicalCapital": 1,
+        "cashM": 0,
+        "boardConfidence": 0
+      }
+    }
+  ],
+  "macro": [
+    {
+      "turn": 1,
+      "period": "2007 (iPhone introduced Jan, on sale Jun)",
+      "fedFundsPct": 5.25,
+      "marketIndex": 65,
+      "competitorPulse": 55,
+      "adVcClimate": 65,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 2,
+      "period": "H1 2008",
+      "fedFundsPct": 4.25,
+      "marketIndex": 50,
+      "competitorPulse": 60,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 3,
+      "period": "H2 2008 (App Store, first Android phone, GFC)",
+      "fedFundsPct": 2,
+      "marketIndex": 35,
+      "competitorPulse": 70,
+      "adVcClimate": 40,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 4,
+      "period": "H1 2009",
+      "fedFundsPct": 0.25,
+      "marketIndex": 40,
+      "competitorPulse": 75,
+      "adVcClimate": 40,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 5,
+      "period": "H2 2009",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 80,
+      "adVcClimate": 50,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 6,
+      "period": "H1 2010",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 85,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 7,
+      "period": "H2 2010 (new CEO)",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 85,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 8,
+      "period": "H1 2011 (Windows Phone partnership)",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 90,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 9,
+      "period": "H2 2011",
+      "fedFundsPct": 0.25,
+      "marketIndex": 45,
+      "competitorPulse": 90,
+      "adVcClimate": 45,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 10,
+      "period": "H1 2012",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 90,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 11,
+      "period": "H2 2012",
+      "fedFundsPct": 0.25,
+      "marketIndex": 55,
+      "competitorPulse": 90,
+      "adVcClimate": 55,
+      "sourceTag": "V"
+    },
+    {
+      "turn": 12,
+      "period": "2013 (sale of Devices & Services to Microsoft, Sep 2013)",
+      "fedFundsPct": 0.25,
+      "marketIndex": 60,
+      "competitorPulse": 90,
+      "adVcClimate": 60,
+      "sourceTag": "V"
+    }
+  ],
+  "events": [
+    {
+      "id": "L-iphone",
+      "turn": 1,
+      "tier": "locked",
+      "title": "Apple introduces iPhone (2007-01-09): 4GB $499, 8GB $599; US sales start 2007-06-29",
+      "deltas": {
+        "strategicValue": -5
+      },
+      "sourceTag": "V",
+      "source": "apple.com/newsroom, 'Apple Reinvents the Phone with iPhone', 2007-01-09; 'iPhone Premieres This Friday Night at Apple Retail Stores', 2007-06-28 (effect size is design)"
+    },
+    {
+      "id": "L-fed-cuts-2007",
+      "turn": 1,
+      "tier": "locked",
+      "title": "FOMC cuts from 5.25% to 4.75% (09-18), 4.50% (10-31), 4.25% (12-11)",
+      "deltas": {},
+      "sourceTag": "V",
+      "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+    },
+    {
+      "id": "L-fed-cuts-2008-h1",
+      "turn": 2,
+      "tier": "locked",
+      "title": "FOMC cuts to 3.50% (01-22), 3.00% (01-30), 2.25% (03-18), 2.00% (04-30)",
+      "deltas": {},
+      "sourceTag": "V",
+      "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+    },
+    {
+      "id": "L-app-store",
+      "turn": 3,
+      "tier": "locked",
+      "title": "iPhone App Store: more than 10 million downloads in its first weekend, 800+ apps (2008-07-14)",
+      "deltas": {
+        "strategicValue": -6,
+        "sponsorSupport": -3
+      },
+      "sourceTag": "V",
+      "source": "apple.com/newsroom, 'iPhone App Store Downloads Top 10 Million in First Weekend', 2008-07-14 (effect size is design)"
+    },
+    {
+      "id": "L-android-g1",
+      "turn": 3,
+      "tier": "locked",
+      "title": "T-Mobile G1, the first Android phone: $179 on contract, US sales from Oct 22, first with Android Market (2008-09-23)",
+      "deltas": {
+        "strategicValue": -5,
+        "sponsorSupport": -3
+      },
+      "sourceTag": "V",
+      "source": "t-mobile.com newsroom, 'T-Mobile Unveils the T-Mobile G1 - the First Phone Powered by Android', 2008-09-23 (effect size is design)"
+    },
+    {
+      "id": "L-gfc-zirp",
+      "turn": 3,
+      "tier": "locked",
+      "title": "FOMC cuts to 1.50% (10-08), 1.00% (10-29) and 0-0.25% (12-16); handset demand falls in the crisis",
+      "deltas": {
+        "sponsorSupport": -8,
+        "users": -5
+      },
+      "sourceTag": "V",
+      "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table (rates); demand effect is design"
+    },
+    {
+      "id": "L-symbian-acquired",
+      "turn": 3,
+      "tier": "locked",
+      "title": "Nokia completes its acquisition of Symbian Limited (2008-12-02); Symbian staff join Nokia on 2009-02-01",
+      "deltas": {
+        "team": 2
+      },
+      "sourceTag": "V",
+      "source": "nokia.com newsroom, 'Nokia acquires Symbian Limited', 2008-12-02 (headcount effect is design)"
+    },
+    {
+      "id": "L-zero-rates",
+      "turn": 5,
+      "tier": "locked",
+      "title": "Rates held at 0-0.25% (no FOMC target changes listed from 2009 through 2014)",
+      "deltas": {},
+      "sourceTag": "V",
+      "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+    },
+    {
+      "id": "I-developer-flight",
+      "turn": 6,
+      "tier": "influenceable",
+      "title": "Developers ship for iOS and Android first; Symbian apps lag",
+      "deltas": {
+        "strategicValue": -8,
+        "sponsorSupport": -6
+      },
+      "baseOdds": 65,
+      "mitigationPerToken": 20,
+      "sourceTag": "D",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    {
+      "id": "L-new-ceo",
+      "turn": 7,
+      "tier": "locked",
+      "title": "Board appoints a new CEO from Microsoft's Business Division, effective 2010-09-21",
+      "deltas": {},
+      "sourceTag": "V",
+      "source": "globenewswire.com, 'Nokia appoints Stephen Elop to President and CEO as of September 21, 2010', 2010-09-10"
+    },
+    {
+      "id": "L-windows-phone",
+      "turn": 8,
+      "tier": "locked",
+      "title": "Nokia and Microsoft partnership: Windows Phone becomes Nokia's principal smartphone strategy (2011-02-11)",
+      "deltas": {
+        "users": -10,
+        "morale": -10,
+        "sponsorSupport": -8
+      },
+      "sourceTag": "V",
+      "source": "news.microsoft.com, 'Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem', 2011-02-11 (demand effect is design)"
+    },
+    {
+      "id": "I-symbian-cliff",
+      "turn": 9,
+      "tier": "influenceable",
+      "title": "Symbian volumes fall faster than the new Windows Phone line can ramp",
+      "deltas": {
+        "strategicValue": -6,
+        "sponsorSupport": -13
+      },
+      "baseOdds": 70,
+      "mitigationPerToken": 20,
+      "sourceTag": "D",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    {
+      "id": "L-q2-2012",
+      "turn": 10,
+      "tier": "locked",
+      "title": "Q2 2012: net sales EUR 7.5B; Devices & Services operating loss EUR 474M; 4M Lumia; Smart Devices 10.2M units (-39% y/y)",
+      "deltas": {
+        "sponsorSupport": -10
+      },
+      "sourceTag": "V",
+      "source": "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19 (effect size is design)"
+    },
+    {
+      "id": "I-android-price-war",
+      "turn": 11,
+      "tier": "influenceable",
+      "title": "Android makers undercut the mid-range on price",
+      "deltas": {
+        "strategicValue": -5,
+        "sponsorSupport": -8
+      },
+      "baseOdds": 60,
+      "mitigationPerToken": 20,
+      "sourceTag": "D",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    {
+      "id": "L-microsoft-deal",
+      "turn": 12,
+      "tier": "locked",
+      "title": "Microsoft agrees to buy Devices & Services: EUR 3.79B plus EUR 1.65B patent licence, EUR 5.44B total; about 32,000 staff (2013-09-03)",
+      "deltas": {},
+      "sourceTag": "V",
+      "source": "news.microsoft.com, 'Microsoft to acquire Nokia's devices & services business, license Nokia's patents and mapping services', 2013-09-03"
+    }
+  ],
+  "moves": [
+    {
+      "id": "N1",
+      "title": "Ship Android alongside Symbian: a dual-OS smartphone line",
+      "earliestTurn": 3,
+      "latestTurn": 8,
+      "cost": {
+        "team": 2,
+        "budget": 1,
+        "politicalCapital": 1,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 40,
+      "onSuccess": {
+        "strategicValue": 6,
+        "users": 6,
+        "sponsorSupport": 3
+      },
+      "onFailure": {
+        "strategicValue": -2,
+        "sponsorSupport": -6,
+        "morale": -4
+      },
+      "conceptIds": [
+        "m502-07-disruption-platforms-network-effects",
+        "m502-04-competitive-dynamics-game-theory"
+      ],
+      "hindsight": false,
+      "riskTier": "radical"
+    },
+    {
+      "id": "N2",
+      "title": "Open one developer ecosystem: single SDK, one store, 70/30 revenue share",
+      "earliestTurn": 2,
+      "cost": {
+        "team": 1,
+        "budget": 1,
+        "politicalCapital": 1,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 45,
+      "onSuccess": {
+        "strategicValue": 5,
+        "engagement": 6,
+        "sponsorSupport": 2
+      },
+      "onFailure": {
+        "strategicValue": -1,
+        "sponsorSupport": -4
+      },
+      "conceptIds": [
+        "e510-01-entrepreneurial-strategy-compass",
+        "m502-06-helmer-7-powers"
+      ],
+      "hindsight": false,
+      "riskTier": "radical"
+    },
+    {
+      "id": "N3",
+      "title": "Reset culture and incentives: reward software, ecosystem and touch-UX metrics over carrier hardware margin",
+      "earliestTurn": 1,
+      "latestTurn": 9,
+      "cost": {
+        "team": 0,
+        "budget": 0,
+        "politicalCapital": 2,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 50,
+      "onSuccess": {
+        "strategicValue": 3,
+        "morale": 8,
+        "trust": 4,
+        "sponsorSupport": 2
+      },
+      "onFailure": {
+        "morale": -8,
+        "sponsorSupport": -5
+      },
+      "conceptIds": [
+        "m500-03-culture-schein-leading-change",
+        "m504-02-incentives-ethical-breakdowns"
+      ],
+      "hindsight": false,
+      "riskTier": "radical"
+    },
+    {
+      "id": "N4",
+      "title": "Stage-gate a touch-first OS track with explicit kill lines",
+      "earliestTurn": 2,
+      "latestTurn": 8,
+      "cost": {
+        "team": 2,
+        "budget": 1,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 50,
+      "onSuccess": {
+        "strategicValue": 4,
+        "sponsorSupport": 3
+      },
+      "onFailure": {
+        "team": 1,
+        "sponsorSupport": -3
+      },
+      "conceptIds": [
+        "f502-08-real-options-stage-gate",
+        "mk554-03-experiment-design-evidence-ladder"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N5",
+      "title": "Rebalance the sales mix toward touch smartphones (CVP by segment)",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 1,
+        "budget": 0,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 60,
+      "onSuccess": {
+        "strategicValue": 2,
+        "sponsorSupport": 3
+      },
+      "onFailure": {
+        "sponsorSupport": -2
+      },
+      "conceptIds": [
+        "a501-03-cvp-sales-mix",
+        "a501-02-contribution-margin-breakeven"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N6",
+      "title": "Cut overlapping device SKUs and platform teams; redeploy the people",
+      "earliestTurn": 2,
+      "cost": {
+        "team": 0,
+        "budget": 0,
+        "politicalCapital": 1,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 70,
+      "onSuccess": {
+        "team": -3,
+        "sponsorSupport": 3,
+        "morale": -5
+      },
+      "onFailure": {
+        "team": -1,
+        "morale": -8,
+        "trust": -3
+      },
+      "conceptIds": [
+        "m502-01-strategy-vs-operational-effectiveness",
+        "a501-05-relevant-costs-make-vs-buy"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N7",
+      "title": "Bottom-line-up-front board review with smartphone share and developer metrics",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 0,
+        "budget": 0,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 65,
+      "onSuccess": {
+        "sponsorSupport": 4
+      },
+      "onFailure": {
+        "sponsorSupport": -2
+      },
+      "conceptIds": [
+        "m510-01-executive-communication-bottom-line-up-front",
+        "a501-08-eva-residual-income"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N8",
+      "title": "Customer discovery on touch-screen jobs to be done",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 1,
+        "budget": 0,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 65,
+      "onSuccess": {
+        "strategicValue": 2,
+        "engagement": 4
+      },
+      "onFailure": {
+        "engagement": -2
+      },
+      "conceptIds": [
+        "mk554-02-pmf-needs-kano-jtbd",
+        "e579-01-customer-discovery-interviews"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N9",
+      "title": "Position for US premium buyers with carrier co-marketing",
+      "earliestTurn": 2,
+      "cost": {
+        "team": 1,
+        "budget": 1,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 50,
+      "onSuccess": {
+        "users": 5,
+        "strategicValue": 2,
+        "sponsorSupport": 2
+      },
+      "onFailure": {
+        "sponsorSupport": -3
+      },
+      "conceptIds": [
+        "mk501-01-three-cs-stp-positioning",
+        "mk501-05-blue-ocean-brand-archetypes-channel-icp"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N10",
+      "title": "Defend volume with cheaper feature phones in emerging markets",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 1,
+        "budget": 0,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 70,
+      "onSuccess": {
+        "users": 6,
+        "sponsorSupport": 1
+      },
+      "onFailure": {
+        "sponsorSupport": -2
+      },
+      "conceptIds": [
+        "be500-01-elasticity-pricing-power",
+        "be501-05-development-institutions-dpi"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N11",
+      "title": "Incremental Symbian S60 upgrades to defend the installed base",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 1,
+        "budget": 1,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 55,
+      "onSuccess": {
+        "users": 3,
+        "strategicValue": 1
+      },
+      "onFailure": {
+        "strategicValue": -1,
+        "sponsorSupport": -3
+      },
+      "conceptIds": [
+        "m502-03-competitive-advantage-wtp-cost-vrio",
+        "mk501-03-brand-equity-iconic-brands"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N12",
+      "title": "Global flagship marketing blitz for the N-series",
+      "earliestTurn": 1,
+      "cost": {
+        "team": 0,
+        "budget": 2,
+        "politicalCapital": 0,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 40,
+      "onSuccess": {
+        "users": 6,
+        "sponsorSupport": 2
+      },
+      "onFailure": {
+        "strategicValue": -1,
+        "sponsorSupport": -8
+      },
+      "conceptIds": [
+        "mk501-02-customer-lifetime-value-breakeven",
+        "e557-12-unit-economics-ltv-cac"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N13",
+      "title": "Buy an OS start-up or rival handset maker at a premium",
+      "earliestTurn": 2,
+      "cost": {
+        "team": 0,
+        "budget": 2,
+        "politicalCapital": 1,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 30,
+      "onSuccess": {
+        "team": 3,
+        "strategicValue": 3
+      },
+      "onFailure": {
+        "team": 4,
+        "morale": -4,
+        "sponsorSupport": -8
+      },
+      "conceptIds": [
+        "a500-13-ma-goodwill",
+        "m502-05-corporate-scope-integration-alliances"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    },
+    {
+      "id": "N14",
+      "title": "Go exclusive on Windows Phone and phase out Symbian",
+      "earliestTurn": 7,
+      "latestTurn": 9,
+      "cost": {
+        "team": 1,
+        "budget": 1,
+        "politicalCapital": 1,
+        "cashM": 0
+      },
+      "timeToEffect": 1,
+      "baseOdds": 45,
+      "onSuccess": {
+        "strategicValue": 3,
+        "sponsorSupport": 3
+      },
+      "onFailure": {
+        "users": -6,
+        "morale": -6,
+        "sponsorSupport": -6
+      },
+      "conceptIds": [
+        "m502-05-corporate-scope-integration-alliances",
+        "e510-04-first-mover-advantages-scope-endgames"
+      ],
+      "hindsight": false,
+      "riskTier": "standard"
+    }
+  ],
+  "killMeter": {
+    "kind": "corporate_gm",
+    "threshold": 20,
+    "consecutiveTurns": 2,
+    "historicalKillTurn": 12,
+    "eva": {
+      "a": 0.25,
+      "capitalChargePerHead": 2,
+      "fit": 3,
+      "macroDrag": 10
+    }
+  },
+  "executionNoise": 2
+}

@@ -3,7 +3,9 @@ import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { PRODUCT_NAME, PRODUCT_TAGLINE, type RegistryEntry } from "../data/registry";
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty } from "../domain/types";
-import { lobbyEntries, TRACKS } from "../state/selectors";
+import { lobbyEntries, trackCounts, TRACKS } from "../state/selectors";
+
+const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
 
 const DIFFICULTIES: readonly { id: Difficulty; label: string }[] = [
   { id: "tutorial", label: "Tutorial +10" },
@@ -40,8 +42,9 @@ function ScenarioCard({ entry, index, featured }: { entry: RegistryEntry; index:
 
 export function Lobby() {
   const s = useGameState();
-  const { setTrack, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
-  const entries = lobbyEntries(s.track);
+  const { setTrack, setSearch, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
+  const entries = lobbyEntries(s.track, s.search);
+  const counts = trackCounts();
   const featured = entries.find((e) => e.meta.featured) ?? entries.find((e) => e.meta.playable);
   const rest = entries.filter((e) => e !== featured);
   return (
@@ -61,8 +64,25 @@ export function Lobby() {
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
           <div className="row" role="group" aria-label="Track">
             {TRACKS.map((t) => (
-              <button key={t.id} type="button" className="chip" aria-pressed={s.track === t.id} onClick={() => setTrack(t.id)}>{t.label}</button>
+              <button key={t.id} type="button" className="chip" aria-pressed={s.track === t.id} onClick={() => setTrack(t.id)} data-testid={`track-${t.id}`}>
+                {t.label} <span className="num chip__count">({counts[t.id]})</span>
+              </button>
             ))}
+          </div>
+          <div className="search" role="search">
+            <input
+              type="search"
+              className="search__input"
+              value={s.search}
+              placeholder={SEARCH_PLACEHOLDER}
+              aria-label="Search cases"
+              autoComplete="off"
+              spellCheck={false}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Escape" && s.search) { e.stopPropagation(); setSearch(""); } }}
+              data-testid="lobby-search"
+            />
+            <span className="num search__count" aria-live="polite" data-testid="lobby-result-count">{entries.length} of {counts[s.track]}</span>
           </div>
           <div className="row" role="group" aria-label="Difficulty">
             {DIFFICULTIES.map((d) => (
@@ -76,6 +96,11 @@ export function Lobby() {
       <section className="lobby-grid" aria-label="Scenarios">
         {rest.map((e, i) => <ScenarioCard key={e.meta.id} entry={e} index={i + 1} />)}
       </section>
+      {entries.length === 0 && (
+        <p className="panel muted" role="status" data-testid="lobby-empty">
+          No cases match that search. <Button size="sm" variant="ghost" onClick={() => setSearch("")}>Clear search</Button>
+        </p>
+      )}
       {s.save.runs.length > 0 && (
         <section className="panel stack" aria-label="Recent runs">
           <span className="eyebrow">Recent runs · {s.save.lessons.length} lesson cards kept</span>
