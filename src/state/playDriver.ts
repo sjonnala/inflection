@@ -5,7 +5,11 @@ import { summarize, type CalibrationSummary, type ForecastEntry } from "../domai
 import type { PlayerProfile, SimulationMode } from "../domain/character";
 import type { Metrics, TurnPlan } from "../domain/types";
 import type { RoleContext } from "../engine/characterModifiers";
+import { CONCEPTS } from "../domain/kb";
+import { summarizeMastery, type MasteryCounts } from "../domain/mastery";
+import { rankForXp, type PerkId, type RankId } from "../domain/progression";
 import { REFERENCE_POLICIES } from "../engine/policies";
+import { activeSlot, type SlotId } from "./persistence";
 import type { ForecastState, GameState, GameStore, Screen } from "./store";
 
 /** One turn through the store. Moves the engine would refuse are refused by toggleMove, exactly as for a player. */
@@ -116,6 +120,8 @@ export interface BugSnapshot {
   runRole: RoleContext | null;
   eventCount: number;
   commandCount: number;
+  /** GS-702: the active slot's progression. */
+  progression: ProgressionSnapshot;
   viewport: { width: number; height: number };
   url: string;
 }
@@ -126,8 +132,25 @@ export interface CalibrationSnapshot {
   history: CalibrationSummary | null;
 }
 
+export interface ProgressionSnapshot {
+  activeSlotId: SlotId;
+  totalXp: number;
+  rankId: RankId;
+  activePerkIds: PerkId[];
+  masteryCounts: MasteryCounts;
+}
+
+export function progressionSnapshot(state: GameState): ProgressionSnapshot {
+  const slot = activeSlot(state.save);
+  const { pct: _pct, ...masteryCounts } = summarizeMastery(slot.conceptMastery, CONCEPTS).overall;
+  return {
+    activeSlotId: state.save.activeSlotId, totalXp: slot.progression.totalXp, rankId: rankForXp(slot.progression.totalXp).rankId,
+    activePerkIds: [...slot.progression.activePerkIds], masteryCounts,
+  };
+}
+
 export function calibrationSnapshot(state: GameState): CalibrationSnapshot {
-  return { forecast: { ...state.forecast }, lastEntry: state.forecastEntry, history: summarize(state.save.calibrationHistory) };
+  return { forecast: { ...state.forecast }, lastEntry: state.forecastEntry, history: summarize(activeSlot(state.save).calibrationHistory) };
 }
 
 /** Structured diagnostic payload for a bug report. Pure: the view supplies the version, viewport and URL. */
@@ -152,6 +175,7 @@ export function bugSnapshot(state: GameState, env: SnapshotEnv): BugSnapshot {
     runRole: run ? run.role : null,
     eventCount: state.telemetry.eventCount,
     commandCount: state.telemetry.commandCount,
+    progression: progressionSnapshot(state),
     viewport: env.viewport,
     url: env.url,
   };

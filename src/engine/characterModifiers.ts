@@ -3,12 +3,15 @@
 // so the engine's arithmetic (and every locked fingerprint) is unchanged bit for bit.
 import { getRole, type RoleId, type SimulationMode } from "../domain/character";
 import { getConcept, type PillarId } from "../domain/kb";
+import type { PerkId } from "../domain/progression";
 import type { MoveDef } from "../domain/types";
 
 /** Serializable role context a Run carries; plain data so it can cross the tornado Web Worker boundary. */
 export interface RoleContext {
   roleId: RoleId | null;
   mode: SimulationMode;
+  /** GS-702: perks equipped when the run started (absent or empty means none; ignored outside RPG Mode). */
+  perkIds?: readonly PerkId[];
 }
 
 export const MOVE_MODIFIER_MIN = -4;
@@ -98,7 +101,9 @@ export function computeRolePitchModifier(roleId: RoleId | null | undefined, mode
   return rolePitchBreakdown(roleId && mode ? { roleId, mode } : null).value;
 }
 
-/** Stable key for caches keyed on role rules ("" when no modifier can apply, so benchmark keys are unchanged). */
+/** Stable key for caches keyed on role and perk rules ("" when no modifier can apply, so benchmark keys are unchanged). */
 export function roleKey(ctx: RoleContext | null | undefined): string {
-  return modifiersActive(ctx) ? `role:${ctx.roleId}` : "";
+  const role = modifiersActive(ctx) ? `role:${ctx.roleId}` : "";
+  const perks = ctx && ctx.mode === "rpg" && ctx.perkIds && ctx.perkIds.length > 0 ? `perks:${[...ctx.perkIds].sort().join(",")}` : "";
+  return role && perks ? `${role}|${perks}` : role || perks;
 }

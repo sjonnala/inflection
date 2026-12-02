@@ -6,6 +6,7 @@ import type {
   RunStatus, Scenario, TurnRecord,
 } from "../domain/types";
 import { rolePitchBreakdown, roleMoveBreakdown, type RoleContext } from "./characterModifiers";
+import { perkMoveBreakdown, perkPitchBreakdown, perkStartingCashM } from "./perkModifiers";
 import type { Rng } from "./prng";
 
 export interface ResolveContext {
@@ -13,7 +14,7 @@ export interface ResolveContext {
   state: Readonly<Metrics>;
   macro: MacroPeriod;
   difficultyBonus: number;
-  /** GS-701 role modifier on the target (0 or absent outside RPG Mode). */
+  /** GS-701 role modifier plus GS-702 perk modifier on the target (0 or absent outside RPG Mode). */
   roleBonus?: number;
 }
 
@@ -102,6 +103,9 @@ export class Run {
     this.difficultyBonus = difficultyBonus;
     this.role = role;
     this.state = { ...checkpoint.state };
+    // GS-702 Bridge Architect: a starting runway buffer on startup_ceo cases, RPG Mode only (0 leaves state untouched).
+    const buffer = perkStartingCashM(role, scenario);
+    if (buffer !== 0) this.state.cashM += buffer;
   }
 
   get nextTurn(): number {
@@ -149,7 +153,7 @@ export class Run {
       this.state.cashM -= mv.cost.cashM ?? 0;
       declared++;
       rec.declared.push(id);
-      const roleBonus = roleMoveBreakdown(this.role, mv).value;
+      const roleBonus = roleMoveBreakdown(this.role, mv).value + perkMoveBreakdown(this.role, mv).value;
       const ctx: ResolveContext = roleBonus === 0
         ? { turn, state: this.state, macro, difficultyBonus: this.difficultyBonus }
         : { turn, state: this.state, macro, difficultyBonus: this.difficultyBonus, roleBonus };
@@ -204,7 +208,7 @@ export class Run {
     this.belowCount = m < km.threshold ? this.belowCount + 1 : 0;
     const reviewDue = this.belowCount >= km.consecutiveTurns || m <= 0 || turn === km.historicalKillTurn;
     if (reviewDue) {
-      const pitchBonus = rolePitchBreakdown(this.role).value;
+      const pitchBonus = rolePitchBreakdown(this.role).value + perkPitchBreakdown(this.role).value;
       const rawPitch = sc.mode === "corporate_gm" ? this.state.strategicValue + m / 2 - 20 : m - 25;
       const pitchOdds = clamp(pitchBonus === 0 ? rawPitch : rawPitch + pitchBonus, 2, 90);
       const pitchSpent = this.killPitchUsed;

@@ -4,15 +4,17 @@ import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Overlay";
 import { formatSigned, pitchModifier, resolvedMoves, type OddsBand } from "../state/selectors";
 
-/** GS-701: the role term appears only when it moves the number (RPG Mode with a role), with its reason. */
+/** GS-701/702: the role and perk terms appear only when they move the number (RPG Mode), each with its reason. */
 function Band({ band }: { band: OddsBand }) {
   return (
     <span className="stack odds-band-wrap">
       <span className="mono muted odds-band" aria-label="Odds band">
         base {band.base} · difficulty {formatSigned(band.difficulty)} · hindsight {formatSigned(band.hindsight)} · macro {formatSigned(band.macro)}
-        {band.role !== 0 && <> · <span className={band.role > 0 ? "role-mod" : "role-mod role-mod--neg"} data-testid="odds-role">role {formatSigned(band.role)}</span></>} = {band.target}
+        {band.role !== 0 && <> · <span className={band.role > 0 ? "role-mod" : "role-mod role-mod--neg"} data-testid="odds-role">role {formatSigned(band.role)}</span></>}
+        {band.perk !== 0 && <> · <span className="role-mod" data-testid="odds-perk">perk {formatSigned(band.perk)}</span></>} = {band.target}
       </span>
       {band.role !== 0 && <span className="eyebrow" data-testid="odds-role-reason">{band.roleReason}</span>}
+      {band.perk !== 0 && <span className="eyebrow" data-testid="odds-perk-reason">{band.perkReason}</span>}
     </span>
   );
 }

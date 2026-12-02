@@ -1,47 +1,36 @@
-// localStorage persistence for runs and Lesson Cards. Every access is guarded: private windows,
+// localStorage persistence for profile slots, runs and Lesson Cards. Every access is guarded: private windows,
 // blocked storage and tests (no window) fall back to an in-memory copy.
 // GS-501: saves carry an explicit schemaVersion and every read goes through migrateSavedState, a pure function that
 // never throws. Golden saves for each version live in src/test/fixtures/ and must never be deleted (docs/TRAPS.md).
 // GS-601: schema v2 adds calibrationHistory (scored survival forecasts). v0 and v1 saves migrate with an empty history.
-// GS-701: v2 gains two optional fields, profile and onboardingDismissed. They are written only once the player sets
-// them and are absent from every golden save, so the schema version stays 2 and old saves load unchanged.
-import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
-import { profileOf, type PlayerProfile } from "../domain/character";
-import type { LessonCard } from "../domain/types";
+// GS-701: v2 gains two optional fields, profile and onboardingDismissed.
+// GS-702: schema v3 holds three isolated profile slots (profile, progression, mastery, runs, lessons, forecasts) plus
+// an active slot id. A v0, v1 or v2 save migrates whole into slot-1; slot-2 and slot-3 start empty. One slot exports to
+// and imports from validated JSON text.
+import { defaultProfile, profileOf } from "../domain/character";
+import { emptyProgression } from "../domain/progression";
+import {
+  countersOf, emptySlot, forecastsOf, isObj, isSlotId, lessonsOf, runsOf, slotOf, SLOT_IDS, type SlotData, type SlotId,
+} from "./saveRecords";
 
-export interface RunSummary {
-  id: string;
-  scenarioId: string;
-  checkpointId: string;
-  difficulty: string;
-  status: string;
-  finalMeter: number;
-  outcome: number;
-  decisionQuality: number;
-  at: string;
-}
+export { MAX_RUNS, SLOT_IDS, emptySlot, slotIsEmpty, type RunSummary, type SlotData, type SlotId } from "./saveRecords";
 
 /** Bump when SaveData changes shape, add a migration step below and check in a golden save for the old version. */
-export const SAVE_SCHEMA_VERSION = 2;
+export const SAVE_SCHEMA_VERSION = 3;
 
 export interface SaveData {
   schemaVersion: typeof SAVE_SCHEMA_VERSION;
-  lessons: LessonCard[];
-  runs: RunSummary[];
-  drillCounters: Record<string, number>;
-  /** The Lobby's "60-Second Playbook" nudge stays hidden once dismissed. */
+  activeSlotId: SlotId;
+  /** All three slots are always present; an unused slot holds emptySlot(). */
+  slots: Record<SlotId, SlotData>;
+  /** The Lobby's "60-Second Playbook" nudge stays hidden once dismissed (device-wide, not per slot). */
   playbookNudgeDismissed: boolean;
-  /** GS-601: scored survival forecasts, newest first, capped at MAX_FORECASTS. */
-  calibrationHistory: ForecastEntry[];
-  /** GS-701: the executive profile (display name, avatar, role, simulation mode); absent until first set. */
-  profile?: PlayerProfile;
-  /** GS-701: the Lobby's first-visit onboarding panel stays hidden once dismissed; absent until dismissed. */
-  onboardingDismissed?: boolean;
+  /** The Lobby's first-visit onboarding panel stays hidden once dismissed (device-wide). */
+  onboardingDismissed: boolean;
 }
 
 /** The key never changes with the schema; the version lives inside the payload so old saves are found and migrated. */
 export const STORAGE_KEY = "inflection.save.v1";
-export const MAX_RUNS = 50;
 
 export interface KeyValueStore {
   getItem(key: string): string | null;
@@ -63,14 +52,27 @@ function defaultStore(): KeyValueStore {
   return memoryStore;
 }
 
+const emptySlots = (): Record<SlotId, SlotData> => ({ "slot-1": emptySlot("slot-1"), "slot-2": emptySlot("slot-2"), "slot-3": emptySlot("slot-3") });
+
 export function emptySave(): SaveData {
-  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons: [], runs: [], drillCounters: {}, playbookNudgeDismissed: false, calibrationHistory: [] };
+  return { schemaVersion: SAVE_SCHEMA_VERSION, activeSlotId: "slot-1", slots: emptySlots(), playbookNudgeDismissed: false, onboardingDismissed: false };
+}
+
+/** The slot the player is using now. */
+export function activeSlot(save: SaveData): SlotData {
+  return save.slots[save.activeSlotId];
+}
+
+/** Returns a save with the active slot replaced by fn's result. */
+export function updateActiveSlot(save: SaveData, fn: (slot: SlotData) => SlotData): SaveData {
+  const id = save.activeSlotId;
+  return { ...save, slots: { ...save.slots, [id]: { ...fn(save.slots[id]), slotId: id } } };
 }
 
 // ---------- Migration (pure, deterministic, never throws) ----------
 
 /** Where a migrated save came from: a known schema version, nothing stored, unreadable data, or a newer build. */
-export type SaveOrigin = 0 | 1 | 2 | "empty" | "corrupt" | "future";
+export type SaveOrigin = 0 | 1 | 2 | 3 | "empty" | "corrupt" | "future";
 
 export interface MigrationResult {
   save: SaveData;
@@ -78,64 +80,36 @@ export interface MigrationResult {
 }
 
 type Obj = Record<string, unknown>;
-const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
-const isStr = (v: unknown): v is string => typeof v === "string";
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-function lessonOf(v: unknown): LessonCard | null {
-  if (!isObj(v)) return null;
-  const { id, scenarioId, conceptId, lesson, triggerSignal, checkpointId, turn } = v;
-  if (!isStr(id) || !isStr(scenarioId) || !isStr(conceptId) || !isStr(lesson) || !isStr(checkpointId) || !isNum(turn)) return null;
-  return { id, scenarioId, conceptId, lesson, triggerSignal: isStr(triggerSignal) ? triggerSignal : "", checkpointId, turn };
+/**
+ * v0, v1 and v2 were single-profile saves. Their records move into slot-1 unchanged; progression and mastery start
+ * empty (earlier play is not retro-paid XP). v0 and v1 never had forecasts, so their history starts empty.
+ */
+function migrateLegacy(p: Obj, withForecasts: boolean): SaveData {
+  const slot1: SlotData = {
+    ...emptySlot("slot-1"),
+    profile: isObj(p.profile) ? profileOf(p.profile) : defaultProfile(),
+    progression: emptyProgression(),
+    recentRuns: runsOf(p.runs),
+    lessonCards: lessonsOf(p.lessons),
+    calibrationHistory: withForecasts ? forecastsOf(p.calibrationHistory) : [],
+    drillCounters: countersOf(p.drillCounters),
+  };
+  return { ...emptySave(), slots: { ...emptySlots(), "slot-1": slot1 }, playbookNudgeDismissed: p.playbookNudgeDismissed === true, onboardingDismissed: p.onboardingDismissed === true };
 }
 
-function runOf(v: unknown): RunSummary | null {
-  if (!isObj(v)) return null;
-  const { id, scenarioId, checkpointId, difficulty, status, finalMeter, outcome, decisionQuality, at } = v;
-  if (!isStr(id) || !isStr(scenarioId) || !isStr(checkpointId) || !isStr(status)) return null;
-  if (!isNum(finalMeter) || !isNum(outcome) || !isNum(decisionQuality)) return null;
-  return { id, scenarioId, checkpointId, difficulty: isStr(difficulty) ? difficulty : "standard", status, finalMeter, outcome, decisionQuality, at: isStr(at) ? at : "" };
-}
-
-const isPct = (v: unknown): v is number => isNum(v) && v >= 0 && v <= 100;
-
-function forecastOf(v: unknown): ForecastEntry | null {
-  if (!isObj(v)) return null;
-  const { scenarioId, checkpointId, turn, predictedSurvivalPct, actualSurvivalRatePct, survivedBinary, recordedAt } = v;
-  if (!isStr(scenarioId) || !isStr(checkpointId) || !isNum(turn)) return null;
-  if (!isPct(predictedSurvivalPct) || !isPct(actualSurvivalRatePct) || (survivedBinary !== 0 && survivedBinary !== 1)) return null;
-  return { scenarioId, checkpointId, turn, predictedSurvivalPct, actualSurvivalRatePct, survivedBinary, recordedAt: isStr(recordedAt) ? recordedAt : "" };
-}
-
-function countersOf(v: unknown): Record<string, number> {
-  if (!isObj(v)) return {};
-  const out: Record<string, number> = {};
-  for (const [k, n] of Object.entries(v)) if (isNum(n) && n >= 0) out[k] = Math.floor(n);
-  return out;
-}
-
-/** Field-level read shared by every version: keeps each valid record, drops only malformed ones. */
-function readFields(p: Obj): SaveData {
-  const calibrationHistory = Array.isArray(p.calibrationHistory)
-    ? p.calibrationHistory.map(forecastOf).filter((f): f is ForecastEntry => f !== null).slice(0, MAX_FORECASTS)
-    : [];
-  const lessons = Array.isArray(p.lessons) ? p.lessons.map(lessonOf).filter((l): l is LessonCard => l !== null) : [];
-  const runs = Array.isArray(p.runs) ? p.runs.map(runOf).filter((r): r is RunSummary => r !== null).slice(0, MAX_RUNS) : [];
-  const save: SaveData = { schemaVersion: SAVE_SCHEMA_VERSION, lessons, runs, drillCounters: countersOf(p.drillCounters), playbookNudgeDismissed: p.playbookNudgeDismissed === true, calibrationHistory };
-  // GS-701 optional fields: only present when stored, so a save without them round-trips with the same shape.
-  if (isObj(p.profile)) save.profile = profileOf(p.profile);
-  if (p.onboardingDismissed === true) save.onboardingDismissed = true;
-  return save;
-}
-
-/** v0 is every save written before GS-501: no schemaVersion field (GS-301+ builds wrote a fixed `version: 1` tag, GS-201 also lacked the Playbook flag). */
-function migrateV0(p: Obj): SaveData {
-  return { ...readFields(p), calibrationHistory: [] };
-}
-
-/** v1 (GS-501) had no calibration history; forecasting starts empty. */
-function migrateV1(p: Obj): SaveData {
-  return { ...readFields(p), calibrationHistory: [] };
+function readV3(p: Obj): SaveData {
+  const raw = isObj(p.slots) ? p.slots : {};
+  const slots = emptySlots();
+  for (const id of SLOT_IDS) slots[id] = slotOf(raw[id], id);
+  return {
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    activeSlotId: isSlotId(p.activeSlotId) ? p.activeSlotId : "slot-1",
+    slots,
+    playbookNudgeDismissed: p.playbookNudgeDismissed === true,
+    onboardingDismissed: p.onboardingDismissed === true,
+  };
 }
 
 /**
@@ -154,9 +128,10 @@ export function migrateSavedStateWithOrigin(raw: unknown): MigrationResult {
   }
   if (!isObj(value)) return { save: emptySave(), from: "corrupt" };
   const v = value.schemaVersion;
-  if (v === undefined) return { save: migrateV0(value), from: 0 };
-  if (v === 1) return { save: migrateV1(value), from: 1 };
-  if (v === 2) return { save: readFields(value), from: 2 };
+  if (v === undefined) return { save: migrateLegacy(value, false), from: 0 };
+  if (v === 1) return { save: migrateLegacy(value, false), from: 1 };
+  if (v === 2) return { save: migrateLegacy(value, true), from: 2 };
+  if (v === 3) return { save: readV3(value), from: 3 };
   if (isNum(v) && v > SAVE_SCHEMA_VERSION) return { save: emptySave(), from: "future" };
   return { save: emptySave(), from: "corrupt" };
 }
@@ -181,4 +156,47 @@ export function writeSave(data: SaveData, store: KeyValueStore = defaultStore())
   } catch {
     /* quota or blocked: the game keeps working without persistence */
   }
+}
+
+// ---------- Export / Import of one slot (GS-702) ----------
+
+export const PROFILE_EXPORT_FORMAT = "inflection.profile";
+/** Imports larger than this are refused before parsing. */
+export const MAX_IMPORT_CHARS = 512 * 1024;
+
+export interface SlotExport {
+  format: typeof PROFILE_EXPORT_FORMAT;
+  schemaVersion: typeof SAVE_SCHEMA_VERSION;
+  exportedAt: string;
+  slot: SlotData;
+}
+
+/** The active slot as portable JSON text. */
+export function exportActiveSlotJson(save: SaveData, exportedAt = ""): string {
+  const doc: SlotExport = { format: PROFILE_EXPORT_FORMAT, schemaVersion: SAVE_SCHEMA_VERSION, exportedAt, slot: activeSlot(save) };
+  return JSON.stringify(doc, null, 2);
+}
+
+export type ImportResult = { ok: true; save: SaveData } | { ok: false; error: string };
+
+/**
+ * Strict import into the active slot: the document must be a v3 Inflection profile export of sane size, with an
+ * object slot that carries a profile and a progression. Records inside it are then sanitized field by field (unknown
+ * concept ids, out-of-range XP and locked perks are dropped), so a hand-edited file can never corrupt the save.
+ */
+export function importSlotJson(save: SaveData, jsonText: string): ImportResult {
+  if (typeof jsonText !== "string" || jsonText.trim() === "") return { ok: false, error: "The file is empty." };
+  if (jsonText.length > MAX_IMPORT_CHARS) return { ok: false, error: "The file is too large to be an Inflection profile." };
+  let doc: unknown;
+  try {
+    doc = JSON.parse(jsonText);
+  } catch {
+    return { ok: false, error: "The file is not valid JSON." };
+  }
+  if (!isObj(doc) || doc.format !== PROFILE_EXPORT_FORMAT) return { ok: false, error: "The file is not an Inflection profile export." };
+  if (doc.schemaVersion !== SAVE_SCHEMA_VERSION) return { ok: false, error: "The profile was exported by a different version of Inflection." };
+  const slot = doc.slot;
+  if (!isObj(slot) || !isObj(slot.profile) || !isObj(slot.progression)) return { ok: false, error: "The profile export is missing its profile or progression." };
+  const parsed = slotOf(slot, save.activeSlotId);
+  return { ok: true, save: { ...save, slots: { ...save.slots, [save.activeSlotId]: parsed } } };
 }

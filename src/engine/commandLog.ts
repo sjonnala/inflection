@@ -3,6 +3,7 @@
 // commands through a real Run (same seed, same mulberry32 stream, same role context) and reproduces the live run's
 // final state, so runFingerprint(replay) equals runFingerprint(live run) bit for bit.
 import { profileOf, isAvatarId, isRoleId, isSimulationMode, defaultProfile, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
+import { isPerkId, type PerkId } from "../domain/progression";
 import { DIFFICULTY_BONUS, type Difficulty, type Policy, type Scenario } from "../domain/types";
 import type { RoleContext } from "./characterModifiers";
 import { fnv1a, FNV_OFFSET, mulberry32, type Rng } from "./prng";
@@ -11,6 +12,8 @@ import { Run } from "./run";
 export type GameCommand =
   | { type: "SELECT_PROFILE"; displayName: string; avatarId: AvatarId | null; roleId: RoleId | null }
   | { type: "SET_SIMULATION_MODE"; mode: SimulationMode }
+  /** GS-702: the equipped Executive Perks the next run starts with (recorded only when a perk is equipped or changed). */
+  | { type: "SET_ACTIVE_PERKS"; perkIds: PerkId[] }
   | { type: "START_RUN"; scenarioId: string; checkpointId: string; seed: number; difficulty: Difficulty }
   | { type: "LOCK_FORECAST"; pct: number }
   | { type: "SKIP_FORECAST" }
@@ -26,7 +29,7 @@ export type GameCommand =
 
 export type GameCommandType = GameCommand["type"];
 export const GAME_COMMAND_TYPES: readonly GameCommandType[] = [
-  "SELECT_PROFILE", "SET_SIMULATION_MODE", "START_RUN", "LOCK_FORECAST", "SKIP_FORECAST", "COMMIT_TURN", "ATTEMPT_KILL_PITCH",
+  "SELECT_PROFILE", "SET_SIMULATION_MODE", "SET_ACTIVE_PERKS", "START_RUN", "LOCK_FORECAST", "SKIP_FORECAST", "COMMIT_TURN", "ATTEMPT_KILL_PITCH",
   "REWIND_CHECKPOINT", "REVIEW_CONCEPT",
 ];
 
@@ -52,6 +55,8 @@ export function parseCommand(v: unknown): GameCommand | null {
     }
     case "SET_SIMULATION_MODE":
       return isSimulationMode(v.mode) ? { type: "SET_SIMULATION_MODE", mode: v.mode } : null;
+    case "SET_ACTIVE_PERKS":
+      return Array.isArray(v.perkIds) && v.perkIds.every(isPerkId) && v.perkIds.length <= 2 ? { type: "SET_ACTIVE_PERKS", perkIds: [...new Set(v.perkIds)] } : null;
     case "START_RUN":
       if (!isStr(v.scenarioId) || !isStr(v.checkpointId) || !isInt(v.seed) || !DIFFICULTIES.includes(v.difficulty as Difficulty)) return null;
       return { type: "START_RUN", scenarioId: v.scenarioId, checkpointId: v.checkpointId, seed: v.seed, difficulty: v.difficulty as Difficulty };
@@ -105,9 +110,12 @@ export function createCommandLog(maxCommands = DEFAULT_MAX_COMMANDS): CommandLog
   };
 }
 
-/** The role context a run started under, from a profile. */
-export function roleContextOf(profile: PlayerProfile): RoleContext {
-  return { roleId: profile.roleId, mode: profile.simulationMode };
+/**
+ * The role context a run starts under, from a profile and (GS-702) the equipped perks. Perks are carried only in RPG
+ * Mode and only when some are equipped, so a Pure Benchmark run's context is exactly the GS-701 shape.
+ */
+export function roleContextOf(profile: PlayerProfile, perkIds: readonly PerkId[] = []): RoleContext {
+  return perkIds.length > 0 && profile.simulationMode === "rpg" ? { roleId: profile.roleId, mode: profile.simulationMode, perkIds: [...perkIds] } : { roleId: profile.roleId, mode: profile.simulationMode };
 }
 
 /**
@@ -140,6 +148,8 @@ export class ReplayError extends Error {
 export interface ReplayResult {
   run: Run | null;
   profile: PlayerProfile;
+  /** GS-702: perks equipped at the end of the log. */
+  perkIds: PerkId[];
   forecast: { status: "open" | "locked" | "skipped"; pct: number | null };
   reviewedConcepts: string[];
   fingerprint: string;
@@ -150,8 +160,11 @@ export interface ReplayResult {
  * as the store does; COMMIT_TURN steps it; profile commands change the role context the next run starts under.
  * Throws ReplayError on a command that could not have happened live (wrong scenario, turn out of order, no run).
  */
-export function replayRunCommands(scenario: Scenario, commands: readonly GameCommand[], initialProfile: PlayerProfile = defaultProfile()): ReplayResult {
+export function replayRunCommands(
+  scenario: Scenario, commands: readonly GameCommand[], initialProfile: PlayerProfile = defaultProfile(), initialPerkIds: readonly PerkId[] = [],
+): ReplayResult {
   let profile: PlayerProfile = { ...initialProfile };
+  let perkIds: PerkId[] = [...initialPerkIds];
   let run: Run | null = null;
   let rng: Rng = mulberry32(1);
   let policy: Policy = {};
@@ -165,7 +178,7 @@ export function replayRunCommands(scenario: Scenario, commands: readonly GameCom
     rng = mulberry32(seed);
     policy = {};
     forecast = { status: "open", pct: null };
-    return new Run(scenario, cp, undefined, DIFFICULTY_BONUS[difficulty], roleContextOf(profile));
+    return new Run(scenario, cp, undefined, DIFFICULTY_BONUS[difficulty], roleContextOf(profile, perkIds));
   };
 
   for (const raw of commands) {
@@ -177,6 +190,9 @@ export function replayRunCommands(scenario: Scenario, commands: readonly GameCom
         break;
       case "SET_SIMULATION_MODE":
         profile = { ...profile, simulationMode: cmd.mode };
+        break;
+      case "SET_ACTIVE_PERKS":
+        perkIds = [...cmd.perkIds];
         break;
       case "START_RUN":
         if (cmd.scenarioId !== scenario.id) throw new ReplayError(`START_RUN for ${cmd.scenarioId}, replaying ${scenario.id}`);
@@ -213,5 +229,5 @@ export function replayRunCommands(scenario: Scenario, commands: readonly GameCom
         break;
     }
   }
-  return { run, profile, forecast, reviewedConcepts, fingerprint: runFingerprint(run) };
+  return { run, profile, perkIds, forecast, reviewedConcepts, fingerprint: runFingerprint(run) };
 }

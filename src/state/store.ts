@@ -2,7 +2,8 @@
 // Every screen reads from it through useGameStore; any UI (or a test) can drive it directly.
 import { getEntry, getScenario } from "../data/registry";
 import { clampPct, makeForecastEntry, MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
-import { defaultProfile, sanitizeDisplayName, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
+import { sanitizeDisplayName, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
+import type { PerkId } from "../domain/progression";
 import type { Archetype, Checkpoint, Difficulty, LessonCard, Policy, Scenario, TurnRecord } from "../domain/types";
 import { DIFFICULTY_BONUS } from "../domain/types";
 import { advise, MAX_CONSULTS_PER_TURN, type AdvisorAnswer, type AdvisorId } from "../engine/advisors";
@@ -14,9 +15,14 @@ import { createEventBus, type EventBus, type GameEventPayloads, type GameEventTy
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { buildPostMortem, type PostMortem } from "../engine/postMortem";
 import { mulberry32, type Rng } from "../engine/prng";
+import { emitAward, togglePerk } from "../engine/progressionEngine";
 import { canAfford, isMoveAvailable, Run } from "../engine/run";
 import type { TornadoResult } from "../engine/tornado";
-import { emptySave, loadSave, writeSave, type KeyValueStore, type RunSummary, type SaveData } from "./persistence";
+import {
+  activeSlot, emptySave, exportActiveSlotJson, importSlotJson, loadSave, MAX_RUNS, updateActiveSlot, writeSave, type KeyValueStore, type RunSummary,
+  type SaveData, type SlotData, type SlotId,
+} from "./persistence";
+import { settleReview, settleRun, settleTurnMastery, type RunXpSummary } from "./progressionSlice";
 import { runTornado } from "./tornadoClient";
 
 export type Screen = "lobby" | "war" | "lab" | "review" | "playbook";
@@ -58,7 +64,7 @@ export interface GameState {
   playbookReturn: BaseScreen;
   lab: { result: BacktestResult | null; tornado: TornadoResult | null; tornadoBusy: boolean; policyName: string };
   forecast: ForecastState;
-  /** The scored forecast of the run that just finished (also prepended to save.calibrationHistory). */
+  /** The scored forecast of the run that just finished (also prepended to the active slot's calibrationHistory). */
   forecastEntry: ForecastEntry | null;
   save: SaveData;
   notice: string | null;
@@ -66,6 +72,8 @@ export interface GameState {
   profile: PlayerProfile;
   /** GS-701: the profile editor opened from the top-nav pill. */
   profileOpen: boolean;
+  /** GS-702: the XP the run that just finished earned (null until a run finishes; reset by every new run). */
+  runXp: RunXpSummary | null;
   /** GS-701: totals from the event bus and the current run's command log (for the dev Bug Snapshot). */
   telemetry: { eventCount: number; commandCount: number };
 }
@@ -122,8 +130,16 @@ export interface GameActions {
   openProfile(): void;
   closeProfile(): void;
   dismissOnboarding(): void;
-  /** GS-701: a concept popover opened (emits CONCEPT_REVIEWED, records REVIEW_CONCEPT). */
+  /** GS-701: a concept popover opened (emits CONCEPT_REVIEWED, records REVIEW_CONCEPT); GS-702 pays first-review XP. */
   reviewConcept(conceptId: string): void;
+  /** GS-702: equip or unequip a perk (takes effect from the next run; an active run keeps the perks it started with). */
+  togglePerk(id: PerkId): void;
+  /** GS-702: switch profile slot. Ends the session (no run, back to the Lobby) and loads that slot's profile. */
+  switchSlot(id: SlotId): void;
+  /** GS-702: the active slot as portable JSON text. */
+  exportSlotJson(): string;
+  /** GS-702: strict import into the active slot; on success the session resets like a slot switch. */
+  importSlotJson(jsonText: string): { ok: boolean; error: string | null };
 }
 
 function initialState(save: SaveData): GameState {
@@ -133,7 +149,7 @@ function initialState(save: SaveData): GameState {
     postMortem: null, playbookReturn: "lobby",
     lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" },
     forecast: { status: "open", pct: null }, forecastEntry: null, save, notice: null,
-    profile: save.profile ? { ...save.profile } : defaultProfile(), profileOpen: false, telemetry: { eventCount: 0, commandCount: 0 },
+    profile: { ...activeSlot(save).profile }, profileOpen: false, runXp: null, telemetry: { eventCount: 0, commandCount: 0 },
   };
 }
 
@@ -143,7 +159,7 @@ function freshRunState(prev: GameState, run: Run): Partial<GameState> {
   return {
     screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
     consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab,
-    forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null,
+    forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null, runXp: null,
   };
 }
 
@@ -166,12 +182,22 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     eventCount += 1;
   };
   const record = (cmd: GameCommand): void => commands.record(cmd);
-  /** Role context for anything simulated from the player's own plan: the running run's, else the profile's. */
-  const roleContext = (): RoleContext => state.run?.role ?? roleContextOf(state.profile);
-  const saveProfile = (profile: PlayerProfile): void => {
-    const save: SaveData = { ...state.save, profile: { ...profile } };
+  const slot = (): SlotData => activeSlot(state.save);
+  const perkIds = (): PerkId[] => slot().progression.activePerkIds;
+  /** Role context for anything simulated from the player's own plan: the running run's, else the profile's (with perks). */
+  const roleContext = (): RoleContext => state.run?.role ?? roleContextOf(state.profile, perkIds());
+  const saveSlot = (fn: (s: SlotData) => SlotData, patch: Partial<GameState> = {}): void => {
+    const save = updateActiveSlot(state.save, fn);
     persist(save);
-    set({ profile, save });
+    set({ ...patch, save });
+  };
+  const saveProfile = (profile: PlayerProfile): void => saveSlot((s) => ({ ...s, profile: { ...profile } }), { profile });
+  /** Clears the session for a different slot's data: no run, Lobby, a fresh command log. The profile modal stays as it was. */
+  const resetSession = (save: SaveData): void => {
+    commands.clear();
+    logStart = null;
+    const base = initialState(save);
+    set({ ...base, version: state.version, track: state.track, search: state.search, seed: state.seed, difficulty: state.difficulty, profileOpen: state.profileOpen });
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
 
@@ -185,8 +211,9 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       scenario: sc, checkpoint: run.checkpoint, status: run.status, turns: run.turns, policy: state.policy,
       difficultyBonus: run.difficultyBonus, seed: state.seed, role: run.role,
     });
-    const known = new Set(state.save.lessons.map((l) => l.id));
-    const lessons: LessonCard[] = [...state.save.lessons, ...pm.lessons.filter((l) => !known.has(l.id))];
+    const cur = slot();
+    const known = new Set(cur.lessonCards.map((l) => l.id));
+    const lessonCards: LessonCard[] = [...cur.lessonCards, ...pm.lessons.filter((l) => !known.has(l.id))];
     const summary: RunSummary = {
       id: `${sc.id}-${Date.now().toString(36)}`, scenarioId: sc.id, checkpointId: run.checkpoint.id, difficulty: state.difficulty,
       status: run.status, finalMeter: run.meter(), outcome: pm.scores.outcome, decisionQuality: pm.scores.decisionQuality,
@@ -199,18 +226,22 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
         actualSurvivalRatePct: pm.scores.policySurvivalPct, survived: run.status === "won", recordedAt: summary.at,
       })
       : null;
-    const calibrationHistory = entry ? [entry, ...state.save.calibrationHistory].slice(0, MAX_FORECASTS) : state.save.calibrationHistory;
-    const save: SaveData = { ...state.save, lessons, runs: [summary, ...state.save.runs].slice(0, 50), calibrationHistory };
-    persist(save);
-    set({ postMortem: pm, save, forecastEntry: entry });
+    const calibrationHistory = entry ? [entry, ...cur.calibrationHistory].slice(0, MAX_FORECASTS) : cur.calibrationHistory;
+    const settled = settleRun(cur, { scenario: sc, run, decisionQuality: pm.scores.decisionQuality, forecast: entry, seed: state.seed, difficulty: state.difficulty });
+    const before = cur.progression.totalXp;
     emit("RUN_COMPLETED", { scenarioId: sc.id, status: run.status, turns: run.turns.length, finalMeter: run.meter() });
+    emitAward(events, before, settled.award, () => (eventCount += 1));
+    saveSlot(() => ({ ...settled.slot, lessonCards, recentRuns: [summary, ...cur.recentRuns].slice(0, MAX_RUNS), calibrationHistory }), {
+      postMortem: pm, forecastEntry: entry, runXp: settled.summary,
+    });
   };
 
   /** Starts (or restarts) the run; a rewind under the same seed and difficulty extends the log, anything else starts it fresh. */
   const beginRun = (sc: Scenario, rewindTo: string | null): void => {
     rng = mulberry32(state.seed);
     const cp = checkpoint(sc);
-    const role = roleContextOf(state.profile);
+    const perks = perkIds();
+    const role = roleContextOf(state.profile, perks);
     const run = new Run(sc, cp, undefined, DIFFICULTY_BONUS[state.difficulty], role);
     const sameLog = rewindTo !== null && logStart !== null && logStart.seed === state.seed && logStart.difficulty === state.difficulty && commands.size > 0;
     if (sameLog) {
@@ -220,6 +251,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const p = state.profile;
       record({ type: "SELECT_PROFILE", displayName: p.displayName, avatarId: p.avatarId, roleId: p.roleId });
       record({ type: "SET_SIMULATION_MODE", mode: p.simulationMode });
+      if (perks.length > 0) record({ type: "SET_ACTIVE_PERKS", perkIds: [...perks] });
       record({ type: "START_RUN", scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficulty: state.difficulty });
       logStart = { seed: state.seed, difficulty: state.difficulty };
     }
@@ -310,7 +342,10 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
           emit("KILL_REVIEW_TRIGGERED", { scenarioId: run.scenario.id, turn: rec.turn, pitchOdds: rec.review.pitchOdds, passed: rec.review.passed, pitchSpent: rec.review.pitchSpent });
         }
       }
-      set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, forecast });
+      const patch: Partial<GameState> = { policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, forecast };
+      const mastered = rec ? settleTurnMastery(slot(), run.scenario, rec) : slot();
+      if (mastered !== slot()) saveSlot(() => mastered, patch);
+      else set(patch);
       if (run.finished) finishRun(run, run.scenario);
       return rec;
     },
@@ -352,13 +387,11 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const sc = scenario();
       if (!sc || !state.scenarioId) return null;
       const name = getEntry(state.scenarioId).meta.name;
-      const cards = state.postMortem?.lessons ?? state.save.lessons.filter((l) => l.scenarioId === sc.id);
+      const cards = state.postMortem?.lessons ?? slot().lessonCards.filter((l) => l.scenarioId === sc.id);
       if (cards.length === 0) return null;
-      const start = (state.save.drillCounters[sc.id] ?? 0) + 1;
+      const start = (slot().drillCounters[sc.id] ?? 0) + 1;
       const file = exportDrills(sc, name, cards, state.difficulty, start);
-      const save: SaveData = { ...state.save, drillCounters: { ...state.save.drillCounters, [sc.id]: start - 1 + file.drillCount } };
-      persist(save);
-      set({ save });
+      saveSlot((s) => ({ ...s, drillCounters: { ...s.drillCounters, [sc.id]: start - 1 + file.drillCount } }));
       return file;
     },
     goLobby: () => set({ screen: "lobby", drawerOpen: false, lastTurn: null, notice: null }),
@@ -439,7 +472,32 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       if (!conceptId) return;
       record({ type: "REVIEW_CONCEPT", conceptId });
       emit("CONCEPT_REVIEWED", { conceptId });
-      set({});
+      const cur = slot();
+      const { slot: next, award } = settleReview(cur, conceptId);
+      emitAward(events, cur.progression.totalXp, award, () => (eventCount += 1));
+      if (next.progression !== cur.progression || next.conceptMastery !== cur.conceptMastery) saveSlot(() => next);
+      else set({});
+    },
+    togglePerk(id) {
+      const cur = slot().progression;
+      const next = togglePerk(cur, id);
+      if (next.activePerkIds.join() === cur.activePerkIds.join()) return;
+      record({ type: "SET_ACTIVE_PERKS", perkIds: [...next.activePerkIds] });
+      saveSlot((s) => ({ ...s, progression: next }));
+    },
+    switchSlot(id) {
+      if (id === state.save.activeSlotId) return;
+      const save: SaveData = { ...state.save, activeSlotId: id };
+      persist(save);
+      resetSession(save);
+    },
+    exportSlotJson: () => exportActiveSlotJson(state.save, new Date().toISOString()),
+    importSlotJson(jsonText) {
+      const res = importSlotJson(state.save, jsonText);
+      if (!res.ok) return { ok: false, error: res.error };
+      persist(res.save);
+      resetSession(res.save);
+      return { ok: true, error: null };
     },
   };
 

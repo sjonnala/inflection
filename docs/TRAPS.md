@@ -41,3 +41,13 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 
 - **What happened:** GS-701 added role modifiers to `Run`, `backtest`, the tornado and the Post-Mortem. A role reaching a parity check, a real-history reference line, or a cache key shared with no-role runs would silently move locked numbers.
 - **Rule:** the role travels only as an explicit `RoleContext` argument (default `null`). Parity tests and `realHistoryLine` never pass one. Cache keys add a role suffix only when `roleKey` is non-empty. Keep the engine arithmetic identical when the modifier is 0. A running Run keeps the role it started with.
+
+## Reading the save outside the active slot
+
+- **What happened:** GS-702 moved runs, Lesson Cards, forecasts, drill counters and the profile from the top of the save into `save.slots[activeSlotId]`. Code that still read `save.runs` or `save.profile` compiled against nothing useful and showed another slot's data or none.
+- **Rule:** read and write slot data only through `activeSlot(save)` and `updateActiveSlot(save, fn)` in `src/state/persistence.ts` (views use `src/state/progressionSelectors.ts`). Only the playbook and onboarding flags live at the top level. A new slot field needs a parser in `src/state/saveRecords.ts`, or import and migration will drop it.
+
+## XP paid twice
+
+- **What happened:** an XP award fired from a render path or from both `finishRun` and a rewind would pay the same run again.
+- **Rule:** pay XP only in the store's `finishRun` and `reviewConcept`, through `src/state/progressionSlice.ts`, which checks the run's award key and the concept's first-review flag. Never emit XP_EARNED or LEVEL_UP anywhere else.
