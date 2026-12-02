@@ -9,6 +9,7 @@ import { CONCEPTS } from "../domain/kb";
 import { summarizeMastery, type MasteryCounts } from "../domain/mastery";
 import { rankForXp, type PerkId, type RankId } from "../domain/progression";
 import { REFERENCE_POLICIES } from "../engine/policies";
+import { campaignSnapshot, type CampaignSnapshot } from "./campaignSelectors";
 import { activeSlot, type SlotId } from "./persistence";
 import type { ForecastState, GameState, GameStore, Screen } from "./store";
 
@@ -122,6 +123,8 @@ export interface BugSnapshot {
   commandCount: number;
   /** GS-702: the active slot's progression. */
   progression: ProgressionSnapshot;
+  /** GS-703: Lobby view, Free Play, Acts earned, paid quests and the current run's quests. */
+  campaign: CampaignSnapshot;
   viewport: { width: number; height: number };
   url: string;
 }
@@ -176,6 +179,7 @@ export function bugSnapshot(state: GameState, env: SnapshotEnv): BugSnapshot {
     eventCount: state.telemetry.eventCount,
     commandCount: state.telemetry.commandCount,
     progression: progressionSnapshot(state),
+    campaign: campaignSnapshot(state),
     viewport: env.viewport,
     url: env.url,
   };

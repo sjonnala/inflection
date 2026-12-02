@@ -13,7 +13,8 @@ import type { RoleContext } from "./characterModifiers";
 import type { EventBus } from "./eventBus";
 import { calibratedForecasterActive } from "./perkModifiers";
 
-export type XpReason = "turns" | "decision_quality" | "survival" | "first_completion" | "calibration" | "calibrated_forecaster" | "concept_review";
+export type XpReason =
+  | "turns" | "decision_quality" | "survival" | "first_completion" | "calibration" | "calibrated_forecaster" | "concept_review" | "quest";
 
 export const XP_REASON_LABEL: Record<XpReason, string> = {
   turns: "Turn execution",
@@ -23,6 +24,7 @@ export const XP_REASON_LABEL: Record<XpReason, string> = {
   calibration: "Calibration bonus",
   calibrated_forecaster: "Calibrated Forecaster perk",
   concept_review: "Framework review",
+  quest: "Quest rewards",
 };
 
 export interface XpLine {
@@ -109,6 +111,18 @@ function addXp(p: ProgressionState, amount: number): { progression: ProgressionS
   const totalXp = Math.min(MAX_TOTAL_XP, p.totalXp + Math.max(0, Math.floor(amount)));
   const after = rankForXp(totalXp);
   return { progression: { ...p, totalXp }, rankUp: after.level > before.level ? { from: before, to: after } : null };
+}
+
+/**
+ * GS-703: pays already-itemized lines with no idempotency of its own. Callers (the quest engine) key every line
+ * themselves before they get here, so a line reaches this function only once per slot.
+ */
+export function grantXp(p: ProgressionState, lines: readonly XpLine[]): AwardResult {
+  const paid = lines.filter((l) => l.amount > 0);
+  const amount = paid.reduce((n, l) => n + l.amount, 0);
+  if (amount === 0) return { progression: p, awarded: 0, lines: [], rankUp: null };
+  const { progression, rankUp } = addXp(p, amount);
+  return { progression, awarded: progression.totalXp - p.totalXp, lines: paid, rankUp };
 }
 
 /** Idempotency key for a finished run: the same played state (same fingerprint) never pays twice. */

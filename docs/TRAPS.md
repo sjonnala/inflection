@@ -50,4 +50,9 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 ## XP paid twice
 
 - **What happened:** an XP award fired from a render path or from both `finishRun` and a rewind would pay the same run again.
-- **Rule:** pay XP only in the store's `finishRun` and `reviewConcept`, through `src/state/progressionSlice.ts`, which checks the run's award key and the concept's first-review flag. Never emit XP_EARNED or LEVEL_UP anywhere else.
+- **Rule:** pay XP only in the store's `finishRun` and `reviewConcept`, through `src/state/progressionSlice.ts` (and, from GS-703, quest XP through `src/state/campaignSlice.ts`, keyed per scenario and quest), which checks the run's award key and the concept's first-review flag. Never emit XP_EARNED or LEVEL_UP anywhere else.
+
+## A required slot field breaks the golden saves
+
+- **What happened:** GS-703 needed per-slot campaign state. Adding it as a required `SlotData` field would have made `emptySlot` and every parsed v3 slot gain a key, so `save-v3.json` would no longer round-trip and the empty-slot checks in `saves.test.ts` would fail.
+- **Rule:** a new slot field that does not need a schema bump is optional, left out of `emptySlot`, and set by `slotOf` only when the stored record has it (`campaign` is the pattern). Read it through a default (`slotCampaign`). Anything that changes existing fields still needs a new schema version and a new golden save.

@@ -27,7 +27,10 @@ export const GAME_EVENT_TYPES: readonly GameEventType[] = [
   "XP_EARNED", "QUEST_COMPLETED", "LEVEL_UP", "STAKEHOLDER_SHIFT", "KILL_REVIEW_TRIGGERED", "RUN_COMPLETED", "ACHIEVEMENT_UNLOCKED",
 ];
 
-/** Payload per event type. Pillar 1 emits the first block, Pillar 2 (GS-702) XP_EARNED and LEVEL_UP; the rest are reserved. */
+/**
+ * Payload per event type. Pillar 1 emits the first block, Pillar 2 (GS-702) XP_EARNED and LEVEL_UP, Pillar 3 (GS-703)
+ * QUEST_COMPLETED and ACHIEVEMENT_UNLOCKED; STAKEHOLDER_SHIFT is reserved.
+ */
 export interface GameEventPayloads {
   RUN_STARTED: { scenarioId: string; checkpointId: string; seed: number; difficultyBonus: number; roleId: RoleId | null; mode: SimulationMode };
   TURN_RESOLVED: { scenarioId: string; turn: number; moveIds: string[]; successes: number; meter: number; status: RunStatus };
@@ -40,11 +43,13 @@ export interface GameEventPayloads {
   RUN_COMPLETED: { scenarioId: string; status: RunStatus; turns: number; finalMeter: number };
   /** GS-702: reason is an XpReason from src/engine/progressionEngine.ts; totalXp is the slot's total after this award. */
   XP_EARNED: { amount: number; reason: string; totalXp: number };
-  QUEST_COMPLETED: { questId: string };
+  /** GS-703: a run's quest completed; xp is what it paid now (0 when that quest already paid in this slot). */
+  QUEST_COMPLETED: { questId: string; scenarioId: string; xp: number };
   /** GS-702: level is the rank's 1-based level (Associate 1 to Board Legend 6). */
   LEVEL_UP: { level: number; rankId: RankId; title: string; totalXp: number };
   STAKEHOLDER_SHIFT: { stakeholderId: string; delta: number };
-  ACHIEVEMENT_UNLOCKED: { achievementId: string };
+  /** GS-703: an Act clear or the Board Legend Capstone, announced once per slot. */
+  ACHIEVEMENT_UNLOCKED: { achievementId: string; title: string };
 }
 
 export type GameEvent = {

@@ -9,6 +9,7 @@ import { PRODUCT_NAME } from "../data/registry";
 import { isDevMode } from "../state/playDriver";
 import { DevJumpBar } from "../views/DevJumpBar";
 import { ProfilePill } from "../views/ProfilePicker";
+import { CodexDrawer } from "../views/CodexDrawer";
 
 /** GS-501: the Dev Jump Bar exists only when the URL carries ?dev=1; read per mount, never stored. */
 function devEnabled(): boolean {
@@ -30,6 +31,9 @@ export function App() {
           <button type="button" className="chip" aria-pressed={inPlaybook} onClick={inPlaybook ? a.closePlaybook : a.openPlaybook} data-testid="nav-playbook">
             {inPlaybook ? "Close Playbook" : "Playbook"}
           </button>
+          <button type="button" className="chip" aria-pressed={s.codexOpen} onClick={s.codexOpen ? a.closeCodex : a.openCodex} data-testid="nav-codex">
+            Framework Codex
+          </button>
         </nav>
       </header>
       {s.screen === "lobby" && <Lobby />}
@@ -37,6 +41,7 @@ export function App() {
       {s.screen === "lab" && <BacktestLab />}
       {s.screen === "review" && <PostMortem />}
       {inPlaybook && <Playbook />}
+      {s.codexOpen && <CodexDrawer />}
       {dev && <DevJumpBar />}
     </div>
   );
