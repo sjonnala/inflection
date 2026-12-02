@@ -213,7 +213,7 @@ describe("multi-persona playtest smoke bot (13 scenarios x 4 personas)", () => {
     expect(PLAYABLE).toHaveLength(13);
     expect(PERSONAS).toHaveLength(4);
   });
-  it("plays 52 complete runs with zero errors, zero NaN or Infinity and zero invariant violations in under 2s", () => {
+  it("plays 52 complete runs with zero errors, zero NaN or Infinity and zero invariant violations in under 6s", () => {
     const t0 = performance.now();
     const results = PLAYABLE.flatMap((id) => PERSONAS.map((p) => playthrough(id, p)));
     const elapsed = performance.now() - t0;
@@ -221,7 +221,8 @@ describe("multi-persona playtest smoke bot (13 scenarios x 4 personas)", () => {
     const failures = results.filter((r) => r.problems.length > 0).map((r) => `${r.scenarioId}/${r.persona}: ${r.problems.join("; ")}`);
     expect(failures).toEqual([]);
     for (const r of results) expect(r.turns).toBeGreaterThan(0);
-    expect(elapsed).toBeLessThan(2000);
+    // GS-704: 6s, not 2s. On a shared CI runner this full-store loop measured over 2s with nothing wrong (docs/TRAPS.md).
+    expect(elapsed).toBeLessThan(6000);
   });
   it("is deterministic: the same persona on the same scenario ends the same way twice", () => {
     for (const id of ["reader", "airbnb"]) {

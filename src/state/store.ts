@@ -18,6 +18,7 @@ import { buildPostMortem, type PostMortem } from "../engine/postMortem";
 import { mulberry32, type Rng } from "../engine/prng";
 import { emitAward, togglePerk } from "../engine/progressionEngine";
 import { assignQuests } from "../engine/questEngine";
+import { lastTurnShifts } from "../engine/stakeholders";
 import { canAfford, isMoveAvailable, Run } from "../engine/run";
 import type { TornadoResult } from "../engine/tornado";
 import {
@@ -372,6 +373,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
           if (rec.review.roll !== null && !rec.review.pitchSpent) record({ type: "ATTEMPT_KILL_PITCH", turn: rec.turn });
           emit("KILL_REVIEW_TRIGGERED", { scenarioId: run.scenario.id, turn: rec.turn, pitchOdds: rec.review.pitchOdds, passed: rec.review.passed, pitchSpent: rec.review.pitchSpent });
         }
+        // GS-704: trust is derived from the run's turn records, so it reads the run and never feeds back into Run.step.
+        for (const sh of lastTurnShifts(run)) emit("STAKEHOLDER_SHIFT", { ...sh, turn: rec.turn, scenarioId: run.scenario.id });
       }
       const patch: Partial<GameState> = { policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, forecast };
       const mastered = rec ? settleTurnMastery(slot(), run.scenario, rec) : slot();

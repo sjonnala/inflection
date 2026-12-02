@@ -29,7 +29,7 @@ export const GAME_EVENT_TYPES: readonly GameEventType[] = [
 
 /**
  * Payload per event type. Pillar 1 emits the first block, Pillar 2 (GS-702) XP_EARNED and LEVEL_UP, Pillar 3 (GS-703)
- * QUEST_COMPLETED and ACHIEVEMENT_UNLOCKED; STAKEHOLDER_SHIFT is reserved.
+ * QUEST_COMPLETED and ACHIEVEMENT_UNLOCKED, Pillar 4 (GS-704) STAKEHOLDER_SHIFT.
  */
 export interface GameEventPayloads {
   RUN_STARTED: { scenarioId: string; checkpointId: string; seed: number; difficultyBonus: number; roleId: RoleId | null; mode: SimulationMode };
@@ -47,7 +47,11 @@ export interface GameEventPayloads {
   QUEST_COMPLETED: { questId: string; scenarioId: string; xp: number };
   /** GS-702: level is the rank's 1-based level (Associate 1 to Board Legend 6). */
   LEVEL_UP: { level: number; rankId: RankId; title: string; totalXp: number };
-  STAKEHOLDER_SHIFT: { stakeholderId: string; delta: number };
+  /**
+   * GS-704: one stakeholder's trust moved after a resolved turn (emitted only when delta is not 0, before RUN_COMPLETED).
+   * stakeholderId is a StakeholderId, stance a StanceId from src/domain/stakeholders.ts; trust is the new value in 0..100.
+   */
+  STAKEHOLDER_SHIFT: { stakeholderId: string; delta: number; trust: number; stance: string; turn: number; scenarioId: string };
   /** GS-703: an Act clear or the Board Legend Capstone, announced once per slot. */
   ACHIEVEMENT_UNLOCKED: { achievementId: string; title: string };
 }

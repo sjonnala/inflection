@@ -37,6 +37,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - One kill-review pitch per run (`Run.killPitchUsed`). A second breach terminates straight into the Post-Mortem.
 - Executive profile (GS-701): 5 Roles, 6 Avatars, and simulation mode `rpg` (bounded role modifiers) or `pure_benchmark` (every modifier exactly 0, historical parity).
 - Campaign (GS-703): Acts I-III over the 13 cases (`act-1`, `act-2`, `act-3`), the Board Legend Capstone, per-slot Free Play, 3 quests per run, the Framework Codex. Locks gate only the Campaign Journey view; the Archive and ?dev=1 open everything.
+- Stakeholders (GS-704): `board_chair`, `cfo`, `product_lead`, `market_investors`, trust 0..100, stances Allied / Supportive / Skeptical / Hostile, neutral 60 in `pure_benchmark`. Trust is derived from the run, never stored; the Council gives three conflicting memos (board, finance, strategy) behind `AdvisorProvider`.
 
 ## Architecture contract (zero-UI paths)
 
@@ -47,6 +48,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - Narrative copy lives in `src/data/narrative.json`, apart from the engine fixtures, so parity numbers never move.
 - Saves carry `schemaVersion` and load through `migrateSavedState` in `src/state/persistence.ts`.
 - `src/engine/eventBus.ts` (typed events) and `src/engine/commandLog.ts` (replayable commands) are observations only; the store emits and records, and the engine never reads them back.
+- Headless SDK entry point: `createInflectionEngine({ storage?, advisorProvider? })` in `src/engine/sdk.ts` (GS-704) wraps the store for Node hosts, tests and future shells. It is the one engine module that imports `src/state`.
 - Enforced by `src/test/architecture.test.ts` and `src/test/governance.test.ts`.
 
 ## DESIGN.md contract
@@ -85,3 +87,4 @@ CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `de
 - `src/test/playtest-bot.test.ts`: the 13 x 4 persona smoke bot and the New run fingerprint test.
 - `src/test/saves.test.ts` and `src/test/fixtures/`: save schema and golden saves.
 - `src/test/campaign.test.ts` and `src/test/campaign.ui.test.tsx`: Acts, unlock rules, quests, quest XP idempotency and the Codex.
+- `src/test/stakeholders.test.ts`, `src/test/stakeholders.ui.test.tsx` and `src/test/rpg-stress.test.ts`: trust, the Council, the SDK and the 78-run stress test.

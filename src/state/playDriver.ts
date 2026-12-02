@@ -10,6 +10,7 @@ import { summarizeMastery, type MasteryCounts } from "../domain/mastery";
 import { rankForXp, type PerkId, type RankId } from "../domain/progression";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { campaignSnapshot, type CampaignSnapshot } from "./campaignSelectors";
+import { stakeholderSnapshot, type StakeholderSnapshot } from "./intelligenceSelectors";
 import { activeSlot, type SlotId } from "./persistence";
 import type { ForecastState, GameState, GameStore, Screen } from "./store";
 
@@ -125,6 +126,8 @@ export interface BugSnapshot {
   progression: ProgressionSnapshot;
   /** GS-703: Lobby view, Free Play, Acts earned, paid quests and the current run's quests. */
   campaign: CampaignSnapshot;
+  /** GS-704: the run's four stakeholder trust scores and stances (null with no run). */
+  stakeholders: StakeholderSnapshot | null;
   viewport: { width: number; height: number };
   url: string;
 }
@@ -180,6 +183,7 @@ export function bugSnapshot(state: GameState, env: SnapshotEnv): BugSnapshot {
     commandCount: state.telemetry.commandCount,
     progression: progressionSnapshot(state),
     campaign: campaignSnapshot(state),
+    stakeholders: stakeholderSnapshot(state),
     viewport: env.viewport,
     url: env.url,
   };

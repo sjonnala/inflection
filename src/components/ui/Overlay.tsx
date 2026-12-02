@@ -9,12 +9,12 @@ function useEscape(onClose: () => void): void {
 }
 
 /** Right-hand drawer over a 64% Obsidian scrim; the screen behind stays rendered and visible. */
-export function Drawer({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+export function Drawer({ label, onClose, children, className }: { label: string; onClose: () => void; children: ReactNode; className?: string }) {
   useEscape(onClose);
   return (
     <>
       <div className="scrim" data-testid="scrim" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={label}>{children}</aside>
+      <aside className={className ? `drawer ${className}` : "drawer"} role="dialog" aria-modal="true" aria-label={label}>{children}</aside>
     </>
   );
 }

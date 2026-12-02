@@ -14,6 +14,7 @@ import { AdvisorDrawer } from "./AdvisorDrawer";
 import { ForecastPrompt } from "./ForecastPrompt";
 import { QuestStrip } from "./QuestPanels";
 import { ResolutionPanel } from "./ResolutionPanel";
+import { StakeholderStrip } from "./StakeholderStrip";
 
 /** QA fix 6: a semantic container with one distinct select control; concept pills sit beside it, never inside it. */
 function MoveCard({ card, index, onToggle }: { card: HandCard; index: number; onToggle: () => void }) {
@@ -142,6 +143,7 @@ export function WarRoom() {
         </section>
         <aside className="stack">
           <QuestStrip />
+          <StakeholderStrip />
           <section className="panel stack" aria-label="Pressures">
             <span className="eyebrow">Influenceable pressures · spend political capital</span>
             {pressures(s).length === 0 && <p className="muted">Nothing you can lean on this turn.</p>}

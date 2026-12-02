@@ -53,7 +53,7 @@ export function CodexDrawer() {
   };
   const patch = (p: Partial<CodexFilter>): void => setFilter((f) => ({ ...f, ...p }));
   return (
-    <Drawer label="Framework Codex" onClose={closeCodex}>
+    <Drawer label="Framework Codex" onClose={closeCodex} className="drawer--codex">
       <div className="row">
         <span className="eyebrow">Framework Codex</span>
         <span className="spacer" />
