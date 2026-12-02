@@ -50,6 +50,10 @@ npm run dev       # local dev server
 npm run verify    # typecheck + tests + production build
 ```
 
+Add `?dev=1` to the URL (for example http://localhost:5173/inflection/?dev=1) to show the Dev Jump Bar: jump any scenario to Turn 1, a checkpoint, the Post-Mortem or the Backtest Lab by playing its reference plan through the real engine, and copy a JSON bug snapshot. It is absent without the flag.
+
+Repo memory for contributors and agents lives in `CLAUDE.md` (a short menu) and `docs/` (decisions, traps, routines).
+
 Engine numbers reproduce the Director-approved dossiers exactly (seed 20051007, checkpoint C1, 1,000 trials). Sourced-strategy survival: Reader 38.4%, Quibi 21.3%, Amazon 31.9%, FedEx 25.4%, Uber 35.8%, Stadia 39.9%, Netflix 37.8%, Apple 36.5%, Nokia 35.1%, Glass 36.3%, Blockbuster 35.4%, Tesla 40.1%, Airbnb 42.0%. Fingerprints are pinned in `src/test/parity.test.ts`, `src/test/gs303.test.ts` and `src/test/wave4.test.ts`.
 
 ## Deploy

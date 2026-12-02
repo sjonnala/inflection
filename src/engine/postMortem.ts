@@ -130,12 +130,47 @@ export function deriveLessons(sc: Scenario, turns: readonly TurnRecord[], max = 
   return out;
 }
 
+// GS-501: survival backtests are deterministic in (scenario, checkpoint, policy, seed, difficulty), so finished runs
+// reuse them instead of re-running 1,000 trials. Results are identical; the cache is bounded per scenario.
+const SURVIVAL_CACHE = new WeakMap<Scenario, Map<string, number>>();
+const SURVIVAL_CACHE_MAX = 64;
+
+/**
+ * Canonical policy key: turns in numeric order, moves in declared order (it sets the dice order), tokens by event.
+ * Turns with no moves and no tokens, and zero-token entries, play exactly like missing ones, so they are left out.
+ */
+function policyKey(policy: Policy): string {
+  const parts: string[] = [];
+  for (const t of Object.keys(policy).map(Number).sort((a, b) => a - b)) {
+    const plan = policy[t];
+    const tokens = Object.entries(plan.tokensAgainst ?? {}).filter(([, n]) => n > 0).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, n]) => `${k}=${n}`);
+    if (plan.moves.length === 0 && tokens.length === 0) continue;
+    parts.push(`${t}:${plan.moves.join(",")}|${tokens.join(",")}`);
+  }
+  return parts.join(";");
+}
+
+export function survivalPct(sc: Scenario, cpId: string, policy: Policy, seed: number, difficultyBonus: number): number {
+  let cache = SURVIVAL_CACHE.get(sc);
+  if (!cache) {
+    cache = new Map();
+    SURVIVAL_CACHE.set(sc, cache);
+  }
+  const key = `${cpId}#${seed}#${difficultyBonus}#${policyKey(policy)}`;
+  const hit = cache.get(key);
+  if (hit !== undefined) return hit;
+  const pct = backtest(sc, cpId, policy, 1000, seed, difficultyBonus).survivalPct;
+  if (cache.size >= SURVIVAL_CACHE_MAX) cache.clear();
+  cache.set(key, pct);
+  return pct;
+}
+
 export function scoreRun(input: PostMortemInput): Scorecard {
   const { scenario: sc, checkpoint: cp, turns, policy, status, difficultyBonus, seed } = input;
   const last = turns[turns.length - 1];
   const outcome = status === "killed" ? clamp((last?.meter ?? 0) / 4) : clamp(50 + (last?.meter ?? 0) / 2);
-  const policySurvivalPct = backtest(sc, cp.id, policy, 1000, seed, difficultyBonus).survivalPct;
-  const baselineSurvivalPct = backtest(sc, cp.id, {}, 1000, seed, difficultyBonus).survivalPct;
+  const policySurvivalPct = survivalPct(sc, cp.id, policy, seed, difficultyBonus);
+  const baselineSurvivalPct = survivalPct(sc, cp.id, {}, seed, difficultyBonus);
   const hindsightFlags = turns.reduce((n, t) => n + t.resolutions.filter((r) => r.hindsight).length, 0);
   const decisionQuality = Math.round(clamp(50 + (policySurvivalPct - baselineSurvivalPct) * 1.2 - hindsightFlags * 10));
   const label = (v: number): string => (v >= 70 ? "Strong" : v >= 45 ? "Mixed" : "Weak");

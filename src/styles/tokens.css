@@ -66,6 +66,14 @@
   --gs-stagger-ms: 35ms;
   --gs-pulse-calm: 2.4s;
   --gs-pulse-tense: 1.1s;
+
+  /* Layers (GS-501). Content < sticky telemetry < dev bar < drawer and modal < concept popover.
+     The popover is portaled into document.body, so this value is global, not per card. */
+  --z-telemetry: 5;
+  --z-dev-bar: 30;
+  --z-scrim: 40;
+  --z-overlay: 41;
+  --z-popover: 60;
 }
 
 @media (prefers-reduced-motion: reduce) {

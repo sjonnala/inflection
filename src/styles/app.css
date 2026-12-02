@@ -74,7 +74,7 @@ a { color: var(--gs-text-strong); }
 @keyframes gs-enter { from { opacity: 0; transform: scale(var(--gs-enter-scale)); } to { opacity: 1; transform: scale(1); } }
 
 /* War Room */
-.telemetry { position: sticky; top: 0; z-index: 5; background: var(--gs-bg); border-bottom: 1px solid var(--gs-hairline); padding: var(--gs-space-3) 0; display: flex; gap: var(--gs-space-5); align-items: center; flex-wrap: wrap; }
+.telemetry { position: sticky; top: 0; z-index: var(--z-telemetry); background: var(--gs-bg); border-bottom: 1px solid var(--gs-hairline); padding: var(--gs-space-3) 0; display: flex; gap: var(--gs-space-5); align-items: center; flex-wrap: wrap; }
 .metric { display: flex; flex-direction: column; gap: 2px; }
 .metric .num { font-size: var(--gs-text-lg); color: var(--gs-text-strong); }
 .war { display: grid; grid-template-columns: 55fr 45fr; gap: var(--gs-space-5); margin-top: var(--gs-space-5); }
@@ -90,8 +90,9 @@ a { color: var(--gs-text-strong); }
 .pills { display: flex; flex-wrap: wrap; gap: var(--gs-space-1); }
 .pill { position: relative; display: inline-flex; }
 .pill > button { min-height: 28px; padding: 0 var(--gs-space-2); border-radius: 999px; border: 1px solid var(--gs-hairline-strong); background: transparent; color: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: var(--gs-text-xs); cursor: pointer; }
-/* GS-404 popover fix (PR #2 browser QA): long concept titles and rule-of-thumb text wrap inside the box, never past its right border. */
-.popover { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 20; display: flex; flex-direction: column; gap: var(--gs-space-1); box-sizing: border-box; width: 280px; max-width: min(280px, calc(100vw - 32px)); min-width: 0; white-space: normal; overflow-wrap: break-word; word-break: normal; hyphens: auto; text-align: left; background: var(--gs-surface-raised); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: var(--gs-space-3); box-shadow: var(--gs-shadow); font-size: var(--gs-text-sm); }
+/* GS-404 popover fix (PR #2 browser QA): long concept titles and rule-of-thumb text wrap inside the box, never past its right border.
+   GS-501: portaled into document.body, fixed to the viewport; ConceptPill sets top/left from the pill's rect. */
+.popover { position: fixed; top: 0; left: 0; z-index: var(--z-popover); display: flex; flex-direction: column; gap: var(--gs-space-1); box-sizing: border-box; width: 280px; max-width: min(280px, calc(100vw - 32px)); min-width: 0; white-space: normal; overflow-wrap: break-word; word-break: normal; hyphens: auto; text-align: left; background: var(--gs-surface-raised); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: var(--gs-space-3); box-shadow: var(--gs-shadow); font-size: var(--gs-text-sm); }
 .popover > * { display: block; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
 .popover__title { color: var(--gs-text-strong); line-height: 1.3; }
 .popover__body { line-height: 1.45; }
@@ -125,15 +126,15 @@ a { color: var(--gs-text-strong); }
 .chart .dot { fill: var(--gs-text-strong); }
 
 /* Overlays: Screen 3 fix 1, the drawer renders over the visibly dimmed War Room (64% Obsidian scrim) */
-.scrim { position: fixed; inset: 0; z-index: 40; background: var(--gs-scrim); animation: gs-fade var(--gs-enter-ms) var(--gs-ease-out) both; }
+.scrim { position: fixed; inset: 0; z-index: var(--z-scrim); background: var(--gs-scrim); animation: gs-fade var(--gs-enter-ms) var(--gs-ease-out) both; }
 @keyframes gs-fade { from { opacity: 0; } to { opacity: 1; } }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; width: min(520px, 100vw); background: var(--gs-surface); border-left: 1px solid var(--gs-hairline-strong); padding: var(--gs-space-5); overflow-y: auto; display: flex; flex-direction: column; gap: var(--gs-space-4); box-shadow: var(--gs-shadow); transform-origin: right center; animation: gs-enter var(--gs-enter-ms) var(--gs-ease-out) both; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-overlay); width: min(520px, 100vw); background: var(--gs-surface); border-left: 1px solid var(--gs-hairline-strong); padding: var(--gs-space-5); overflow-y: auto; display: flex; flex-direction: column; gap: var(--gs-space-4); box-shadow: var(--gs-shadow); transform-origin: right center; animation: gs-enter var(--gs-enter-ms) var(--gs-ease-out) both; }
 /* Screen 3 fix 2: the 4-advisor selector never clips, 2x2 grid */
 .advisors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gs-space-2); }
 .advisors .btn { width: 100%; white-space: normal; text-align: left; padding: var(--gs-space-2) var(--gs-space-3); line-height: 1.25; }
 .seal { display: inline-block; padding: var(--gs-space-1) var(--gs-space-3); border: 1px solid var(--gs-radical); color: var(--gs-radical); font-family: var(--gs-font-mono); font-size: var(--gs-text-xs); letter-spacing: 0.08em; text-transform: uppercase; border-radius: var(--gs-radius-sm); }
 .answer { border-top: 1px solid var(--gs-hairline); padding-top: var(--gs-space-3); display: flex; flex-direction: column; gap: var(--gs-space-2); }
-.modal-wrap { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; padding: var(--gs-space-4); pointer-events: none; }
+.modal-wrap { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--gs-space-4); pointer-events: none; }
 .modal { pointer-events: auto; width: min(720px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--gs-surface); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius); padding: var(--gs-space-5); box-shadow: var(--gs-shadow); display: flex; flex-direction: column; gap: var(--gs-space-4); animation: gs-enter var(--gs-enter-ms) var(--gs-ease-out) both; }
 
 .d100 { font-family: var(--gs-font-mono); font-variant-numeric: tabular-nums; font-size: var(--gs-text-2xl); color: var(--gs-text-strong); }
@@ -209,3 +210,12 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .playbook__list { margin: 0; padding-left: var(--gs-space-5); display: flex; flex-direction: column; gap: var(--gs-space-2); }
 .callout { max-width: 65ch; margin: 0; padding: var(--gs-space-2) var(--gs-space-3); border-left: 2px solid var(--gs-ok); background: var(--gs-surface-raised); border-radius: var(--gs-radius-sm); font-size: var(--gs-text-sm); color: var(--gs-text-strong); }
 .playbook__launchers { flex-wrap: wrap; }
+
+/* GS-501 Dev Jump Bar: only mounted with ?dev=1. Compact, bottom-right, tokens only. */
+.devbar { position: fixed; right: var(--gs-space-4); bottom: var(--gs-space-4); z-index: var(--z-dev-bar); display: flex; flex-direction: column; align-items: flex-end; gap: var(--gs-space-2); max-width: min(360px, calc(100vw - 32px)); font-size: var(--gs-text-sm); }
+.devbar__toggle { min-height: 32px; padding: 0 var(--gs-space-3); border-radius: 999px; border: 1px dashed var(--gs-hairline-strong); background: var(--gs-surface-raised); color: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: var(--gs-text-xs); cursor: pointer; transition: transform var(--gs-press-ms) var(--gs-ease-out); }
+.devbar__toggle:active { transform: scale(var(--gs-press-scale)); }
+.devbar__toggle:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.devbar__body { display: flex; flex-direction: column; gap: var(--gs-space-2); box-sizing: border-box; width: 100%; padding: var(--gs-space-3); background: var(--gs-surface); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); box-shadow: var(--gs-shadow); }
+.devbar__field { display: flex; flex-direction: column; gap: var(--gs-space-1); }
+.devbar__field select { min-height: 32px; background: var(--gs-surface-raised); color: var(--gs-text); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: 0 var(--gs-space-2); font: inherit; }

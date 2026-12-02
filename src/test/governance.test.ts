@@ -62,6 +62,34 @@ describe("CLAUDE.md contract", () => {
   });
 });
 
+describe("menu CLAUDE.md and modular repo memory (GS-501)", () => {
+  it("keeps CLAUDE.md under 120 lines", () => {
+    const lines = readFileSync(join(ROOT, "CLAUDE.md"), "utf8").trimEnd().split("\n").length;
+    expect(lines).toBeLessThan(120);
+  });
+  it.each(["docs/DECISIONS.md", "docs/TRAPS.md", "docs/routines/add-scenario.md", "docs/routines/finish-pr.md", "docs/routines/visual-qa.md"])(
+    "indexes %s from CLAUDE.md and the file exists",
+    (doc) => {
+      expect(existsSync(join(ROOT, doc))).toBe(true);
+      expect(readFileSync(join(ROOT, "CLAUDE.md"), "utf8")).toContain(doc);
+    },
+  );
+  it("keeps the explicit Rejections list in DECISIONS.md", () => {
+    expect(readFileSync(join(ROOT, "docs", "DECISIONS.md"), "utf8")).toContain("## Rejections (Do Not Re-Propose)");
+  });
+  it("gives every trap a What happened and a Rule", () => {
+    const traps = readFileSync(join(ROOT, "docs", "TRAPS.md"), "utf8").split(/^## /m).slice(1);
+    expect(traps.length).toBeGreaterThanOrEqual(7);
+    for (const t of traps) {
+      expect(t).toContain("**What happened:**");
+      expect(t).toContain("**Rule:**");
+    }
+  });
+  it("keeps golden saves for every schema version", () => {
+    for (const f of ["save-v0-legacy.json", "save-v1.json"]) expect(existsSync(join(SRC, "test", "fixtures", f))).toBe(true);
+  });
+});
+
 describe("no emojis in shipped source", () => {
   const files = (dir: string): string[] =>
     readdirSync(dir).flatMap((f) => {

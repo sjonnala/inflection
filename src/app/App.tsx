@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useActions, useGameState } from "./useGameStore";
 import { Playbook } from "../views/Playbook";
 import { BacktestLab } from "../views/BacktestLab";
@@ -5,11 +6,19 @@ import { Lobby } from "../views/Lobby";
 import { PostMortem } from "../views/PostMortem";
 import { WarRoom } from "../views/WarRoom";
 import { PRODUCT_NAME } from "../data/registry";
+import { isDevMode } from "../state/playDriver";
+import { DevJumpBar } from "../views/DevJumpBar";
+
+/** GS-501: the Dev Jump Bar exists only when the URL carries ?dev=1; read per mount, never stored. */
+function devEnabled(): boolean {
+  return typeof window !== "undefined" && isDevMode(window.location.search);
+}
 
 export function App() {
   const s = useGameState();
   const a = useActions();
   const inPlaybook = s.screen === "playbook";
+  const [dev] = useState(devEnabled);
   return (
     <div className="app">
       <header className="topbar">
@@ -26,6 +35,7 @@ export function App() {
       {s.screen === "lab" && <BacktestLab />}
       {s.screen === "review" && <PostMortem />}
       {inPlaybook && <Playbook />}
+      {dev && <DevJumpBar />}
     </div>
   );
 }

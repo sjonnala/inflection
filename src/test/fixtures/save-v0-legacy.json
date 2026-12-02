@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "reader-t11-1",
+      "scenarioId": "reader",
+      "conceptId": "f502-08-real-options-stage-gate",
+      "lesson": "Staging investments converts downside risk into an option, which can make a negative project worth funding.",
+      "triggerSignal": "Bloglines shutdown announced (2010-09-10)",
+      "checkpointId": "C4",
+      "turn": 11
+    },
+    {
+      "id": "reader-t13-2",
+      "scenarioId": "reader",
+      "conceptId": "be500-04-behavioral-economics-choice-architecture",
+      "lesson": "Use defaults that help users do what they already intend, never friction that traps them.",
+      "triggerSignal": "'More wood behind fewer arrows'; Labs closing (2011-07)",
+      "checkpointId": "C5",
+      "turn": 13
+    },
+    {
+      "id": "reader-t2-3",
+      "scenarioId": "reader",
+      "conceptId": "e510-01-entrepreneurial-strategy-compass",
+      "lesson": "Draw all four quadrants before signing the deal that locks you into one.",
+      "triggerSignal": "H1 2006: the kill meter moved -1 points in one turn",
+      "checkpointId": "C1",
+      "turn": 2
+    },
+    {
+      "id": "amazon-t7-1",
+      "scenarioId": "amazon",
+      "conceptId": "a500-04-balance-sheet-working-capital",
+      "lesson": "Growth with a long cash conversion cycle consumes cash in proportion to revenue.",
+      "triggerSignal": "H1 2002: the kill meter moved -23 points in one turn",
+      "checkpointId": "C4",
+      "turn": 7
+    },
+    {
+      "id": "amazon-t8-2",
+      "scenarioId": "amazon",
+      "conceptId": "a500-05-cash-flow-fcf",
+      "lesson": "Rebuild free cash flow yourself and decide explicitly how to treat stock-based compensation.",
+      "triggerSignal": "FOMC cuts to 1.25% (2002-11-06)",
+      "checkpointId": "C4",
+      "turn": 8
+    },
+    {
+      "id": "amazon-t3-3",
+      "scenarioId": "amazon",
+      "conceptId": "m504-01-crisis-response-stakeholder-trust",
+      "lesson": "When safety and trust are at stake, the fast and broad response is usually the cheaper one.",
+      "triggerSignal": "Dot-com sell-off after the March peak; risk appetite collapses",
+      "checkpointId": "C2",
+      "turn": 3
+    }
+  ],
+  "runs": [
+    {
+      "id": "amazon-mx6efjkr",
+      "scenarioId": "amazon",
+      "checkpointId": "C1",
+      "difficulty": "standard",
+      "status": "killed",
+      "finalMeter": 44,
+      "outcome": 11,
+      "decisionQuality": 88,
+      "at": "2026-12-02T17:27:44.091Z"
+    },
+    {
+      "id": "reader-mx6efjje",
+      "scenarioId": "reader",
+      "checkpointId": "C1",
+      "difficulty": "standard",
+      "status": "killed",
+      "finalMeter": 98.00129128195343,
+      "outcome": 25,
+      "decisionQuality": 96,
+      "at": "2026-12-02T17:27:44.042Z"
+    }
+  ],
+  "drillCounters": {
+    "reader": 3,
+    "amazon": 3
+  },
+  "playbookNudgeDismissed": true
+}
