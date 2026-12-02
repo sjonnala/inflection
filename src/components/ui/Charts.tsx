@@ -68,27 +68,26 @@ export function Histogram({ bins }: { bins: readonly number[] }) {
   );
 }
 
+/** QA fix 5: HTML rows so labels stay readable at any width (label with ellipsis, centred bar, mono value). */
 export function TornadoChart({ bars }: { bars: readonly TornadoBar[] }) {
   const top = bars.slice(0, 8);
   const max = Math.max(1, ...top.map((b) => Math.abs(b.deltaPct)));
-  const mid = W / 2;
-  const rowH = 26;
   return (
-    <svg className="chart" viewBox={`0 0 ${W} ${top.length * rowH + 10}`} role="img" aria-label="Sensitivity tornado">
-      <line className="axis" x1={mid} x2={mid} y1={0} y2={top.length * rowH} />
-      {top.map((b, i) => {
-        const w = (Math.abs(b.deltaPct) / max) * (mid - 120);
+    <div className="tornado" role="img" aria-label="Sensitivity tornado" data-testid="tornado">
+      {top.map((b) => {
+        const pct = (Math.abs(b.deltaPct) / max) * 50;
         const neg = b.deltaPct < 0;
         return (
-          <g key={b.factor}>
-            <rect className={neg ? "bar bar--neg" : "bar"} x={neg ? mid - w : mid} y={i * rowH + 4} width={w} height={rowH - 10} />
-            <text className="label" x={neg ? mid + 6 : mid - 6} y={i * rowH + 17} textAnchor={neg ? "start" : "end"}>
-              {b.id} {b.deltaPct > 0 ? "+" : ""}{b.deltaPct.toFixed(1)}
-            </text>
-          </g>
+          <div key={b.factor} className="tornado__row">
+            <span className="tornado__label" title={`${b.id} · ${b.label}`}>{b.id} · {b.label}</span>
+            <span className="tornado__track">
+              <span className={neg ? "tornado__bar tornado__bar--neg" : "tornado__bar"} style={neg ? { right: "50%", width: `${pct}%` } : { left: "50%", width: `${pct}%` }} />
+            </span>
+            <span className="tornado__value num">{b.deltaPct > 0 ? "+" : ""}{b.deltaPct.toFixed(1)}</span>
+          </div>
         );
       })}
-    </svg>
+    </div>
   );
 }
 

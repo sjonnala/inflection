@@ -71,7 +71,7 @@ describe("UI smoke", () => {
     mount();
     fireEvent.click(screen.getByTestId("scenario-quibi"));
     fireEvent.click(screen.getByRole("button", { name: "Backtest Lab" }));
-    fireEvent.click(screen.getByRole("button", { name: "sourcedStrategy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sourced strategy" }));
     fireEvent.click(screen.getByTestId("run-backtest"));
     expect(screen.getByTestId("survival").textContent).toBe("21.3%");
   });

@@ -1,19 +1,95 @@
 import { useActions, useGameState } from "../app/useGameStore";
-import { RadicalBadge } from "../components/ui/Badge";
+import { Badge, RadicalBadge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { TrajectoryChart, Ecg } from "../components/ui/Charts";
 import { ConceptPills } from "../components/ui/ConceptPill";
+import { LockIcon, SignalIcon } from "../components/ui/Icons";
 import { getEntry } from "../data/registry";
-import { currentMacro, hand, liveLine, pressures, realHistoryLine, telemetry, tokensLeft } from "../state/selectors";
+import {
+  advanceLabel, currentMacro, formatMoney, hand, liveLine, pressures, realHistoryLine, telemetry, tokensLeft, worldTape,
+  type HandCard, type WorldTape,
+} from "../state/selectors";
 import { MAX_MOVES_PER_TURN } from "../state/store";
 import { AdvisorDrawer } from "./AdvisorDrawer";
 import { ResolutionPanel } from "./ResolutionPanel";
+
+/** QA fix 6: a semantic container with one distinct select control; concept pills sit beside it, never inside it. */
+function MoveCard({ card, index, onToggle }: { card: HandCard; index: number; onToggle: () => void }) {
+  const m = card.move;
+  return (
+    <article
+      className={`move enter${card.radical ? " move--radical" : ""}${card.selected ? " move--selected" : ""}`}
+      style={{ animationDelay: `calc(var(--gs-stagger-ms) * ${index})` }}
+      aria-label={m.title}
+    >
+      <button
+        type="button"
+        className="move__select"
+        aria-pressed={card.selected}
+        disabled={!card.affordable && !card.selected}
+        onClick={onToggle}
+        data-testid={`move-${m.id}`}
+      >
+        <span className="row"><span className="num muted">{m.id}</span>{card.radical && <RadicalBadge />}</span>
+        <strong>{m.title}</strong>
+        <span className="muted">
+          Odds <span className="num">{m.baseOdds}</span> · PC <span className="num">{m.cost.politicalCapital}</span>
+          {m.cost.cashM ? <> · <span className="num">{formatMoney(m.cost.cashM)}</span></> : null} · lands in <span className="num">{m.timeToEffect}</span>
+        </span>
+      </button>
+      <ConceptPills ids={m.conceptIds} />
+    </article>
+  );
+}
+
+/** QA fix 3: period briefing, locked world events, weak signals and inbox crises on every turn. */
+function Tape({ tape }: { tape: WorldTape }) {
+  const n = tape.narrative;
+  return (
+    <section className="tape stack" aria-label="World tape">
+      <div className="panel stack briefing" aria-label="Period briefing">
+        <span className="eyebrow">Period briefing · T<span className="num">{tape.turn}</span> · {tape.period}</span>
+        {n && <h3>{n.title}</h3>}
+        <p className="prose">{n ? n.briefing : "No briefing filed for this period."}</p>
+      </div>
+      {tape.locked.length > 0 && (
+        <div className="stack" aria-label="Locked world events">
+          <span className="eyebrow">Locked world · history fires this period</span>
+          {tape.locked.map((e) => (
+            <div key={e.id} className="world-card" data-testid={`locked-${e.id}`}>
+              <span className="world-card__lock"><LockIcon /></span>
+              <span className="stack world-card__body">
+                <span>{e.title}</span>
+                <span className="muted mono world-card__src">{e.source}</span>
+              </span>
+              <Badge>[{e.sourceTag}]</Badge>
+            </div>
+          ))}
+        </div>
+      )}
+      {n && n.weakSignals.length > 0 && (
+        <div className={`signals signals--${tape.weakSignalsEmphasis}`} aria-label="Weak signals" data-testid="weak-signals">
+          <span className="eyebrow"><SignalIcon /> Weak signal</span>
+          {n.weakSignals.map((w) => <p key={w}>{w}</p>)}
+        </div>
+      )}
+      {n && n.inbox.map((m) => (
+        <div key={m.subject} className="inbox" aria-label="Inbox crisis">
+          <span className="eyebrow">Inbox · {m.from}</span>
+          <strong>{m.subject}</strong>
+          <p className="muted">{m.prompt}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 export function WarRoom() {
   const s = useGameState();
   const a = useActions();
   const run = s.run;
   const tel = telemetry(s);
+  const tape = worldTape(s);
   if (!run || !tel || !s.scenarioId) return null;
   const sc = run.scenario;
   const meta = getEntry(s.scenarioId).meta;
@@ -21,6 +97,7 @@ export function WarRoom() {
   const history = realHistoryLine(sc, run.checkpoint.id, s.seed);
   const labels = [run.checkpoint.id, ...Array.from({ length: sc.turns - run.checkpoint.turn + 1 }, (_, i) => `T${run.checkpoint.turn + i}`)];
   const left = tokensLeft(s);
+  const cards = hand(s);
   return (
     <main aria-label="War Room">
       <div className="telemetry" role="status" aria-label="Telemetry">
@@ -28,8 +105,8 @@ export function WarRoom() {
         <div className="metric"><span className="eyebrow">Kill line</span><span className="num">{tel.threshold}</span></div>
         <div className="metric"><span className="eyebrow">Turn</span><span className="num">{tel.turn}/{tel.turns}</span></div>
         <div className="metric"><span className="eyebrow">Period</span><span className="num">{tel.period}</span></div>
-        {tel.runway !== null && <div className="metric"><span className="eyebrow">Runway</span><span className="num">{tel.runway} turns</span></div>}
-        <div className="metric"><span className="eyebrow">Cash</span><span className="num">${run.state.cashM.toFixed(0)}M</span></div>
+        {tel.runway !== null && <div className="metric"><span className="eyebrow">Runway</span><span className="num" data-testid="runway">{tel.runway} turns</span></div>}
+        <div className="metric"><span className="eyebrow">Cash</span><span className="num">{formatMoney(run.state.cashM)}</span></div>
         <div className="metric"><span className="eyebrow">Political capital</span><span className="num">{left}/{run.state.politicalCapital}</span></div>
         <span className="spacer" />
         <Button variant="ghost" size="sm" onClick={a.goLobby}>Lobby</Button>
@@ -47,28 +124,15 @@ export function WarRoom() {
               Fed funds <span className="num">{macro.fedFundsPct.toFixed(2)}%</span> · market <span className="num">{macro.marketIndex}</span> · competitor pulse <span className="num">{macro.competitorPulse}</span> · capital climate <span className="num">{macro.adVcClimate}</span>
             </p>
           )}
-          {hand(s).length === 0 && <p className="muted">No moves are open in this period. Spend political capital where you can, then resolve the turn.</p>}
+          {tape && <Tape tape={tape} />}
+          <span className="eyebrow">Your hand · up to three moves</span>
+          {cards.length === 0 && (
+            <p className="panel muted" data-testid="empty-hand">
+              No moves open yet this period. Read the briefing, lean on pressures or ask the council, then use {advanceLabel(s)} to move to the next window.
+            </p>
+          )}
           <div className="hand">
-            {hand(s).map((c, i) => (
-              <button
-                key={c.move.id}
-                type="button"
-                className={`move enter${c.radical ? " move--radical" : ""}`}
-                style={{ animationDelay: `calc(var(--gs-stagger-ms) * ${i})` }}
-                aria-pressed={c.selected}
-                disabled={!c.affordable && !c.selected}
-                onClick={() => a.toggleMove(c.move.id)}
-                data-testid={`move-${c.move.id}`}
-              >
-                <span className="row"><span className="num muted">{c.move.id}</span>{c.radical && <RadicalBadge />}</span>
-                <strong>{c.move.title}</strong>
-                <span className="muted">
-                  Odds <span className="num">{c.move.baseOdds}</span> · PC <span className="num">{c.move.cost.politicalCapital}</span>
-                  {c.move.cost.cashM ? <> · <span className="num">${c.move.cost.cashM}M</span></> : null} · lands in <span className="num">{c.move.timeToEffect}</span>
-                </span>
-                <ConceptPills ids={c.move.conceptIds} />
-              </button>
-            ))}
+            {cards.map((c, i) => <MoveCard key={c.move.id} card={c} index={i} onToggle={() => a.toggleMove(c.move.id)} />)}
           </div>
           {s.notice && <p className="notice" role="status">{s.notice}</p>}
         </section>
@@ -105,7 +169,7 @@ export function WarRoom() {
             <Button onClick={a.openDrawer}>Ask the council</Button>
             <Button variant="ghost" onClick={() => a.openLab()}>Backtest Lab</Button>
             <span className="spacer" />
-            <Button variant="primary" onClick={() => a.resolveTurn()} disabled={run.finished} data-testid="resolve">Resolve Turn (d100)</Button>
+            <Button variant="primary" onClick={() => a.resolveTurn()} disabled={run.finished} data-testid="resolve">{advanceLabel(s)}</Button>
           </div>
           {run.finished && <Button onClick={a.openReview}>Open the post-mortem</Button>}
         </aside>

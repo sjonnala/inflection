@@ -14,7 +14,9 @@ import type { TornadoResult } from "../engine/tornado";
 import { emptySave, loadSave, writeSave, type KeyValueStore, type RunSummary, type SaveData } from "./persistence";
 import { runTornado } from "./tornadoClient";
 
-export type Screen = "lobby" | "war" | "lab" | "review";
+export type Screen = "lobby" | "war" | "lab" | "review" | "playbook";
+/** Screens the Playbook can return to. */
+export type BaseScreen = Exclude<Screen, "playbook">;
 export type TrackFilter = "all" | Archetype;
 export const MAX_MOVES_PER_TURN = 3;
 
@@ -35,7 +37,8 @@ export interface GameState {
   consults: AdvisorAnswer[];
   lastTurn: TurnRecord | null;
   postMortem: PostMortem | null;
-  pitchUsed: boolean;
+  /** Where "Return" leaves the Playbook; the run itself is never touched while the Playbook is open. */
+  playbookReturn: BaseScreen;
   lab: { result: BacktestResult | null; tornado: TornadoResult | null; tornadoBusy: boolean; policyName: string };
   save: SaveData;
   notice: string | null;
@@ -68,14 +71,30 @@ export interface GameActions {
   rewind(checkpointId: string): void;
   exportDrills(): DrillFile | null;
   goLobby(): void;
+  /** Full clean reset of the run at the current scenario and checkpoint (Backtest Lab "New run"). */
+  newRun(): void;
+  openPlaybook(): void;
+  closePlaybook(): void;
+  dismissPlaybookNudge(): void;
+  /** Playbook quick-start: open a scenario at a checkpoint and difficulty with a fresh run. */
+  quickStart(scenarioId: string, checkpointId: string, difficulty: Difficulty): void;
 }
 
 function initialState(save: SaveData): GameState {
   return {
     screen: "lobby", track: "all", scenarioId: null, checkpointId: "C1", difficulty: "standard", seed: DEFAULT_SEED,
     version: 0, run: null, policy: {}, selected: [], tokens: {}, drawerOpen: false, consults: [], lastTurn: null,
-    postMortem: null, pitchUsed: false,
+    postMortem: null, playbookReturn: "lobby",
     lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" }, save, notice: null,
+  };
+}
+
+/** Run-scoped fields every new run starts from; nothing from a previous run, lab or checkpoint survives. */
+function freshRunState(prev: GameState, run: Run): Partial<GameState> {
+  const base = initialState(prev.save);
+  return {
+    screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
+    consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab, notice: null,
   };
 }
 
@@ -125,7 +144,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     setCheckpoint(id) {
       const sc = scenario();
       if (!sc || !sc.checkpoints.some((c) => c.id === id)) return;
-      set({ checkpointId: id });
+      if (state.run) actions.rewind(id);
+      else set({ checkpointId: id });
     },
     setSeed(seed) {
       const s = Math.max(1, Math.floor(Math.abs(seed))) >>> 0;
@@ -136,10 +156,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       if (!sc) return;
       rng = mulberry32(state.seed);
       const run = new Run(sc, checkpoint(sc), undefined, DIFFICULTY_BONUS[state.difficulty]);
-      set({
-        screen: "war", run, policy: {}, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: null,
-        postMortem: null, pitchUsed: false, lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" },
-      });
+      set(freshRunState(state, run));
     },
     toggleMove(id) {
       const run = state.run;
@@ -184,7 +201,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const plan = { moves: [...state.selected], tokensAgainst: { ...state.tokens } };
       const policy: Policy = { ...state.policy, [turn]: plan };
       const rec = run.step(turn, policy, rng) ?? null;
-      set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, pitchUsed: state.pitchUsed || rec?.review !== undefined });
+      set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec });
       if (run.finished) finishRun(run, run.scenario);
       return rec;
     },
@@ -236,6 +253,27 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       return file;
     },
     goLobby: () => set({ screen: "lobby", drawerOpen: false, lastTurn: null, notice: null }),
+    newRun: () => actions.startRun(),
+    openPlaybook() {
+      if (state.screen === "playbook") return;
+      set({ playbookReturn: state.screen, screen: "playbook", drawerOpen: false });
+    },
+    closePlaybook() {
+      if (state.screen !== "playbook") return;
+      const back = state.playbookReturn;
+      set({ screen: back !== "lobby" && !state.run ? "lobby" : back });
+    },
+    dismissPlaybookNudge() {
+      const save: SaveData = { ...state.save, playbookNudgeDismissed: true };
+      persist(save);
+      set({ save });
+    },
+    quickStart(scenarioId, checkpointId, difficulty) {
+      const entry = getEntry(scenarioId);
+      if (!entry.scenario || !entry.scenario.checkpoints.some((c) => c.id === checkpointId)) return;
+      state = { ...state, scenarioId, checkpointId, difficulty };
+      actions.startRun();
+    },
   };
 
   return {

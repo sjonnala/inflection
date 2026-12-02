@@ -40,12 +40,20 @@ function ScenarioCard({ entry, index, featured }: { entry: RegistryEntry; index:
 
 export function Lobby() {
   const s = useGameState();
-  const { setTrack, setDifficulty } = useActions();
+  const { setTrack, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
   const entries = lobbyEntries(s.track);
   const featured = entries.find((e) => e.meta.featured) ?? entries.find((e) => e.meta.playable);
   const rest = entries.filter((e) => e !== featured);
   return (
     <main className="stack" aria-label="Lobby">
+      {!s.save.playbookNudgeDismissed && (
+        <aside className="nudge enter" aria-label="Playbook nudge" data-testid="playbook-nudge">
+          <span>New to Inflection? Read the 60-Second Playbook.</span>
+          <span className="spacer" />
+          <Button size="sm" variant="primary" onClick={openPlaybook}>Read the Playbook</Button>
+          <Button size="sm" variant="ghost" onClick={dismissPlaybookNudge} aria-label="Dismiss playbook nudge">Dismiss</Button>
+        </aside>
+      )}
       <section className="lobby-hero">
         <div className="panel stack">
           <span className="eyebrow">Executive backtesting simulator</span>

@@ -19,6 +19,8 @@ export interface SaveData {
   lessons: LessonCard[];
   runs: RunSummary[];
   drillCounters: Record<string, number>;
+  /** The Lobby's "60-Second Playbook" nudge stays hidden once dismissed. */
+  playbookNudgeDismissed: boolean;
 }
 
 export const STORAGE_KEY = "inflection.save.v1";
@@ -44,7 +46,7 @@ function defaultStore(): KeyValueStore {
 }
 
 export function emptySave(): SaveData {
-  return { version: 1, lessons: [], runs: [], drillCounters: {} };
+  return { version: 1, lessons: [], runs: [], drillCounters: {}, playbookNudgeDismissed: false };
 }
 
 export function loadSave(store: KeyValueStore = defaultStore()): SaveData {
@@ -59,6 +61,7 @@ export function loadSave(store: KeyValueStore = defaultStore()): SaveData {
       lessons: Array.isArray(p.lessons) ? p.lessons : [],
       runs: Array.isArray(p.runs) ? p.runs.slice(0, 50) : [],
       drillCounters: typeof p.drillCounters === "object" && p.drillCounters !== null ? p.drillCounters : {},
+      playbookNudgeDismissed: p.playbookNudgeDismissed === true,
     };
   } catch {
     return emptySave();

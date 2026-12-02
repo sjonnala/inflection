@@ -130,6 +130,8 @@ export interface KillReview {
   /** d100 pitch roll; null when the meter hit 0 (no pitch possible). */
   roll: number | null;
   passed: boolean;
+  /** True when the run's single pitch was already used: the product is terminated with no new roll. */
+  pitchSpent: boolean;
 }
 
 export interface TurnRecord {

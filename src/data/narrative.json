@@ -1,0 +1,1124 @@
+{
+ "version": 1,
+ "scenarios": {
+  "reader": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "Labs launch",
+     "briefing": "Google Reader is a small Labs product. Feed reading is a power-user habit, and every Labs bet will be asked what it is worth to Google.",
+     "weakSignals": [
+      "Your most active users star and share far more than casual readers: an interest graph is forming."
+     ],
+     "inbox": [
+      {
+       "from": "Labs program review",
+       "subject": "What is Reader worth?",
+       "prompt": "Leadership wants a one-page answer on Reader's value to Google before the next planning cycle."
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "Power users arrive",
+     "briefing": "Usage grows by word of mouth among bloggers and publishers. Outside developers start building on Reader's undocumented endpoints.",
+     "weakSignals": [
+      "Requests from third-party apps are hitting endpoints you never published."
+     ],
+     "inbox": [
+      {
+       "from": "Developer community",
+       "subject": "Can we get an official API?",
+       "prompt": "Several app makers ask for a supported API and say they will build on Reader either way."
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "Feeds go social",
+     "briefing": "Facebook launches News Feed on 5 Sep 2006 and puts a social stream in front of millions. The idea of a feed is going mainstream.",
+     "weakSignals": [
+      "Users ask to see what their friends are reading."
+     ],
+     "inbox": [
+      {
+       "from": "Product council",
+       "subject": "Should Reader chase social?",
+       "prompt": "The council asks whether Reader should add social features or stay a reading tool."
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "Distribution shifts",
+     "briefing": "Google acquires FeedBurner in June 2007, and the iPhone goes on sale on 29 Jun 2007. Feeds now have a publisher business and a new screen.",
+     "weakSignals": [
+      "Mobile sessions are small but rising every month."
+     ],
+     "inbox": [
+      {
+       "from": "FeedBurner team",
+       "subject": "Joint publisher tools?",
+       "prompt": "The FeedBurner team proposes joint tools that show publishers their Reader audience."
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "A revenue question",
+     "briefing": "The Fed starts cutting rates and markets wobble. Planning wants every product to show a line it contributes.",
+     "weakSignals": [
+      "Publishers keep asking how many Reader subscribers they have."
+     ],
+     "inbox": [
+      {
+       "from": "Finance partner",
+       "subject": "Where is the revenue line?",
+       "prompt": "Finance asks what revenue or measurable value Reader produces for Google."
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "The social pull",
+     "briefing": "Credit markets are under stress and the Fed is at 2.25%. Leadership is hunting for social bets and eyeing your engineers.",
+     "weakSignals": [
+      "Your strongest engineers are being recruited by internal social projects."
+     ],
+     "inbox": [
+      {
+       "from": "Engineering director",
+       "subject": "Lend two engineers to OpenSocial",
+       "prompt": "A director wants two Reader engineers for OpenSocial this half."
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "Crisis and the App Store",
+     "briefing": "The App Store opens on 10 Jul 2008. In December the Fed cuts to 0 to 0.25% and the ad market contracts.",
+     "weakSignals": [
+      "Third-party iPhone feed readers sync through Reader's servers."
+     ],
+     "inbox": [
+      {
+       "from": "Budget review",
+       "subject": "Justify every head",
+       "prompt": "The recession budget review asks you to defend each role on the team."
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "Pull to a new social product",
+     "briefing": "The recession deepens. A new social product inside Gmail wants experienced engineers, and Reader's team is a target.",
+     "weakSignals": [
+      "Shared-item activity keeps rising even with a thin team."
+     ],
+     "inbox": [
+      {
+       "from": "Social team",
+       "subject": "Request for Reader engineers",
+       "prompt": "The team building a Gmail social product asks for Reader engineers."
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "title": "Recovery, thin team",
+     "briefing": "Markets start to recover but Reader runs on a skeleton crew. A headcount review is on the calendar.",
+     "weakSignals": [
+      "Your logs show Reader sending steady traffic into Search and other Google products."
+     ],
+     "inbox": [
+      {
+       "from": "Planning",
+       "subject": "Headcount review scheduled",
+       "prompt": "Planning will review Reader's headcount next quarter and wants the case in writing."
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "title": "Buzz launches",
+     "briefing": "Google Buzz launches on 9 Feb 2010 inside Gmail. Social is now a company priority.",
+     "weakSignals": [
+      "Buzz draws privacy complaints about its default sharing settings."
+     ],
+     "inbox": [
+      {
+       "from": "Buzz team",
+       "subject": "Pipe shared items into Buzz",
+       "prompt": "The Buzz team asks Reader to feed shared items into Buzz by default."
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "title": "Bloglines exits",
+     "briefing": "Bloglines announces its shutdown on 10 Sep 2010 and its users look for a new home. Leadership wants a team for Google+.",
+     "weakSignals": [
+      "Signups from former Bloglines users spike."
+     ],
+     "inbox": [
+      {
+       "from": "Google+ staffing",
+       "subject": "Move the team to Google+",
+       "prompt": "Leadership asks to move most of Reader's engineers to Google+."
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "title": "Google+ field trial",
+     "briefing": "The Google+ field trial starts on 28 Jun 2011. Executive metrics now count social actions.",
+     "weakSignals": [
+      "Reader's power users debate what Google+ means for sharing."
+     ],
+     "inbox": [
+      {
+       "from": "Executive sponsor",
+       "subject": "Integrate +1",
+       "prompt": "An executive asks Reader to adopt +1 and Google+ circles."
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "title": "Fewer arrows",
+     "briefing": "In July 2011 Google says it will put more wood behind fewer arrows and closes Labs. Native sharing is slated to move to Google+.",
+     "weakSignals": [
+      "Power-user forums organise against losing native sharing."
+     ],
+     "inbox": [
+      {
+       "from": "Product lead",
+       "subject": "Sharing moves to Google+",
+       "prompt": "Product leadership plans to replace native sharing with Google+ this autumn."
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "title": "Maintenance mode",
+     "briefing": "Reader runs in maintenance mode with a minimal team. Usage is still large but slowly falling.",
+     "weakSignals": [
+      "Usage declines slowly but remains in the millions."
+     ],
+     "inbox": [
+      {
+       "from": "Planning",
+       "subject": "End-state plan",
+       "prompt": "Planning asks what Reader's end state is: grow, sell, hand off or retire."
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "title": "AdSense for Feeds ends",
+     "briefing": "AdSense for Feeds ends on 3 Dec 2012. The last publisher money path tied to feeds is gone.",
+     "weakSignals": [
+      "Publishers ask where feed monetisation goes next."
+     ],
+     "inbox": [
+      {
+       "from": "Finance partner",
+       "subject": "No revenue line left",
+       "prompt": "Finance notes that Reader no longer has any revenue line attached."
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "title": "Spring review",
+     "briefing": "The annual review of which products to keep is here. This is the final check on Reader's future.",
+     "weakSignals": [
+      "No executive sponsor has defended Reader in a review this year."
+     ],
+     "inbox": [
+      {
+       "from": "Vice president",
+       "subject": "Make the case or plan the exit",
+       "prompt": "A VP asks for either a funded case to keep Reader or a clean exit plan."
+      }
+     ]
+    }
+   ],
+   "moves": {
+    "M1": {
+     "assumptions": [
+      "Developers already build on unofficial endpoints, so demand exists.",
+      "An official API grows reach without growing your headcount."
+     ],
+     "comparable": {
+      "case": "Twitter API, 2006 to 2012",
+      "note": "An open API grew Twitter's ecosystem fast; tighter rules in 2012 pushed many developers away."
+     }
+    },
+    "M2": {
+     "assumptions": [
+      "A small share of heavy users will pay for power features.",
+      "Google will let a free product charge a premium."
+     ],
+     "comparable": {
+      "case": "Flickr Pro, 2005 onward",
+      "note": "A paid tier on a free community product kept its heaviest users funded."
+     }
+    },
+    "M3": {
+     "assumptions": [
+      "Publishers value subscriber counts and feed ad revenue.",
+      "A revenue line survives headcount reviews better than usage."
+     ],
+     "comparable": {
+      "case": "AdSense for Feeds, until December 2012",
+      "note": "Google did monetise feeds through FeedBurner, then ended the program in December 2012."
+     }
+    },
+    "M4": {
+     "assumptions": [
+      "Reader's traffic into other Google products can be measured.",
+      "Leadership funds what it can see in its own metrics."
+     ],
+     "comparable": {
+      "case": "Bloglines, 2010",
+      "note": "A popular feed reader with no measured value to its parent was shut down in 2010."
+     }
+    },
+    "M5": {
+     "assumptions": [
+      "The shared-items graph signals real interest, not just friendship.",
+      "A sponsor backs a staged plan more readily than a vision."
+     ],
+     "comparable": {
+      "case": "Pinterest, 2010 to 2012",
+      "note": "Built a large business on what people collect rather than who they know."
+     }
+    },
+    "M7": {
+     "assumptions": [
+      "Leadership wants social proof points.",
+      "Reader's sharers are a ready test cohort."
+     ],
+     "comparable": {
+      "case": "Google Buzz, 2010",
+      "note": "A social layer bolted onto Gmail with untested defaults drew a privacy backlash."
+     }
+    },
+    "M8": {
+     "assumptions": [
+      "Mobile reading will grow after the iPhone and the App Store.",
+      "A small team can ship a good mobile client."
+     ],
+     "comparable": {
+      "case": "Flipboard, 2010",
+      "note": "Turned feeds into a mobile-first magazine and grew on the iPad."
+     }
+    },
+    "M9": {
+     "assumptions": [
+      "Your loudest users predict what the wider base will want.",
+      "Publishers will help with features that raise their subscribers."
+     ],
+     "comparable": {
+      "case": "Digg v4, 2010",
+      "note": "A redesign that ignored its power users drove many of them to Reddit."
+     }
+    },
+    "M10": {
+     "assumptions": [
+      "Users trust products that ask before they share.",
+      "Opt-in lowers reach early but cuts backlash risk."
+     ],
+     "comparable": {
+      "case": "Facebook Beacon, 2007",
+      "note": "Opt-out sharing of purchases caused a backlash and the feature was shut down in 2009."
+     }
+    },
+    "M11": {
+     "assumptions": [
+      "Retention of heavy users proves need better than total signups.",
+      "Evidence moves a sponsor more than anecdote."
+     ],
+     "comparable": {
+      "case": "Sean Ellis 40% test, used by Superhuman around 2018",
+      "note": "A survey of how disappointed users would be without the product became a standard fit signal."
+     }
+    },
+    "M12": {
+     "assumptions": [
+      "Success lines set in advance keep the sponsor's trust.",
+      "Owning the kill decision buys time to hit them."
+     ],
+     "comparable": {
+      "case": "Amazon Fire Phone, 2014",
+      "note": "Launched at full scale without staged gates and led to a $170M write-down."
+     }
+    },
+    "M13": {
+     "assumptions": [
+      "Someone outside Google values Reader's users.",
+      "A handoff costs less trust than a hard shutdown."
+     ],
+     "comparable": {
+      "case": "Yahoo and Delicious, 2011",
+      "note": "Yahoo sold Delicious to new owners instead of shutting it down."
+     }
+    },
+    "M14": {
+     "assumptions": [
+      "Data export and notice protect Google's trust.",
+      "A clean exit keeps the lessons and the people."
+     ],
+     "comparable": {
+      "case": "Google Takeout, 2011",
+      "note": "Self-serve data export made later product shutdowns less damaging."
+     }
+    }
+   }
+  },
+  "quibi": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "Before launch",
+     "briefing": "Quibi is building a premium, phone-only short-form streaming service for an April 2020 launch, with Hollywood talent on the slate.",
+     "weakSignals": [
+      "Test viewers ask whether they can share clips or watch on a TV."
+     ],
+     "inbox": [
+      {
+       "from": "Studio partners",
+       "subject": "Lock the slate",
+       "prompt": "Studio partners want the full launch slate committed now."
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "Raise, then lockdown",
+     "briefing": "A $750M round closes on 4 Mar 2020 for $1.75B raised in total, and first-year ad inventory sells out. The Fed cuts to 0 to 0.25% by 15 March and TikTok has a record quarter.",
+     "weakSignals": [
+      "Short video on phones is booming, but the growth is free and social."
+     ],
+     "inbox": [
+      {
+       "from": "Ad sales",
+       "subject": "Audience guarantees",
+       "prompt": "Advertisers ask what launch audience you can guarantee."
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "Launch at home",
+     "briefing": "Quibi launches on 6 Apr 2020 while stay-at-home orders keep commuters home. It ships phone-only, with no TV casting.",
+     "weakSignals": [
+      "Early reviews keep asking for casting to a TV."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Day-one numbers",
+       "prompt": "The board wants download and trial numbers for the first weeks."
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "Conversion truth",
+     "briefing": "Sensor Tower reports that about 8% of first-three-day trial users converted. The board is debating more premium content spend.",
+     "weakSignals": [
+      "Most trial users are not converting to paid."
+     ],
+     "inbox": [
+      {
+       "from": "Board member",
+       "subject": "Spend more on content",
+       "prompt": "A board member pushes for more premium content spend to fix growth."
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "Options narrow",
+     "briefing": "Growth is flat and cash is finite. Strategic options are on the table.",
+     "weakSignals": [
+      "Strategic buyers are quiet."
+     ],
+     "inbox": [
+      {
+       "from": "Banker",
+       "subject": "Early sale talks",
+       "prompt": "A banker says early sale or licensing talks are still possible."
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "Final review",
+     "briefing": "The board meets to decide whether to keep going.",
+     "weakSignals": [
+      "Remaining cash could still be returned to investors."
+     ],
+     "inbox": [
+      {
+       "from": "Founders",
+       "subject": "Wind down or fight on?",
+       "prompt": "The founders ask for your recommendation before the board vote."
+      }
+     ]
+    }
+   ],
+   "moves": {
+    "Q1": {
+     "assumptions": [
+      "A free tier widens the funnel faster than a paywall.",
+      "Advertisers have already bought inventory."
+     ],
+     "comparable": {
+      "case": "Spotify freemium, 2008 onward",
+      "note": "A free ad-supported tier fed paid conversion for over a decade."
+     }
+    },
+    "Q2": {
+     "assumptions": [
+      "A small paid beta shows retention before the big spend.",
+      "Partners will accept a staged launch."
+     ],
+     "comparable": {
+      "case": "Gmail invite-only beta, 2004",
+      "note": "Scarce invites built demand while the product was still being tested."
+     }
+    },
+    "Q3": {
+     "assumptions": [
+      "Viewers at home want the big screen.",
+      "Engineering can ship casting before launch."
+     ],
+     "comparable": {
+      "case": "Netflix on Xbox 360, 2008",
+      "note": "Putting streaming on the TV widened Netflix's audience beyond the computer."
+     }
+    },
+    "Q4": {
+     "assumptions": [
+      "Free social distribution lowers acquisition cost.",
+      "Rights holders will let clips travel."
+     ],
+     "comparable": {
+      "case": "TikTok, 2018 to 2020",
+      "note": "Shareable short video grew through social feeds rather than paid acquisition."
+     }
+    },
+    "Q5": {
+     "assumptions": [
+      "Talking to target viewers early changes the product.",
+      "Interviews are cheap next to content spend."
+     ],
+     "comparable": {
+      "case": "Airbnb, 2009",
+      "note": "The founders met hosts in person and found fixes the metrics had missed."
+     }
+    },
+    "Q6": {
+     "assumptions": [
+      "Some shows will clearly underperform early.",
+      "Cutting them frees cash without hurting retention."
+     ],
+     "comparable": {
+      "case": "Netflix cancellations, 2010s",
+      "note": "Ending shows that miss viewing targets became routine portfolio discipline."
+     }
+    },
+    "Q7": {
+     "assumptions": [
+      "Burn can fall without killing the product.",
+      "A cash plan tied to drivers earns board trust."
+     ],
+     "comparable": {
+      "case": "Airbnb, 2020",
+      "note": "Cut about a quarter of staff and most marketing in May 2020, then went public that December."
+     }
+    },
+    "Q8": {
+     "assumptions": [
+      "Cohort data exists to compute LTV/CAC.",
+      "The board will act on payback numbers."
+     ],
+     "comparable": {
+      "case": "MoviePass, 2018",
+      "note": "A $9.95 unlimited plan lost money on every heavy user."
+     }
+    },
+    "Q9": {
+     "assumptions": [
+      "A large platform values premium short content.",
+      "Licensing revenue offsets burn."
+     ],
+     "comparable": {
+      "case": "Disney+ and Verizon, 2019",
+      "note": "A distribution bundle brought subscribers in at launch."
+     }
+    },
+    "Q10": {
+     "assumptions": [
+      "One audience and one channel beat a broad launch.",
+      "Mobile viewers on the go are the core use case."
+     ],
+     "comparable": {
+      "case": "Facebook at Harvard, 2004",
+      "note": "Launched to one campus before expanding."
+     }
+    },
+    "Q11": {
+     "assumptions": [
+      "The board prefers bad news early.",
+      "Honest data keeps future pitches credible."
+     ],
+     "comparable": {
+      "case": "Theranos, 2015 to 2018",
+      "note": "Hiding weak data from the board ended in collapse and fraud charges."
+     }
+    },
+    "Q12": {
+     "assumptions": [
+      "A buyer or a capital return beats burning to zero.",
+      "Investors will accept a smaller recovery."
+     ],
+     "comparable": {
+      "case": "Pebble and Fitbit, 2016",
+      "note": "Pebble sold its assets rather than run out of cash."
+     }
+    },
+    "Q13": {
+     "assumptions": [
+      "Day-1, day-7 and day-30 retention can be measured from launch.",
+      "Early data lets you stop spending sooner."
+     ],
+     "comparable": {
+      "case": "Facebook growth team, around 2008",
+      "note": "An early activation target (friends added in the first days) steered the product."
+     }
+    },
+    "Q14": {
+     "assumptions": [
+      "Returning rights to creators keeps relationships.",
+      "A clean wind-down protects reputations."
+     ],
+     "comparable": {
+      "case": "Vine, 2016 to 2017",
+      "note": "Twitter kept an archive and helped creators save their videos when Vine closed."
+     }
+    }
+   }
+  },
+  "amazon": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "Growth at any cost",
+     "briefing": "1 Jul 1999. Amazon grows fast and loses money; it sold $1.25B of 4.75% convertibles in February. The Fed raised its target to 5.00% on 30 June. Your moves open at the next financing window: use this turn to read the council and plan.",
+     "weakSignals": [
+      "Rates are rising while equity markets still reward growth."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "The window may open next quarter",
+       "prompt": "Banks say the convertible market should be open next quarter, maybe not after."
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "The financing window",
+     "briefing": "1 Jan 2000. The Fed is at 5.50% and rising and the Nasdaq is near record highs. Capital is available now and may not be later.",
+     "weakSignals": [
+      "Moody's is reviewing how it will rate new subordinated notes."
+     ],
+     "inbox": [
+      {
+       "from": "Lead bank",
+       "subject": "Euro investors are ready",
+       "prompt": "The lead bank says euro investors will take a convertible this quarter."
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "Sell-off and credit scare",
+     "briefing": "1 Apr 2000. The bubble has broken and the Fed is at 6.00% and heading higher. Credit analysts are reading your balance sheet.",
+     "weakSignals": [
+      "Bond desks are questioning the cash burn."
+     ],
+     "inbox": [
+      {
+       "from": "Communications",
+       "subject": "An analyst report is coming",
+       "prompt": "A bond analyst is preparing a report on your credit; you need a liquidity answer."
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "Shrink or hold",
+     "briefing": "1 Jul 2000. The Fed is at 6.50%. The Street wants you to shrink the distribution network.",
+     "weakSignals": [
+      "Third-party sellers ask to list next to your own items."
+     ],
+     "inbox": [
+      {
+       "from": "Large investor",
+       "subject": "Sell the DCs",
+       "prompt": "A large holder asks you to sell distribution centres and show a profit path."
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "Recession",
+     "briefing": "1 Jan 2001. A recession is starting and the Fed has begun cutting.",
+     "weakSignals": [
+      "Vendor payment terms outlast the time it takes to collect from customers."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Cost plan this quarter",
+       "prompt": "The board wants a cost plan this quarter."
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "Price and shipping",
+     "briefing": "1 Jul 2001. The Fed is at 3.75% after six cuts. Customers are price-sensitive.",
+     "weakSignals": [
+      "Shoppers abandon carts when they see the shipping charge."
+     ],
+     "inbox": [
+      {
+       "from": "Merchandising",
+       "subject": "Test a shipping threshold?",
+       "prompt": "Merchandising asks to test free shipping above an order threshold."
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "Prove the engine",
+     "briefing": "1 Jan 2002. The Fed is at 1.75%. Wall Street wants proof that the cash engine works.",
+     "weakSignals": [
+      "Repeat customers are a growing share of orders."
+     ],
+     "inbox": [
+      {
+       "from": "Analyst call",
+       "subject": "Was it a one-off?",
+       "prompt": "Analysts ask whether the latest quarter can be repeated."
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "Final review",
+     "briefing": "1 Jul 2002. Final Wall Street review of the turnaround.",
+     "weakSignals": [
+      "The board asks for a runway story, not a vision."
+     ],
+     "inbox": [
+      {
+       "from": "Board chair",
+       "subject": "Final review",
+       "prompt": "The chair wants the runway case for next month's review."
+      }
+     ]
+    }
+   ],
+   "moves": {
+    "A1": {
+     "assumptions": [
+      "Capital is cheap for one quarter and then shuts.",
+      "Euro investors will take subordinated convertible paper."
+     ],
+     "comparable": {
+      "case": "Pets.com, 2000",
+      "note": "Its February 2000 IPO raised $82.5M, not enough to reach profit; it closed that November."
+     }
+    },
+    "A2": {
+     "assumptions": [
+      "Third-party listings add selection without inventory.",
+      "Customers trust a single product page with several sellers."
+     ],
+     "comparable": {
+      "case": "eBay, 1995 to 2001",
+      "note": "A marketplace that held no inventory stayed profitable through the dot-com crash."
+     }
+    },
+    "A3": {
+     "assumptions": [
+      "Vendors are paid after customers pay you.",
+      "Volume through owned DCs lowers unit cost."
+     ],
+     "comparable": {
+      "case": "Dell direct model, 1990s",
+      "note": "A negative cash conversion cycle funded growth."
+     }
+    },
+    "A4": {
+     "assumptions": [
+      "Demand responds to delivered price.",
+      "Fixed fulfillment cost spreads over more orders."
+     ],
+     "comparable": {
+      "case": "Walmart everyday low prices",
+      "note": "Lower prices raised volume enough to grow total margin."
+     }
+    },
+    "A5": {
+     "assumptions": [
+      "Cuts land fast and do not break growth.",
+      "The remaining DCs absorb the volume."
+     ],
+     "comparable": {
+      "case": "Yahoo, 2001",
+      "note": "Cut about 12% of staff as ad revenue fell."
+     }
+    },
+    "A6": {
+     "assumptions": [
+      "Holders respond to one clear cash metric.",
+      "Plain writing beats spin."
+     ],
+     "comparable": {
+      "case": "Berkshire Hathaway letters",
+      "note": "Plain, metric-first letters kept investor trust through bad years."
+     }
+    },
+    "A7": {
+     "assumptions": [
+      "Your platform has spare capacity to sell.",
+      "Partner fees help cash."
+     ],
+     "comparable": {
+      "case": "Toys R Us partnership, 2000",
+      "note": "A large retailer agreed to run its online store on another company's platform."
+     }
+    },
+    "A8": {
+     "assumptions": [
+      "The market lacks facts, not confidence.",
+      "A plain cash number answers a credit scare."
+     ],
+     "comparable": {
+      "case": "Johnson & Johnson Tylenol recall, 1982",
+      "note": "Fast, transparent disclosure kept public trust."
+     }
+    },
+    "A9": {
+     "assumptions": [
+      "Cash saved now outweighs service lost.",
+      "Customers will not notice slower delivery."
+     ],
+     "comparable": {
+      "case": "eToys, 2001",
+      "note": "Cut back its warehouses and still filed for bankruptcy in March 2001."
+     }
+    },
+    "A10": {
+     "assumptions": [
+      "First-party margin matters more than selection.",
+      "Third-party sellers would cannibalise sales."
+     ],
+     "comparable": {
+      "case": "Borders, 2001",
+      "note": "Protected its core and handed its online store to a rival."
+     }
+    },
+    "A11": {
+     "assumptions": [
+      "Customers stay at higher prices.",
+      "Margin impresses the Street."
+     ],
+     "comparable": {
+      "case": "JCPenney, 2012",
+      "note": "Dropped promotions and lost about a quarter of its sales."
+     }
+    },
+    "A12": {
+     "assumptions": [
+      "New categories reuse the same customers.",
+      "Scale arrives before the cash runs out."
+     ],
+     "comparable": {
+      "case": "Webvan, 1999 to 2001",
+      "note": "Built out fast on capital and went bankrupt in July 2001."
+     }
+    },
+    "A13": {
+     "assumptions": [
+      "Ads buy customers who stay.",
+      "Acquisition cost falls with scale."
+     ],
+     "comparable": {
+      "case": "Pets.com Super Bowl ad, 2000",
+      "note": "Expensive brand advertising did not create a profitable customer base."
+     }
+    }
+   }
+  },
+  "fedex": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "Launch night",
+     "briefing": "Apr 1973. Federal Express launches from Memphis on 17 Apr 1973 with 389 staff and 14 aircraft, carrying 186 packages to 25 cities. Fixed costs are high and volume is tiny.",
+     "weakSignals": [
+      "Urgent shippers of parts and documents pay the most for overnight delivery."
+     ],
+     "inbox": [
+      {
+       "from": "Operations",
+       "subject": "All cities or a few lanes?",
+       "prompt": "Operations asks whether to fly the whole 25-city network or start with a few lanes."
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "Thin volume",
+     "briefing": "Jul 1973. Effective fed funds are above 10%. Volume is thin, and the network costs the same at any volume.",
+     "weakSignals": [
+      "Each new city adds packages to every existing city."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Show us the volume",
+       "prompt": "The board wants package-volume data at the next meeting."
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "Oil shock",
+     "briefing": "Oct 1973. The oil embargo starts on 19 Oct 1973 and a recession begins in November. Fuel is now the largest variable cost.",
+     "weakSignals": [
+      "Competitors are adding fuel surcharges."
+     ],
+     "inbox": [
+      {
+       "from": "Operations",
+       "subject": "Ground half the fleet?",
+       "prompt": "Operations proposes grounding half the fleet to save fuel."
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "Cash brink",
+     "briefing": "Jan 1974. Cash falls to about $5,000 and a major investor declines more money. The embargo lifts in March.",
+     "weakSignals": [
+      "Investors will listen if network density keeps rising."
+     ],
+     "inbox": [
+      {
+       "from": "Banker",
+       "subject": "One more round",
+       "prompt": "A banker thinks one more round is possible, at a hard price."
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "Rates near 13%",
+     "briefing": "Jul 1974. The effective fed funds rate peaks near 13%. Growth routes press against the small-aircraft payload cap.",
+     "weakSignals": [
+      "The payload cap blocks the bigger aircraft the busiest routes need."
+     ],
+     "inbox": [
+      {
+       "from": "Counsel",
+       "subject": "Cap enforcement risk",
+       "prompt": "Counsel warns regulators may enforce the payload cap on growth routes."
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "The trough",
+     "briefing": "Jan 1975. The recession bottoms in March and rates fall to about 7%.",
+     "weakSignals": [
+      "Customers ask for places to drop off packages."
+     ],
+     "inbox": [
+      {
+       "from": "Sales",
+       "subject": "Drop-off points?",
+       "prompt": "Sales asks to put drop-off points in office buildings."
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "Final review",
+     "briefing": "Jul 1975. Fiscal 1976 runs to May 1976. The board holds its final review.",
+     "weakSignals": [
+      "Repeat shippers are a growing share of volume."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Make the runway case",
+       "prompt": "The board wants the runway case for the final review."
+      }
+     ]
+    }
+   ],
+   "moves": {
+    "F1": {
+     "assumptions": [
+      "Hub-and-spoke only works with every city connected.",
+      "Shippers need national coverage on day one."
+     ],
+     "comparable": {
+      "case": "Airline hubs after 1978 deregulation",
+      "note": "Carriers used hubs to connect many cities with few aircraft."
+     }
+    },
+    "F2": {
+     "assumptions": [
+      "Each new city adds volume to all the others.",
+      "Marginal cost per city is low once the hub exists."
+     ],
+     "comparable": {
+      "case": "Amazon fulfillment build-out, 1999",
+      "note": "Fixed network first, volume later, financed through a hostile market."
+     }
+    },
+    "F3": {
+     "assumptions": [
+      "Investors will fund visible density progress.",
+      "A bridge buys time to reach break-even."
+     ],
+     "comparable": {
+      "case": "Tesla, December 2008",
+      "note": "Closed a bridge round days before it would have run out of cash."
+     }
+    },
+    "F4": {
+     "assumptions": [
+      "Regulators can be persuaded with data.",
+      "Bigger aircraft lower unit cost."
+     ],
+     "comparable": {
+      "case": "Air cargo deregulation, 1977",
+      "note": "Congress lifted cargo limits in November 1977, opening the door to larger jets."
+     }
+    },
+    "F5": {
+     "assumptions": [
+      "Urgent shippers absorb small price rises.",
+      "A surcharge reads as fair during an oil shock."
+     ],
+     "comparable": {
+      "case": "Airline fuel surcharges, 2008",
+      "note": "Carriers passed fuel spikes to customers as surcharges."
+     }
+    },
+    "F6": {
+     "assumptions": [
+      "Cash drivers can be forecast weekly.",
+      "Visibility lets you act before the brink."
+     ],
+     "comparable": {
+      "case": "Apple, 1997",
+      "note": "On his return, Steve Jobs cut the product line and managed cash tightly."
+     }
+    },
+    "F7": {
+     "assumptions": [
+      "High-value shippers pay for reliability.",
+      "Direct sales beat ads at this scale."
+     ],
+     "comparable": {
+      "case": "DHL, 1969",
+      "note": "Started by carrying shipping documents, a high-value urgent niche."
+     }
+    },
+    "F8": {
+     "assumptions": [
+      "Documents ship at high margin in a standard envelope.",
+      "Simple packaging lowers handling cost."
+     ],
+     "comparable": {
+      "case": "USPS Express Mail, 1977",
+      "note": "A flat-rate overnight envelope became a standard high-margin product."
+     }
+    },
+    "F9": {
+     "assumptions": [
+      "Drop points cut pickup cost and cycle time.",
+      "Customers will walk to a box."
+     ],
+     "comparable": {
+      "case": "Amazon Lockers, 2011",
+      "note": "Self-serve pickup points lowered last-mile cost."
+     }
+    },
+    "F10": {
+     "assumptions": [
+      "The board decides on volume data, not hope.",
+      "Plain updates earn time."
+     ],
+     "comparable": {
+      "case": "Intel exits memory, 1985",
+      "note": "Grove and Moore faced the data and left DRAM for microprocessors."
+     }
+    },
+    "F11": {
+     "assumptions": [
+      "Profitable lanes stay profitable without the network.",
+      "Cutting cities saves more than it loses."
+     ],
+     "comparable": {
+      "case": "Pan Am, 1985 to 1991",
+      "note": "Sold routes to survive and shrank into collapse."
+     }
+    },
+    "F12": {
+     "assumptions": [
+      "Fuel saved outweighs lost volume.",
+      "Customers tolerate fewer flights."
+     ],
+     "comparable": {
+      "case": "Airline capacity cuts, 1973 to 1974",
+      "note": "Carriers cut flights to save fuel during the embargo."
+     }
+    },
+    "F13": {
+     "assumptions": [
+      "Regulators will not enforce the cap.",
+      "Bigger jets fill fast enough to pay the leases."
+     ],
+     "comparable": {
+      "case": "Laker Airways, 1982",
+      "note": "Expanded on leased wide-body jets and debt, then collapsed."
+     }
+    },
+    "F14": {
+     "assumptions": [
+      "Ads create demand the network can serve.",
+      "Awareness converts before cash runs out."
+     ],
+     "comparable": {
+      "case": "Pets.com, 2000",
+      "note": "National advertising before the economics worked."
+     }
+    }
+   }
+  }
+ }
+}
