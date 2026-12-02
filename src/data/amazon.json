@@ -1,0 +1,657 @@
+{
+ "id": "amazon",
+ "title": "Amazon (1999-2002) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 8,
+ "turnLength": "variable (quarter or half-year)",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 60,
+    "engagement": 65,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 80,
+    "trust": 65,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 900,
+    "boardConfidence": 80
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 62,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 72,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 1150,
+    "boardConfidence": 66
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 5,
+   "state": {
+    "users": 64,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 7,
+    "budget": 3,
+    "morale": 62,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 750,
+    "boardConfidence": 52
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 7,
+   "state": {
+    "users": 68,
+    "engagement": 70,
+    "strategicValue": 0,
+    "team": 7,
+    "budget": 3,
+    "morale": 66,
+    "trust": 62,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 520,
+    "boardConfidence": 58
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 1999",
+   "fedFundsPct": 5.0,
+   "marketIndex": 75,
+   "competitorPulse": 70,
+   "adVcClimate": 85,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "Q1 2000",
+   "fedFundsPct": 5.5,
+   "marketIndex": 80,
+   "competitorPulse": 75,
+   "adVcClimate": 80,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "Q2 2000",
+   "fedFundsPct": 6.0,
+   "marketIndex": 45,
+   "competitorPulse": 60,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H2 2000",
+   "fedFundsPct": 6.5,
+   "marketIndex": 40,
+   "competitorPulse": 50,
+   "adVcClimate": 25,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H1 2001",
+   "fedFundsPct": 6.5,
+   "marketIndex": 30,
+   "competitorPulse": 40,
+   "adVcClimate": 20,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H2 2001",
+   "fedFundsPct": 3.75,
+   "marketIndex": 25,
+   "competitorPulse": 35,
+   "adVcClimate": 20,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H1 2002",
+   "fedFundsPct": 1.75,
+   "marketIndex": 35,
+   "competitorPulse": 40,
+   "adVcClimate": 30,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H2 2002",
+   "fedFundsPct": 1.75,
+   "marketIndex": 30,
+   "competitorPulse": 45,
+   "adVcClimate": 30,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-hikes-1999",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC raises target to 5.00%, 5.25%, 5.50% (1999-06-30, 08-24, 11-16)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "L-fed-hikes-2000",
+   "turn": 2,
+   "tier": "locked",
+   "title": "FOMC raises target to 5.75% and 6.00% (2000-02-02, 03-21)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "L-nasdaq-peak",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Nasdaq Composite closes at a record 5,048.62 (2000-03-10)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "ABC News, dateline 2000-03-10"
+  },
+  {
+   "id": "L-moodys-caa3",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Moody's rates the euro convertible Caa3, 'highly speculative' (2000-02)",
+   "deltas": {
+    "boardConfidence": -3
+   },
+   "sourceTag": "V",
+   "source": "Publishers Weekly 2000-02-14"
+  },
+  {
+   "id": "L-dotcom-crash",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Dot-com sell-off after the March peak; risk appetite collapses",
+   "deltas": {
+    "boardConfidence": -8
+   },
+   "sourceTag": "D",
+   "source": "calibration of the post-peak sell-off (effect size is design)"
+  },
+  {
+   "id": "L-fed-650",
+   "turn": 3,
+   "tier": "locked",
+   "title": "FOMC raises target 50bp to 6.50% (2000-05-16)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "L-suria",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Lehman convertible-bond report: credit 'extremely weak and deteriorating'; stock falls 19% (2000-06-23)",
+   "deltas": {
+    "boardConfidence": -12,
+    "trust": -3
+   },
+   "sourceTag": "V",
+   "source": "CNN Money 2000-06-23"
+  },
+  {
+   "id": "L-fed-cuts-2001",
+   "turn": 5,
+   "tier": "locked",
+   "title": "FOMC cuts from 6.50% to 3.75% in six steps (2001-01-03 to 06-27)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "L-recession-2001",
+   "turn": 5,
+   "tier": "locked",
+   "title": "US recession, peak March 2001 to trough November 2001",
+   "deltas": {
+    "boardConfidence": -4,
+    "users": -2
+   },
+   "sourceTag": "V",
+   "source": "NBER business cycle dates"
+  },
+  {
+   "id": "L-fed-175",
+   "turn": 6,
+   "tier": "locked",
+   "title": "FOMC cuts to 1.75% by 2001-12-11 (eleven cuts in 2001)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "L-fed-125",
+   "turn": 8,
+   "tier": "locked",
+   "title": "FOMC cuts to 1.25% (2002-11-06)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov Open Market Operations archive"
+  },
+  {
+   "id": "I-shrink-fulfillment",
+   "turn": 4,
+   "tier": "influenceable",
+   "title": "Street pressure to sell distribution centres and shrink fulfillment",
+   "deltas": {
+    "engagement": -6,
+    "users": -4,
+    "boardConfidence": 2
+   },
+   "sourceTag": "D",
+   "source": "fictional pressure (calibration)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  }
+ ],
+ "moves": [
+  {
+   "id": "A1",
+   "title": "Raise a euro convertible at the peak (EUR 690M, 6 7/8% due 2010)",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 62,
+   "onSuccess": {
+    "cashM": 650,
+    "boardConfidence": -4
+   },
+   "onFailure": {
+    "cashM": 200,
+    "boardConfidence": -8
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "f502-05-capital-structure",
+    "e557-10-safe-caps-discounts"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 2
+  },
+  {
+   "id": "A2",
+   "title": "Open a third-party Marketplace on the same product page",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 12,
+    "engagement": 8,
+    "cashM": 60,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "m502-06-helmer-7-powers"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "A3",
+   "title": "Hold fulfillment capacity and run the negative working-capital flywheel",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 80
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "cashM": 230,
+    "engagement": 6,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -7,
+    "morale": -5
+   },
+   "conceptIds": [
+    "a500-04-balance-sheet-working-capital",
+    "f502-07-roic-vs-wacc"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "A4",
+   "title": "Cut prices and add a free-shipping threshold",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 30
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 6,
+    "cashM": 90,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -5,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "A5",
+   "title": "Restructure: close one DC and a service centre, cut ~15% of staff",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 100,
+    "boardConfidence": 5,
+    "morale": -8
+   },
+   "onFailure": {
+    "morale": -10,
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A6",
+   "title": "Make free cash flow the north star; BLUF letter to holders",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "boardConfidence": 6,
+    "trust": 3
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "a500-05-cash-flow-fcf",
+    "m510-01-executive-communication-bottom-line-up-front"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A7",
+   "title": "Run other retailers' e-commerce on Amazon's platform",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 80,
+    "users": 3,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "e510-01-entrepreneurial-strategy-compass"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A8",
+   "title": "Answer the credit scare with a plain liquidity disclosure",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "boardConfidence": 8,
+    "trust": 5
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "f502-16-capital-markets-emh-bond-duration"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A9",
+   "title": "Freeze fulfillment capex and sell distribution centres",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 110,
+    "boardConfidence": 3,
+    "users": -6,
+    "engagement": -6
+   },
+   "onFailure": {
+    "boardConfidence": -2,
+    "users": -3
+   },
+   "conceptIds": [
+    "a500-06-capex-depreciation",
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A10",
+   "title": "Shelve third-party sellers to protect first-party margin",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 85,
+   "onSuccess": {
+    "boardConfidence": 2,
+    "users": -4,
+    "engagement": -3
+   },
+   "onFailure": {
+    "users": -2
+   },
+   "conceptIds": [
+    "a501-03-cvp-sales-mix",
+    "mk554-04-pricing-wtp-packaging"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A11",
+   "title": "Raise prices and cut promotions to show margin",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "cashM": 40,
+    "boardConfidence": 2,
+    "users": -8,
+    "engagement": -4
+   },
+   "onFailure": {
+    "users": -10,
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "mk501-04-value-based-pricing-price-communication",
+    "a500-03-income-statement-gross-margin"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A12",
+   "title": "Category land grab: launch many new stores at once",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 150
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 10,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "boardConfidence": -8
+   },
+   "conceptIds": [
+    "m502-02-five-forces-industry-structure",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "A13",
+   "title": "Mass TV advertising blitz to buy growth",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 120
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 2
+   },
+   "onFailure": {
+    "boardConfidence": -5
+   },
+   "conceptIds": [
+    "e557-12-unit-economics-ltv-cac",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 8,
+  "runway": {
+   "burnPerTurnM": 150,
+   "boardSensitivity": 3,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

@@ -1,0 +1,614 @@
+{
+ "id": "fedex",
+ "title": "Federal Express (1973-1976) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 7,
+ "turnLength": "variable (quarter, half-year, fiscal year)",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 35,
+    "engagement": 45,
+    "strategicValue": 0,
+    "team": 6,
+    "budget": 3,
+    "morale": 85,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 22,
+    "boardConfidence": 78
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 42,
+    "engagement": 48,
+    "strategicValue": 0,
+    "team": 6,
+    "budget": 3,
+    "morale": 70,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 14,
+    "boardConfidence": 62
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 4,
+   "state": {
+    "users": 45,
+    "engagement": 50,
+    "strategicValue": 0,
+    "team": 5,
+    "budget": 2,
+    "morale": 60,
+    "trust": 55,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 8,
+    "boardConfidence": 45
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 6,
+   "state": {
+    "users": 52,
+    "engagement": 55,
+    "strategicValue": 0,
+    "team": 5,
+    "budget": 2,
+    "morale": 62,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 10,
+    "boardConfidence": 48
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "Apr-Jun 1973",
+   "fedFundsPct": 7.12,
+   "marketIndex": 55,
+   "competitorPulse": 55,
+   "adVcClimate": 45,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 2,
+   "period": "Jul-Sep 1973",
+   "fedFundsPct": 10.4,
+   "marketIndex": 50,
+   "competitorPulse": 55,
+   "adVcClimate": 40,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 3,
+   "period": "Oct-Dec 1973",
+   "fedFundsPct": 10.01,
+   "marketIndex": 35,
+   "competitorPulse": 50,
+   "adVcClimate": 30,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 4,
+   "period": "H1 1974",
+   "fedFundsPct": 9.65,
+   "marketIndex": 30,
+   "competitorPulse": 50,
+   "adVcClimate": 25,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 5,
+   "period": "H2 1974",
+   "fedFundsPct": 12.92,
+   "marketIndex": 25,
+   "competitorPulse": 50,
+   "adVcClimate": 20,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 6,
+   "period": "H1 1975",
+   "fedFundsPct": 7.13,
+   "marketIndex": 35,
+   "competitorPulse": 50,
+   "adVcClimate": 30,
+   "sourceTag": "V2"
+  },
+  {
+   "turn": 7,
+   "period": "Jul 1975-May 1976 (FY1976)",
+   "fedFundsPct": 6.1,
+   "marketIndex": 50,
+   "competitorPulse": 55,
+   "adVcClimate": 40,
+   "sourceTag": "V2"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-launch-186",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Memphis launch: 389 staff, 14 aircraft, 186 packages to 25 cities (1973-04-17)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "fedex.com company history"
+  },
+  {
+   "id": "L-oil-embargo",
+   "turn": 3,
+   "tier": "locked",
+   "title": "OAPEC oil embargo (1973-10-19); oil $2.90 to $11.65 a barrel by January 1974",
+   "deltas": {
+    "cashM": -3,
+    "boardConfidence": -6
+   },
+   "sourceTag": "V",
+   "source": "Federal Reserve History, Oil Shock of 1973-74"
+  },
+  {
+   "id": "L-recession",
+   "turn": 3,
+   "tier": "locked",
+   "title": "US recession, peak November 1973 to trough March 1975",
+   "deltas": {
+    "boardConfidence": -3
+   },
+   "sourceTag": "V",
+   "source": "NBER business cycle dates"
+  },
+  {
+   "id": "L-cash-brink",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Cash down to about $5,000; a major investor's board declines more money",
+   "deltas": {
+    "boardConfidence": -10
+   },
+   "sourceTag": "V2",
+   "source": "Fox Business 2020 and Britannica (secondary)"
+  },
+  {
+   "id": "L-rate-peak",
+   "turn": 5,
+   "tier": "locked",
+   "title": "Effective fed funds rate peaks near 13% (12.92%, July 1974)",
+   "deltas": {
+    "boardConfidence": -3
+   },
+   "sourceTag": "V2",
+   "source": "FRED FEDFUNDS"
+  },
+  {
+   "id": "L-embargo-ends",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Embargo lifted (March 1974)",
+   "deltas": {
+    "boardConfidence": 1
+   },
+   "sourceTag": "V",
+   "source": "Federal Reserve History; history.state.gov"
+  },
+  {
+   "id": "I-payload-enforcement",
+   "turn": 5,
+   "tier": "influenceable",
+   "title": "Regulators enforce the 7,500 lb small-aircraft payload cap on growth routes",
+   "deltas": {
+    "users": -6,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "fictional pressure (calibration); cap itself V2 per International Directory of Company Histories",
+   "baseOdds": 70,
+   "mitigationPerToken": 20
+  }
+ ],
+ "moves": [
+  {
+   "id": "F1",
+   "title": "Launch the full hub-and-spoke network at once (25 cities, one hub)",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 2
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 14,
+    "engagement": 8,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -1
+   },
+   "conceptIds": [
+    "op502-01-process-flow-bottleneck",
+    "m502-07-disruption-platforms-network-effects"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 1
+  },
+  {
+   "id": "F2",
+   "title": "Add cities into the trough to buy network density",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 1
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 12,
+    "engagement": 6,
+    "cashM": 2,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -1
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "op502-03-variability-queueing-pooling"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "F3",
+   "title": "Raise a bridge round at the bottom of the cycle",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "cashM": 14,
+    "boardConfidence": 8
+   },
+   "onFailure": {
+    "cashM": 4,
+    "boardConfidence": -10
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "e542-11-venture-term-sheets"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 5
+  },
+  {
+   "id": "F4",
+   "title": "Lobby to lift the small-aircraft cap while scaling",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 2,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 35,
+   "onSuccess": {
+    "users": 5,
+    "boardConfidence": 8
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "e510-03-nascent-markets-parallel-play",
+    "m502-04-competitive-dynamics-game-theory"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "F5",
+   "title": "Add a fuel surcharge",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "cashM": 2,
+    "boardConfidence": 2,
+    "users": -2
+   },
+   "onFailure": {
+    "users": -4
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "mk501-04-value-based-pricing-price-communication"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F6",
+   "title": "Driver-based weekly cash plan",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "cashM": 2,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -1
+   },
+   "conceptIds": [
+    "a501-09-budgeting-forecasting",
+    "a500-05-cash-flow-fcf"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F7",
+   "title": "Focus sales on high-value urgent shippers",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "engagement": 6,
+    "users": 3
+   },
+   "onFailure": {
+    "engagement": -1
+   },
+   "conceptIds": [
+    "mk501-01-three-cs-stp-positioning",
+    "e579-01-customer-discovery-interviews"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F8",
+   "title": "Premium-priced Courier Pak envelope",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 2,
+    "engagement": 3
+   },
+   "onFailure": {
+    "users": -3
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "a501-02-contribution-margin-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F9",
+   "title": "Install drop boxes",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 1
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "users": 5,
+    "engagement": 3,
+    "cashM": 2
+   },
+   "onFailure": {
+    "boardConfidence": -1
+   },
+   "conceptIds": [
+    "op502-02-littles-law-lead-time-cycle-time",
+    "a501-03-cvp-sales-mix"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F10",
+   "title": "Bottom-line-up-front board update with package-volume data",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "m550-01-fiduciary-duties-board-composition"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F11",
+   "title": "Retreat to the few profitable lanes",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 2,
+    "boardConfidence": 2,
+    "users": -8,
+    "engagement": -6
+   },
+   "onFailure": {
+    "users": -4
+   },
+   "conceptIds": [
+    "m502-01-strategy-vs-operational-effectiveness",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F12",
+   "title": "Ground half the fleet to save fuel",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 3,
+    "boardConfidence": 2,
+    "users": -6,
+    "engagement": -8
+   },
+   "onFailure": {
+    "engagement": -4
+   },
+   "conceptIds": [
+    "op502-04-theory-of-constraints-the-goal",
+    "a501-06-variance-analysis"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F13",
+   "title": "Lease bigger jets now, ahead of the rules",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 8
+   },
+   "timeToEffect": 1,
+   "baseOdds": 30,
+   "onSuccess": {
+    "users": 10,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -10
+   },
+   "conceptIds": [
+    "f502-05-capital-structure",
+    "a500-09-debt-leases-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "F14",
+   "title": "National ad blitz before the network is dense",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 4
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 6
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "mk501-02-customer-lifetime-value-breakeven",
+    "e557-12-unit-economics-ltv-cac"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 7,
+  "runway": {
+   "burnPerTurnM": 3,
+   "boardSensitivity": 3,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

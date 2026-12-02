@@ -1,0 +1,752 @@
+{
+ "id": "reader",
+ "title": "Google Reader (Tutorial)",
+ "archetype": "graveyard_reversal",
+ "mode": "corporate_gm",
+ "turns": 16,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 5,
+    "engagement": 60,
+    "strategicValue": 5,
+    "team": 5,
+    "budget": 3,
+    "morale": 85,
+    "trust": 70,
+    "sponsorSupport": 60,
+    "politicalCapital": 3,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 5,
+   "state": {
+    "users": 25,
+    "engagement": 70,
+    "strategicValue": 12,
+    "team": 8,
+    "budget": 4,
+    "morale": 75,
+    "trust": 68,
+    "sponsorSupport": 55,
+    "politicalCapital": 3,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 7,
+   "state": {
+    "users": 40,
+    "engagement": 75,
+    "strategicValue": 15,
+    "team": 9,
+    "budget": 4,
+    "morale": 75,
+    "trust": 66,
+    "sponsorSupport": 50,
+    "politicalCapital": 3,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 10,
+   "state": {
+    "users": 55,
+    "engagement": 70,
+    "strategicValue": 15,
+    "team": 7,
+    "budget": 3,
+    "morale": 60,
+    "trust": 68,
+    "sponsorSupport": 40,
+    "politicalCapital": 2,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C5",
+   "turn": 13,
+   "state": {
+    "users": 50,
+    "engagement": 65,
+    "strategicValue": 12,
+    "team": 3,
+    "budget": 2,
+    "morale": 40,
+    "trust": 60,
+    "sponsorSupport": 25,
+    "politicalCapital": 1,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C6",
+   "turn": 16,
+   "state": {
+    "users": 35,
+    "engagement": 55,
+    "strategicValue": 8,
+    "team": 2,
+    "budget": 1,
+    "morale": 30,
+    "trust": 45,
+    "sponsorSupport": 15,
+    "politicalCapital": 1,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2005",
+   "fedFundsPct": 3.75,
+   "marketIndex": 60,
+   "competitorPulse": 40,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 2006",
+   "fedFundsPct": 4.75,
+   "marketIndex": 62,
+   "competitorPulse": 42,
+   "adVcClimate": 68,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 2006",
+   "fedFundsPct": 5.25,
+   "marketIndex": 64,
+   "competitorPulse": 50,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 2007",
+   "fedFundsPct": 5.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 72,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 2007",
+   "fedFundsPct": 4.75,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2008",
+   "fedFundsPct": 2.25,
+   "marketIndex": 40,
+   "competitorPulse": 62,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H2 2008",
+   "fedFundsPct": 2.0,
+   "marketIndex": 20,
+   "competitorPulse": 64,
+   "adVcClimate": 30,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H1 2009",
+   "fedFundsPct": 0.25,
+   "marketIndex": 30,
+   "competitorPulse": 66,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 9,
+   "period": "H2 2009",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 70,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 10,
+   "period": "H1 2010",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 75,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 11,
+   "period": "H2 2010",
+   "fedFundsPct": 0.25,
+   "marketIndex": 58,
+   "competitorPulse": 78,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 12,
+   "period": "H1 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 80,
+   "adVcClimate": 62,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 13,
+   "period": "H2 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 85,
+   "adVcClimate": 64,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 14,
+   "period": "H1 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 85,
+   "adVcClimate": 66,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 15,
+   "period": "H2 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 62,
+   "competitorPulse": 88,
+   "adVcClimate": 68,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 16,
+   "period": "H1 2013",
+   "fedFundsPct": 0.25,
+   "marketIndex": 64,
+   "competitorPulse": 90,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-newsfeed",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Facebook launches News Feed (2006-09-05)",
+   "deltas": {
+    "engagement": -1
+   },
+   "sourceTag": "V",
+   "source": "Fortune 2016-09-06"
+  },
+  {
+   "id": "L-feedburner",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Google acquires FeedBurner (2007-06)",
+   "deltas": {
+    "strategicValue": 2
+   },
+   "sourceTag": "V2",
+   "source": "Wikipedia: FeedBurner"
+  },
+  {
+   "id": "L-iphone",
+   "turn": 4,
+   "tier": "locked",
+   "title": "iPhone on sale (2007-06-29)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "Apple Newsroom 2007-06-28"
+  },
+  {
+   "id": "L-appstore",
+   "turn": 7,
+   "tier": "locked",
+   "title": "App Store opens (2008-07-10)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "Apple Newsroom 2008-07-10"
+  },
+  {
+   "id": "L-gfc",
+   "turn": 7,
+   "tier": "locked",
+   "title": "Fed cuts to 0-0.25% (2008-12-16); ad market contracts",
+   "deltas": {
+    "budget": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov openmarket"
+  },
+  {
+   "id": "L-buzz",
+   "turn": 10,
+   "tier": "locked",
+   "title": "Google Buzz launches (2010-02-09)",
+   "deltas": {
+    "sponsorSupport": -3
+   },
+   "sourceTag": "V",
+   "source": "Official Gmail Blog 2010-02-09"
+  },
+  {
+   "id": "L-bloglines",
+   "turn": 11,
+   "tier": "locked",
+   "title": "Bloglines shutdown announced (2010-09-10)",
+   "deltas": {
+    "users": 5
+   },
+   "sourceTag": "V2",
+   "source": "The Next Web 2010-09-10"
+  },
+  {
+   "id": "L-gplus",
+   "turn": 12,
+   "tier": "locked",
+   "title": "Google+ field trial (2011-06-28)",
+   "deltas": {
+    "sponsorSupport": -3
+   },
+   "sourceTag": "V",
+   "source": "TechCrunch 2011-06-28"
+  },
+  {
+   "id": "L-fewer-arrows",
+   "turn": 13,
+   "tier": "locked",
+   "title": "'More wood behind fewer arrows'; Labs closing (2011-07)",
+   "deltas": {
+    "sponsorSupport": -5
+   },
+   "sourceTag": "V2",
+   "source": "Search Engine Land"
+  },
+  {
+   "id": "L-afs-end",
+   "turn": 15,
+   "tier": "locked",
+   "title": "AdSense for Feeds ends (2012-12-03)",
+   "deltas": {
+    "strategicValue": -3
+   },
+   "sourceTag": "V2",
+   "source": "Wikipedia: FeedBurner"
+  },
+  {
+   "id": "I-opensocial",
+   "turn": 6,
+   "tier": "influenceable",
+   "title": "Pull engineers to OpenSocial",
+   "deltas": {
+    "team": -2,
+    "strategicValue": -2
+   },
+   "sourceTag": "V2",
+   "source": "The Next Web 2013-03-14 (Shih)",
+   "baseOdds": 60,
+   "mitigationPerToken": 30
+  },
+  {
+   "id": "I-buzz",
+   "turn": 8,
+   "tier": "influenceable",
+   "title": "Pull engineers to Buzz",
+   "deltas": {
+    "team": -2,
+    "sponsorSupport": -4
+   },
+   "sourceTag": "V2",
+   "source": "The Next Web 2013-03-14 (Shih)",
+   "baseOdds": 70,
+   "mitigationPerToken": 30
+  },
+  {
+   "id": "I-gplus-pull",
+   "turn": 11,
+   "tier": "influenceable",
+   "title": "Pull the team to build Google+",
+   "deltas": {
+    "team": -3,
+    "strategicValue": -6,
+    "sponsorSupport": -10,
+    "morale": -15
+   },
+   "sourceTag": "V2",
+   "source": "The Next Web 2013-03-14 (Shih)",
+   "baseOdds": 80,
+   "mitigationPerToken": 30
+  },
+  {
+   "id": "I-sharing",
+   "turn": 13,
+   "tier": "influenceable",
+   "title": "Replace native sharing with Google+",
+   "deltas": {
+    "engagement": -12,
+    "trust": -10,
+    "users": -6
+   },
+   "sourceTag": "V2",
+   "source": "TechCrunch 2011-10-20",
+   "baseOdds": 85,
+   "mitigationPerToken": 35
+  }
+ ],
+ "moves": [
+  {
+   "id": "M1",
+   "title": "Official API and developer program",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 3,
+    "strategicValue": 4
+   },
+   "onFailure": {
+    "morale": -2
+   },
+   "conceptIds": [
+    "e510-01-entrepreneurial-strategy-compass",
+    "m502-07-disruption-platforms-network-effects",
+    "m502-06-helmer-7-powers"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M2",
+   "title": "Reader Pro premium tier",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 1
+   },
+   "timeToEffect": 2,
+   "baseOdds": 50,
+   "onSuccess": {
+    "strategicValue": 8,
+    "sponsorSupport": 4,
+    "users": -3
+   },
+   "onFailure": {
+    "trust": -3,
+    "users": -2
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "be500-01-elasticity-pricing-power",
+    "mk501-04-value-based-pricing-price-communication"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M3",
+   "title": "Publisher revenue share via FeedBurner/AdSense for Feeds",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1
+   },
+   "timeToEffect": 2,
+   "baseOdds": 60,
+   "onSuccess": {
+    "strategicValue": 6,
+    "sponsorSupport": 3
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "a501-07-transfer-pricing",
+    "m502-05-corporate-scope-integration-alliances"
+   ],
+   "hindsight": false,
+   "latestTurn": 14
+  },
+  {
+   "id": "M4",
+   "title": "Value instrumentation: report traffic sent to other products",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "strategicValue": 6,
+    "sponsorSupport": 5
+   },
+   "onFailure": {
+    "sponsorSupport": -1
+   },
+   "conceptIds": [
+    "a501-07-transfer-pricing",
+    "a501-08-eva-residual-income",
+    "qm500-01-hypothesis-testing-regression"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M5",
+   "title": "Interest-graph pitch",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "sponsorSupport": 8,
+    "strategicValue": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -3
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "e532-01-pitch-narrative-four-beliefs",
+    "m510-01-executive-communication-bottom-line-up-front",
+    "m502-01-strategy-vs-operational-effectiveness"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M7",
+   "title": "Offer Reader as a social pilot",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "sponsorSupport": 6,
+    "strategicValue": 3
+   },
+   "onFailure": {
+    "morale": -5
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "m500-03-culture-schein-leading-change"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M8",
+   "title": "Mobile-first push",
+   "earliestTurn": 7,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 2,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 4,
+    "strategicValue": 3
+   },
+   "onFailure": {
+    "morale": -3
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "mk554-01-pm-role-discovery-outcomes"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M9",
+   "title": "Power-user and publisher council",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "trust": 6,
+    "engagement": 3
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "mk600-01-community-led-brand-after-acquisition",
+    "mk501-03-brand-equity-iconic-brands",
+    "e579-01-customer-discovery-interviews"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M10",
+   "title": "Opt-in social defaults",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "trust": 6
+   },
+   "onFailure": {
+    "trust": -1
+   },
+   "conceptIds": [
+    "be500-04-behavioral-economics-choice-architecture",
+    "m504-03-psychology-ethical-decisions-ai-bias"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M11",
+   "title": "PMF and retention study",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "strategicValue": 2,
+    "sponsorSupport": 3
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "mk554-02-pmf-needs-kano-jtbd",
+    "qm500-01-hypothesis-testing-regression"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M12",
+   "title": "Staged bet with own kill switch",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 2,
+   "baseOdds": 60,
+   "onSuccess": {
+    "politicalCapital": 1,
+    "sponsorSupport": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -2
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "mk554-03-experiment-design-evidence-ladder"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M13",
+   "title": "Exit option: spin-out, sale or open handoff",
+   "earliestTurn": 10,
+   "cost": {
+    "team": 0,
+    "budget": 1,
+    "politicalCapital": 2
+   },
+   "timeToEffect": 2,
+   "baseOdds": 40,
+   "onSuccess": {
+    "trust": 5
+   },
+   "onFailure": {
+    "sponsorSupport": -5
+   },
+   "conceptIds": [
+    "e510-04-first-mover-advantages-scope-endgames",
+    "m502-05-corporate-scope-integration-alliances",
+    "m504-01-crisis-response-stakeholder-trust"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "M14",
+   "title": "Graceful shutdown plan",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "trust": 8
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust"
+   ],
+   "hindsight": false
+  }
+ ],
+ "killMeter": {
+  "kind": "corporate_gm",
+  "threshold": 20,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 16,
+  "eva": {
+   "a": 0.2,
+   "capitalChargePerHead": 2,
+   "fit": 2,
+   "macroDrag": 2
+  }
+ },
+ "executionNoise": 2
+}

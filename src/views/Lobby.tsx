@@ -1,0 +1,88 @@
+import { useActions, useGameState } from "../app/useGameStore";
+import { Badge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
+import { PRODUCT_NAME, PRODUCT_TAGLINE, type RegistryEntry } from "../data/registry";
+import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty } from "../domain/types";
+import { lobbyEntries, TRACKS } from "../state/selectors";
+
+const DIFFICULTIES: readonly { id: Difficulty; label: string }[] = [
+  { id: "tutorial", label: "Tutorial +10" },
+  { id: "standard", label: "Standard" },
+  { id: "historian", label: "Historian −10" },
+];
+
+function ScenarioCard({ entry, index, featured }: { entry: RegistryEntry; index: number; featured?: boolean }) {
+  const { openScenario } = useActions();
+  const m = entry.meta;
+  const locked = !m.playable;
+  return (
+    <button
+      type="button"
+      className={`card enter${featured ? " card--featured" : ""}`}
+      style={{ animationDelay: `calc(var(--gs-stagger-ms) * ${index})` }}
+      aria-disabled={locked}
+      data-testid={`scenario-${m.id}`}
+      onClick={() => { if (!locked) openScenario(m.id); }}
+    >
+      <span className="row">
+        <Badge>{ARCHETYPE_LABEL[m.archetype]}</Badge>
+        <Badge>{MODE_LABEL[m.mode]}</Badge>
+        {locked && <Badge>Locked preview</Badge>}
+      </span>
+      <h3>{m.name} <span className="num muted">{m.years}</span></h3>
+      <span className="muted">{m.era}</span>
+      <span className="lesson">{m.lesson}</span>
+      <span className="spacer" />
+      <span className="eyebrow">{m.format}</span>
+    </button>
+  );
+}
+
+export function Lobby() {
+  const s = useGameState();
+  const { setTrack, setDifficulty } = useActions();
+  const entries = lobbyEntries(s.track);
+  const featured = entries.find((e) => e.meta.featured) ?? entries.find((e) => e.meta.playable);
+  const rest = entries.filter((e) => e !== featured);
+  return (
+    <main className="stack" aria-label="Lobby">
+      <section className="lobby-hero">
+        <div className="panel stack">
+          <span className="eyebrow">Executive backtesting simulator</span>
+          <h1>{PRODUCT_NAME}</h1>
+          <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
+          <div className="row" role="group" aria-label="Track">
+            {TRACKS.map((t) => (
+              <button key={t.id} type="button" className="chip" aria-pressed={s.track === t.id} onClick={() => setTrack(t.id)}>{t.label}</button>
+            ))}
+          </div>
+          <div className="row" role="group" aria-label="Difficulty">
+            {DIFFICULTIES.map((d) => (
+              <button key={d.id} type="button" className="chip" aria-pressed={s.difficulty === d.id} onClick={() => setDifficulty(d.id)}>{d.label}</button>
+            ))}
+          </div>
+          {s.notice && <p className="notice" role="status">{s.notice}</p>}
+        </div>
+        {featured && <ScenarioCard entry={featured} index={0} featured />}
+      </section>
+      <section className="lobby-grid" aria-label="Scenarios">
+        {rest.map((e, i) => <ScenarioCard key={e.meta.id} entry={e} index={i + 1} />)}
+      </section>
+      {s.save.runs.length > 0 && (
+        <section className="panel stack" aria-label="Recent runs">
+          <span className="eyebrow">Recent runs · {s.save.lessons.length} lesson cards kept</span>
+          {s.save.runs.slice(0, 5).map((r) => (
+            <div key={r.id} className="row">
+              <span>{r.scenarioId}</span>
+              <span className="num muted">{r.checkpointId}</span>
+              <Badge tone={r.status === "killed" ? "danger" : "ok"}>{r.status}</Badge>
+              <span className="spacer" />
+              <span className="num">DQ {r.decisionQuality}</span>
+            </div>
+          ))}
+          <Button variant="ghost" size="sm" onClick={() => setTrack("all")}>Show all scenarios</Button>
+        </section>
+      )}
+    </main>
+  );
+}

@@ -1,0 +1,996 @@
+{
+ "source": "2026-11-29-kb-skill-tree.md (generated from MBA Business OS concept data)",
+ "siteUrl": "https://sjonnala.github.io/mba-business-os/",
+ "concepts": [
+  {
+   "id": "a500-01-accounting-equation",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "The Accounting Equation & Double-Entry Mental Model",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "A non-cash impairment reduces assets and equity together: the equation balances while shareholder value is destroyed."
+  },
+  {
+   "id": "a500-02-accrual-revenue-recognition",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Accrual vs. Cash Accounting & Revenue Recognition (ASC 606 & SaaS Deferred Revenue)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Deferral moves revenue across time without changing cash, so always reconcile revenue to billings."
+  },
+  {
+   "id": "a500-03-income-statement-gross-margin",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Income Statement Architecture & Gross Margin (Traditional Software vs. AI Inference COGS)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Mix shift toward compute-heavy AI revenue lowers blended gross margin even when every product line is healthy."
+  },
+  {
+   "id": "a500-04-balance-sheet-working-capital",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Balance Sheet Anatomy & Working Capital (DSO, DIO, DPO & Cash Conversion Cycle)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Growth with a long cash conversion cycle consumes cash in proportion to revenue."
+  },
+  {
+   "id": "a500-05-cash-flow-fcf",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Statement of Cash Flows & Free Cash Flow (Why Profitable Companies Go Bankrupt)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Rebuild free cash flow yourself and decide explicitly how to treat stock-based compensation."
+  },
+  {
+   "id": "a500-06-capex-depreciation",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "CapEx vs. OpEx, Depreciation & Amortization (Hyperscaler GPU Server Useful-Life Accounting)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Asset age and useful-life assumptions tell you how much reinvestment is coming."
+  },
+  {
+   "id": "a500-07-inventory-valuation",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Inventory Valuation (FIFO, LIFO, Write-Downs & Hardware COGS — Mikesell Robotics Lens)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Cost-flow methods shift profit between periods; obsolescence eventually catches up either way."
+  },
+  {
+   "id": "a500-08-receivables-allowance",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Accounts Receivable, Credit Risk & Allowance for Doubtful Accounts",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Small reserve changes move earnings, so track coverage ratios over time."
+  },
+  {
+   "id": "a500-09-debt-leases-leverage",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Debt, Leases (ASC 842) & Financial Leverage",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Leases are debt in disguise, so normalize them before comparing companies."
+  },
+  {
+   "id": "a500-10-equity-sbc",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Stockholders' Equity, Retained Earnings & Stock-Based Compensation (SBC Dilution Reality Check)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Count SBC as a real expense; buybacks that merely offset it are not shareholder returns."
+  },
+  {
+   "id": "a500-11-earnings-quality",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Earnings Quality & Financial Shenanigans (Channel Stuffing, Capitalizing OpEx, Non-GAAP Adjustments)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "When earnings outrun cash, look at receivables, capitalization and adjusted margins first."
+  },
+  {
+   "id": "a500-12-ratios-dupont",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Financial Ratios & DuPont ROE Decomposition",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Decompose ROE, because financing moves can raise it with no operating improvement."
+  },
+  {
+   "id": "a500-13-ma-goodwill",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "M&A Accounting, Goodwill & Intangible Impairment",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Impairments recognize value destroyed earlier; the market reacts to what they reveal about future cash flows."
+  },
+  {
+   "id": "a500-14-deferred-taxes",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Deferred Taxes & Effective vs. Cash Tax Rate",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Normalize one-time tax items and value the business on sustainable cash taxes."
+  },
+  {
+   "id": "a500-15-read-10k-routine",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "How to Read a Tech Company 10-K in 15 Minutes (Step-by-Step Executive Routine)",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Go in with questions; the routine shows where to look in minutes."
+  },
+  {
+   "id": "a501-01-cost-behavior-operating-leverage",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Fixed vs Variable Costs & Operating Leverage",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Near breakeven, operating leverage turns small revenue misses into large profit misses."
+  },
+  {
+   "id": "a501-02-contribution-margin-breakeven",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Contribution Margin & Breakeven Analysis",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Breakeven equals fixed costs divided by unit contribution margin, so improving margin is often cheaper than chasing volume."
+  },
+  {
+   "id": "a501-03-cvp-sales-mix",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "CVP with Multiple Products & Sales Mix",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Breakeven depends on the sales mix, so a mix shift can destroy profit while revenue grows."
+  },
+  {
+   "id": "a501-04-activity-based-costing",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Activity-Based Costing (ABC) & Cost Drivers",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "ABC moves overhead toward complex, low-volume products, which changes pricing and mix decisions."
+  },
+  {
+   "id": "a501-05-relevant-costs-make-vs-buy",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Relevant vs Sunk Costs & Build-vs-Buy (Including AI Models)",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Strip out sunk and allocated costs and add opportunity costs before comparing build and buy."
+  },
+  {
+   "id": "a501-06-variance-analysis",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Standard Costing & Variance Analysis",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Read price and quantity variances together, because a favorable one often causes an unfavorable one."
+  },
+  {
+   "id": "a501-07-transfer-pricing",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Transfer Pricing Between Divisions",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "With idle capacity, the minimum transfer price is variable cost, and allocated fixed cost is irrelevant."
+  },
+  {
+   "id": "a501-08-eva-residual-income",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "ROI, Residual Income & Economic Value Added (EVA)",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "ROI ranks percentages, while EVA ranks dollars of value created above the cost of capital."
+  },
+  {
+   "id": "a501-09-budgeting-forecasting",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Master Budgets, Rolling Forecasts & Driver-Based Planning",
+   "lever": "Performance & resource allocation",
+   "ruleOfThumb": "Build the cash budget from drivers and timing, because revenue growth can still drain cash."
+  },
+  {
+   "id": "a501-10-target-costing-pricing",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 501",
+   "title": "Target Costing, Cost-Plus & Value-Based Pricing",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "Target costing starts from the price customers accept and engineers cost down to fit the margin."
+  },
+  {
+   "id": "f502-01-tvm-npv-irr",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Time Value of Money, NPV vs IRR",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "For mutually exclusive projects, choose by NPV, not IRR."
+  },
+  {
+   "id": "f502-02-fcff-dcf",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Free Cash Flow to the Firm & the DCF Model",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Enterprise value comes from FCFF at WACC, and equity value is what remains after net debt."
+  },
+  {
+   "id": "f502-03-wacc-capm-beta",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Cost of Capital: WACC, CAPM & Beta",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Leverage raises the cost of equity, but without taxes WACC and firm value do not change."
+  },
+  {
+   "id": "f502-04-terminal-value-multiples",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Terminal Value, Exit Multiples & the WACC > g Guard",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Terminal value is valid only when WACC exceeds g, and it becomes hypersensitive as they converge."
+  },
+  {
+   "id": "f502-05-capital-structure",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Capital Structure: M&M, Tax Shields & Distress",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Debt adds value through tax shields only until expected distress costs catch up."
+  },
+  {
+   "id": "f502-06-capital-allocation-buybacks",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Capital Allocation: Reinvest, Acquire, Pay Down, Dividend or Buy Back",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "EPS accretion is arithmetic; value creation depends on buying below intrinsic value."
+  },
+  {
+   "id": "f502-07-roic-vs-wacc",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "ROIC vs WACC: When Growth Creates (or Destroys) Value",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Growth creates value only when return on new capital exceeds the cost of capital."
+  },
+  {
+   "id": "f502-08-real-options-stage-gate",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Real Options & Stage-Gate Investing",
+   "lever": "Bets & staging",
+   "ruleOfThumb": "Staging investments converts downside risk into an option, which can make a negative project worth funding."
+  },
+  {
+   "id": "f502-15-trading-comps-valuation-multiples",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Trading Comps and Valuation Multiples Calibration",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Explain a multiple gap with growth, ROIC and runway before calling it mispricing."
+  },
+  {
+   "id": "f502-16-capital-markets-emh-bond-duration",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "FIN 502",
+   "title": "Capital Markets Mechanics: EMH, Bond Duration and Sovereign Debt",
+   "lever": "Finance & capital",
+   "ruleOfThumb": "Duration turns yield changes into price losses, so match investment duration to when you need the cash."
+  },
+  {
+   "id": "e557-09-startup-valuation-vc-method",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 557",
+   "title": "Startup Valuation: VC Method, Pre-Money and Post-Money",
+   "lever": "Funding & runway (spin-out)",
+   "ruleOfThumb": "Work backward from exit value, target return and future dilution to get today's valuation."
+  },
+  {
+   "id": "e557-10-safe-caps-discounts",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 557",
+   "title": "SAFEs, Convertible Notes, Caps & Discounts",
+   "lever": "Funding & runway (spin-out)",
+   "ruleOfThumb": "Notes and SAFEs convert at the lower of the cap price and the discounted round price."
+  },
+  {
+   "id": "e542-11-venture-term-sheets",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 542",
+   "title": "Venture Term Sheets: Option Pool Shuffle, Preferences & Anti-Dilution",
+   "lever": "Funding & runway (spin-out)",
+   "ruleOfThumb": "An option pool inside the pre-money lowers the founders' effective valuation by the pool's value."
+  },
+  {
+   "id": "e557-12-unit-economics-ltv-cac",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 557",
+   "title": "Unit Economics: LTV, CAC, Payback & the Rule of 40",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "Fix churn and payback before buying more growth."
+  },
+  {
+   "id": "e557-13-runway-bridge",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 557",
+   "title": "Runway, Burn Multiple & Bridge Financing",
+   "lever": "Funding & runway (spin-out)",
+   "ruleOfThumb": "Start fundraising early and improve burn efficiency before you need the money."
+  },
+  {
+   "id": "e542-14-vc-power-law-dpi-tvpi",
+   "pillarId": "P2",
+   "pillarName": "Finance, Valuation & VC",
+   "advisor": "CFO",
+   "courseCode": "ENTRE 542",
+   "title": "VC Fund Math: Power Law, DPI, TVPI & IRR",
+   "lever": "Funding & runway (spin-out)",
+   "ruleOfThumb": "Power-law returns mean one outlier must be able to return the fund, and DPI is the only realized measure."
+  },
+  {
+   "id": "be500-01-elasticity-pricing-power",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 500",
+   "title": "Price Elasticity and Pricing Power",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "When demand is inelastic, a price rise lifts both revenue and contribution."
+  },
+  {
+   "id": "be500-02-marginal-cost-diminishing-returns",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 500",
+   "title": "Marginal Cost and Diminishing Returns",
+   "lever": "Pricing & economics",
+   "ruleOfThumb": "When marginal product turns negative, more input means less output at higher cost."
+  },
+  {
+   "id": "be500-03-labor-economics-mrp-ai-automation",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 500",
+   "title": "Labor Economics, Marginal Revenue Product and AI Automation",
+   "lever": "Pricing & economics",
+   "ruleOfThumb": "Automate at the task level using full cost per unit, including human review."
+  },
+  {
+   "id": "be500-04-behavioral-economics-choice-architecture",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 500",
+   "title": "Behavioral Economics and Choice Architecture",
+   "lever": "Growth & engagement",
+   "ruleOfThumb": "Use defaults that help users do what they already intend, never friction that traps them."
+  },
+  {
+   "id": "be501-01-gdp-business-cycle-multipliers",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 501",
+   "title": "GDP, the Business Cycle and Fiscal Multipliers",
+   "lever": "Macro & world events",
+   "ruleOfThumb": "Map fiscal programs to the GDP component your customers depend on, then plan for the fade."
+  },
+  {
+   "id": "be501-02-rates-monetary-policy-cost-of-capital",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 501",
+   "title": "Interest Rates, Monetary Policy and the Cost of Capital",
+   "lever": "Macro & world events",
+   "ruleOfThumb": "Rate rises hit long-duration businesses hardest, even when nothing operational changes."
+  },
+  {
+   "id": "be501-03-money-creation-fractional-reserve-qe",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 501",
+   "title": "Money Creation, Fractional Reserve Banking, QE and Bank Runs",
+   "lever": "Macro & world events",
+   "ruleOfThumb": "Above the insured limit, deposits are unsecured credit risk; diversify before a crisis."
+  },
+  {
+   "id": "be501-04-trade-tariffs-fx-supply-chain",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 501",
+   "title": "International Trade, Tariffs, FX Regimes and Global Supply-Chain Shocks",
+   "lever": "Macro & world events",
+   "ruleOfThumb": "Match the currency of costs and revenue, or price the mismatch into your plan."
+  },
+  {
+   "id": "be501-05-development-institutions-dpi",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "B ECON 501",
+   "title": "Development Economics, Institutions and Emerging-Market Moats",
+   "lever": "Macro & world events",
+   "ruleOfThumb": "Public rails lower everyone's costs; build the moat on top of them, not from them."
+  },
+  {
+   "id": "m502-01-strategy-vs-operational-effectiveness",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Strategy versus Operational Effectiveness",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "Straddling two positions usually means matching neither rival's economics."
+  },
+  {
+   "id": "m502-02-five-forces-industry-structure",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Five Forces and Industry Structure",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "A big market with weak structure is a trap; enter only where you can build a barrier."
+  },
+  {
+   "id": "m502-03-competitive-advantage-wtp-cost-vrio",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Competitive Advantage: Willingness to Pay, Cost and VRIO",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "Advantage is a wider WTP-minus-cost gap than the best rival, not a lower price."
+  },
+  {
+   "id": "m502-04-competitive-dynamics-game-theory",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Competitive Dynamics and Game Theory",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "Respond where the entrant attacks, not by repricing your whole customer base."
+  },
+  {
+   "id": "m502-05-corporate-scope-integration-alliances",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Corporate Scope: Vertical Integration, M&A and Alliances",
+   "lever": "Partnerships, M&A & exit",
+   "ruleOfThumb": "Pay for synergies you control, and never pay away more than they are worth."
+  },
+  {
+   "id": "m502-06-helmer-7-powers",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Hamilton Helmer's 7 Powers",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "Name the one or two powers your stage allows, then invest to build their barrier."
+  },
+  {
+   "id": "m502-07-disruption-platforms-network-effects",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Disruption, Platforms and Network Effects",
+   "lever": "Platform & ecosystem",
+   "ruleOfThumb": "When your best customers dismiss a cheap entrant, that is the signal to explore, not to ignore."
+  },
+  {
+   "id": "op502-01-process-flow-bottleneck",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "OPMGT 502",
+   "title": "Process Flow, Capacity and the Bottleneck",
+   "lever": "Operations & scale",
+   "ruleOfThumb": "Spend on the bottleneck; anything else only adds idle time."
+  },
+  {
+   "id": "op502-02-littles-law-lead-time-cycle-time",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "OPMGT 502",
+   "title": "Little's Law, Lead Time and Cycle Time",
+   "lever": "Operations & scale",
+   "ruleOfThumb": "Lead time is WIP divided by throughput; change one of them to change the promise."
+  },
+  {
+   "id": "op502-03-variability-queueing-pooling",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "OPMGT 502",
+   "title": "Variability, Queueing and Pooling",
+   "lever": "Operations & scale",
+   "ruleOfThumb": "Near full utilization, a small capacity cut causes a huge increase in waiting."
+  },
+  {
+   "id": "op502-04-theory-of-constraints-the-goal",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "OPMGT 502",
+   "title": "Theory of Constraints (The Goal)",
+   "lever": "Operations & scale",
+   "ruleOfThumb": "With a binding constraint, rank products by throughput per constraint minute, not unit margin."
+  },
+  {
+   "id": "qm500-01-hypothesis-testing-regression",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "QMETH 500",
+   "title": "Hypothesis Testing and Regression",
+   "lever": "Data & analytics",
+   "ruleOfThumb": "Check whether a difference exceeds noise before acting, and measure the metric that pays."
+  },
+  {
+   "id": "qm501-01-linear-integer-programming",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "QMETH 501",
+   "title": "Linear and Integer Programming for Decisions",
+   "lever": "Data & analytics",
+   "ruleOfThumb": "Rank products by profit per unit of the binding resource, and read the shadow price to value more capacity."
+  },
+  {
+   "id": "is500-01-sql-data-quality-decisions",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "I S 500",
+   "title": "Data Management, SQL and Data Quality",
+   "lever": "Data & analytics",
+   "ruleOfThumb": "When metrics disagree, check definitions and joins before choosing a number."
+  },
+  {
+   "id": "e510-01-entrepreneurial-strategy-compass",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 510",
+   "title": "The Entrepreneurial Strategy Compass: Collaborate or Compete, Control or Execute",
+   "lever": "Platform & ecosystem",
+   "ruleOfThumb": "Draw all four quadrants before signing the deal that locks you into one."
+  },
+  {
+   "id": "e510-02-hypothesis-driven-mvp-sequencing",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 510",
+   "title": "Hypothesis-Driven Entrepreneurship: MVPs, Cost versus Fidelity and Test Sequencing",
+   "lever": "Strategy & go-to-market",
+   "ruleOfThumb": "Test the customer's willingness to pay with the cheapest artifact that still gives a true signal."
+  },
+  {
+   "id": "e510-03-nascent-markets-parallel-play",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 510",
+   "title": "Nascent Markets: Parallel Play, Borrowing Business Models and the Regulatory Vacuum",
+   "lever": "Strategy & go-to-market",
+   "ruleOfThumb": "In a new category, beat the old way first and the rivals later."
+  },
+  {
+   "id": "e510-04-first-mover-advantages-scope-endgames",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 510",
+   "title": "First-Mover Advantages, Scope Choice and Start-up End Games",
+   "lever": "Partnerships, M&A & exit",
+   "ruleOfThumb": "Broad scope is a cost, not a moat, unless it adds a real first-mover advantage."
+  },
+  {
+   "id": "e532-01-pitch-narrative-four-beliefs",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 532",
+   "title": "The Pitch: Team, Product, Market, Model, Timing and the Four Beliefs Behind a Yes",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Interest is cheap to prove; the pitch must show how the money buys proof of payment."
+  },
+  {
+   "id": "e532-02-seed-memo-terms-that-matter",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 532",
+   "title": "The Seed Investment Memo and the Terms That Matter",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Price is one term; preference and board control decide who wins at a modest exit."
+  },
+  {
+   "id": "e532-03-mikesell-deep-tech-risk-retirement",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 532",
+   "title": "The Mikesell Playbook: Insider Pairing, Staged Risk Retirement and ROI Pricing in Deep Tech",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Price from the customer's payback, then check your own margin, not the other way round."
+  },
+  {
+   "id": "e532-04-saas-financial-model-assumptions",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 532",
+   "title": "The Start-up Financial Model: Driver-Based Assumptions, ARR and the Cash Trough",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Test the plan against the measured rate per seller before you test the total."
+  },
+  {
+   "id": "e579-01-customer-discovery-interviews",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 579",
+   "title": "Customer Discovery Interviews: Validate the Problem, Not Your Product",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Validate the problem with the people who pay, not the product with the people who like you."
+  },
+  {
+   "id": "e579-02-value-proposition-ecosystem-map",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 579",
+   "title": "Value Proposition, Lean Canvas and the Ecosystem Map of Users, Buyers and Payers",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Map who uses, who buys and who pays, and quantify the value for the one who funds it."
+  },
+  {
+   "id": "e579-03-founder-leverage-specific-knowledge",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 579",
+   "title": "Founder Leverage: Specific Knowledge, Equity, Accountability and Rich versus King",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Decide whether you want to be rich or king before you choose investors and co-founders."
+  },
+  {
+   "id": "mk554-01-pm-role-discovery-outcomes",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "The Product Manager's Job: What and Why, Discovery versus Delivery and Outcomes over Outputs",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Roadmap the outcomes customers need, not the features they ask for."
+  },
+  {
+   "id": "mk554-02-pmf-needs-kano-jtbd",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "Product-Market Fit: Underserved Needs, Kano, Jobs to Be Done and the 40% Test",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Fix retention and the 40% signal before you pay for growth."
+  },
+  {
+   "id": "mk554-03-experiment-design-evidence-ladder",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "Experiment Design: Pretotypes, the Evidence Ladder, Success Lines and Kill Switches",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Protect the experiment that answers the big question, even when a smaller test tempts you to act."
+  },
+  {
+   "id": "mk554-04-pricing-wtp-packaging",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "Pricing Strategy: Willingness to Pay, Good-Better-Best and Value over Cost-Plus",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "A small price cut needs a large volume gain just to stand still."
+  },
+  {
+   "id": "mk554-05-ai-product-unit-economics-payback",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "AI Product Unit Economics: Inference Cost Curves, LTV/CAC, CAC Payback and Customer Payback",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "When the customer's payback is fast and value capture is low, fix your own ratios with price, not discounts."
+  },
+  {
+   "id": "mk501-01-three-cs-stp-positioning",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 501",
+   "title": "The 3 Cs, Segmentation, Targeting and Positioning: Which Customers, What Offer, How to Win",
+   "lever": "Marketing & brand",
+   "ruleOfThumb": "A narrow target is not a smaller business; it is the fastest way to become a remembered one."
+  },
+  {
+   "id": "mk501-02-customer-lifetime-value-breakeven",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 501",
+   "title": "Marketing Math: Breakeven Volume, Customer Lifetime Value and What a Customer Is Worth",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "Translate every campaign into the number of retained customers it needs, then ask whether that number is believable."
+  },
+  {
+   "id": "mk501-03-brand-equity-iconic-brands",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 501",
+   "title": "Brand Equity: Why Customers Pay More for a Name and How Brands Are Built or Rejuvenated",
+   "lever": "Marketing & brand",
+   "ruleOfThumb": "Know what your brand premium is worth before you trade it for reach."
+  },
+  {
+   "id": "mk501-04-value-based-pricing-price-communication",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 501",
+   "title": "Value-Based Pricing and Price Communication: Capturing Value Without Breaking Trust",
+   "lever": "Pricing & monetization",
+   "ruleOfThumb": "A sound strategy can still fail on price communication; test and frame before you announce."
+  },
+  {
+   "id": "mk501-05-blue-ocean-brand-archetypes-channel-icp",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 501",
+   "title": "Blue Ocean Strategy, Four Brand Moat Archetypes and Channel-ICP Fit",
+   "lever": "Marketing & brand",
+   "ruleOfThumb": "Choose the channel where the ideal customer already decides, then write for that customer alone."
+  },
+  {
+   "id": "mk600-01-community-led-brand-after-acquisition",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MKTG 600",
+   "title": "Community-Led Growth and Brand Stewardship After an Acquisition: The Mojang and Minecraft Lens",
+   "lever": "Community & brand",
+   "ruleOfThumb": "In a community-led brand, the community is the asset you bought; integration should protect it before it extracts from it."
+  },
+  {
+   "id": "m500-01-first-time-manager-motivation",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 500",
+   "title": "From Star Individual Contributor to Manager: Motivation, Expectancy Theory and the Folly of Rewarding A While Hoping for B",
+   "lever": "Team & org",
+   "ruleOfThumb": "Measure a new manager by what the team ships without them, not by what they ship themselves."
+  },
+  {
+   "id": "m500-02-team-design-psych-safety-groupthink",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 500",
+   "title": "Designing Teams That Work: Size, Composition, Psychological Safety and Avoiding Groupthink",
+   "lever": "Team & org",
+   "ruleOfThumb": "Small teams with clear ownership and safe candor beat big teams with more people."
+  },
+  {
+   "id": "m500-03-culture-schein-leading-change",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 500",
+   "title": "Organizational Culture and Leading Change: Schein's Three Layers and the Levers Leaders Actually Control",
+   "lever": "Team & org",
+   "ruleOfThumb": "Change what gets rewarded and promoted, and culture follows."
+  },
+  {
+   "id": "m500-04-eq-servant-leadership-network-capital",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 500",
+   "title": "Touchy-Feely EQ, Servant Leadership and Network Capital",
+   "lever": "Team & org",
+   "ruleOfThumb": "Turnover makes leadership quality visible in dollars, so measure and manage it like any cost."
+  },
+  {
+   "id": "m510-01-executive-communication-bottom-line-up-front",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 510 / B CMU 501",
+   "title": "Executive Communication: Bottom Line Up Front and Telling a Board Bad News",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Say the miss in the first sentence, then show you are in control with a plan and an ask."
+  },
+  {
+   "id": "m510-02-feedback-difficult-conversations",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 510 / B CMU 501",
+   "title": "Feedback and Difficult Conversations: Situation, Behavior, Impact and Performance Reviews That Change Behavior",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Specific, early feedback about behavior and impact prevents surprises and keeps stars and teams together."
+  },
+  {
+   "id": "m504-01-crisis-response-stakeholder-trust",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 504",
+   "title": "Crisis Leadership and Stakeholder Trust: Why Tylenol Became the Benchmark and Wells Fargo the Warning",
+   "lever": "Trust & ethics",
+   "ruleOfThumb": "When safety and trust are at stake, the fast and broad response is usually the cheaper one."
+  },
+  {
+   "id": "m504-02-incentives-ethical-breakdowns",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 504",
+   "title": "How Incentives Cause Ethical Breakdowns: Goals Gone Wild, Wells Fargo and Designing Targets People Will Not Game",
+   "lever": "Trust & ethics",
+   "ruleOfThumb": "When many people break the rules the same way, fix the incentives and hold leaders accountable."
+  },
+  {
+   "id": "m504-03-psychology-ethical-decisions-ai-bias",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 504",
+   "title": "The Psychology of Ethical Decisions: Bounded Ethicality, Blind Spots and Bias in AI Systems",
+   "lever": "Trust & ethics",
+   "ruleOfThumb": "An AI trained on past decisions inherits their bias unless you test and design against it."
+  },
+  {
+   "id": "m550-01-fiduciary-duties-board-composition",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 550",
+   "title": "Fiduciary Duties and Board Composition: Care, Loyalty, Independence and Why Theranos Had the Wrong Board",
+   "lever": "Governance & politics",
+   "ruleOfThumb": "A board needs directors who can test management's core claims, not just lend their names."
+  },
+  {
+   "id": "m550-02-dual-class-control-related-party",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 550",
+   "title": "Founder Control, Dual-Class Shares and Related-Party Transactions: Lessons from the WeWork IPO",
+   "lever": "Governance & politics",
+   "ruleOfThumb": "Governance terms are part of the price; fix conflicts and control terms before the market prices them for you."
+  },
+  {
+   "id": "m550-03-ceo-pay-say-on-pay-clawbacks",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 550",
+   "title": "CEO Pay Design: Base, Bonus, Long-Term Incentives, Say on Pay and Clawbacks",
+   "lever": "Governance & politics",
+   "ruleOfThumb": "Pay for value creation over years, not for metrics management can move with buybacks."
+  },
+  {
+   "id": "m550-04-ceo-succession-activism",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 550",
+   "title": "CEO Succession and Activist Investors: Disney's Return of a Former CEO and the Proxy Fight That Followed",
+   "lever": "Governance & politics",
+   "ruleOfThumb": "A credible, continuous succession process is the best defense against both a failed handover and an activist."
+  }
+ ]
+}
