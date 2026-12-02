@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createGameStore, labPolicy, MAX_MOVES_PER_TURN } from "../state/store";
-import { emptySave, loadSave, STORAGE_KEY, type KeyValueStore } from "../state/persistence";
+import { activeSlot, emptySave, loadSave, STORAGE_KEY, type KeyValueStore } from "../state/persistence";
 import { hand, meterTone, realHistoryLine, telemetry, tokensLeft } from "../state/selectors";
 import { getScenario } from "../data/registry";
 import { REFERENCE_POLICIES } from "../engine/policies";
@@ -84,13 +84,13 @@ describe("headless game store", () => {
   });
   it("persists lessons and run history, and rewind keeps lessons", () => {
     const { store, kv } = playToEnd("amazon");
-    const lessons = store.getState().save.lessons.length;
+    const lessons = activeSlot(store.getState().save).lessonCards.length;
     expect(lessons).toBeGreaterThan(0);
     expect(kv.data.has(STORAGE_KEY)).toBe(true);
-    expect(loadSave(kv).runs.length).toBe(1);
+    expect(activeSlot(loadSave(kv)).recentRuns.length).toBe(1);
     store.actions.rewind("C2");
     expect(store.getState().run?.checkpoint.id).toBe("C2");
-    expect(store.getState().save.lessons.length).toBe(lessons);
+    expect(activeSlot(store.getState().save).lessonCards.length).toBe(lessons);
   });
   it("exports drills and advances the per-scenario counter", () => {
     const { store } = playToEnd("fedex");

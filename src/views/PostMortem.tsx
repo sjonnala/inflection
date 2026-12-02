@@ -4,6 +4,7 @@ import { Button } from "../components/ui/Button";
 import { ConceptPill } from "../components/ui/ConceptPill";
 import type { DrillFile } from "../engine/drillExport";
 import { CalibrationScorecard } from "./CalibrationScorecard";
+import { RunXpCard } from "./RunXpCard";
 
 function download(file: DrillFile, name: string): void {
   try {
@@ -52,6 +53,7 @@ export function PostMortem() {
           <p className="muted">{pm.scores.decisionLabel} · your plan <span className="num">{pm.scores.policySurvivalPct.toFixed(1)}%</span> vs do-nothing <span className="num">{pm.scores.baselineSurvivalPct.toFixed(1)}%</span></p>
         </div>
       </section>
+      <RunXpCard />
       <CalibrationScorecard />
       {pm.pointOfNoReturn && (
         <section className="panel stack">

@@ -52,7 +52,7 @@ describe("GS-701 Lobby onboarding and profile picker", () => {
     fireEvent.click(screen.getByTestId("role-contrarian_operator"));
     expect(store.getState().profile).toMatchObject({ avatarId: "noor", roleId: "contrarian_operator" });
     expect(screen.queryByTestId("onboarding")).toBeNull();
-    expect(JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}").profile.roleId).toBe("contrarian_operator");
+    expect(JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}").slots["slot-1"].profile.roleId).toBe("contrarian_operator");
     const types = store.events.getHistory().map((e) => e.type);
     expect(types).toEqual(["AVATAR_SELECTED", "ROLE_CHANGED"]);
   });

@@ -6,7 +6,7 @@ import { getScenario, SCENARIO_REGISTRY } from "../data/registry";
 import type { Metrics, TurnPlan } from "../domain/types";
 import { DEFAULT_SEED } from "../engine/backtest";
 import { REFERENCE_POLICIES } from "../engine/policies";
-import type { KeyValueStore } from "../state/persistence";
+import { activeSlot, type KeyValueStore } from "../state/persistence";
 import { playTurn, referencePolicyName } from "../state/playDriver";
 import { hand, pressures } from "../state/selectors";
 import { createGameStore, type GameState, type GameStore } from "../state/store";
@@ -197,7 +197,7 @@ function playthrough(scenarioId: string, persona: Persona): Playthrough {
       if (run.status !== "won" && run.status !== "killed") problems.push(`ended as ${run.status}`);
       if (!s.postMortem) problems.push("no post-mortem");
       if (s.screen !== "review") problems.push(`ended on ${s.screen}`);
-      if (s.save.runs[0]?.scenarioId !== scenarioId) problems.push("run summary not saved");
+      if (activeSlot(s.save).recentRuns[0]?.scenarioId !== scenarioId) problems.push("run summary not saved");
       const scores = s.postMortem ? Object.values(s.postMortem.scores) : [];
       if (scores.some((v) => typeof v === "number" && !finite(v))) problems.push("post-mortem score not finite");
     }

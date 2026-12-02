@@ -244,7 +244,7 @@ describe("GS-701 event bus", () => {
     expect(bus.getHistory()).toHaveLength(3);
     bus.clear();
     expect(bus.getHistory()).toHaveLength(0);
-    expect(bus.emit("LEVEL_UP", { level: 2 }).seq).toBe(1);
+    expect(bus.emit("LEVEL_UP", { level: 2, rankId: "director", title: "Director", totalXp: 400 }).seq).toBe(1);
   });
 
   it("survives a throwing listener and caps history", () => {
@@ -252,13 +252,13 @@ describe("GS-701 event bus", () => {
     const got: number[] = [];
     bus.subscribe(() => { throw new Error("boom"); });
     bus.subscribe((e) => got.push(e.seq));
-    for (let i = 0; i < 5; i++) bus.emit("XP_EARNED", { amount: 1, source: "test" });
+    for (let i = 0; i < 5; i++) bus.emit("XP_EARNED", { amount: 1, reason: "test", totalXp: i + 1 });
     expect(got).toEqual([1, 2, 3, 4, 5]);
     expect(bus.getHistory().map((e) => e.seq)).toEqual([3, 4, 5]);
     expect(GAME_EVENT_TYPES).toHaveLength(14);
   });
 
-  it("emits store events in play order: RUN_STARTED, TURN_RESOLVED per turn, RUN_COMPLETED last", () => {
+  it("emits store events in play order: RUN_STARTED, TURN_RESOLVED per turn, RUN_COMPLETED, then only XP awards", () => {
     const store = createGameStore(memStore());
     store.actions.selectRole("growth_strategist");
     store.actions.selectAvatar("kenji");
@@ -267,7 +267,10 @@ describe("GS-701 event bus", () => {
     const h = store.events.getHistory();
     const types = h.map((e) => e.type);
     expect(types.slice(0, 4)).toEqual(["ROLE_CHANGED", "AVATAR_SELECTED", "MODE_CHANGED", "RUN_STARTED"]);
-    expect(types[types.length - 1]).toBe("RUN_COMPLETED");
+    const done = types.indexOf("RUN_COMPLETED");
+    expect(done).toBeGreaterThan(0);
+    expect(types.slice(done + 1).every((x) => x === "XP_EARNED" || x === "LEVEL_UP")).toBe(true);
+    expect(types.slice(done + 1).length).toBeGreaterThan(0);
     const run = store.getState().run;
     expect(types.filter((x) => x === "TURN_RESOLVED")).toHaveLength(run?.turns.length ?? -1);
     for (let i = 1; i < h.length; i++) expect(h[i].seq).toBe(h[i - 1].seq + 1);
@@ -376,7 +379,7 @@ describe("GS-701 store and saves", () => {
     expect(runFingerprint(run)).toBe(runFingerprint(ref));
   });
 
-  it("persists the profile and onboarding flag as optional v2 fields and reloads them", () => {
+  it("persists the profile in the active slot and the onboarding flag, and reloads them", () => {
     const kv = memStore();
     const store = createGameStore(kv);
     expect(showOnboarding(store.getState())).toBe(true);
@@ -385,20 +388,21 @@ describe("GS-701 store and saves", () => {
     store.actions.setDisplayName("  Satish  ");
     store.actions.dismissOnboarding();
     const raw = JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}") as Record<string, unknown>;
-    expect(raw.schemaVersion).toBe(2);
-    expect(raw.profile).toEqual({ displayName: "Satish", avatarId: "theo", roleId: "product_founder", simulationMode: "rpg" });
+    expect(raw.schemaVersion).toBe(3);
+    const slots = raw.slots as Record<string, { profile: unknown }>;
+    expect(slots["slot-1"].profile).toEqual({ displayName: "Satish", avatarId: "theo", roleId: "product_founder", simulationMode: "rpg" });
     expect(raw.onboardingDismissed).toBe(true);
     const again = createGameStore(kv).getState();
-    expect(again.profile).toEqual(raw.profile);
+    expect(again.profile).toEqual(slots["slot-1"].profile);
     expect(showOnboarding(again)).toBe(false);
   });
 
-  it("loads all three golden saves with no profile field added and the default profile", () => {
+  it("loads the three pre-v3 golden saves with the default profile in slot-1", () => {
     for (const f of ["save-v0-legacy.json", "save-v1.json", "save-v2.json"]) {
       const text = readFileSync(join(process.cwd(), "src/test/fixtures", f), "utf8");
       const save = migrateSavedState(text);
-      expect("profile" in save).toBe(false);
-      expect("onboardingDismissed" in save).toBe(false);
+      expect(save.slots["slot-1"].profile).toEqual(defaultProfile());
+      expect(save.onboardingDismissed).toBe(false);
       expect(createGameStore(memStore(text)).getState().profile).toEqual(defaultProfile());
     }
   });

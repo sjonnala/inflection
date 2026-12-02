@@ -4,7 +4,9 @@ import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Overlay";
 import { DISPLAY_NAME_MAX, SIMULATION_MODES, SIMULATION_MODE_LABEL, type AvatarDef } from "../domain/character";
+import { rankView } from "../state/progressionSelectors";
 import { AVATARS, profileView, ROLES, showOnboarding, statBars } from "../state/selectors";
+import { ProgressionPanel } from "./ProgressionPanel";
 
 /** Accent comes from a tokens.css alias; components never hold a raw color. */
 const accentStyle = (a: AvatarDef): CSSProperties => ({ ["--avatar-accent" as string]: `var(${a.accentToken})` }) as CSSProperties;
@@ -105,30 +107,44 @@ export function ProfilePicker() {
           ))}
         </div>
         <span className="muted" data-testid="mode-hint">{MODE_HINT[s.profile.simulationMode]}</span>
-        {v.pendingForNextRun && <span className="notice" role="status" data-testid="profile-pending">Role and mode changes apply from your next run.</span>}
+        {v.pendingForNextRun && <span className="notice" role="status" data-testid="profile-pending">Role, mode and perk changes apply from your next run.</span>}
       </div>
     </div>
   );
 }
 
-/** Top-nav pill: avatar, name and role; opens the selector from any screen. */
+type ProfileTab = "profile" | "progression";
+const TABS: readonly { id: ProfileTab; label: string }[] = [{ id: "profile", label: "Profile" }, { id: "progression", label: "Progression" }];
+
+/** Top-nav pill: avatar, name, rank and XP (GS-702); opens the profile modal from any screen. */
 export function ProfilePill() {
   const s = useGameState();
   const a = useActions();
   const v = profileView(s);
+  const r = rankView(s);
+  const [tab, setTab] = useState<ProfileTab>("profile");
   return (
     <>
-      <button type="button" className="chip profile-pill" onClick={a.openProfile} data-testid="nav-profile" aria-haspopup="dialog">
+      <button type="button" className="chip profile-pill" onClick={a.openProfile} data-testid="nav-profile" aria-haspopup="dialog" aria-label={r.pillLabel}>
         <AvatarEmblem avatar={v.avatar} size="sm" />
         <span>{v.displayName}</span>
-        <span className="muted">{v.role ? v.role.shortTitle : "No role"}</span>
+        <span className="muted" data-testid="nav-rank">{r.rank.title} · <span className="num">{r.totalXp.toLocaleString("en-US")}</span> XP</span>
         {!v.modifiersOn && <span className="eyebrow">{v.modeLabel}</span>}
       </button>
       {s.profileOpen && (
         <Modal label="Executive profile" onClose={a.closeProfile}>
           <span className="eyebrow">Executive profile</span>
           <h2>Who takes the chair</h2>
-          <ProfilePicker />
+          <div className="row" role="tablist" aria-label="Profile sections">
+            {TABS.map((t) => (
+              <button key={t.id} type="button" role="tab" className="chip" aria-selected={tab === t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)} data-testid={`profile-tab-${t.id}`}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" aria-label={tab === "profile" ? "Profile" : "Progression"}>
+            {tab === "profile" ? <ProfilePicker key={s.save.activeSlotId} /> : <ProgressionPanel />}
+          </div>
           <Button variant="primary" onClick={a.closeProfile} data-testid="profile-done">Done</Button>
         </Modal>
       )}

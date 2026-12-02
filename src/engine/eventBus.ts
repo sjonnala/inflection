@@ -3,6 +3,7 @@
 // deterministic. Listeners are called synchronously in subscription order; a throwing listener never stops the others
 // or the history. Events are observations only: nothing in the engine reads them back, so parity numbers never move.
 import type { AvatarId, RoleId, SimulationMode } from "../domain/character";
+import type { RankId } from "../domain/progression";
 import type { RunStatus } from "../domain/types";
 
 export type GameEventType =
@@ -26,7 +27,7 @@ export const GAME_EVENT_TYPES: readonly GameEventType[] = [
   "XP_EARNED", "QUEST_COMPLETED", "LEVEL_UP", "STAKEHOLDER_SHIFT", "KILL_REVIEW_TRIGGERED", "RUN_COMPLETED", "ACHIEVEMENT_UNLOCKED",
 ];
 
-/** Payload per event type. Pillar 1 emits the first block; the rest are reserved for later pillars (XP, quests). */
+/** Payload per event type. Pillar 1 emits the first block, Pillar 2 (GS-702) XP_EARNED and LEVEL_UP; the rest are reserved. */
 export interface GameEventPayloads {
   RUN_STARTED: { scenarioId: string; checkpointId: string; seed: number; difficultyBonus: number; roleId: RoleId | null; mode: SimulationMode };
   TURN_RESOLVED: { scenarioId: string; turn: number; moveIds: string[]; successes: number; meter: number; status: RunStatus };
@@ -37,9 +38,11 @@ export interface GameEventPayloads {
   MODE_CHANGED: { mode: SimulationMode };
   KILL_REVIEW_TRIGGERED: { scenarioId: string; turn: number; pitchOdds: number; passed: boolean; pitchSpent: boolean };
   RUN_COMPLETED: { scenarioId: string; status: RunStatus; turns: number; finalMeter: number };
-  XP_EARNED: { amount: number; source: string };
+  /** GS-702: reason is an XpReason from src/engine/progressionEngine.ts; totalXp is the slot's total after this award. */
+  XP_EARNED: { amount: number; reason: string; totalXp: number };
   QUEST_COMPLETED: { questId: string };
-  LEVEL_UP: { level: number };
+  /** GS-702: level is the rank's 1-based level (Associate 1 to Board Legend 6). */
+  LEVEL_UP: { level: number; rankId: RankId; title: string; totalXp: number };
   STAKEHOLDER_SHIFT: { stakeholderId: string; delta: number };
   ACHIEVEMENT_UNLOCKED: { achievementId: string };
 }

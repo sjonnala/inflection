@@ -6,9 +6,11 @@ import { COIN_FLIP_BRIER, FORECAST_PRESETS, summarize, type BiasLabel, type Fore
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty, type EventCard, type MacroPeriod, type MoveDef, type Resolution, type Scenario } from "../domain/types";
 import { AVATAR_CATALOG, getAvatar, getRole, profileComplete, ROLE_CATALOG, SIMULATION_MODE_LABEL, STAT_KEYS, STAT_LABEL, STAT_MAX, type AvatarDef, type RoleDef, type StatKey } from "../domain/character";
 import { modifiersActive, roleMoveBreakdown, rolePitchBreakdown, type RoleContext } from "../engine/characterModifiers";
+import { perkMoveBreakdown, perkPitchBreakdown } from "../engine/perkModifiers";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { mulberry32 } from "../engine/prng";
 import { canAfford, isMoveAvailable, meterOf, moveTarget, Run, runwayTurns } from "../engine/run";
+import { activeSlot } from "./persistence";
 import type { GameState, TrackFilter } from "./store";
 
 export const TRACKS: readonly { id: TrackFilter; label: string }[] = [
@@ -207,11 +209,15 @@ export interface OddsBand {
   /** GS-701 role modifier (0 in Pure Benchmark Mode or with no role) and its reason. */
   role: number;
   roleReason: string;
+  /** GS-702 perk modifier (0 in Pure Benchmark Mode or with no matching perk) and its reason. */
+  perk: number;
+  perkReason: string;
   target: number;
 }
 
 export function oddsBand(move: MoveDef, macro: MacroPeriod, difficultyBonus: number, role: RoleContext | null = null): OddsBand {
   const r = roleMoveBreakdown(role, move);
+  const k = perkMoveBreakdown(role, move);
   return {
     base: move.baseOdds,
     difficulty: difficultyBonus,
@@ -219,7 +225,9 @@ export function oddsBand(move: MoveDef, macro: MacroPeriod, difficultyBonus: num
     macro: Math.round((macro.marketIndex - 50) / 10),
     role: r.value,
     roleReason: r.reason,
-    target: moveTarget(move, macro, difficultyBonus, r.value),
+    perk: k.value,
+    perkReason: k.reason,
+    target: moveTarget(move, macro, difficultyBonus, r.value + k.value),
   };
 }
 
@@ -334,7 +342,7 @@ export interface TrackRecordView {
 
 /** Lobby strip: cumulative forecasts, average Brier score and bias tendency, or null before the first forecast. */
 export function trackRecord(s: GameState): TrackRecordView | null {
-  const sum = summarize(s.save.calibrationHistory);
+  const sum = summarize(activeSlot(s.save).calibrationHistory);
   if (!sum) return null;
   return { count: sum.count, survived: sum.survived, avgBrier: formatBrier(sum.brierBinary), accuracy: sum.calibrationScore, bias: sum.bias };
 }
@@ -368,7 +376,10 @@ export interface ProfileView {
 export function profileView(s: GameState): ProfileView {
   const p = s.profile;
   const run = s.run;
-  const pending = !!run && !run.finished && !!run.role && (run.role.roleId !== p.roleId || run.role.mode !== p.simulationMode);
+  const perks = activeSlot(s.save).progression.activePerkIds;
+  const runPerks = run?.role?.perkIds ?? [];
+  const perksChanged = p.simulationMode === "rpg" && perks.join() !== [...runPerks].join();
+  const pending = !!run && !run.finished && !!run.role && (run.role.roleId !== p.roleId || run.role.mode !== p.simulationMode || perksChanged);
   return {
     displayName: p.displayName,
     avatar: p.avatarId ? getAvatar(p.avatarId) : null,
@@ -388,7 +399,9 @@ export function showOnboarding(s: GameState): boolean {
 export const AVATARS = AVATAR_CATALOG;
 export const ROLES = ROLE_CATALOG;
 
-/** Kill-review pitch modifier of the current run (Screen 4). */
+/** Kill-review pitch modifier of the current run (Screen 4): role plus GS-702 perk, with both reasons. */
 export function pitchModifier(s: GameState): { value: number; reason: string } {
-  return rolePitchBreakdown(s.run?.role ?? null);
+  const r = rolePitchBreakdown(s.run?.role ?? null);
+  const k = perkPitchBreakdown(s.run?.role ?? null);
+  return { value: r.value + k.value, reason: [r.reason, k.reason].filter((x) => x !== "").join(" · ") };
 }

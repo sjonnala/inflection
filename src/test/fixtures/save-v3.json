@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 3,
+  "activeSlotId": "slot-1",
+  "slots": {
+    "slot-1": {
+      "slotId": "slot-1",
+      "profile": {
+        "displayName": "Golden Slot One",
+        "avatarId": "noor",
+        "roleId": "turnaround_cfo",
+        "simulationMode": "rpg"
+      },
+      "progression": {
+        "totalXp": 1826,
+        "completedScenarios": [
+          "nokia",
+          "glass"
+        ],
+        "rewardedConceptIds": [
+          "f502-08-real-options-stage-gate",
+          "m502-07-disruption-platforms-network-effects",
+          "a501-01-cost-behavior-operating-leverage"
+        ],
+        "activePerkIds": [
+          "stage_gate_discipline"
+        ],
+        "awardedRunKeys": [
+          "run:nokia:C1:20051007:standard:ced53606",
+          "run:amazon:C1:20051007:standard:5e8007fb",
+          "run:glass:C1:20051007:standard:ceef4b2c"
+        ]
+      },
+      "conceptMastery": {
+        "m500-03-culture-schein-leading-change": "mastered",
+        "m504-02-incentives-ethical-breakdowns": "mastered",
+        "mk554-02-pmf-needs-kano-jtbd": "mastered",
+        "e579-01-customer-discovery-interviews": "mastered",
+        "m510-01-executive-communication-bottom-line-up-front": "mastered",
+        "a501-08-eva-residual-income": "mastered",
+        "e510-01-entrepreneurial-strategy-compass": "mastered",
+        "m502-06-helmer-7-powers": "mastered",
+        "a501-03-cvp-sales-mix": "mastered",
+        "a501-02-contribution-margin-breakeven": "mastered",
+        "f502-08-real-options-stage-gate": "mastered",
+        "mk554-03-experiment-design-evidence-ladder": "mastered",
+        "m502-07-disruption-platforms-network-effects": "mastered",
+        "m502-04-competitive-dynamics-game-theory": "mastered",
+        "mk501-01-three-cs-stp-positioning": "mastered",
+        "mk501-05-blue-ocean-brand-archetypes-channel-icp": "mastered",
+        "e557-13-runway-bridge": "applied",
+        "f502-05-capital-structure": "applied",
+        "e557-10-safe-caps-discounts": "applied",
+        "a500-04-balance-sheet-working-capital": "mastered",
+        "f502-07-roic-vs-wacc": "mastered",
+        "m504-01-crisis-response-stakeholder-trust": "mastered",
+        "f502-16-capital-markets-emh-bond-duration": "mastered",
+        "m502-05-corporate-scope-integration-alliances": "mastered",
+        "a501-01-cost-behavior-operating-leverage": "mastered",
+        "a501-09-budgeting-forecasting": "mastered",
+        "be500-01-elasticity-pricing-power": "mastered",
+        "a500-05-cash-flow-fcf": "mastered",
+        "be500-04-behavioral-economics-choice-architecture": "mastered",
+        "e532-03-mikesell-deep-tech-risk-retirement": "applied",
+        "mk554-04-pricing-wtp-packaging": "mastered",
+        "a501-10-target-costing-pricing": "mastered",
+        "e579-02-value-proposition-ecosystem-map": "mastered",
+        "a501-05-relevant-costs-make-vs-buy": "mastered"
+      },
+      "recentRuns": [
+        {
+          "id": "glass-mx6nfm92",
+          "scenarioId": "glass",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "won",
+          "finalMeter": 95.9149285454303,
+          "outcome": 98,
+          "decisionQuality": 92,
+          "at": "2026-12-02T21:39:44.102Z"
+        },
+        {
+          "id": "amazon-mx6nfm8h",
+          "scenarioId": "amazon",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 44,
+          "outcome": 11,
+          "decisionQuality": 94,
+          "at": "2026-12-02T21:39:44.081Z"
+        },
+        {
+          "id": "nokia-mx6nfm6s",
+          "scenarioId": "nokia",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "won",
+          "finalMeter": 62.49823043961078,
+          "outcome": 81,
+          "decisionQuality": 92,
+          "at": "2026-12-02T21:39:44.020Z"
+        },
+        {
+          "id": "apple-mx6jlrtn",
+          "scenarioId": "apple",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "won",
+          "finalMeter": 69.29240774307401,
+          "outcome": 85,
+          "decisionQuality": 93,
+          "at": "2026-12-02T19:52:32.795Z"
+        },
+        {
+          "id": "fedex-mx6jlrt1",
+          "scenarioId": "fedex",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 88.29797916878016,
+          "outcome": 22,
+          "decisionQuality": 80,
+          "at": "2026-12-02T19:52:32.773Z"
+        },
+        {
+          "id": "reader-mx6jlrsc",
+          "scenarioId": "reader",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 7.881841169558469,
+          "outcome": 2,
+          "decisionQuality": 50,
+          "at": "2026-12-02T19:52:32.748Z"
+        },
+        {
+          "id": "netflix-mx6jlrrh",
+          "scenarioId": "netflix",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 100,
+          "outcome": 25,
+          "decisionQuality": 95,
+          "at": "2026-12-02T19:52:32.717Z"
+        },
+        {
+          "id": "fedex-mx6egiak",
+          "scenarioId": "fedex",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 88.29797916878016,
+          "outcome": 22,
+          "decisionQuality": 80,
+          "at": "2026-12-02T17:28:29.084Z"
+        },
+        {
+          "id": "netflix-mx6egi9h",
+          "scenarioId": "netflix",
+          "checkpointId": "C1",
+          "difficulty": "standard",
+          "status": "killed",
+          "finalMeter": 100,
+          "outcome": 25,
+          "decisionQuality": 95,
+          "at": "2026-12-02T17:28:29.045Z"
+        }
+      ],
+      "lessonCards": [
+        {
+          "id": "netflix-t2-1",
+          "scenarioId": "netflix",
+          "conceptId": "m510-01-executive-communication-bottom-line-up-front",
+          "lesson": "Say the miss in the first sentence, then show you are in control with a plan and an ask.",
+          "triggerSignal": "DVD and streaming split into separate plans: $9.99 hybrid becomes at least $15.98 (announced 2011-07-12)",
+          "checkpointId": "C1",
+          "turn": 2
+        },
+        {
+          "id": "netflix-t6-2",
+          "scenarioId": "netflix",
+          "conceptId": "a501-01-cost-behavior-operating-leverage",
+          "lesson": "Near breakeven, operating leverage turns small revenue misses into large profit misses.",
+          "triggerSignal": "Year-end 2013: over 44 million members; Emmy and Golden Globe recognition for originals",
+          "checkpointId": "C3",
+          "turn": 6
+        },
+        {
+          "id": "netflix-t7-3",
+          "scenarioId": "netflix",
+          "conceptId": "be500-01-elasticity-pricing-power",
+          "lesson": "When demand is inelastic, a price rise lifts both revenue and contribution.",
+          "triggerSignal": "H1 2014: the kill meter moved 0 points in one turn",
+          "checkpointId": "C4",
+          "turn": 7
+        },
+        {
+          "id": "fedex-t5-1",
+          "scenarioId": "fedex",
+          "conceptId": "e510-03-nascent-markets-parallel-play",
+          "lesson": "In a new category, beat the old way first and the rivals later.",
+          "triggerSignal": "Effective fed funds rate peaks near 13% (12.92%, July 1974)",
+          "checkpointId": "C3",
+          "turn": 5
+        },
+        {
+          "id": "fedex-t3-2",
+          "scenarioId": "fedex",
+          "conceptId": "a501-01-cost-behavior-operating-leverage",
+          "lesson": "Near breakeven, operating leverage turns small revenue misses into large profit misses.",
+          "triggerSignal": "OAPEC oil embargo (1973-10-19); oil $2.90 to $11.65 a barrel by January 1974",
+          "checkpointId": "C2",
+          "turn": 3
+        },
+        {
+          "id": "fedex-t1-3",
+          "scenarioId": "fedex",
+          "conceptId": "mk501-01-three-cs-stp-positioning",
+          "lesson": "A narrow target is not a smaller business; it is the fastest way to become a remembered one.",
+          "triggerSignal": "Memphis launch: 389 staff, 14 aircraft, 186 packages to 25 cities (1973-04-17)",
+          "checkpointId": "C1",
+          "turn": 1
+        },
+        {
+          "id": "reader-t11-1",
+          "scenarioId": "reader",
+          "conceptId": "a501-08-eva-residual-income",
+          "lesson": "ROI ranks percentages, while EVA ranks dollars of value created above the cost of capital.",
+          "triggerSignal": "Bloglines shutdown announced (2010-09-10)",
+          "checkpointId": "C4",
+          "turn": 11
+        },
+        {
+          "id": "apple-t7-1",
+          "scenarioId": "apple",
+          "conceptId": "mk501-03-brand-equity-iconic-brands",
+          "lesson": "Know what your brand premium is worth before you trade it for reach.",
+          "triggerSignal": "Lower-than-expected fiscal Q4 2000: weak September sales, weak education, slow Power Mac G4 Cube start (2000-09-28)",
+          "checkpointId": "C4",
+          "turn": 7
+        },
+        {
+          "id": "apple-t8-2",
+          "scenarioId": "apple",
+          "conceptId": "a500-07-inventory-valuation",
+          "lesson": "Cost-flow methods shift profit between periods; obsolescence eventually catches up either way.",
+          "triggerSignal": "Fiscal Q1 2001: net loss $195M, revenue $1B down 57% (2001-01-17)",
+          "checkpointId": "C4",
+          "turn": 8
+        },
+        {
+          "id": "apple-t1-3",
+          "scenarioId": "apple",
+          "conceptId": "m502-05-corporate-scope-integration-alliances",
+          "lesson": "Pay for synergies you control, and never pay away more than they are worth.",
+          "triggerSignal": "Chairman and CEO resigns after a $708M fiscal Q2 loss; co-founder takes an expanded advisory role (1997-07-09)",
+          "checkpointId": "C1",
+          "turn": 1
+        },
+        {
+          "id": "nokia-t9-1",
+          "scenarioId": "nokia",
+          "conceptId": "a501-03-cvp-sales-mix",
+          "lesson": "Breakeven depends on the sales mix, so a mix shift can destroy profit while revenue grows.",
+          "triggerSignal": "Symbian volumes fall faster than the new Windows Phone line can ramp",
+          "checkpointId": "C4",
+          "turn": 9
+        },
+        {
+          "id": "nokia-t8-2",
+          "scenarioId": "nokia",
+          "conceptId": "a501-02-contribution-margin-breakeven",
+          "lesson": "Breakeven equals fixed costs divided by unit contribution margin, so improving margin is often cheaper than chasing volume.",
+          "triggerSignal": "Nokia and Microsoft partnership: Windows Phone becomes Nokia's principal smartphone strategy (2011-02-11)",
+          "checkpointId": "C3",
+          "turn": 8
+        },
+        {
+          "id": "nokia-t10-3",
+          "scenarioId": "nokia",
+          "conceptId": "m510-01-executive-communication-bottom-line-up-front",
+          "lesson": "Say the miss in the first sentence, then show you are in control with a plan and an ask.",
+          "triggerSignal": "Q2 2012: net sales EUR 7.5B; Devices & Services operating loss EUR 474M; 4M Lumia; Smart Devices 10.2M units (-39% y/y)",
+          "checkpointId": "C4",
+          "turn": 10
+        },
+        {
+          "id": "amazon-t7-1",
+          "scenarioId": "amazon",
+          "conceptId": "a500-04-balance-sheet-working-capital",
+          "lesson": "Growth with a long cash conversion cycle consumes cash in proportion to revenue.",
+          "triggerSignal": "H1 2002: the kill meter moved -23 points in one turn",
+          "checkpointId": "C4",
+          "turn": 7
+        },
+        {
+          "id": "amazon-t8-2",
+          "scenarioId": "amazon",
+          "conceptId": "a500-05-cash-flow-fcf",
+          "lesson": "Rebuild free cash flow yourself and decide explicitly how to treat stock-based compensation.",
+          "triggerSignal": "FOMC cuts to 1.25% (2002-11-06)",
+          "checkpointId": "C4",
+          "turn": 8
+        },
+        {
+          "id": "amazon-t6-3",
+          "scenarioId": "amazon",
+          "conceptId": "be500-01-elasticity-pricing-power",
+          "lesson": "When demand is inelastic, a price rise lifts both revenue and contribution.",
+          "triggerSignal": "FOMC cuts to 1.75% by 2001-12-11 (eleven cuts in 2001)",
+          "checkpointId": "C3",
+          "turn": 6
+        },
+        {
+          "id": "glass-t2-1",
+          "scenarioId": "glass",
+          "conceptId": "mk501-01-three-cs-stp-positioning",
+          "lesson": "A narrow target is not a smaller business; it is the fastest way to become a remembered one.",
+          "triggerSignal": "Explorer units slip; developers wait for hardware",
+          "checkpointId": "C1",
+          "turn": 2
+        },
+        {
+          "id": "glass-t4-2",
+          "scenarioId": "glass",
+          "conceptId": "m510-01-executive-communication-bottom-line-up-front",
+          "lesson": "Say the miss in the first sentence, then show you are in control with a plan and an ask.",
+          "triggerSignal": "Google offers a hardware exchange for Explorer units bought before 2013-10-28",
+          "checkpointId": "C2",
+          "turn": 4
+        },
+        {
+          "id": "glass-t1-3",
+          "scenarioId": "glass",
+          "conceptId": "f502-08-real-options-stage-gate",
+          "lesson": "Staging investments converts downside risk into an option, which can make a negative project worth funding.",
+          "triggerSignal": "Glass demoed live at Google I/O with skydivers streaming over Hangouts (2012-06-27)",
+          "checkpointId": "C1",
+          "turn": 1
+        }
+      ],
+      "calibrationHistory": [
+        {
+          "scenarioId": "apple",
+          "checkpointId": "C1",
+          "turn": 1,
+          "predictedSurvivalPct": 60,
+          "actualSurvivalRatePct": 35.7,
+          "survivedBinary": 1,
+          "recordedAt": "2026-12-02T19:52:32.795Z"
+        },
+        {
+          "scenarioId": "reader",
+          "checkpointId": "C1",
+          "turn": 1,
+          "predictedSurvivalPct": 25,
+          "actualSurvivalRatePct": 0,
+          "survivedBinary": 0,
+          "recordedAt": "2026-12-02T19:52:32.748Z"
+        },
+        {
+          "scenarioId": "netflix",
+          "checkpointId": "C1",
+          "turn": 1,
+          "predictedSurvivalPct": 75,
+          "actualSurvivalRatePct": 37.8,
+          "survivedBinary": 0,
+          "recordedAt": "2026-12-02T19:52:32.717Z"
+        }
+      ],
+      "drillCounters": {
+        "netflix": 3,
+        "fedex": 3
+      }
+    },
+    "slot-2": {
+      "slotId": "slot-2",
+      "profile": {
+        "displayName": "Golden Slot Two",
+        "avatarId": null,
+        "roleId": null,
+        "simulationMode": "pure_benchmark"
+      },
+      "progression": {
+        "totalXp": 527,
+        "completedScenarios": [
+          "quibi"
+        ],
+        "rewardedConceptIds": [],
+        "activePerkIds": [],
+        "awardedRunKeys": [
+          "run:quibi:C1:20051007:tutorial:0b40bb53"
+        ]
+      },
+      "conceptMastery": {
+        "e579-01-customer-discovery-interviews": "mastered",
+        "e579-02-value-proposition-ecosystem-map": "mastered",
+        "mk554-03-experiment-design-evidence-ladder": "applied",
+        "e510-02-hypothesis-driven-mvp-sequencing": "applied",
+        "qm500-01-hypothesis-testing-regression": "mastered",
+        "is500-01-sql-data-quality-decisions": "mastered",
+        "mk554-02-pmf-needs-kano-jtbd": "mastered",
+        "mk554-01-pm-role-discovery-outcomes": "mastered",
+        "mk554-04-pricing-wtp-packaging": "mastered",
+        "be500-01-elasticity-pricing-power": "mastered",
+        "mk501-01-three-cs-stp-positioning": "mastered",
+        "mk501-05-blue-ocean-brand-archetypes-channel-icp": "mastered",
+        "m502-07-disruption-platforms-network-effects": "mastered",
+        "be500-04-behavioral-economics-choice-architecture": "mastered",
+        "e557-12-unit-economics-ltv-cac": "mastered",
+        "mk554-05-ai-product-unit-economics-payback": "mastered",
+        "f502-08-real-options-stage-gate": "mastered",
+        "a501-05-relevant-costs-make-vs-buy": "mastered",
+        "m510-01-executive-communication-bottom-line-up-front": "mastered",
+        "m550-01-fiduciary-duties-board-composition": "mastered",
+        "m502-05-corporate-scope-integration-alliances": "mastered",
+        "e510-01-entrepreneurial-strategy-compass": "mastered",
+        "e557-13-runway-bridge": "mastered",
+        "a501-09-budgeting-forecasting": "mastered",
+        "m504-01-crisis-response-stakeholder-trust": "mastered",
+        "mk600-01-community-led-brand-after-acquisition": "mastered"
+      },
+      "recentRuns": [
+        {
+          "id": "quibi-mx6nfmal",
+          "scenarioId": "quibi",
+          "checkpointId": "C1",
+          "difficulty": "tutorial",
+          "status": "won",
+          "finalMeter": 69.3953488372093,
+          "outcome": 85,
+          "decisionQuality": 76,
+          "at": "2026-12-02T21:39:44.157Z"
+        }
+      ],
+      "lessonCards": [
+        {
+          "id": "quibi-t6-1",
+          "scenarioId": "quibi",
+          "conceptId": "m504-01-crisis-response-stakeholder-trust",
+          "lesson": "When safety and trust are at stake, the fast and broad response is usually the cheaper one.",
+          "triggerSignal": "Oct 2020: the kill meter moved -20 points in one turn",
+          "checkpointId": "C4",
+          "turn": 6
+        },
+        {
+          "id": "quibi-t1-2",
+          "scenarioId": "quibi",
+          "conceptId": "mk554-03-experiment-design-evidence-ladder",
+          "lesson": "Protect the experiment that answers the big question, even when a smaller test tempts you to act.",
+          "triggerSignal": "H2 2019: the kill meter moved -14 points in one turn",
+          "checkpointId": "C1",
+          "turn": 1
+        },
+        {
+          "id": "quibi-t4-3",
+          "scenarioId": "quibi",
+          "conceptId": "f502-08-real-options-stage-gate",
+          "lesson": "Staging investments converts downside risk into an option, which can make a negative project worth funding.",
+          "triggerSignal": "Sensor Tower: ~8% of first-3-day trial users converted (2020-07-09)",
+          "checkpointId": "C3",
+          "turn": 4
+        }
+      ],
+      "calibrationHistory": [],
+      "drillCounters": {}
+    },
+    "slot-3": {
+      "slotId": "slot-3",
+      "profile": {
+        "displayName": "Operator",
+        "avatarId": null,
+        "roleId": null,
+        "simulationMode": "rpg"
+      },
+      "progression": {
+        "totalXp": 0,
+        "completedScenarios": [],
+        "rewardedConceptIds": [],
+        "activePerkIds": [],
+        "awardedRunKeys": []
+      },
+      "conceptMastery": {},
+      "recentRuns": [],
+      "lessonCards": [],
+      "calibrationHistory": [],
+      "drillCounters": {}
+    }
+  },
+  "playbookNudgeDismissed": true,
+  "onboardingDismissed": false
+}

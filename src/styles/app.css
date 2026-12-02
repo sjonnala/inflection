@@ -264,3 +264,30 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 @media (prefers-reduced-motion: reduce) {
   .avatar-option, .role-option { transition: none; }
 }
+/* GS-702 progression: slots, rank bar, perks, mastery tree, Post-Mortem XP card. Tokens only. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.progression-panel { max-width: 65ch; gap: var(--gs-space-5); }
+.slot-grid, .perk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--gs-space-2); }
+.slot-option, .perk-option { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gs-space-1); padding: var(--gs-space-3); border-radius: var(--gs-radius-sm); border: 1px solid var(--gs-hairline-strong); background: transparent; color: var(--gs-text); font: inherit; font-size: var(--gs-text-sm); text-align: left; cursor: pointer; transition: transform var(--gs-press-ms) var(--gs-ease-out); }
+.slot-option:active:not(:disabled), .perk-option:active:not(:disabled) { transform: scale(var(--gs-press-scale)); }
+.slot-option[aria-pressed="true"], .perk-option[aria-pressed="true"] { border-color: var(--gs-ok); background: var(--gs-surface-raised); }
+.slot-option:focus-visible, .perk-option:focus-visible, .slot-import:focus-within { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.perk-option:disabled { opacity: 0.5; cursor: not-allowed; }
+.perk-option strong, .slot-option strong { color: var(--gs-text-strong); }
+.slot-import { display: inline-flex; align-items: center; cursor: pointer; }
+.notice--danger { color: var(--gs-danger); }
+.xp-bar { display: block; height: 6px; border-radius: 3px; background: var(--gs-hairline-strong); overflow: hidden; }
+.xp-bar--thin { height: 4px; }
+.xp-bar__fill { display: block; height: 100%; background: var(--gs-ok); }
+.mastery-branch { display: flex; flex-direction: column; gap: var(--gs-space-2); }
+.mastery-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+.mastery-cell { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--gs-hairline-strong); background: transparent; }
+.mastery-cell--reviewed { background: var(--gs-hairline-strong); border-color: var(--gs-text-muted); }
+.mastery-cell--applied { background: var(--gs-sage-fan); border-color: var(--gs-ok); }
+.mastery-cell--mastered { background: var(--gs-ok); border-color: var(--gs-ok); }
+.mastery-legend { gap: var(--gs-space-3); font-size: var(--gs-text-xs); }
+.xp-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gs-space-1); }
+.rank-up { color: var(--gs-text-strong); border-left: 2px solid var(--gs-ok); padding-left: var(--gs-space-3); }
+@media (prefers-reduced-motion: reduce) {
+  .slot-option, .perk-option { transition: none; }
+}

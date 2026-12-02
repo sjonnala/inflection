@@ -9,7 +9,7 @@ import { DIFFICULTY_BONUS } from "../domain/types";
 import { getScenario } from "../data/registry";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { survivalPct } from "../engine/postMortem";
-import type { KeyValueStore } from "../state/persistence";
+import { activeSlot, type KeyValueStore } from "../state/persistence";
 import { bugSnapshot, playTurn, referencePolicyName } from "../state/playDriver";
 import { calibrationScorecard, forecastPrompt, scorecardOf, trackRecord } from "../state/selectors";
 import { createGameStore, type GameStore } from "../state/store";
@@ -115,7 +115,7 @@ describe("forecasting loop in the store", () => {
       actualSurvivalRatePct: engine, survivedBinary: run.status === "won" ? 1 : 0,
     });
     expect(s.forecastEntry.actualSurvivalRatePct).toBe(s.postMortem.scores.policySurvivalPct);
-    expect(s.save.calibrationHistory[0]).toEqual(s.forecastEntry);
+    expect(activeSlot(s.save).calibrationHistory[0]).toEqual(s.forecastEntry);
     expect(calibrationScorecard(s)?.forecast).toBe("75%");
     expect(trackRecord(s)?.count).toBe(1);
     expect(forecastPrompt(s).visible).toBe(false);
@@ -136,7 +136,7 @@ describe("forecasting loop in the store", () => {
     expect(store.getState().forecast).toEqual({ status: "skipped", pct: null });
     playToEnd(store, "reader");
     expect(store.getState().forecastEntry).toBeNull();
-    expect(store.getState().save.calibrationHistory).toEqual([]);
+    expect(activeSlot(store.getState().save).calibrationHistory).toEqual([]);
     expect(calibrationScorecard(store.getState())).toBeNull();
     expect(trackRecord(store.getState())).toBeNull();
   });
