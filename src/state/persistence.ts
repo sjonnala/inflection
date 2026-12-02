@@ -3,7 +3,10 @@
 // GS-501: saves carry an explicit schemaVersion and every read goes through migrateSavedState, a pure function that
 // never throws. Golden saves for each version live in src/test/fixtures/ and must never be deleted (docs/TRAPS.md).
 // GS-601: schema v2 adds calibrationHistory (scored survival forecasts). v0 and v1 saves migrate with an empty history.
+// GS-701: v2 gains two optional fields, profile and onboardingDismissed. They are written only once the player sets
+// them and are absent from every golden save, so the schema version stays 2 and old saves load unchanged.
 import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
+import { profileOf, type PlayerProfile } from "../domain/character";
 import type { LessonCard } from "../domain/types";
 
 export interface RunSummary {
@@ -30,6 +33,10 @@ export interface SaveData {
   playbookNudgeDismissed: boolean;
   /** GS-601: scored survival forecasts, newest first, capped at MAX_FORECASTS. */
   calibrationHistory: ForecastEntry[];
+  /** GS-701: the executive profile (display name, avatar, role, simulation mode); absent until first set. */
+  profile?: PlayerProfile;
+  /** GS-701: the Lobby's first-visit onboarding panel stays hidden once dismissed; absent until dismissed. */
+  onboardingDismissed?: boolean;
 }
 
 /** The key never changes with the schema; the version lives inside the payload so old saves are found and migrated. */
@@ -114,7 +121,11 @@ function readFields(p: Obj): SaveData {
     : [];
   const lessons = Array.isArray(p.lessons) ? p.lessons.map(lessonOf).filter((l): l is LessonCard => l !== null) : [];
   const runs = Array.isArray(p.runs) ? p.runs.map(runOf).filter((r): r is RunSummary => r !== null).slice(0, MAX_RUNS) : [];
-  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons, runs, drillCounters: countersOf(p.drillCounters), playbookNudgeDismissed: p.playbookNudgeDismissed === true, calibrationHistory };
+  const save: SaveData = { schemaVersion: SAVE_SCHEMA_VERSION, lessons, runs, drillCounters: countersOf(p.drillCounters), playbookNudgeDismissed: p.playbookNudgeDismissed === true, calibrationHistory };
+  // GS-701 optional fields: only present when stored, so a save without them round-trips with the same shape.
+  if (isObj(p.profile)) save.profile = profileOf(p.profile);
+  if (p.onboardingDismissed === true) save.onboardingDismissed = true;
+  return save;
 }
 
 /** v0 is every save written before GS-501: no schemaVersion field (GS-301+ builds wrote a fixed `version: 1` tag, GS-201 also lacked the Playbook flag). */

@@ -5,6 +5,7 @@ import type {
   Checkpoint, Deltas, KillReview, MacroPeriod, MetricKey, Metrics, MoveDef, Policy, Resolution,
   RunStatus, Scenario, TurnRecord,
 } from "../domain/types";
+import { rolePitchBreakdown, roleMoveBreakdown, type RoleContext } from "./characterModifiers";
 import type { Rng } from "./prng";
 
 export interface ResolveContext {
@@ -12,6 +13,8 @@ export interface ResolveContext {
   state: Readonly<Metrics>;
   macro: MacroPeriod;
   difficultyBonus: number;
+  /** GS-701 role modifier on the target (0 or absent outside RPG Mode). */
+  roleBonus?: number;
 }
 
 export interface Resolver {
@@ -32,17 +35,21 @@ export class InvariantViolation extends Error {
 
 export const clamp = (v: number, lo = 0, hi = 100): number => Math.max(lo, Math.min(hi, v));
 
-/** d100 success target before the roll: base + difficulty - 15 if hindsight + macro tailwind, clamped 5..95. */
-export function moveTarget(move: MoveDef, macro: MacroPeriod, difficultyBonus: number): number {
+/**
+ * d100 success target before the roll: base + difficulty - 15 if hindsight + macro tailwind (+ GS-701 role modifier),
+ * clamped 5..95. With roleBonus 0 (Pure Benchmark, no role, every engine test) the arithmetic is unchanged.
+ */
+export function moveTarget(move: MoveDef, macro: MacroPeriod, difficultyBonus: number, roleBonus = 0): number {
   let target = move.baseOdds + difficultyBonus;
   if (move.hindsight) target -= 15;
   target += Math.round((macro.marketIndex - 50) / 10);
+  if (roleBonus !== 0) target += roleBonus;
   return Math.max(5, Math.min(95, target));
 }
 
 export const DeterministicResolver: Resolver = {
   resolveMove(move, ctx, rng) {
-    const target = moveTarget(move, ctx.macro, ctx.difficultyBonus);
+    const target = moveTarget(move, ctx.macro, ctx.difficultyBonus, ctx.roleBonus ?? 0);
     const roll = rng.d100();
     const success = roll <= target;
     return { moveId: move.id, target, roll, success, deltas: success ? move.onSuccess : move.onFailure, hindsight: move.hindsight };
@@ -85,12 +92,15 @@ export class Run {
   readonly checkpoint: Checkpoint;
   readonly resolver: Resolver;
   readonly difficultyBonus: number;
+  /** GS-701: the player's role context. Absent, Pure Benchmark or no role means every modifier is exactly 0. */
+  readonly role: RoleContext | null;
 
-  constructor(scenario: Scenario, checkpoint: Checkpoint, resolver: Resolver = DeterministicResolver, difficultyBonus = 0) {
+  constructor(scenario: Scenario, checkpoint: Checkpoint, resolver: Resolver = DeterministicResolver, difficultyBonus = 0, role: RoleContext | null = null) {
     this.scenario = scenario;
     this.checkpoint = checkpoint;
     this.resolver = resolver;
     this.difficultyBonus = difficultyBonus;
+    this.role = role;
     this.state = { ...checkpoint.state };
   }
 
@@ -139,7 +149,11 @@ export class Run {
       this.state.cashM -= mv.cost.cashM ?? 0;
       declared++;
       rec.declared.push(id);
-      const res = this.resolver.resolveMove(mv, { turn, state: this.state, macro, difficultyBonus: this.difficultyBonus }, rng);
+      const roleBonus = roleMoveBreakdown(this.role, mv).value;
+      const ctx: ResolveContext = roleBonus === 0
+        ? { turn, state: this.state, macro, difficultyBonus: this.difficultyBonus }
+        : { turn, state: this.state, macro, difficultyBonus: this.difficultyBonus, roleBonus };
+      const res = this.resolver.resolveMove(mv, ctx, rng);
       rec.resolutions.push(res);
       this.apply(res.deltas);
     }
@@ -190,7 +204,9 @@ export class Run {
     this.belowCount = m < km.threshold ? this.belowCount + 1 : 0;
     const reviewDue = this.belowCount >= km.consecutiveTurns || m <= 0 || turn === km.historicalKillTurn;
     if (reviewDue) {
-      const pitchOdds = clamp(sc.mode === "corporate_gm" ? this.state.strategicValue + m / 2 - 20 : m - 25, 2, 90);
+      const pitchBonus = rolePitchBreakdown(this.role).value;
+      const rawPitch = sc.mode === "corporate_gm" ? this.state.strategicValue + m / 2 - 20 : m - 25;
+      const pitchOdds = clamp(pitchBonus === 0 ? rawPitch : rawPitch + pitchBonus, 2, 90);
       const pitchSpent = this.killPitchUsed;
       const roll = m <= 0 || pitchSpent ? null : rng.d100();
       if (roll !== null) this.killPitchUsed = true;

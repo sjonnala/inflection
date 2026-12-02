@@ -33,6 +33,13 @@
   --gs-ok: var(--gs-sage);
   --gs-radical: var(--gs-amber);
   --gs-history: var(--gs-ash);
+  /* Avatar accents (GS-701): semantic aliases only, so future art can restyle avatars here. */
+  --gs-avatar-sage: var(--gs-sage);
+  --gs-avatar-bone: var(--gs-bone);
+  --gs-avatar-amber: var(--gs-amber);
+  --gs-avatar-steel: var(--gs-muted);
+  --gs-avatar-vermilion: var(--gs-vermilion);
+  --gs-avatar-paper: var(--gs-paper);
 
   /* Type: Geist + Geist Mono, tabular numbers everywhere */
   --gs-font-sans: "Geist", "Geist Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
