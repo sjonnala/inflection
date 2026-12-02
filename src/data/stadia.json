@@ -1,0 +1,676 @@
+{
+ "id": "stadia",
+ "title": "Google Stadia (2019-2023) Turnaround Case",
+ "archetype": "graveyard_reversal",
+ "mode": "corporate_gm",
+ "turns": 8,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 10,
+    "engagement": 50,
+    "strategicValue": 20,
+    "team": 10,
+    "budget": 5,
+    "morale": 80,
+    "trust": 60,
+    "sponsorSupport": 70,
+    "politicalCapital": 3,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 14,
+    "engagement": 45,
+    "strategicValue": 18,
+    "team": 11,
+    "budget": 5,
+    "morale": 70,
+    "trust": 52,
+    "sponsorSupport": 58,
+    "politicalCapital": 3,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 5,
+   "state": {
+    "users": 18,
+    "engagement": 45,
+    "strategicValue": 16,
+    "team": 11,
+    "budget": 5,
+    "morale": 55,
+    "trust": 48,
+    "sponsorSupport": 45,
+    "politicalCapital": 2,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 7,
+   "state": {
+    "users": 16,
+    "engagement": 40,
+    "strategicValue": 16,
+    "team": 6,
+    "budget": 4,
+    "morale": 45,
+    "trust": 40,
+    "sponsorSupport": 32,
+    "politicalCapital": 1,
+    "cashM": 0,
+    "boardConfidence": 0
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H1 2019",
+   "fedFundsPct": 2.5,
+   "marketIndex": 60,
+   "competitorPulse": 55,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H2 2019",
+   "fedFundsPct": 2.5,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H1 2020",
+   "fedFundsPct": 1.75,
+   "marketIndex": 65,
+   "competitorPulse": 65,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H2 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 70,
+   "competitorPulse": 75,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H1 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 70,
+   "competitorPulse": 80,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H2 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 80,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H1 2022",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 80,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H2 2022 (shutdown Sep 2022, servers off Jan 2023)",
+   "fedFundsPct": 1.75,
+   "marketIndex": 40,
+   "competitorPulse": 80,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-gdc-reveal",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Stadia revealed at GDC: up to 4K, 60 fps, HDR; YouTube's 200M+ daily gaming viewers cited (2019-03-19)",
+   "deltas": {
+    "users": 2
+   },
+   "sourceTag": "V",
+   "source": "blog.google, 'Stadia: a new way to play', Phil Harrison, 2019-03-19"
+  },
+  {
+   "id": "L-founders-pricing",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Pricing set: Founder's Edition $129.99, Stadia Pro $9.99/month, games bought separately; launch in November in 14 countries; free Stadia Base 'coming in 2020' (2019-06-06)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "blog.google, 'Become a Stadia founder with our first collection of games', John Justice, 2019-06-06"
+  },
+  {
+   "id": "L-fed-cuts-2019",
+   "turn": 2,
+   "tier": "locked",
+   "title": "FOMC cuts three times to 1.50-1.75% (2019-08-01, 09-19, 10-31)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-launch-reception",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Launch window: thin catalogue and early-adopter friction weigh on engagement",
+   "deltas": {
+    "engagement": -6,
+    "sponsorSupport": -6,
+    "trust": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+  },
+  {
+   "id": "L-covid-cuts",
+   "turn": 3,
+   "tier": "locked",
+   "title": "FOMC cuts to 1.00-1.25% (2020-03-04) and 0-0.25% (2020-03-16); stay-at-home demand lifts play time",
+   "deltas": {
+    "users": 4,
+    "engagement": 4
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table (rates); demand effect is design"
+  },
+  {
+   "id": "I-publisher-holdback",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Publishers hold back ports until the install base grows",
+   "deltas": {
+    "users": -4,
+    "strategicValue": -3
+   },
+   "baseOdds": 60,
+   "mitigationPerToken": 20,
+   "sourceTag": "D",
+   "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+  },
+  {
+   "id": "L-xcloud-gamepass",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Xbox Game Pass Ultimate adds cloud gaming at no extra cost: 150+ games, 22 countries, $14.99/month (2020-09-15)",
+   "deltas": {
+    "sponsorSupport": -6,
+    "strategicValue": -3
+   },
+   "sourceTag": "V",
+   "source": "news.xbox.com, 'Cloud Gaming with Xbox Game Pass Ultimate Launches with More Than 150 Games', 2020-09-14"
+  },
+  {
+   "id": "L-zero-rates-2021",
+   "turn": 5,
+   "tier": "locked",
+   "title": "Rates held at 0-0.25% through 2021 (no FOMC changes listed)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-fed-hikes-2022-h1",
+   "turn": 7,
+   "tier": "locked",
+   "title": "FOMC hikes to 0.25-0.50% (03-17), 0.75-1.00% (05-05), 1.50-1.75% (06-16); Big Tech opex under scrutiny",
+   "deltas": {
+    "sponsorSupport": -5
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table (rates); opex effect is design"
+  },
+  {
+   "id": "I-cost-review",
+   "turn": 7,
+   "tier": "influenceable",
+   "title": "Alphabet-wide efficiency review targets low-traction bets",
+   "deltas": {
+    "sponsorSupport": -16,
+    "strategicValue": -6
+   },
+   "baseOdds": 70,
+   "mitigationPerToken": 20,
+   "sourceTag": "D",
+   "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+  },
+  {
+   "id": "L-fed-hikes-2022-h2",
+   "turn": 8,
+   "tier": "locked",
+   "title": "FOMC hikes to 2.25-2.50% (07-28), 3.00-3.25% (09-22), 3.75-4.00% (11-03), 4.25-4.50% (12-15)",
+   "deltas": {
+    "sponsorSupport": -6
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  }
+ ],
+ "moves": [
+  {
+   "id": "S1",
+   "title": "Price as an all-you-can-play subscription library instead of full-price purchases",
+   "earliestTurn": 1,
+   "latestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 6,
+    "strategicValue": 4,
+    "sponsorSupport": 3
+   },
+   "onFailure": {
+    "sponsorSupport": -4,
+    "strategicValue": -2
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "be500-01-elasticity-pricing-power"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "S2",
+   "title": "Launch with a free tier on day one to seed the two-sided platform",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "users": 8,
+    "strategicValue": 2
+   },
+   "onFailure": {
+    "strategicValue": -1,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "mk554-02-pmf-needs-kano-jtbd"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S3",
+   "title": "Build a GPU serving-cost unit-economics model with a payback gate",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "strategicValue": 3,
+    "sponsorSupport": 3
+   },
+   "onFailure": {
+    "sponsorSupport": -1
+   },
+   "conceptIds": [
+    "mk554-05-ai-product-unit-economics-payback",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S4",
+   "title": "Stage-gate rollout with explicit kill-switch success lines",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "sponsorSupport": 6,
+    "strategicValue": 1,
+    "trust": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -2
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "mk554-03-experiment-design-evidence-ladder"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S5",
+   "title": "Wind down first-party studios (SG&E) and redeploy the team",
+   "earliestTurn": 3,
+   "latestTurn": 6,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "team": -4,
+    "sponsorSupport": 3,
+    "morale": -6
+   },
+   "onFailure": {
+    "team": -2,
+    "morale": -8,
+    "trust": -3
+   },
+   "conceptIds": [
+    "a501-05-relevant-costs-make-vs-buy",
+    "m500-03-culture-schein-leading-change"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S6",
+   "title": "White-label the streaming stack to partners (B2B Immersive Stream)",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 35,
+   "onSuccess": {
+    "strategicValue": 7,
+    "sponsorSupport": 5
+   },
+   "onFailure": {
+    "strategicValue": 2,
+    "sponsorSupport": -5
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "e510-01-entrepreneurial-strategy-compass"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "S7",
+   "title": "Bundle Stadia Pro into YouTube Premium or Google One",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 4,
+    "strategicValue": 3
+   },
+   "onFailure": {
+    "sponsorSupport": -3
+   },
+   "conceptIds": [
+    "m502-06-helmer-7-powers",
+    "mk501-05-blue-ocean-brand-archetypes-channel-icp"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S8",
+   "title": "Click-to-play from YouTube and Crowd Play",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 6,
+    "strategicValue": 2
+   },
+   "onFailure": {
+    "engagement": -2
+   },
+   "conceptIds": [
+    "mk501-01-three-cs-stp-positioning",
+    "e579-02-value-proposition-ecosystem-map"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S9",
+   "title": "Raise developer revenue share to pull in publisher catalogues",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "strategicValue": 4,
+    "users": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -2
+   },
+   "conceptIds": [
+    "m502-04-competitive-dynamics-game-theory",
+    "e510-03-nascent-markets-parallel-play"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S10",
+   "title": "Bottom-line-up-front review to Alphabet leadership with cohort and serving-cost data",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "sponsorSupport": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -2
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "a501-08-eva-residual-income"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S11",
+   "title": "Buy timed AAA exclusives to win launch headlines",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 2,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 40,
+   "onSuccess": {
+    "users": 6,
+    "strategicValue": 1,
+    "sponsorSupport": 2
+   },
+   "onFailure": {
+    "sponsorSupport": -8,
+    "strategicValue": -2
+   },
+   "conceptIds": [
+    "m502-03-competitive-advantage-wtp-cost-vrio",
+    "mk501-03-brand-equity-iconic-brands"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S12",
+   "title": "Expand first-party AAA studios",
+   "earliestTurn": 1,
+   "latestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "team": 3,
+    "strategicValue": 3,
+    "morale": 4
+   },
+   "onFailure": {
+    "team": 3,
+    "sponsorSupport": -6
+   },
+   "conceptIds": [
+    "m500-02-team-design-psych-safety-groupthink",
+    "f502-07-roic-vs-wacc"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S13",
+   "title": "Push Founder's Edition hardware with a marketing blitz",
+   "earliestTurn": 1,
+   "latestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 5,
+    "sponsorSupport": 1
+   },
+   "onFailure": {
+    "sponsorSupport": -4
+   },
+   "conceptIds": [
+    "mk501-02-customer-lifetime-value-breakeven",
+    "e557-12-unit-economics-ltv-cac"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "S14",
+   "title": "Distribution deals with TV makers and carriers",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 6,
+    "strategicValue": 4
+   },
+   "onFailure": {
+    "sponsorSupport": -2
+   },
+   "conceptIds": [
+    "m502-02-five-forces-industry-structure",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "corporate_gm",
+  "threshold": 20,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 8,
+  "eva": {
+   "a": 0.25,
+   "capitalChargePerHead": 2,
+   "fit": 3,
+   "macroDrag": 9
+  }
+ },
+ "executionNoise": 2
+}

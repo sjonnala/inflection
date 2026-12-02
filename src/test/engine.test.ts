@@ -4,7 +4,7 @@ import { REFERENCE_POLICIES } from "../engine/policies";
 import { fnv1a, FNV_OFFSET, mulberry32, trialSeed } from "../engine/prng";
 import { canAfford, clamp, InvariantViolation, isMoveAvailable, meterOf, moveTarget, Run } from "../engine/run";
 import type { Policy } from "../domain/types";
-import { amazon, fedex, quibi, reader } from "./helpers";
+import { amazon, fedex, quibi, reader, stadia, uber } from "./helpers";
 
 describe("prng", () => {
   it("is deterministic for a seed", () => {
@@ -72,7 +72,7 @@ describe("run rules", () => {
     expect(new Set(fired).size).toBe(fired.length);
   });
   it("ends every run as killed or won", () => {
-    for (const sc of [reader(), quibi(), amazon(), fedex()]) {
+    for (const sc of [reader(), quibi(), amazon(), fedex(), uber(), stadia()]) {
       const run = new Run(sc, sc.checkpoints[0]).play(REFERENCE_POLICIES[sc.id].sourcedStrategy, mulberry32(11));
       expect(["killed", "won"]).toContain(run.status);
     }

@@ -42,7 +42,7 @@ describe("one kill-review pitch per run (QA fix 7)", () => {
     expect(run.killPitchUsed).toBe(true);
   });
   it("never rolls more than one pitch in any reference run", () => {
-    for (const id of ["reader", "quibi", "amazon", "fedex"]) {
+    for (const id of ["reader", "quibi", "amazon", "fedex", "uber", "stadia"]) {
       const sc = getScenario(id);
       for (const policy of Object.values(REFERENCE_POLICIES[id])) {
         for (let seed = 1; seed <= 25; seed++) {
@@ -186,8 +186,8 @@ describe("telemetry formatting (QA fix 1)", () => {
 });
 
 describe("world tape and resolution detail (QA fixes 3 and 4)", () => {
-  it("covers every turn and every move of the four playable scenarios", () => {
-    for (const id of ["reader", "quibi", "amazon", "fedex"]) {
+  it("covers every turn and every move of all six playable scenarios", () => {
+    for (const id of ["reader", "quibi", "amazon", "fedex", "uber", "stadia"]) {
       const sc = getScenario(id);
       const n = getNarrative(id);
       expect(n).not.toBeNull();

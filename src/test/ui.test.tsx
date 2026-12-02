@@ -22,10 +22,13 @@ describe("UI smoke", () => {
     expect(screen.queryByTestId("scenario-reader")).toBeNull();
     expect(screen.getByTestId("scenario-amazon")).toBeTruthy();
   });
-  it("marks Uber and Stadia as locked previews", () => {
+  it("shows no locked preview cards: Uber and Stadia are playable (GS-303)", () => {
     mount();
-    expect(screen.getByTestId("scenario-uber").getAttribute("aria-disabled")).toBe("true");
-    expect(within(screen.getByTestId("scenario-stadia")).getByText("Locked preview")).toBeTruthy();
+    expect(screen.queryByText("Locked preview")).toBeNull();
+    for (const id of ["uber", "stadia"]) expect(screen.getByTestId(`scenario-${id}`).getAttribute("aria-disabled")).toBe("false");
+    expect(within(screen.getByTestId("scenario-stadia")).getByText("Corporate GM")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("scenario-uber"));
+    expect(screen.getByRole("main", { name: "War Room" })).toBeTruthy();
   });
   it("opens the War Room with telemetry, a hand and radical badges", () => {
     mount();

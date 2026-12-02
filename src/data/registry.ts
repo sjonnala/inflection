@@ -11,6 +11,8 @@ import narrativeJson from "./narrative.json";
 import quibi from "./quibi.json";
 import reader from "./reader.json";
 import registryJson from "./registry.json";
+import stadia from "./stadia.json";
+import uber from "./uber.json";
 
 export interface ScenarioMeta {
   id: string;
@@ -32,7 +34,7 @@ export interface RegistryEntry {
   narrative: ScenarioNarrative | null;
 }
 
-const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex };
+const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex, uber, stadia };
 
 const ARCHETYPES: readonly string[] = ["graveyard_reversal", "contrarian_gauntlet"];
 const MODES: readonly string[] = ["corporate_gm", "startup_ceo"];

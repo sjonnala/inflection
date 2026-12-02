@@ -61,13 +61,15 @@ describe("scenario registry", () => {
     expect(PRODUCT_NAME).toBe("Inflection");
     expect(PRODUCT_TAGLINE).toMatch(/inflection points/);
   });
-  it("ships 4 playable scenarios and 2 locked previews", () => {
-    expect(SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id)).toEqual(["reader", "quibi", "amazon", "fedex"]);
-    expect(SCENARIO_REGISTRY.filter((e) => !e.meta.playable).map((e) => e.meta.id)).toEqual(["uber", "stadia"]);
+  it("ships all 6 scenarios as playable, with no locked previews left (GS-303)", () => {
+    expect(SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id)).toEqual(["reader", "quibi", "amazon", "fedex", "uber", "stadia"]);
+    expect(SCENARIO_REGISTRY.filter((e) => !e.meta.playable)).toHaveLength(0);
   });
-  it("refuses to load a locked preview", () => {
-    expect(() => getScenario("uber")).toThrow();
-    expect(getEntry("stadia").scenario).toBeNull();
+  it("loads Uber and Stadia with their fixture and narrative", () => {
+    expect(getScenario("uber").archetype).toBe("contrarian_gauntlet");
+    expect(getScenario("stadia").mode).toBe("corporate_gm");
+    expect(getEntry("stadia").narrative).not.toBeNull();
+    expect(() => getScenario("nope")).toThrow();
   });
   it("uses the two-track labels", () => {
     expect(TRACKS.map((t) => t.label)).toEqual(["All", "Turnaround Cases", "Contrarian Gauntlets"]);
