@@ -35,6 +35,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - Move risk tiers: `riskTier: "radical"` marks the amber RADICAL BET; everything else is a standard move.
 - Variable tiers: Locked World (sourced events), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.
 - One kill-review pitch per run (`Run.killPitchUsed`). A second breach terminates straight into the Post-Mortem.
+- Executive profile (GS-701): 5 Roles, 6 Avatars, and simulation mode `rpg` (bounded role modifiers) or `pure_benchmark` (every modifier exactly 0, historical parity).
 
 ## Architecture contract (zero-UI paths)
 
@@ -44,6 +45,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - `src/styles/tokens.css` is the single source of design tokens (`--gs-*` values, `--z-*` layers).
 - Narrative copy lives in `src/data/narrative.json`, apart from the engine fixtures, so parity numbers never move.
 - Saves carry `schemaVersion` and load through `migrateSavedState` in `src/state/persistence.ts`.
+- `src/engine/eventBus.ts` (typed events) and `src/engine/commandLog.ts` (replayable commands) are observations only; the store emits and records, and the engine never reads them back.
 - Enforced by `src/test/architecture.test.ts` and `src/test/governance.test.ts`.
 
 ## DESIGN.md contract

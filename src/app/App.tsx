@@ -8,6 +8,7 @@ import { WarRoom } from "../views/WarRoom";
 import { PRODUCT_NAME } from "../data/registry";
 import { isDevMode } from "../state/playDriver";
 import { DevJumpBar } from "../views/DevJumpBar";
+import { ProfilePill } from "../views/ProfilePicker";
 
 /** GS-501: the Dev Jump Bar exists only when the URL carries ?dev=1; read per mount, never stored. */
 function devEnabled(): boolean {
@@ -25,6 +26,7 @@ export function App() {
         <div className="brand"><strong>{PRODUCT_NAME}</strong><span className="eyebrow">Executive Backtesting Simulator</span></div>
         <nav className="nav" aria-label="Primary">
           <span className="eyebrow num">seed {s.seed}</span>
+          <ProfilePill />
           <button type="button" className="chip" aria-pressed={inPlaybook} onClick={inPlaybook ? a.closePlaybook : a.openPlaybook} data-testid="nav-playbook">
             {inPlaybook ? "Close Playbook" : "Playbook"}
           </button>

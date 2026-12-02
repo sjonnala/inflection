@@ -232,3 +232,35 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 @media (max-width: 767px) {
   .calib { grid-template-columns: 1fr 1fr; }
 }
+
+/* GS-701 executive profile: emblem, avatar and role pickers, stat bars, nav pill, onboarding. Tokens only. */
+.emblem { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--gs-bg); background: var(--avatar-accent, var(--gs-hairline-strong)); font-family: var(--gs-font-mono); font-weight: 600; letter-spacing: 0.04em; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.emblem--md { width: 40px; height: 40px; font-size: var(--gs-text-sm); }
+.emblem--sm { width: 22px; height: 22px; font-size: 0.625rem; }
+.emblem--empty { color: var(--gs-text-muted); background: var(--gs-hairline-strong); }
+.profile-picker { max-width: 65ch; }
+.profile-picker__name .search__input { max-width: 32ch; }
+.avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--gs-space-2); }
+.avatar-option, .role-option { display: flex; gap: var(--gs-space-3); align-items: center; padding: var(--gs-space-3); border-radius: var(--gs-radius-sm); border: 1px solid var(--gs-hairline-strong); background: transparent; color: var(--gs-text); font: inherit; font-size: var(--gs-text-sm); text-align: left; cursor: pointer; transition: transform var(--gs-press-ms) var(--gs-ease-out); }
+.avatar-option:active, .role-option:active { transform: scale(var(--gs-press-scale)); }
+.avatar-option[aria-pressed="true"], .role-option[aria-pressed="true"] { border-color: var(--gs-ok); background: var(--gs-surface-raised); }
+.avatar-option:focus-visible, .role-option:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.avatar-option__text { gap: 0; }
+.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--gs-space-3); }
+.role-option { flex-direction: column; align-items: stretch; gap: var(--gs-space-2); }
+.role-option strong { color: var(--gs-text-strong); }
+.role-option__line { line-height: 1.4; }
+.role-option__mech { font-size: var(--gs-text-xs); }
+.stat-bars { display: flex; flex-direction: column; gap: var(--gs-space-1); }
+.stat-bar { display: grid; grid-template-columns: 12ch 1fr 2ch; align-items: center; gap: var(--gs-space-2); font-size: var(--gs-text-xs); color: var(--gs-text-muted); }
+.stat-bar__track { height: 4px; border-radius: 2px; background: var(--gs-hairline-strong); overflow: hidden; }
+.stat-bar__fill { display: block; height: 100%; background: var(--gs-ok); }
+.stat-bar__value { text-align: right; color: var(--gs-text); }
+.profile-pill { display: inline-flex; align-items: center; gap: var(--gs-space-2); }
+.onboarding { border-color: var(--gs-hairline-strong); }
+.role-mod { color: var(--gs-ok); }
+.role-mod--neg { color: var(--gs-danger); }
+.odds-band-wrap { gap: var(--gs-space-1); }
+@media (prefers-reduced-motion: reduce) {
+  .avatar-option, .role-option { transition: none; }
+}
