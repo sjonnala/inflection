@@ -1,9 +1,9 @@
 {
  "source": {
   "repo": "sjonnala/mba-business-os",
-  "commit": "e34abd5be7f767ee0b3babdaffe33c3ce406dad0",
-  "conceptCount": 99,
-  "conceptSetHash": "sha256:32c0b82ac5da7443b879ff167bd4bf05d7404d2b21398e1e39a401b7053ec3b3"
+  "commit": "30d36f3",
+  "conceptCount": 104,
+  "conceptSetHash": "sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47"
  },
  "siteUrl": "https://sjonnala.github.io/mba-business-os/",
  "concepts": [
@@ -578,6 +578,16 @@
    "ruleOfThumb": "When your best customers dismiss a cheap entrant, that is the signal to explore, not to ignore."
   },
   {
+   "id": "m502-08-corporate-venturing-resource-allocation",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "MGMT 502",
+   "title": "Corporate Venturing and the Resource Allocation Process: How Big Companies Fund, Starve and Kill Internal Bets",
+   "lever": "Strategy & competition",
+   "ruleOfThumb": "Strategy is what the budget process actually funds; protect a new bet with its own money, metrics and sponsor or the core business will starve it."
+  },
+  {
    "id": "op502-01-process-flow-bottleneck",
    "pillarId": "P3",
    "pillarName": "Economics, Strategy, Ops & Decision Science",
@@ -638,6 +648,16 @@
    "ruleOfThumb": "Rank products by profit per unit of the binding resource, and read the shadow price to value more capacity."
   },
   {
+   "id": "qm501-02-decision-quality-vs-outcome",
+   "pillarId": "P3",
+   "pillarName": "Economics, Strategy, Ops & Decision Science",
+   "advisor": "Strategist",
+   "courseCode": "QMETH 501",
+   "title": "Decision Quality versus Outcome: Resulting, Pre-Mortems and Judging Decisions by What Was Knowable",
+   "lever": "Data & analytics",
+   "ruleOfThumb": "Judge a decision by the information and options available when it was made, not by how the dice landed."
+  },
+  {
    "id": "is500-01-sql-data-quality-decisions",
    "pillarId": "P3",
    "pillarName": "Economics, Strategy, Ops & Decision Science",
@@ -686,6 +706,16 @@
    "title": "First-Mover Advantages, Scope Choice and Start-up End Games",
    "lever": "Partnerships, M&A & exit",
    "ruleOfThumb": "Broad scope is a cost, not a moat, unless it adds a real first-mover advantage."
+  },
+  {
+   "id": "e510-05-platform-cold-start-developer-ecosystems",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "ENTRE 510",
+   "title": "Platform Cold Start and Developer Ecosystems: Solving Chicken-and-Egg with Atomic Networks, Subsidies and Official APIs",
+   "lever": "Platform & ecosystem",
+   "ruleOfThumb": "Win one small network completely before scaling, and subsidize the harder side until it stays on its own."
   },
   {
    "id": "e532-01-pitch-narrative-four-beliefs",
@@ -808,6 +838,16 @@
    "ruleOfThumb": "When the customer's payback is fast and value capture is low, fix your own ratios with price, not discounts."
   },
   {
+   "id": "mk554-06-product-portfolio-kill-criteria",
+   "pillarId": "P4",
+   "pillarName": "SWE → AI Founder & Strategic PM",
+   "advisor": "Head of Product",
+   "courseCode": "MKTG 554",
+   "title": "Product Portfolio Management and Kill Criteria: Stage-Gates Across Many Products and When to Sunset",
+   "lever": "Product & discovery",
+   "ruleOfThumb": "Write the kill criteria before launch, then judge each product against them at every gate, not against the effort already spent."
+  },
+  {
    "id": "mk501-01-three-cs-stp-positioning",
    "pillarId": "P5",
    "pillarName": "Marketing, Leadership & Board Governance",
@@ -926,6 +966,16 @@
    "title": "Feedback and Difficult Conversations: Situation, Behavior, Impact and Performance Reviews That Change Behavior",
    "lever": "Pitching & managing up",
    "ruleOfThumb": "Specific, early feedback about behavior and impact prevents surprises and keeps stars and teams together."
+  },
+  {
+   "id": "m510-03-managing-up-executive-sponsorship",
+   "pillarId": "P5",
+   "pillarName": "Marketing, Leadership & Board Governance",
+   "advisor": "People, Brand & Board",
+   "courseCode": "MGMT 510 / B CMU 501",
+   "title": "Managing Up and Executive Sponsorship: Earning and Spending Political Capital Through Reorgs",
+   "lever": "Pitching & managing up",
+   "ruleOfThumb": "Bank sponsor credit before you need it, and spend political capital on the one decision that decides the outcome."
   },
   {
    "id": "m504-01-crisis-response-stakeholder-trust",

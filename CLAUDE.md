@@ -11,7 +11,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 | Area | Owner |
 | --- | --- |
 | This repo, `sjonnala/inflection` (code, CI, Pages deploy) | #mba-ai |
-| Knowledge base, `sjonnala/mba-business-os` (the 99 MBA concepts) | #mba-knowledge-bank |
+| Knowledge base, `sjonnala/mba-business-os` (the 104 MBA concepts) | #mba-knowledge-bank |
 | Game design, Figma prototype and playtesting | Game building |
 
 - **Director** owns design, taste and approval: what ships, how it looks, which numbers are locked. Only the Director marks a task APPROVED.
@@ -54,9 +54,9 @@ UI follows DESIGN.md from the Figma prototype: Obsidian/Bunker/Graphite surfaces
 
 `src/data/kb-skill-tree.json` is generated from `sjonnala/mba-business-os` and pinned:
 
-- commit `e34abd5be7f767ee0b3babdaffe33c3ce406dad0`
-- `conceptCount` 99
-- `conceptSetHash` `sha256:32c0b82ac5da7443b879ff167bd4bf05d7404d2b21398e1e39a401b7053ec3b3`
+- commit `30d36f3` (merge of mba-business-os PR #10, Wave M8)
+- `conceptCount` 104
+- `conceptSetHash` `sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47`
 
 The hash is SHA-256 over ASCII-sorted `id|pillarId|courseCode\n` lines; CI recomputes it. To move the pin, regenerate the JSON from the new commit and update `source` and this file together (Director approval).
 
