@@ -1,5 +1,10 @@
 {
- "source": "2026-11-29-kb-skill-tree.md (generated from MBA Business OS concept data)",
+ "source": {
+  "repo": "sjonnala/mba-business-os",
+  "commit": "e34abd5be7f767ee0b3babdaffe33c3ce406dad0",
+  "conceptCount": 99,
+  "conceptSetHash": "sha256:32c0b82ac5da7443b879ff167bd4bf05d7404d2b21398e1e39a401b7053ec3b3"
+ },
  "siteUrl": "https://sjonnala.github.io/mba-business-os/",
  "concepts": [
   {

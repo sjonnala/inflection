@@ -78,6 +78,8 @@ export class Run {
   status: RunStatus = "running";
   belowCount = 0;
   killedAt = 0;
+  /** GDD rule: exactly one kill-review pitch per run. A second breach terminates without a pitch. */
+  killPitchUsed = false;
   private readonly fired = new Set<string>();
   readonly scenario: Scenario;
   readonly checkpoint: Checkpoint;
@@ -189,9 +191,11 @@ export class Run {
     const reviewDue = this.belowCount >= km.consecutiveTurns || m <= 0 || turn === km.historicalKillTurn;
     if (reviewDue) {
       const pitchOdds = clamp(sc.mode === "corporate_gm" ? this.state.strategicValue + m / 2 - 20 : m - 25, 2, 90);
-      const roll = m <= 0 ? null : rng.d100();
+      const pitchSpent = this.killPitchUsed;
+      const roll = m <= 0 || pitchSpent ? null : rng.d100();
+      if (roll !== null) this.killPitchUsed = true;
       const passed = roll !== null && roll <= pitchOdds;
-      const review: KillReview = { meter: m, pitchOdds, roll, passed };
+      const review: KillReview = { meter: m, pitchOdds, roll, passed, pitchSpent };
       rec.review = review;
       if (!passed) {
         this.status = "killed";
