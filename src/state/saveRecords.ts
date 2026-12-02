@@ -1,6 +1,7 @@
 // Field-level parsers for persisted records, and the GS-702 profile slot. Pure: no storage, no clock, never throws.
 // Each parser keeps a valid record and drops a malformed one, so one bad entry never costs the rest of a save.
 import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
+import { campaignOf, type CampaignProgress } from "../domain/campaign";
 import { defaultProfile, profileOf, type PlayerProfile } from "../domain/character";
 import { KB_IDS } from "../domain/kb";
 import { masteryOf, type MasteryMap } from "../domain/mastery";
@@ -41,6 +42,11 @@ export interface SlotData {
   calibrationHistory: ForecastEntry[];
   /** Case Gym drill numbering per scenario. */
   drillCounters: Record<string, number>;
+  /**
+   * GS-703 campaign progress (Free Play flag, paid quest keys, achievements). Optional and absent until first used, so
+   * every v3 save, golden saves included, loads and round-trips byte-for-byte with no schema bump.
+   */
+  campaign?: CampaignProgress;
 }
 
 export function emptySlot(slotId: SlotId): SlotData {
@@ -113,5 +119,6 @@ export function slotOf(v: unknown, slotId: SlotId): SlotData {
     lessonCards: lessonsOf(v.lessonCards),
     calibrationHistory: forecastsOf(v.calibrationHistory),
     drillCounters: countersOf(v.drillCounters),
+    ...(isObj(v.campaign) ? { campaign: campaignOf(v.campaign) } : {}),
   };
 }

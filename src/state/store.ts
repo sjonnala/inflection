@@ -4,6 +4,7 @@ import { getEntry, getScenario } from "../data/registry";
 import { clampPct, makeForecastEntry, MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
 import { sanitizeDisplayName, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
 import type { PerkId } from "../domain/progression";
+import type { QuestId, QuestResult } from "../domain/quests";
 import type { Archetype, Checkpoint, Difficulty, LessonCard, Policy, Scenario, TurnRecord } from "../domain/types";
 import { DIFFICULTY_BONUS } from "../domain/types";
 import { advise, MAX_CONSULTS_PER_TURN, type AdvisorAnswer, type AdvisorId } from "../engine/advisors";
@@ -16,12 +17,14 @@ import { REFERENCE_POLICIES } from "../engine/policies";
 import { buildPostMortem, type PostMortem } from "../engine/postMortem";
 import { mulberry32, type Rng } from "../engine/prng";
 import { emitAward, togglePerk } from "../engine/progressionEngine";
+import { assignQuests } from "../engine/questEngine";
 import { canAfford, isMoveAvailable, Run } from "../engine/run";
 import type { TornadoResult } from "../engine/tornado";
 import {
   activeSlot, emptySave, exportActiveSlotJson, importSlotJson, loadSave, MAX_RUNS, updateActiveSlot, writeSave, type KeyValueStore, type RunSummary,
   type SaveData, type SlotData, type SlotId,
 } from "./persistence";
+import { achievementTitle, combineAwards, settleAchievements, settleRunQuests, slotCampaign, withFreePlay, withQuestXp } from "./campaignSlice";
 import { settleReview, settleRun, settleTurnMastery, type RunXpSummary } from "./progressionSlice";
 import { runTornado } from "./tornadoClient";
 
@@ -29,6 +32,8 @@ export type Screen = "lobby" | "war" | "lab" | "review" | "playbook";
 /** Screens the Playbook can return to. */
 export type BaseScreen = Exclude<Screen, "playbook">;
 export type TrackFilter = "all" | Archetype;
+/** GS-703 Lobby view: the guided Campaign Journey (Acts I-III) or the open Archive / Free Play list (the default). */
+export type LobbyView = "campaign" | "archive";
 export const MAX_MOVES_PER_TURN = 3;
 
 /**
@@ -74,6 +79,14 @@ export interface GameState {
   profileOpen: boolean;
   /** GS-702: the XP the run that just finished earned (null until a run finishes; reset by every new run). */
   runXp: RunXpSummary | null;
+  /** GS-703: which Lobby view is showing (session only; the Archive stays the default landing). */
+  lobbyView: LobbyView;
+  /** GS-703: the Framework Codex drawer opened from the top nav. */
+  codexOpen: boolean;
+  /** GS-703: the current run's 1 Primary + 2 Bonus quests, assigned when the run starts. */
+  runQuests: QuestId[];
+  /** GS-703: final quest results of the run that just finished (null while it runs; reset by every new run). */
+  questResults: QuestResult[] | null;
   /** GS-701: totals from the event bus and the current run's command log (for the dev Bug Snapshot). */
   telemetry: { eventCount: number; commandCount: number };
 }
@@ -140,6 +153,12 @@ export interface GameActions {
   exportSlotJson(): string;
   /** GS-702: strict import into the active slot; on success the session resets like a slot switch. */
   importSlotJson(jsonText: string): { ok: boolean; error: string | null };
+  /** GS-703: switch the Lobby between Campaign Journey and Archive / Free Play. */
+  setLobbyView(view: LobbyView): void;
+  /** GS-703: per-slot Free Play flag; on opens every Act in the Campaign Journey. */
+  setFreePlay(on: boolean): void;
+  openCodex(): void;
+  closeCodex(): void;
 }
 
 function initialState(save: SaveData): GameState {
@@ -149,7 +168,8 @@ function initialState(save: SaveData): GameState {
     postMortem: null, playbookReturn: "lobby",
     lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" },
     forecast: { status: "open", pct: null }, forecastEntry: null, save, notice: null,
-    profile: { ...activeSlot(save).profile }, profileOpen: false, runXp: null, telemetry: { eventCount: 0, commandCount: 0 },
+    profile: { ...activeSlot(save).profile }, profileOpen: false, runXp: null, lobbyView: "archive", codexOpen: false, runQuests: [],
+    questResults: null, telemetry: { eventCount: 0, commandCount: 0 },
   };
 }
 
@@ -159,7 +179,7 @@ function freshRunState(prev: GameState, run: Run): Partial<GameState> {
   return {
     screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
     consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab,
-    forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null, runXp: null,
+    forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null, runXp: null, codexOpen: false, questResults: null,
   };
 }
 
@@ -197,7 +217,10 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     commands.clear();
     logStart = null;
     const base = initialState(save);
-    set({ ...base, version: state.version, track: state.track, search: state.search, seed: state.seed, difficulty: state.difficulty, profileOpen: state.profileOpen });
+    set({
+      ...base, version: state.version, track: state.track, search: state.search, seed: state.seed, difficulty: state.difficulty,
+      profileOpen: state.profileOpen, lobbyView: state.lobbyView,
+    });
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
 
@@ -228,11 +251,19 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       : null;
     const calibrationHistory = entry ? [entry, ...cur.calibrationHistory].slice(0, MAX_FORECASTS) : cur.calibrationHistory;
     const settled = settleRun(cur, { scenario: sc, run, decisionQuality: pm.scores.decisionQuality, forecast: entry, seed: state.seed, difficulty: state.difficulty });
+    const quests = settleRunQuests(settled.slot, state.runQuests, {
+      scenario: sc, status: run.status, finished: run.finished, turns: run.turns, state: run.state, forecast: state.forecast,
+      policySurvivalPct: pm.scores.policySurvivalPct,
+    });
+    const recorded: SlotData = { ...quests.slot, lessonCards, recentRuns: [summary, ...cur.recentRuns].slice(0, MAX_RUNS), calibrationHistory };
+    const achieved = settleAchievements(recorded);
     const before = cur.progression.totalXp;
     emit("RUN_COMPLETED", { scenarioId: sc.id, status: run.status, turns: run.turns.length, finalMeter: run.meter() });
-    emitAward(events, before, settled.award, () => (eventCount += 1));
-    saveSlot(() => ({ ...settled.slot, lessonCards, recentRuns: [summary, ...cur.recentRuns].slice(0, MAX_RUNS), calibrationHistory }), {
-      postMortem: pm, forecastEntry: entry, runXp: settled.summary,
+    for (const q of quests.results) if (q.status === "completed") emit("QUEST_COMPLETED", { questId: q.questId, scenarioId: sc.id, xp: q.xp });
+    emitAward(events, before, combineAwards(settled.award, quests.award), () => (eventCount += 1));
+    for (const id of achieved.unlocked) emit("ACHIEVEMENT_UNLOCKED", { achievementId: id, title: achievementTitle(id) });
+    saveSlot(() => achieved.slot, {
+      postMortem: pm, forecastEntry: entry, runXp: withQuestXp(settled.summary, settled.award, quests.award), questResults: quests.results,
     });
   };
 
@@ -256,7 +287,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       logStart = { seed: state.seed, difficulty: state.difficulty };
     }
     emit("RUN_STARTED", { scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficultyBonus: run.difficultyBonus, roleId: role.roleId, mode: role.mode });
-    set(freshRunState(state, run));
+    set({ ...freshRunState(state, run), runQuests: assignQuests(sc, cp.turn, state.profile.roleId) });
   };
 
   const actions: GameActions = {
@@ -499,6 +530,15 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       resetSession(res.save);
       return { ok: true, error: null };
     },
+    setLobbyView(lobbyView) {
+      if (lobbyView !== state.lobbyView) set({ lobbyView });
+    },
+    setFreePlay(on) {
+      if (slotCampaign(slot()).freePlayUnlocked === on) return;
+      saveSlot((s) => withFreePlay(s, on));
+    },
+    openCodex: () => set({ codexOpen: true, drawerOpen: false }),
+    closeCodex: () => set({ codexOpen: false }),
   };
 
   return {

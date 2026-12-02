@@ -36,6 +36,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - Variable tiers: Locked World (sourced events), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.
 - One kill-review pitch per run (`Run.killPitchUsed`). A second breach terminates straight into the Post-Mortem.
 - Executive profile (GS-701): 5 Roles, 6 Avatars, and simulation mode `rpg` (bounded role modifiers) or `pure_benchmark` (every modifier exactly 0, historical parity).
+- Campaign (GS-703): Acts I-III over the 13 cases (`act-1`, `act-2`, `act-3`), the Board Legend Capstone, per-slot Free Play, 3 quests per run, the Framework Codex. Locks gate only the Campaign Journey view; the Archive and ?dev=1 open everything.
 
 ## Architecture contract (zero-UI paths)
 
@@ -83,3 +84,4 @@ CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `de
 - `src/test/parity.test.ts`, `src/test/gs303.test.ts`, `src/test/wave4.test.ts`: the locked fingerprints.
 - `src/test/playtest-bot.test.ts`: the 13 x 4 persona smoke bot and the New run fingerprint test.
 - `src/test/saves.test.ts` and `src/test/fixtures/`: save schema and golden saves.
+- `src/test/campaign.test.ts` and `src/test/campaign.ui.test.tsx`: Acts, unlock rules, quests, quest XP idempotency and the Codex.

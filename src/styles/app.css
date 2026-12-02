@@ -291,3 +291,27 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 @media (prefers-reduced-motion: reduce) {
   .slot-option, .perk-option { transition: none; }
 }
+/* GS-703 campaign, quests and Framework Codex. Tokens only. */
+.lobby-hero--solo { grid-template-columns: 1fr; }
+.view-switch { gap: var(--gs-space-2); }
+.journey { gap: var(--gs-space-5); }
+.act[data-unlocked="false"] h2 { color: var(--gs-text-muted); }
+.act__gate { gap: var(--gs-space-2); max-width: 65ch; }
+.card--journey { min-height: 160px; }
+.quest-list, .codex-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gs-space-2); }
+.quest { display: flex; flex-direction: column; gap: var(--gs-space-1); padding: var(--gs-space-2) var(--gs-space-3); border-left: 2px solid var(--gs-hairline-strong); }
+.quest--completed { border-left-color: var(--gs-ok); }
+.quest--failed { border-left-color: var(--gs-danger); }
+.quest strong { color: var(--gs-text-strong); }
+.quest__goal { font-size: var(--gs-text-sm); max-width: 65ch; }
+.codex-item { border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); background: var(--gs-surface-raised); }
+.codex-item__head { display: flex; flex-direction: column; align-items: stretch; gap: var(--gs-space-1); width: 100%; min-height: var(--gs-tap); padding: var(--gs-space-3); background: transparent; border: 0; color: var(--gs-text); font: inherit; text-align: left; cursor: pointer; transition: transform var(--gs-press-ms) var(--gs-ease-out); }
+.codex-item__head:active { transform: scale(var(--gs-press-scale)); }
+.codex-item__head:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.codex-item__head strong { color: var(--gs-text-strong); }
+.codex-item__body { padding: 0 var(--gs-space-3) var(--gs-space-3); gap: var(--gs-space-2); font-size: var(--gs-text-sm); }
+.codex-item__body p { margin: 0; }
+.codex-link { color: var(--gs-ok); }
+@media (prefers-reduced-motion: reduce) {
+  .codex-item__head { transition: none; }
+}

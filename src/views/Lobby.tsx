@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { useActions, useGameState } from "../app/useGameStore";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { PRODUCT_NAME, PRODUCT_TAGLINE, type RegistryEntry } from "../data/registry";
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty } from "../domain/types";
-import { lessonCardCount, recentRuns } from "../state/progressionSelectors";
+import { slotCampaign } from "../state/campaignSlice";
+import { isDevMode } from "../state/playDriver";
+import { currentSlot, lessonCardCount, recentRuns } from "../state/progressionSelectors";
 import { lobbyEntries, trackCounts, TRACKS } from "../state/selectors";
+import type { LobbyView } from "../state/store";
 import { TrackRecord } from "./CalibrationScorecard";
+import { CampaignJourney } from "./CampaignJourney";
 import { OnboardingPanel } from "./ProfilePicker";
 
 const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
@@ -43,8 +48,37 @@ function ScenarioCard({ entry, index, featured }: { entry: RegistryEntry; index:
   );
 }
 
+const VIEWS: readonly { id: LobbyView; label: string }[] = [
+  { id: "campaign", label: "Campaign Journey" },
+  { id: "archive", label: "Archive / Free Play" },
+];
+
+/** GS-703: the Campaign Journey | Archive / Free Play switch and the per-slot Free Play toggle. */
+function ViewSwitch() {
+  const s = useGameState();
+  const { setLobbyView, setFreePlay } = useActions();
+  const freePlay = slotCampaign(currentSlot(s)).freePlayUnlocked;
+  return (
+    <div className="row view-switch">
+      <div className="row" role="group" aria-label="Lobby view">
+        {VIEWS.map((v) => (
+          <button key={v.id} type="button" className="chip" aria-pressed={s.lobbyView === v.id} onClick={() => setLobbyView(v.id)} data-testid={`lobby-view-${v.id}`}>
+            {v.label}
+          </button>
+        ))}
+      </div>
+      <span className="spacer" />
+      <button type="button" className="chip" aria-pressed={freePlay} onClick={() => setFreePlay(!freePlay)} data-testid="free-play-toggle">
+        {freePlay ? "Free Play on" : "Unlock Free Play"}
+      </button>
+    </div>
+  );
+}
+
 export function Lobby() {
   const s = useGameState();
+  const [dev] = useState(() => typeof window !== "undefined" && isDevMode(window.location.search));
+  const campaign = s.lobbyView === "campaign";
   const runs = recentRuns(s);
   const { setTrack, setSearch, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
   const entries = lobbyEntries(s.track, s.search);
@@ -62,11 +96,13 @@ export function Lobby() {
           <Button size="sm" variant="ghost" onClick={dismissPlaybookNudge} aria-label="Dismiss playbook nudge">Dismiss</Button>
         </aside>
       )}
-      <section className="lobby-hero">
+      <section className={`lobby-hero${campaign ? " lobby-hero--solo" : ""}`}>
         <div className="panel stack">
           <span className="eyebrow">Executive backtesting simulator</span>
           <h1>{PRODUCT_NAME}</h1>
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
+          <ViewSwitch />
+          {!campaign && <>
           <div className="row" role="group" aria-label="Track">
             {TRACKS.map((t) => (
               <button key={t.id} type="button" className="chip" aria-pressed={s.track === t.id} onClick={() => setTrack(t.id)} data-testid={`track-${t.id}`}>
@@ -89,6 +125,7 @@ export function Lobby() {
             />
             <span className="num search__count" aria-live="polite" data-testid="lobby-result-count">{entries.length} of {counts[s.track]}</span>
           </div>
+          </>}
           <div className="row" role="group" aria-label="Difficulty">
             {DIFFICULTIES.map((d) => (
               <button key={d.id} type="button" className="chip" aria-pressed={s.difficulty === d.id} onClick={() => setDifficulty(d.id)}>{d.label}</button>
@@ -96,12 +133,15 @@ export function Lobby() {
           </div>
           {s.notice && <p className="notice" role="status">{s.notice}</p>}
         </div>
-        {featured && <ScenarioCard entry={featured} index={0} featured />}
+        {!campaign && featured && <ScenarioCard entry={featured} index={0} featured />}
       </section>
-      <section className="lobby-grid" aria-label="Scenarios">
-        {rest.map((e, i) => <ScenarioCard key={e.meta.id} entry={e} index={i + 1} />)}
-      </section>
-      {entries.length === 0 && (
+      {campaign && <CampaignJourney dev={dev} />}
+      {!campaign && (
+        <section className="lobby-grid" aria-label="Scenarios">
+          {rest.map((e, i) => <ScenarioCard key={e.meta.id} entry={e} index={i + 1} />)}
+        </section>
+      )}
+      {!campaign && entries.length === 0 && (
         <p className="panel muted" role="status" data-testid="lobby-empty">
           No cases match that search. <Button size="sm" variant="ghost" onClick={() => setSearch("")}>Clear search</Button>
         </p>

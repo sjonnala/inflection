@@ -258,7 +258,7 @@ describe("GS-701 event bus", () => {
     expect(GAME_EVENT_TYPES).toHaveLength(14);
   });
 
-  it("emits store events in play order: RUN_STARTED, TURN_RESOLVED per turn, RUN_COMPLETED, then only XP awards", () => {
+  it("emits store events in play order: RUN_STARTED, TURN_RESOLVED per turn, RUN_COMPLETED, then quests, XP awards and achievements", () => {
     const store = createGameStore(memStore());
     store.actions.selectRole("growth_strategist");
     store.actions.selectAvatar("kenji");
@@ -269,8 +269,12 @@ describe("GS-701 event bus", () => {
     expect(types.slice(0, 4)).toEqual(["ROLE_CHANGED", "AVATAR_SELECTED", "MODE_CHANGED", "RUN_STARTED"]);
     const done = types.indexOf("RUN_COMPLETED");
     expect(done).toBeGreaterThan(0);
-    expect(types.slice(done + 1).every((x) => x === "XP_EARNED" || x === "LEVEL_UP")).toBe(true);
-    expect(types.slice(done + 1).length).toBeGreaterThan(0);
+    // GS-703: after RUN_COMPLETED come QUEST_COMPLETED, then XP_EARNED / LEVEL_UP, then ACHIEVEMENT_UNLOCKED, in that order.
+    const phase: Record<string, number> = { QUEST_COMPLETED: 0, XP_EARNED: 1, LEVEL_UP: 1, ACHIEVEMENT_UNLOCKED: 2 };
+    const tail = types.slice(done + 1);
+    expect(tail.every((x) => x in phase)).toBe(true);
+    for (let i = 1; i < tail.length; i++) expect(phase[tail[i]]).toBeGreaterThanOrEqual(phase[tail[i - 1]]);
+    expect(tail.filter((x) => x === "XP_EARNED").length).toBeGreaterThan(0);
     const run = store.getState().run;
     expect(types.filter((x) => x === "TURN_RESOLVED")).toHaveLength(run?.turns.length ?? -1);
     for (let i = 1; i < h.length; i++) expect(h[i].seq).toBe(h[i - 1].seq + 1);

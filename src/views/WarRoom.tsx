@@ -12,6 +12,7 @@ import {
 import { MAX_MOVES_PER_TURN } from "../state/store";
 import { AdvisorDrawer } from "./AdvisorDrawer";
 import { ForecastPrompt } from "./ForecastPrompt";
+import { QuestStrip } from "./QuestPanels";
 import { ResolutionPanel } from "./ResolutionPanel";
 
 /** QA fix 6: a semantic container with one distinct select control; concept pills sit beside it, never inside it. */
@@ -140,6 +141,7 @@ export function WarRoom() {
           {s.notice && <p className="notice" role="status">{s.notice}</p>}
         </section>
         <aside className="stack">
+          <QuestStrip />
           <section className="panel stack" aria-label="Pressures">
             <span className="eyebrow">Influenceable pressures · spend political capital</span>
             {pressures(s).length === 0 && <p className="muted">Nothing you can lean on this turn.</p>}
