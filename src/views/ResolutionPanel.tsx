@@ -2,12 +2,17 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Overlay";
-import { formatSigned, resolvedMoves, type OddsBand } from "../state/selectors";
+import { formatSigned, pitchModifier, resolvedMoves, type OddsBand } from "../state/selectors";
 
+/** GS-701: the role term appears only when it moves the number (RPG Mode with a role), with its reason. */
 function Band({ band }: { band: OddsBand }) {
   return (
-    <span className="mono muted odds-band" aria-label="Odds band">
-      base {band.base} · difficulty {formatSigned(band.difficulty)} · hindsight {formatSigned(band.hindsight)} · macro {formatSigned(band.macro)} = {band.target}
+    <span className="stack odds-band-wrap">
+      <span className="mono muted odds-band" aria-label="Odds band">
+        base {band.base} · difficulty {formatSigned(band.difficulty)} · hindsight {formatSigned(band.hindsight)} · macro {formatSigned(band.macro)}
+        {band.role !== 0 && <> · <span className={band.role > 0 ? "role-mod" : "role-mod role-mod--neg"} data-testid="odds-role">role {formatSigned(band.role)}</span></>} = {band.target}
+      </span>
+      {band.role !== 0 && <span className="eyebrow" data-testid="odds-role-reason">{band.roleReason}</span>}
     </span>
   );
 }
@@ -23,6 +28,7 @@ export function ResolutionPanel() {
   const period = sc.macro.find((m) => m.turn === rec.turn)?.period ?? `T${rec.turn}`;
   const evTitle = (id: string) => sc.events.find((e) => e.id === id)?.title ?? id;
   const views = resolvedMoves(s);
+  const pitch = pitchModifier(s);
   return (
     <Modal label="Turn resolution" onClose={dismissResolution}>
       <span className="eyebrow">Turn <span className="num">{rec.turn}</span> · {period}</span>
@@ -72,6 +78,7 @@ export function ResolutionPanel() {
           ) : (
             <>
               <p>Pitch odds <span className="num">{rec.review.pitchOdds.toFixed(0)}</span></p>
+              {pitch.value !== 0 && <span className="eyebrow" data-testid="pitch-role">Includes {pitch.reason}</span>}
               <p className="d100">{rec.review.roll === null ? "No pitch" : `d100 ${rec.review.roll}`}</p>
             </>
           )}

@@ -2,11 +2,15 @@
 // Every screen reads from it through useGameStore; any UI (or a test) can drive it directly.
 import { getEntry, getScenario } from "../data/registry";
 import { clampPct, makeForecastEntry, MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
+import { defaultProfile, sanitizeDisplayName, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
 import type { Archetype, Checkpoint, Difficulty, LessonCard, Policy, Scenario, TurnRecord } from "../domain/types";
 import { DIFFICULTY_BONUS } from "../domain/types";
 import { advise, MAX_CONSULTS_PER_TURN, type AdvisorAnswer, type AdvisorId } from "../engine/advisors";
 import { backtest, DEFAULT_SEED, type BacktestResult } from "../engine/backtest";
+import type { RoleContext } from "../engine/characterModifiers";
+import { createCommandLog, roleContextOf, type CommandLog, type GameCommand } from "../engine/commandLog";
 import { exportDrills, type DrillFile } from "../engine/drillExport";
+import { createEventBus, type EventBus, type GameEventPayloads, type GameEventType } from "../engine/eventBus";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { buildPostMortem, type PostMortem } from "../engine/postMortem";
 import { mulberry32, type Rng } from "../engine/prng";
@@ -58,12 +62,22 @@ export interface GameState {
   forecastEntry: ForecastEntry | null;
   save: SaveData;
   notice: string | null;
+  /** GS-701: the executive profile; role changes apply from the next run (a running Run keeps the role it started with). */
+  profile: PlayerProfile;
+  /** GS-701: the profile editor opened from the top-nav pill. */
+  profileOpen: boolean;
+  /** GS-701: totals from the event bus and the current run's command log (for the dev Bug Snapshot). */
+  telemetry: { eventCount: number; commandCount: number };
 }
 
 export interface GameStore {
   getState(): GameState;
   subscribe(listener: () => void): () => void;
   actions: GameActions;
+  /** GS-701: typed event stream (observations only; nothing in the engine reads it back). */
+  events: EventBus;
+  /** GS-701: the current run's serializable commands, replayable with replayRunCommands. */
+  commands: CommandLog;
 }
 
 export interface GameActions {
@@ -100,6 +114,16 @@ export interface GameActions {
   skipForecast(): void;
   /** Reopens a locked or skipped forecast, only while no turn has resolved yet. */
   reopenForecast(): void;
+  /** GS-701 profile actions. Each persists the profile and emits its event. */
+  selectAvatar(id: AvatarId): void;
+  selectRole(id: RoleId | null): void;
+  setDisplayName(name: string): void;
+  setSimulationMode(mode: SimulationMode): void;
+  openProfile(): void;
+  closeProfile(): void;
+  dismissOnboarding(): void;
+  /** GS-701: a concept popover opened (emits CONCEPT_REVIEWED, records REVIEW_CONCEPT). */
+  reviewConcept(conceptId: string): void;
 }
 
 function initialState(save: SaveData): GameState {
@@ -109,6 +133,7 @@ function initialState(save: SaveData): GameState {
     postMortem: null, playbookReturn: "lobby",
     lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" },
     forecast: { status: "open", pct: null }, forecastEntry: null, save, notice: null,
+    profile: save.profile ? { ...save.profile } : defaultProfile(), profileOpen: false, telemetry: { eventCount: 0, commandCount: 0 },
   };
 }
 
@@ -126,10 +151,27 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
   let state = initialState(storage ? loadSave(storage) : loadSave());
   let rng: Rng = mulberry32(state.seed);
   const listeners = new Set<() => void>();
+  const events = createEventBus();
+  const commands = createCommandLog();
+  let eventCount = 0;
+  /** Seed and difficulty the current command log's START_RUN recorded; a rewind under other values starts a new log. */
+  let logStart: { seed: number; difficulty: Difficulty } | null = null;
 
   const set = (patch: Partial<GameState>): void => {
-    state = { ...state, ...patch, version: state.version + 1 };
+    state = { ...state, ...patch, version: state.version + 1, telemetry: { eventCount, commandCount: commands.size } };
     for (const l of listeners) l();
+  };
+  const emit = <K extends GameEventType>(type: K, payload: GameEventPayloads[K]): void => {
+    events.emit(type, payload);
+    eventCount += 1;
+  };
+  const record = (cmd: GameCommand): void => commands.record(cmd);
+  /** Role context for anything simulated from the player's own plan: the running run's, else the profile's. */
+  const roleContext = (): RoleContext => state.run?.role ?? roleContextOf(state.profile);
+  const saveProfile = (profile: PlayerProfile): void => {
+    const save: SaveData = { ...state.save, profile: { ...profile } };
+    persist(save);
+    set({ profile, save });
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
 
@@ -141,7 +183,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
   const finishRun = (run: Run, sc: Scenario): void => {
     const pm = buildPostMortem({
       scenario: sc, checkpoint: run.checkpoint, status: run.status, turns: run.turns, policy: state.policy,
-      difficultyBonus: run.difficultyBonus, seed: state.seed,
+      difficultyBonus: run.difficultyBonus, seed: state.seed, role: run.role,
     });
     const known = new Set(state.save.lessons.map((l) => l.id));
     const lessons: LessonCard[] = [...state.save.lessons, ...pm.lessons.filter((l) => !known.has(l.id))];
@@ -161,6 +203,28 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     const save: SaveData = { ...state.save, lessons, runs: [summary, ...state.save.runs].slice(0, 50), calibrationHistory };
     persist(save);
     set({ postMortem: pm, save, forecastEntry: entry });
+    emit("RUN_COMPLETED", { scenarioId: sc.id, status: run.status, turns: run.turns.length, finalMeter: run.meter() });
+  };
+
+  /** Starts (or restarts) the run; a rewind under the same seed and difficulty extends the log, anything else starts it fresh. */
+  const beginRun = (sc: Scenario, rewindTo: string | null): void => {
+    rng = mulberry32(state.seed);
+    const cp = checkpoint(sc);
+    const role = roleContextOf(state.profile);
+    const run = new Run(sc, cp, undefined, DIFFICULTY_BONUS[state.difficulty], role);
+    const sameLog = rewindTo !== null && logStart !== null && logStart.seed === state.seed && logStart.difficulty === state.difficulty && commands.size > 0;
+    if (sameLog) {
+      record({ type: "REWIND_CHECKPOINT", checkpointId: cp.id });
+    } else {
+      commands.clear();
+      const p = state.profile;
+      record({ type: "SELECT_PROFILE", displayName: p.displayName, avatarId: p.avatarId, roleId: p.roleId });
+      record({ type: "SET_SIMULATION_MODE", mode: p.simulationMode });
+      record({ type: "START_RUN", scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficulty: state.difficulty });
+      logStart = { seed: state.seed, difficulty: state.difficulty };
+    }
+    emit("RUN_STARTED", { scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficultyBonus: run.difficultyBonus, roleId: role.roleId, mode: role.mode });
+    set(freshRunState(state, run));
   };
 
   const actions: GameActions = {
@@ -189,9 +253,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     startRun() {
       const sc = scenario();
       if (!sc) return;
-      rng = mulberry32(state.seed);
-      const run = new Run(sc, checkpoint(sc), undefined, DIFFICULTY_BONUS[state.difficulty]);
-      set(freshRunState(state, run));
+      beginRun(sc, null);
     },
     toggleMove(id) {
       const run = state.run;
@@ -235,8 +297,19 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const turn = run.nextTurn;
       const plan = { moves: [...state.selected], tokensAgainst: { ...state.tokens } };
       const policy: Policy = { ...state.policy, [turn]: plan };
+      record({ type: "COMMIT_TURN", turn, moves: [...plan.moves], tokensAgainst: { ...plan.tokensAgainst } });
       const rec = run.step(turn, policy, rng) ?? null;
       const forecast: ForecastState = state.forecast.status === "open" ? { status: "skipped", pct: null } : state.forecast;
+      if (rec) {
+        emit("TURN_RESOLVED", {
+          scenarioId: run.scenario.id, turn: rec.turn, moveIds: [...rec.declared], successes: rec.resolutions.filter((r) => r.success).length,
+          meter: rec.meter, status: run.status,
+        });
+        if (rec.review) {
+          if (rec.review.roll !== null && !rec.review.pitchSpent) record({ type: "ATTEMPT_KILL_PITCH", turn: rec.turn });
+          emit("KILL_REVIEW_TRIGGERED", { scenarioId: run.scenario.id, turn: rec.turn, pitchOdds: rec.review.pitchOdds, passed: rec.review.passed, pitchSpent: rec.review.pitchSpent });
+        }
+      }
       set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, forecast });
       if (run.finished) finishRun(run, run.scenario);
       return rec;
@@ -254,7 +327,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const sc = scenario();
       if (!sc) return null;
       const policy = labPolicy(sc.id, state.lab.policyName, state.policy);
-      const result = backtest(sc, state.checkpointId, policy, undefined, state.seed, DIFFICULTY_BONUS[state.difficulty]);
+      const result = backtest(sc, state.checkpointId, policy, undefined, state.seed, DIFFICULTY_BONUS[state.difficulty], roleContext());
       set({ lab: { ...state.lab, result } });
       return result;
     },
@@ -263,7 +336,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       if (!sc || state.lab.tornadoBusy) return null;
       set({ lab: { ...state.lab, tornadoBusy: true } });
       const policy = labPolicy(sc.id, state.lab.policyName, state.policy);
-      const res = await runTornado({ scenario: sc, checkpointId: state.checkpointId, policy, seed: state.seed, difficultyBonus: DIFFICULTY_BONUS[state.difficulty] });
+      const res = await runTornado({ scenario: sc, checkpointId: state.checkpointId, policy, seed: state.seed, difficultyBonus: DIFFICULTY_BONUS[state.difficulty], role: roleContext() });
       set({ lab: { ...state.lab, tornado: res, tornadoBusy: false } });
       return res;
     },
@@ -273,7 +346,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const sc = scenario();
       if (!sc || !sc.checkpoints.some((c) => c.id === checkpointId)) return;
       state = { ...state, checkpointId };
-      actions.startRun();
+      beginRun(sc, checkpointId);
     },
     exportDrills() {
       const sc = scenario();
@@ -313,15 +386,60 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     lockForecast(pct) {
       const v = clampPct(pct);
       if (!forecastEditable() || v === null) return;
-      set({ forecast: { status: "locked", pct: Math.round(v) } });
+      const locked = Math.round(v);
+      record({ type: "LOCK_FORECAST", pct: locked });
+      set({ forecast: { status: "locked", pct: locked } });
+      emit("FORECAST_LOCKED", { scenarioId: state.run?.scenario.id ?? "", pct: locked });
     },
     skipForecast() {
       if (!forecastEditable()) return;
+      record({ type: "SKIP_FORECAST" });
       set({ forecast: { status: "skipped", pct: null } });
     },
     reopenForecast() {
       if (!forecastEditable() || state.forecast.status === "open") return;
       set({ forecast: { status: "open", pct: state.forecast.pct } });
+    },
+    selectAvatar(id) {
+      if (state.profile.avatarId === id) return;
+      const profile: PlayerProfile = { ...state.profile, avatarId: id };
+      record({ type: "SELECT_PROFILE", displayName: profile.displayName, avatarId: id, roleId: profile.roleId });
+      saveProfile(profile);
+      emit("AVATAR_SELECTED", { avatarId: id });
+    },
+    selectRole(id) {
+      if (state.profile.roleId === id) return;
+      const profile: PlayerProfile = { ...state.profile, roleId: id };
+      record({ type: "SELECT_PROFILE", displayName: profile.displayName, avatarId: profile.avatarId, roleId: id });
+      saveProfile(profile);
+      emit("ROLE_CHANGED", { roleId: id });
+    },
+    setDisplayName(name) {
+      const displayName = sanitizeDisplayName(name);
+      if (displayName === state.profile.displayName) return;
+      const profile: PlayerProfile = { ...state.profile, displayName };
+      record({ type: "SELECT_PROFILE", displayName, avatarId: profile.avatarId, roleId: profile.roleId });
+      saveProfile(profile);
+    },
+    setSimulationMode(mode) {
+      if (state.profile.simulationMode === mode) return;
+      record({ type: "SET_SIMULATION_MODE", mode });
+      saveProfile({ ...state.profile, simulationMode: mode });
+      emit("MODE_CHANGED", { mode });
+    },
+    openProfile: () => set({ profileOpen: true }),
+    closeProfile: () => set({ profileOpen: false }),
+    dismissOnboarding() {
+      if (state.save.onboardingDismissed) return;
+      const save: SaveData = { ...state.save, onboardingDismissed: true };
+      persist(save);
+      set({ save });
+    },
+    reviewConcept(conceptId) {
+      if (!conceptId) return;
+      record({ type: "REVIEW_CONCEPT", conceptId });
+      emit("CONCEPT_REVIEWED", { conceptId });
+      set({});
     },
   };
 
@@ -332,6 +450,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       return () => listeners.delete(l);
     },
     actions,
+    events,
+    commands,
   };
 }
 

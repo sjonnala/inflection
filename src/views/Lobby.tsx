@@ -5,6 +5,7 @@ import { PRODUCT_NAME, PRODUCT_TAGLINE, type RegistryEntry } from "../data/regis
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty } from "../domain/types";
 import { lobbyEntries, trackCounts, TRACKS } from "../state/selectors";
 import { TrackRecord } from "./CalibrationScorecard";
+import { OnboardingPanel } from "./ProfilePicker";
 
 const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
 
@@ -50,6 +51,7 @@ export function Lobby() {
   const rest = entries.filter((e) => e !== featured);
   return (
     <main className="stack" aria-label="Lobby">
+      <OnboardingPanel />
       {!s.save.playbookNudgeDismissed && (
         <aside className="nudge enter" aria-label="Playbook nudge" data-testid="playbook-nudge">
           <span>New to Inflection? Read the 60-Second Playbook.</span>

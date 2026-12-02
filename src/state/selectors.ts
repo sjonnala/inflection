@@ -4,6 +4,8 @@ import type { MoveNarrative, TurnNarrative } from "../domain/narrative";
 import { getConcept } from "../domain/kb";
 import { COIN_FLIP_BRIER, FORECAST_PRESETS, summarize, type BiasLabel, type ForecastEntry } from "../domain/calibration";
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty, type EventCard, type MacroPeriod, type MoveDef, type Resolution, type Scenario } from "../domain/types";
+import { AVATAR_CATALOG, getAvatar, getRole, profileComplete, ROLE_CATALOG, SIMULATION_MODE_LABEL, STAT_KEYS, STAT_LABEL, STAT_MAX, type AvatarDef, type RoleDef, type StatKey } from "../domain/character";
+import { modifiersActive, roleMoveBreakdown, rolePitchBreakdown, type RoleContext } from "../engine/characterModifiers";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { mulberry32 } from "../engine/prng";
 import { canAfford, isMoveAvailable, meterOf, moveTarget, Run, runwayTurns } from "../engine/run";
@@ -202,16 +204,22 @@ export interface OddsBand {
   difficulty: number;
   hindsight: number;
   macro: number;
+  /** GS-701 role modifier (0 in Pure Benchmark Mode or with no role) and its reason. */
+  role: number;
+  roleReason: string;
   target: number;
 }
 
-export function oddsBand(move: MoveDef, macro: MacroPeriod, difficultyBonus: number): OddsBand {
+export function oddsBand(move: MoveDef, macro: MacroPeriod, difficultyBonus: number, role: RoleContext | null = null): OddsBand {
+  const r = roleMoveBreakdown(role, move);
   return {
     base: move.baseOdds,
     difficulty: difficultyBonus,
     hindsight: move.hindsight ? -15 : 0,
     macro: Math.round((macro.marketIndex - 50) / 10),
-    target: moveTarget(move, macro, difficultyBonus),
+    role: r.value,
+    roleReason: r.reason,
+    target: moveTarget(move, macro, difficultyBonus, r.value),
   };
 }
 
@@ -234,7 +242,7 @@ export function resolvedMoves(s: GameState): ResolvedMoveView[] {
     return {
       resolution: r,
       move,
-      band: move && macro ? oddsBand(move, macro, run.difficultyBonus) : null,
+      band: move && macro ? oddsBand(move, macro, run.difficultyBonus, run.role) : null,
       notes: notes[r.moveId] ?? null,
       deltas: Object.entries(r.deltas).map(([key, value]) => ({ key, value: value ?? 0 })).filter((d) => d.value !== 0),
     };
@@ -329,4 +337,58 @@ export function trackRecord(s: GameState): TrackRecordView | null {
   const sum = summarize(s.save.calibrationHistory);
   if (!sum) return null;
   return { count: sum.count, survived: sum.survived, avgBrier: formatBrier(sum.brierBinary), accuracy: sum.calibrationScore, bias: sum.bias };
+}
+
+// ---------- GS-701 executive profile ----------
+
+export interface StatBar {
+  key: StatKey;
+  label: string;
+  value: number;
+  /** 0-100 fill for the bar. */
+  pct: number;
+}
+
+export function statBars(role: RoleDef): StatBar[] {
+  return STAT_KEYS.map((key) => ({ key, label: STAT_LABEL[key], value: role.stats[key], pct: Math.round((role.stats[key] / STAT_MAX) * 100) }));
+}
+
+export interface ProfileView {
+  displayName: string;
+  avatar: AvatarDef | null;
+  role: RoleDef | null;
+  modeLabel: string;
+  /** True when role modifiers can move any number (RPG Mode with a role). */
+  modifiersOn: boolean;
+  complete: boolean;
+  /** The running run started under a different role or mode than the profile now holds (applies from the next run). */
+  pendingForNextRun: boolean;
+}
+
+export function profileView(s: GameState): ProfileView {
+  const p = s.profile;
+  const run = s.run;
+  const pending = !!run && !run.finished && !!run.role && (run.role.roleId !== p.roleId || run.role.mode !== p.simulationMode);
+  return {
+    displayName: p.displayName,
+    avatar: p.avatarId ? getAvatar(p.avatarId) : null,
+    role: p.roleId ? getRole(p.roleId) : null,
+    modeLabel: SIMULATION_MODE_LABEL[p.simulationMode],
+    modifiersOn: modifiersActive({ roleId: p.roleId, mode: p.simulationMode }),
+    complete: profileComplete(p),
+    pendingForNextRun: pending,
+  };
+}
+
+/** The Lobby's compact first-visit panel: shown until dismissed or until both an avatar and a role are picked. */
+export function showOnboarding(s: GameState): boolean {
+  return !s.save.onboardingDismissed && !profileComplete(s.profile);
+}
+
+export const AVATARS = AVATAR_CATALOG;
+export const ROLES = ROLE_CATALOG;
+
+/** Kill-review pitch modifier of the current run (Screen 4). */
+export function pitchModifier(s: GameState): { value: number; reason: string } {
+  return rolePitchBreakdown(s.run?.role ?? null);
 }

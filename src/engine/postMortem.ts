@@ -3,6 +3,7 @@
 import { getConcept } from "../domain/kb";
 import type { Archetype, Checkpoint, LessonCard, Policy, RunStatus, Scenario, TurnRecord } from "../domain/types";
 import { backtest } from "./backtest";
+import { roleKey, type RoleContext } from "./characterModifiers";
 
 export const LENSES = [
   "history", "economics", "behavioral science", "marketing and narrative",
@@ -60,6 +61,8 @@ export interface PostMortemInput {
   turns: readonly TurnRecord[];
   policy: Policy;
   difficultyBonus: number;
+  /** GS-701: the run's role context; absent or null scores against the historical benchmark rules. */
+  role?: RoleContext | null;
   seed: number;
 }
 
@@ -150,16 +153,17 @@ function policyKey(policy: Policy): string {
   return parts.join(";");
 }
 
-export function survivalPct(sc: Scenario, cpId: string, policy: Policy, seed: number, difficultyBonus: number): number {
+export function survivalPct(sc: Scenario, cpId: string, policy: Policy, seed: number, difficultyBonus: number, role: RoleContext | null = null): number {
   let cache = SURVIVAL_CACHE.get(sc);
   if (!cache) {
     cache = new Map();
     SURVIVAL_CACHE.set(sc, cache);
   }
-  const key = `${cpId}#${seed}#${difficultyBonus}#${policyKey(policy)}`;
+  const rk = roleKey(role);
+  const key = `${cpId}#${seed}#${difficultyBonus}#${policyKey(policy)}${rk ? `#${rk}` : ""}`;
   const hit = cache.get(key);
   if (hit !== undefined) return hit;
-  const pct = backtest(sc, cpId, policy, 1000, seed, difficultyBonus).survivalPct;
+  const pct = backtest(sc, cpId, policy, 1000, seed, difficultyBonus, rk ? role : null).survivalPct;
   if (cache.size >= SURVIVAL_CACHE_MAX) cache.clear();
   cache.set(key, pct);
   return pct;
@@ -167,10 +171,11 @@ export function survivalPct(sc: Scenario, cpId: string, policy: Policy, seed: nu
 
 export function scoreRun(input: PostMortemInput): Scorecard {
   const { scenario: sc, checkpoint: cp, turns, policy, status, difficultyBonus, seed } = input;
+  const role = input.role ?? null;
   const last = turns[turns.length - 1];
   const outcome = status === "killed" ? clamp((last?.meter ?? 0) / 4) : clamp(50 + (last?.meter ?? 0) / 2);
-  const policySurvivalPct = survivalPct(sc, cp.id, policy, seed, difficultyBonus);
-  const baselineSurvivalPct = survivalPct(sc, cp.id, {}, seed, difficultyBonus);
+  const policySurvivalPct = survivalPct(sc, cp.id, policy, seed, difficultyBonus, role);
+  const baselineSurvivalPct = survivalPct(sc, cp.id, {}, seed, difficultyBonus, role);
   const hindsightFlags = turns.reduce((n, t) => n + t.resolutions.filter((r) => r.hindsight).length, 0);
   const decisionQuality = Math.round(clamp(50 + (policySurvivalPct - baselineSurvivalPct) * 1.2 - hindsightFlags * 10));
   const label = (v: number): string => (v >= 70 ? "Strong" : v >= 45 ? "Mixed" : "Weak");

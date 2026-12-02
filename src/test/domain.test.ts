@@ -89,8 +89,8 @@ describe("scenario registry", () => {
 });
 
 describe("knowledge bank", () => {
-  it("loads the 99-concept skill tree", () => {
-    expect(CONCEPTS.length).toBe(99);
+  it("loads the 104-concept skill tree", () => {
+    expect(CONCEPTS.length).toBe(104);
   });
   it("links concepts into mba-business-os", () => {
     expect(conceptUrl("e557-13-runway-bridge")).toBe("https://sjonnala.github.io/mba-business-os/#/concept/e557-13-runway-bridge");

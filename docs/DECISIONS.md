@@ -58,6 +58,19 @@ Locked architectural and design decisions, oldest first. Each line is settled: c
 - The headline "Brier score" is `brierBinary`. "Calibration accuracy" is `calibrationScore(brierExpected)`, and the bias tag uses the mean signed error against the engine (inclusive 0.08 band). The math lives in `src/domain/calibration.ts`; every calibration number is formatted in `src/state/selectors.ts`.
 - Saves are `SAVE_SCHEMA_VERSION = 2` with `calibrationHistory` (newest first, capped at 100). v0 and v1 saves migrate with an empty history; `save-v2.json` is the new golden save.
 
+### GS-701 · PR #7 · RPG Engine Pillar 1: roles, avatars, event bus, command log
+
+- The KB pin moves to mba-business-os `30d36f3` (Wave M8): 104 concepts, `conceptSetHash` `sha256:5a2c7b0d...b47`. The five new concepts are m502-08, m510-03, mk554-06, e510-05 and qm501-02.
+- Five roles (`src/domain/character.ts`), each with five 1-10 stats, a strength and a trade-off. Modifier math lives only in `src/engine/characterModifiers.ts`, keyed on the pillars a move cites (via its concept IDs) and its `riskTier`. Move modifiers are bounded to [-4, +6] and pitch modifiers to [0, +6]. The first matching rule applies, so a move never stacks two role terms. Contrarian Operator's "defensive" means a standard move with base odds 60 or more.
+- Pure Benchmark mode, no role, or no role context gives exactly 0 on every modifier. The engine keeps its arithmetic identical when the modifier is 0, so all 13 locked fingerprints reproduce bit for bit. The default profile has no role.
+- A Run carries a serializable `RoleContext` fixed when the run starts. A role or mode change applies from the next run, never mid-run. In RPG Mode with a role, modifiers apply to every simulation of the player's own plan (live War Room, Lab backtest, tornado, Post-Mortem survival). The real-history reference lines always run with no role.
+- Screen 4 shows `base · difficulty · hindsight · macro · role = target`. The role term and its reason appear only when the term is non-zero. The kill review names the pitch modifier.
+- Six avatars carry an `assetSlots` manifest (2D portrait, sprite sheet, 3D glb, voice, idle animation; null until art lands) and an accent from tokens.css aliases. Today they render as a monogram in a geometric emblem.
+- The event bus (`src/engine/eventBus.ts`) gives every event a monotonic `seq` and an injectable-clock `timestamp`. Events are observations only, and nothing in the engine reads them back. XP, quest, level, stakeholder and achievement types are reserved for later pillars.
+- The command log (`src/engine/commandLog.ts`) holds the current run's commands. It opens with a profile snapshot and START_RUN. A rewind under the same seed and difficulty extends it; anything else starts a new log. `replayRunCommands` reproduces the live run's `runFingerprint` exactly. ATTEMPT_KILL_PITCH records the engine's automatic pitch and does not trigger one.
+- The profile persists as optional `profile` and `onboardingDismissed` fields on `SAVE_SCHEMA_VERSION = 2`. They are written only once set, so all three golden saves load unchanged and no new golden save is needed.
+- The Lobby's first-visit onboarding panel is inline and dismissible, and never blocks a case card. It hides once both an avatar and a role are picked.
+
 ## Rejections (Do Not Re-Propose)
 
 - Emojis anywhere in shipped source or UI copy.

@@ -2,7 +2,9 @@
 // every turn runs the real Run.step. Used by the ?dev=1 Jump Bar and by the playtest smoke bot; never fakes state.
 import { getEntry, SCENARIO_REGISTRY } from "../data/registry";
 import { summarize, type CalibrationSummary, type ForecastEntry } from "../domain/calibration";
+import type { PlayerProfile, SimulationMode } from "../domain/character";
 import type { Metrics, TurnPlan } from "../domain/types";
+import type { RoleContext } from "../engine/characterModifiers";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import type { ForecastState, GameState, GameStore, Screen } from "./store";
 
@@ -108,6 +110,12 @@ export interface BugSnapshot {
   killPitchUsed: boolean | null;
   /** GS-601: the current run's forecast, the last scored forecast and the saved track record. */
   calibration: CalibrationSnapshot;
+  /** GS-701: executive profile, and totals from the event bus and the current run's command log. */
+  profile: PlayerProfile;
+  simulationMode: SimulationMode;
+  runRole: RoleContext | null;
+  eventCount: number;
+  commandCount: number;
   viewport: { width: number; height: number };
   url: string;
 }
@@ -139,6 +147,11 @@ export function bugSnapshot(state: GameState, env: SnapshotEnv): BugSnapshot {
     movesTaken: run ? run.turns.map((t) => ({ turn: t.turn, moves: [...t.declared] })) : [],
     killPitchUsed: run ? run.killPitchUsed : null,
     calibration: calibrationSnapshot(state),
+    profile: { ...state.profile },
+    simulationMode: state.profile.simulationMode,
+    runRole: run ? run.role : null,
+    eventCount: state.telemetry.eventCount,
+    commandCount: state.telemetry.commandCount,
     viewport: env.viewport,
     url: env.url,
   };

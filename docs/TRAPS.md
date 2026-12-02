@@ -35,4 +35,9 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 ## Concept ID drift
 
 - **What happened:** concept IDs typed by hand or copied from older notes did not match `sjonnala/mba-business-os`, so pills and links pointed at concepts that do not exist. GS-301 pinned the skill tree with a SHA-256 concept-set hash.
-- **Rule:** cite concepts only by IDs in `src/data/kb-skill-tree.json` (pinned at `e34abd5`, 99 concepts). Fixtures are validated against `KB_IDS`; never invent an ID. A missing concept is a KB GAP handed to #mba-knowledge-bank.
+- **Rule:** cite concepts only by IDs in `src/data/kb-skill-tree.json` (pinned at `30d36f3`, 104 concepts since GS-701). Fixtures are validated against `KB_IDS`; never invent an ID. A missing concept is a KB GAP handed to #mba-knowledge-bank.
+
+## Role modifiers leaking into parity
+
+- **What happened:** GS-701 added role modifiers to `Run`, `backtest`, the tornado and the Post-Mortem. A role reaching a parity check, a real-history reference line, or a cache key shared with no-role runs would silently move locked numbers.
+- **Rule:** the role travels only as an explicit `RoleContext` argument (default `null`). Parity tests and `realHistoryLine` never pass one. Cache keys add a role suffix only when `roleKey` is non-empty. Keep the engine arithmetic identical when the modifier is 0. A running Run keeps the role it started with.

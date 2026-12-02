@@ -1,6 +1,7 @@
 // 1,000-trial Monte Carlo backtest: P10/P50/P90 survival fan + FNV-1a fingerprint. Pure, no UI.
 import type { Policy, Scenario } from "../domain/types";
 import { FNV_OFFSET, fnv1a, mulberry32, trialSeed } from "./prng";
+import type { RoleContext } from "./characterModifiers";
 import { DeterministicResolver, InvariantViolation, Run } from "./run";
 
 export const DEFAULT_SEED = 20051007;
@@ -39,6 +40,8 @@ export function backtest(
   trials = DEFAULT_TRIALS,
   seed = DEFAULT_SEED,
   difficultyBonus = 0,
+  /** GS-701: the player's role context; null (the default) is the historical benchmark. */
+  role: RoleContext | null = null,
 ): BacktestResult {
   const t0 = now();
   const cp = sc.checkpoints.find((c) => c.id === cpId);
@@ -51,7 +54,7 @@ export function backtest(
   let h = FNV_OFFSET;
   for (let i = 0; i < trials; i++) {
     const rng = mulberry32(trialSeed(seed, i));
-    const run = new Run(sc, cp, DeterministicResolver, difficultyBonus);
+    const run = new Run(sc, cp, DeterministicResolver, difficultyBonus, role);
     try {
       run.play(policy, rng);
     } catch (e) {

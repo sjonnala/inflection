@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { conceptUrl, getConcept } from "../../domain/kb";
+import { useActions } from "../../app/useGameStore";
 
 /** Gap kept between the popover and the viewport edge, and between the popover and its pill. */
 const EDGE = 12;
@@ -40,6 +41,7 @@ export function placePopover(anchor: Anchor, box: Box, viewport: Box): { top: nu
  * sibling card's stacking context can paint over it (PR #4 browser QA: Netflix N11 covered N1's popover). It is
  * placed from the pill's getBoundingClientRect(), clamped to the viewport, and follows the pill on scroll and resize.
  * A pointer press outside both the pill and the popover closes it.
+ * GS-701: opening the popover calls the store's reviewConcept (CONCEPT_REVIEWED event, REVIEW_CONCEPT command).
  */
 export function ConceptPill({ id }: { id: string }) {
   const [open, setOpen] = useState(false);
@@ -48,6 +50,7 @@ export function ConceptPill({ id }: { id: string }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const popId = useId();
   const c = getConcept(id);
+  const { reviewConcept } = useActions();
 
   const reposition = useCallback((): void => {
     const t = trigger.current;
@@ -114,7 +117,7 @@ export function ConceptPill({ id }: { id: string }) {
 
   return (
     <span className="pill">
-      <button ref={trigger} type="button" aria-expanded={open} aria-controls={popId} onClick={() => { setPos(null); setOpen((o) => !o); }}>
+      <button ref={trigger} type="button" aria-expanded={open} aria-controls={popId} onClick={() => { setPos(null); if (!open) reviewConcept(id); setOpen(!open); }}>
         {id}
       </button>
       {popover}
