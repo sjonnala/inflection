@@ -1,0 +1,84 @@
+{
+  "product": "Inflection",
+  "tagline": "Replay history's defining business inflection points.",
+  "scenarios": [
+    {
+      "id": "reader",
+      "playable": true,
+      "name": "Google Reader",
+      "years": "2005–2013",
+      "archetype": "graveyard_reversal",
+      "mode": "corporate_gm",
+      "era": "2005–2013 · 2008 GFC",
+      "format": "16 half-year turns · Tutorial",
+      "lesson": "Make invisible value visible before the headcount review.",
+      "lessonConceptId": "a501-07-transfer-pricing",
+      "featured": true
+    },
+    {
+      "id": "quibi",
+      "playable": true,
+      "name": "Quibi 2020",
+      "years": "2019–2020",
+      "archetype": "graveyard_reversal",
+      "mode": "startup_ceo",
+      "era": "2019–2020 · COVID-19 stay-home orders",
+      "format": "6-turn sprint",
+      "lesson": "Stage the bet; capital discipline beats growth spend.",
+      "lessonConceptId": "f502-08-real-options-stage-gate",
+      "featured": false
+    },
+    {
+      "id": "amazon",
+      "playable": true,
+      "name": "Amazon",
+      "years": "1999–2002",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "1999–2002 · Dot-com crash",
+      "format": "8 turns · 4 radical bets",
+      "lesson": "Raise before you need it, then let the cash flywheel carry the downturn.",
+      "lessonConceptId": "e557-13-runway-bridge",
+      "featured": false
+    },
+    {
+      "id": "fedex",
+      "playable": true,
+      "name": "FedEx",
+      "years": "1973–1976",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "1973–1976 · Oil embargo and stagflation",
+      "format": "7 turns · 4 radical bets",
+      "lesson": "A hub network only works at full density; bridge the cash trough to get there.",
+      "lessonConceptId": "op502-01-process-flow-bottleneck",
+      "featured": false
+    },
+    {
+      "id": "uber",
+      "playable": false,
+      "name": "Uber",
+      "years": "2014–2019",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "2014–2019",
+      "format": "Coming in a later iteration",
+      "lesson": "Dossier in preparation.",
+      "lessonConceptId": null,
+      "featured": false
+    },
+    {
+      "id": "stadia",
+      "playable": false,
+      "name": "Google Stadia",
+      "years": "2019–2023",
+      "archetype": "graveyard_reversal",
+      "mode": "corporate_gm",
+      "era": "2019–2023",
+      "format": "Coming in a later iteration",
+      "lesson": "Dossier in preparation.",
+      "lessonConceptId": null,
+      "featured": false
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+ "id": "quibi",
+ "title": "Quibi (2020) 6-Turn Sprint",
+ "archetype": "graveyard_reversal",
+ "mode": "startup_ceo",
+ "turns": 6,
+ "turnLength": "variable (2-6 months)",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 35,
+    "engagement": 45,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 80,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 900,
+    "boardConfidence": 75
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 2,
+   "state": {
+    "users": 38,
+    "engagement": 45,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 80,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 690,
+    "boardConfidence": 72
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 3,
+   "state": {
+    "users": 42,
+    "engagement": 40,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 75,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 1220,
+    "boardConfidence": 72
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 5,
+   "state": {
+    "users": 30,
+    "engagement": 30,
+    "strategicValue": 0,
+    "team": 6,
+    "budget": 3,
+    "morale": 55,
+    "trust": 45,
+    "sponsorSupport": 0,
+    "politicalCapital": 1,
+    "cashM": 780,
+    "boardConfidence": 45
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2019",
+   "fedFundsPct": 1.75,
+   "marketIndex": 62,
+   "competitorPulse": 60,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "Q1 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 35,
+   "competitorPulse": 75,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "Apr-May 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 90,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "Jun-Jul 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 88,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "Aug-Sep 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 85,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "Oct 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 58,
+   "competitorPulse": 85,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-raise-750",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Second round closes: $750M, $1.75B total (2020-03-04)",
+   "deltas": {
+    "cashM": 750,
+    "boardConfidence": 3
+   },
+   "sourceTag": "V2",
+   "source": "TechCrunch 2020-03-04 (per WSJ)"
+  },
+  {
+   "id": "L-ads-sold",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Initial $150M first-year ad inventory sold out",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V2",
+   "source": "TechCrunch 2020-03-04"
+  },
+  {
+   "id": "L-fed-zero",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Fed emergency cuts: 1.00-1.25% (2020-03-04 per table), 0-0.25% (2020-03-15 release)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov"
+  },
+  {
+   "id": "L-tiktok",
+   "turn": 2,
+   "tier": "locked",
+   "title": "TikTok: 315M+ Q1 2020 installs, best quarter for any app",
+   "deltas": {
+    "engagement": -4
+   },
+   "sourceTag": "V",
+   "source": "Sensor Tower 2020-04"
+  },
+  {
+   "id": "L-stay-home",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Launch during stay-at-home orders (2020-04-06); commute use case gone",
+   "deltas": {
+    "engagement": -8,
+    "users": -5
+   },
+   "sourceTag": "V",
+   "source": "Fortune 2020-04-06"
+  },
+  {
+   "id": "L-no-tv",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Launched phone-only: no TV casting at launch (AirPlay added 2020-05-27, Chromecast 2020-06-10)",
+   "deltas": {
+    "engagement": -4
+   },
+   "sourceTag": "V",
+   "source": "TechCrunch 2020-04-05, 2020-05-27; MacRumors 2020-06-10"
+  },
+  {
+   "id": "L-st-8pct",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Sensor Tower: ~8% of first-3-day trial users converted (2020-07-09)",
+   "deltas": {
+    "boardConfidence": -12,
+    "trust": -4
+   },
+   "sourceTag": "V",
+   "source": "Next TV 2020-07-09"
+  },
+  {
+   "id": "I-content-cost",
+   "turn": 4,
+   "tier": "influenceable",
+   "title": "Board demands more premium content spend to fix growth",
+   "deltas": {
+    "cashM": -120
+   },
+   "sourceTag": "D",
+   "source": "fictional pressure (calibration)",
+   "baseOdds": 60,
+   "mitigationPerToken": 25
+  }
+ ],
+ "moves": [
+  {
+   "id": "Q1",
+   "title": "Free ad-supported tier + price test",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 2,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "be500-01-elasticity-pricing-power"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q2",
+   "title": "Gate launch on a paid beta with success lines and kill switch",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 20
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "engagement": 8,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "mk554-03-experiment-design-evidence-ladder",
+    "e510-02-hypothesis-driven-mvp-sequencing"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q3",
+   "title": "Ship TV casting and AirPlay at launch",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 15
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "engagement": 10,
+    "users": 5
+   },
+   "onFailure": {
+    "morale": -3
+   },
+   "conceptIds": [
+    "mk554-02-pmf-needs-kano-jtbd",
+    "mk554-01-pm-role-discovery-outcomes"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q4",
+   "title": "Shareable clips into social feeds (meet the TikTok surge)",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 12,
+    "engagement": 3
+   },
+   "onFailure": {
+    "trust": -2
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "be500-04-behavioral-economics-choice-architecture"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q5",
+   "title": "Customer discovery with 18-34 viewers",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 2
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "engagement": 4,
+    "boardConfidence": 2
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "e579-01-customer-discovery-interviews",
+    "e579-02-value-proposition-ecosystem-map"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q6",
+   "title": "Stage-gate the content slate (cut unproven shows)",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 200,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "morale": -5,
+    "cashM": 60
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q7",
+   "title": "Cut burn and rebuild a driver-based cash plan",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 150,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "morale": -4
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q8",
+   "title": "Reset unit economics: LTV/CAC and payback per cohort",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "boardConfidence": 5
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "e557-12-unit-economics-ltv-cac",
+    "mk554-05-ai-product-unit-economics-payback"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q9",
+   "title": "Distribution/licensing partnership with a large platform",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 2,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 15,
+    "cashM": 100,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "e510-01-entrepreneurial-strategy-compass"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q10",
+   "title": "Narrow the target: one ICP, one channel",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "engagement": 6,
+    "users": 3
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "mk501-01-three-cs-stp-positioning",
+    "mk501-05-blue-ocean-brand-archetypes-channel-icp"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q11",
+   "title": "Bottom-line-up-front board update with honest cohort data",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "boardConfidence": 6,
+    "trust": 3
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "m550-01-fiduciary-duties-board-composition"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q12",
+   "title": "Early sale / return-capital option",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 2,
+   "baseOdds": 50,
+   "onSuccess": {
+    "trust": 5
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "e510-04-first-mover-advantages-scope-endgames",
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q13",
+   "title": "Instrument retention and cohorts before launch",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 2
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "boardConfidence": 2,
+    "engagement": 2
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "qm500-01-hypothesis-testing-regression",
+    "is500-01-sql-data-quality-decisions"
+   ],
+   "hindsight": false
+  },
+  {
+   "id": "Q14",
+   "title": "Creator-first wind-down or handoff plan",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 5
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "trust": 10
+   },
+   "onFailure": {},
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "mk600-01-community-led-brand-after-acquisition"
+   ],
+   "hindsight": false
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 6,
+  "runway": {
+   "burnPerTurnM": 215,
+   "boardSensitivity": 3,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}
