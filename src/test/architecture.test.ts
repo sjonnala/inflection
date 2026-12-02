@@ -1,6 +1,6 @@
 // UX/Design Flexibility Contract, enforced: pure domain/engine/state, tokens-only styling, no `any`.
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const SRC = join(__dirname, "..");
@@ -56,5 +56,19 @@ describe("type safety", () => {
   it("uses no `any`", () => {
     const bad = files(SRC, [".ts", ".tsx"]).filter((f) => !f.endsWith("architecture.test.ts") && /(:\s*any\b|as\s+any\b|<any>|any\[\])/.test(readFileSync(f, "utf8")));
     expect(bad.map(rel)).toEqual([]);
+  });
+});
+
+describe("file-size guardrail (GS-501)", () => {
+  const MAX_LINES = 800;
+  const sources = files(SRC, [".ts", ".tsx"]).filter((f) => !rel(f).startsWith(`data${sep}`) && !rel(f).startsWith("data/"));
+  it("checks every .ts and .tsx file under src/ except src/data/", () => {
+    expect(sources.length).toBeGreaterThan(40);
+    expect(sources.some((f) => rel(f).startsWith("data"))).toBe(false);
+  });
+  it(`keeps every source file at or under ${MAX_LINES} lines (split the file, do not raise the cap)`, () => {
+    const lines = (f: string): number => readFileSync(f, "utf8").split("\n").length - (readFileSync(f, "utf8").endsWith("\n") ? 1 : 0);
+    const over = sources.filter((f) => lines(f) > MAX_LINES).map((f) => `${rel(f)}: ${lines(f)} lines`);
+    expect(over).toEqual([]);
   });
 });

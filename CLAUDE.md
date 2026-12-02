@@ -2,9 +2,11 @@
 
 Replay history's defining business inflection points.
 
-Inflection is an executive backtesting simulator built with React 18, Vite 5, Vitest 2 and TypeScript 5.6. Live at https://sjonnala.github.io/inflection/ (Vite `base` is `/inflection/`).
+Inflection is an executive backtesting simulator (React 18, Vite 5, Vitest 2, TypeScript 5.6). You take the chair at a real company's turning point, play the period with only what was knowable then, and backtest your plan across 1,000 simulated histories. Live at https://sjonnala.github.io/inflection/ (Vite `base` is `/inflection/`).
 
-## Ownership
+This file is a menu. Read it whole, then open only the doc the task needs (index at the bottom).
+
+## Who owns what
 
 | Area | Owner |
 | --- | --- |
@@ -12,29 +14,41 @@ Inflection is an executive backtesting simulator built with React 18, Vite 5, Vi
 | Knowledge base, `sjonnala/mba-business-os` (the 99 MBA concepts) | #mba-knowledge-bank |
 | Game design, Figma prototype and playtesting | Game building |
 
-Work arrives as task-board items (GS-xxx). A finished task goes to DONE_AWAITING_REVIEW; only the Director marks APPROVED. Never edit CYCLE_BUDGET_GATE.
+- **Director** owns design, taste and approval: what ships, how it looks, which numbers are locked. Only the Director marks a task APPROVED.
+- **Executor** (you) owns engineering and proof: code, tests, CI, verification output. Work arrives as task-board items (GS-xxx); a finished task goes to DONE_AWAITING_REVIEW. Never edit CYCLE_BUDGET_GATE.
+
+## Hard rules
+
+1. Never push to `main`. Work on a branch and open a PR; the owner merges.
+2. Never edit locked fixtures or hashes without Director approval: `src/data/*.json` scenario fixtures, `src/data/narrative.json`, `src/data/kb-skill-tree.json`, parity fingerprints in tests, the concept-set hash below.
+3. Never delete golden saves in `src/test/fixtures/`. A schema change adds a new one.
+4. Zero emojis in shipped source (`src/test/governance.test.ts`).
+5. Zero raw hex, `cubic-bezier` or `font-family` outside `src/styles/tokens.css` (`src/test/architecture.test.ts`).
+6. No `any`. No file under `src/` (except `src/data/`) over 800 lines: split it, never raise the cap.
+7. Node or Python standard library only for tooling scripts; no new dependencies without the owner's yes.
+8. Never fake engine state in tests or dev tools: drive the real store and `Run.step` (`src/state/playDriver.ts`).
 
 ## Domain vocabulary
 
-- Archetypes: `graveyard_reversal` (6 Turnaround Cases: Google Reader, Quibi, Stadia, Nokia Mobile, Google Glass, Blockbuster) and `contrarian_gauntlet` (7 Contrarian Gauntlets: Amazon, FedEx, Uber, Netflix, Apple, Tesla, Airbnb). Every scenario fixture must declare one.
+- Archetypes: `graveyard_reversal` (6 Turnaround Cases: Google Reader, Quibi, Stadia, Nokia Mobile, Google Glass, Blockbuster) and `contrarian_gauntlet` (7 Contrarian Gauntlets: Amazon, FedEx, Uber, Netflix, Apple, Tesla, Airbnb). Every fixture declares one.
 - Modes: `corporate_gm` (kill meter is Sponsor Support = EVA residual + fit - macro drag) and `startup_ceo` (kill meter is min(Board Confidence, Runway Turns x 20)).
 - Move risk tiers: `riskTier: "radical"` marks the amber RADICAL BET; everything else is a standard move.
-- Variable tiers: Locked World (sourced events, cannot change), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.
+- Variable tiers: Locked World (sourced events), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.
 - One kill-review pitch per run (`Run.killPitchUsed`). A second breach terminates straight into the Post-Mortem.
 
 ## Architecture contract (zero-UI paths)
 
 - `src/domain`, `src/engine`, `src/state` are pure TypeScript: no `.tsx`, no React, no CSS, no `document` or `window`.
 - `src/app/useGameStore.ts` is the only React binding to the headless store (`useSyncExternalStore`).
-- `src/views` and `src/components/ui` render; they read state through selectors in `src/state/selectors.ts`.
-- `src/styles/tokens.css` is the single source of design tokens (`--gs-*`). No raw hex, `cubic-bezier` or `font-family` anywhere else.
-- No `any`. No emojis in shipped source.
-- All of the above is enforced by `src/test/architecture.test.ts` (plus the emoji check in `src/test/governance.test.ts`).
-- Narrative copy (briefings, weak signals, inbox, assumptions, comparables) lives in `src/data/narrative.json`, apart from the approved engine fixtures, so parity numbers in `src/test/parity.test.ts` never move.
+- `src/views` and `src/components/ui` render; they read state through `src/state/selectors.ts`.
+- `src/styles/tokens.css` is the single source of design tokens (`--gs-*` values, `--z-*` layers).
+- Narrative copy lives in `src/data/narrative.json`, apart from the engine fixtures, so parity numbers never move.
+- Saves carry `schemaVersion` and load through `migrateSavedState` in `src/state/persistence.ts`.
+- Enforced by `src/test/architecture.test.ts` and `src/test/governance.test.ts`.
 
 ## DESIGN.md contract
 
-UI follows DESIGN.md from the Figma prototype: Obsidian/Bunker/Graphite surfaces, Paper/Bone text, Sage for success and the fan, Vermilion for danger and the kill line, Amber only for radical bets and highlighted weak signals. Prose capped at 65ch, money and percentages in mono tabular numerals, staggered entry animation, press scale 0.97, reduced-motion respected. Change a color or timing in `tokens.css`, never in a component.
+UI follows DESIGN.md from the Figma prototype: Obsidian/Bunker/Graphite surfaces, Paper/Bone text, Sage for success and the fan, Vermilion for danger and the kill line, Amber only for radical bets and highlighted weak signals. Prose capped at 65ch, money and percentages in mono tabular numerals, staggered entry, press scale 0.97, reduced motion respected. Change a color, timing or layer in `tokens.css`, never in a component.
 
 ## Knowledge-base pin
 
@@ -44,14 +58,26 @@ UI follows DESIGN.md from the Figma prototype: Obsidian/Bunker/Graphite surfaces
 - `conceptCount` 99
 - `conceptSetHash` `sha256:32c0b82ac5da7443b879ff167bd4bf05d7404d2b21398e1e39a401b7053ec3b3`
 
-The hash is SHA-256 over ASCII-sorted `id|pillarId|courseCode\n` lines. `src/test/governance.test.ts` recomputes it in CI. To update the pin, regenerate the JSON from the new commit, update `source` and this file together.
+The hash is SHA-256 over ASCII-sorted `id|pillarId|courseCode\n` lines; CI recomputes it. To move the pin, regenerate the JSON from the new commit and update `source` and this file together (Director approval).
 
 ## Commands
 
 ```
 npm ci
 npm run verify   # typecheck + vitest + vite build; must stay green
-npm run dev
+npm run dev      # then open /inflection/?dev=1 for the Dev Jump Bar
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `deploy-pages.yml` publishes `main` to GitHub Pages. Node or Python standard library only for tooling scripts; no new dependencies without the owner's yes.
+CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `deploy-pages.yml` publishes `main` to GitHub Pages.
+
+## Doc index (read when)
+
+- `docs/DECISIONS.md`: before proposing any design, architecture or tooling change. Check the Rejections list first.
+- `docs/TRAPS.md`: before touching the store, overlays, popovers, keyboard handling, the tornado worker or KB IDs.
+- `docs/routines/add-scenario.md`: adding or recalibrating a scenario fixture.
+- `docs/routines/finish-pr.md`: before you say a task is done or open a PR.
+- `docs/routines/visual-qa.md`: after any UI change, before handing back for browser QA.
+- `README.md`: product overview, scenario table, approved survival numbers.
+- `src/test/parity.test.ts`, `src/test/gs303.test.ts`, `src/test/wave4.test.ts`: the locked fingerprints.
+- `src/test/playtest-bot.test.ts`: the 13 x 4 persona smoke bot and the New run fingerprint test.
+- `src/test/saves.test.ts` and `src/test/fixtures/`: save schema and golden saves.

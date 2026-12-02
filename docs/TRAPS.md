@@ -1,0 +1,38 @@
+# Traps
+
+Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each one dead. Read before touching the area. Add an entry whenever a bug costs a review round.
+
+## Unrounded runway float
+
+- **What happened:** the War Room telemetry printed runway turns as a raw float (cash divided by burn), so values like 3.3333333 reached the screen. Fixed as GS-301 QA 1.
+- **Rule:** round every telemetry number once, in `src/state/selectors.ts`, and render money and percentages in mono tabular numerals. Views never call `toFixed` or do arithmetic on meters.
+
+## New run state leaked across runs
+
+- **What happened:** New run, checkpoint and scenario switches kept pieces of the previous run (selected moves, tokens, consults, lab results), so a fresh run did not start clean. Fixed as GS-301 QA 2 with `freshRunState`.
+- **Rule:** every run-scoped field is reset from `initialState` in `freshRunState`. A new run-scoped field must be added there, and `src/test/playtest-bot.test.ts` (state-reset fingerprint) must stay green: two fresh runs after a messy session serialize identically to a pristine store, dice included.
+
+## Popover painted over by a sibling card
+
+- **What happened:** PR #4 live browser QA, Netflix move N1: the Concept Reference Popover lived inside its move card, so the next card (N11) formed a later stacking context and painted over the popover's right ~44px. No z-index inside the card could fix it.
+- **Rule:** an overlay that must escape its container is portaled into `document.body` with `position: fixed` and a `--z-*` layer token, positioned from the trigger's rect and clamped to the viewport (`ConceptPill`, GS-501).
+
+## Monte Carlo worker cancellation race
+
+- **What happened:** the Backtest Lab tornado created a new Web Worker per run. Repeated runs re-fetched the worker each time, and overlapping runs risked a reply landing on the wrong request or a worker left orphaned. Fixed as GS-301 QA 5.
+- **Rule:** one reused worker per page (`src/state/tornadoClient.ts`). Every request carries an id and resolves only its own pending entry; a worker error falls back to the synchronous engine; the store ignores a new request while `lab.tornadoBusy` is set.
+
+## Nested button
+
+- **What happened:** move cards were `<button>` elements with concept-pill buttons inside them: invalid HTML, and a pill click could bubble into a move selection. Fixed as GS-301 QA 6.
+- **Rule:** never nest interactive elements. Move cards are containers with one select control; pills sit beside it. Test that a pill click does not select the move (`playbook.ui.test.tsx`).
+
+## Non-capture Escape handler
+
+- **What happened:** an Escape handler in the bubble phase lets one press reach every open layer, so with a popover open inside the advisor drawer the drawer's window listener could close the whole drawer instead of just the popover. Fixed in GS-404.
+- **Rule:** the innermost layer listens for Escape in the capture phase and stops propagation, so one press closes one layer. Outer layers (Drawer, Modal) stay bubble-phase.
+
+## Concept ID drift
+
+- **What happened:** concept IDs typed by hand or copied from older notes did not match `sjonnala/mba-business-os`, so pills and links pointed at concepts that do not exist. GS-301 pinned the skill tree with a SHA-256 concept-set hash.
+- **Rule:** cite concepts only by IDs in `src/data/kb-skill-tree.json` (pinned at `e34abd5`, 99 concepts). Fixtures are validated against `KB_IDS`; never invent an ID. A missing concept is a KB GAP handed to #mba-knowledge-bank.

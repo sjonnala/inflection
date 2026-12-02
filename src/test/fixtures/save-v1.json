@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "netflix-t2-1",
+      "scenarioId": "netflix",
+      "conceptId": "m510-01-executive-communication-bottom-line-up-front",
+      "lesson": "Say the miss in the first sentence, then show you are in control with a plan and an ask.",
+      "triggerSignal": "DVD and streaming split into separate plans: $9.99 hybrid becomes at least $15.98 (announced 2011-07-12)",
+      "checkpointId": "C1",
+      "turn": 2
+    },
+    {
+      "id": "netflix-t6-2",
+      "scenarioId": "netflix",
+      "conceptId": "a501-01-cost-behavior-operating-leverage",
+      "lesson": "Near breakeven, operating leverage turns small revenue misses into large profit misses.",
+      "triggerSignal": "Year-end 2013: over 44 million members; Emmy and Golden Globe recognition for originals",
+      "checkpointId": "C3",
+      "turn": 6
+    },
+    {
+      "id": "netflix-t7-3",
+      "scenarioId": "netflix",
+      "conceptId": "be500-01-elasticity-pricing-power",
+      "lesson": "When demand is inelastic, a price rise lifts both revenue and contribution.",
+      "triggerSignal": "H1 2014: the kill meter moved 0 points in one turn",
+      "checkpointId": "C4",
+      "turn": 7
+    },
+    {
+      "id": "fedex-t5-1",
+      "scenarioId": "fedex",
+      "conceptId": "e510-03-nascent-markets-parallel-play",
+      "lesson": "In a new category, beat the old way first and the rivals later.",
+      "triggerSignal": "Effective fed funds rate peaks near 13% (12.92%, July 1974)",
+      "checkpointId": "C3",
+      "turn": 5
+    },
+    {
+      "id": "fedex-t3-2",
+      "scenarioId": "fedex",
+      "conceptId": "a501-01-cost-behavior-operating-leverage",
+      "lesson": "Near breakeven, operating leverage turns small revenue misses into large profit misses.",
+      "triggerSignal": "OAPEC oil embargo (1973-10-19); oil $2.90 to $11.65 a barrel by January 1974",
+      "checkpointId": "C2",
+      "turn": 3
+    },
+    {
+      "id": "fedex-t1-3",
+      "scenarioId": "fedex",
+      "conceptId": "mk501-01-three-cs-stp-positioning",
+      "lesson": "A narrow target is not a smaller business; it is the fastest way to become a remembered one.",
+      "triggerSignal": "Memphis launch: 389 staff, 14 aircraft, 186 packages to 25 cities (1973-04-17)",
+      "checkpointId": "C1",
+      "turn": 1
+    }
+  ],
+  "runs": [
+    {
+      "id": "fedex-mx6egiak",
+      "scenarioId": "fedex",
+      "checkpointId": "C1",
+      "difficulty": "standard",
+      "status": "killed",
+      "finalMeter": 88.29797916878016,
+      "outcome": 22,
+      "decisionQuality": 80,
+      "at": "2026-12-02T17:28:29.084Z"
+    },
+    {
+      "id": "netflix-mx6egi9h",
+      "scenarioId": "netflix",
+      "checkpointId": "C1",
+      "difficulty": "standard",
+      "status": "killed",
+      "finalMeter": 100,
+      "outcome": 25,
+      "decisionQuality": 95,
+      "at": "2026-12-02T17:28:29.045Z"
+    }
+  ],
+  "drillCounters": {
+    "netflix": 3,
+    "fedex": 3
+  },
+  "playbookNudgeDismissed": true
+}
