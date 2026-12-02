@@ -86,7 +86,7 @@ describe("menu CLAUDE.md and modular repo memory (GS-501)", () => {
     }
   });
   it("keeps golden saves for every schema version", () => {
-    for (const f of ["save-v0-legacy.json", "save-v1.json"]) expect(existsSync(join(SRC, "test", "fixtures", f))).toBe(true);
+    for (const f of ["save-v0-legacy.json", "save-v1.json", "save-v2.json"]) expect(existsSync(join(SRC, "test", "fixtures", f))).toBe(true);
   });
 });
 

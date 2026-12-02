@@ -1,6 +1,7 @@
 // Headless game store: a plain external store (subscribe / getState / actions) with no React, DOM or CSS.
 // Every screen reads from it through useGameStore; any UI (or a test) can drive it directly.
 import { getEntry, getScenario } from "../data/registry";
+import { clampPct, makeForecastEntry, MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
 import type { Archetype, Checkpoint, Difficulty, LessonCard, Policy, Scenario, TurnRecord } from "../domain/types";
 import { DIFFICULTY_BONUS } from "../domain/types";
 import { advise, MAX_CONSULTS_PER_TURN, type AdvisorAnswer, type AdvisorId } from "../engine/advisors";
@@ -19,6 +20,16 @@ export type Screen = "lobby" | "war" | "lab" | "review" | "playbook";
 export type BaseScreen = Exclude<Screen, "playbook">;
 export type TrackFilter = "all" | Archetype;
 export const MAX_MOVES_PER_TURN = 3;
+
+/**
+ * GS-601 survival forecast for the current run. "open" shows the optional prompt; it can be locked or skipped any
+ * time before the first turn resolves, and resolving a turn with it still open counts as a skip. Never blocks play.
+ */
+export interface ForecastState {
+  status: "open" | "locked" | "skipped";
+  /** Forecast in percent (0-100) once locked; a reopened forecast keeps its last value as the starting point. */
+  pct: number | null;
+}
 
 export interface GameState {
   screen: Screen;
@@ -42,6 +53,9 @@ export interface GameState {
   /** Where "Return" leaves the Playbook; the run itself is never touched while the Playbook is open. */
   playbookReturn: BaseScreen;
   lab: { result: BacktestResult | null; tornado: TornadoResult | null; tornadoBusy: boolean; policyName: string };
+  forecast: ForecastState;
+  /** The scored forecast of the run that just finished (also prepended to save.calibrationHistory). */
+  forecastEntry: ForecastEntry | null;
   save: SaveData;
   notice: string | null;
 }
@@ -81,6 +95,11 @@ export interface GameActions {
   dismissPlaybookNudge(): void;
   /** Playbook quick-start: open a scenario at a checkpoint and difficulty with a fresh run. */
   quickStart(scenarioId: string, checkpointId: string, difficulty: Difficulty): void;
+  /** GS-601: lock a 0-100% survival forecast before the first turn of the run resolves. */
+  lockForecast(pct: number): void;
+  skipForecast(): void;
+  /** Reopens a locked or skipped forecast, only while no turn has resolved yet. */
+  reopenForecast(): void;
 }
 
 function initialState(save: SaveData): GameState {
@@ -88,7 +107,8 @@ function initialState(save: SaveData): GameState {
     screen: "lobby", track: "all", search: "", scenarioId: null, checkpointId: "C1", difficulty: "standard", seed: DEFAULT_SEED,
     version: 0, run: null, policy: {}, selected: [], tokens: {}, drawerOpen: false, consults: [], lastTurn: null,
     postMortem: null, playbookReturn: "lobby",
-    lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" }, save, notice: null,
+    lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" },
+    forecast: { status: "open", pct: null }, forecastEntry: null, save, notice: null,
   };
 }
 
@@ -97,7 +117,8 @@ function freshRunState(prev: GameState, run: Run): Partial<GameState> {
   const base = initialState(prev.save);
   return {
     screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
-    consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab, notice: null,
+    consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab,
+    forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null,
   };
 }
 
@@ -112,6 +133,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
 
+  /** A forecast can change only before the first turn of an unfinished run resolves. */
+  const forecastEditable = (): boolean => !!state.run && !state.run.finished && state.run.turns.length === 0;
   const scenario = (): Scenario | null => (state.scenarioId ? getScenario(state.scenarioId) : null);
   const checkpoint = (sc: Scenario): Checkpoint => sc.checkpoints.find((c) => c.id === state.checkpointId) ?? sc.checkpoints[0];
 
@@ -127,9 +150,17 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       status: run.status, finalMeter: run.meter(), outcome: pm.scores.outcome, decisionQuality: pm.scores.decisionQuality,
       at: new Date().toISOString(),
     };
-    const save: SaveData = { ...state.save, lessons, runs: [summary, ...state.save.runs].slice(0, 50) };
+    const f = state.forecast;
+    const entry = f.status === "locked" && f.pct !== null
+      ? makeForecastEntry({
+        scenarioId: sc.id, checkpointId: run.checkpoint.id, turn: run.checkpoint.turn, predictedSurvivalPct: f.pct,
+        actualSurvivalRatePct: pm.scores.policySurvivalPct, survived: run.status === "won", recordedAt: summary.at,
+      })
+      : null;
+    const calibrationHistory = entry ? [entry, ...state.save.calibrationHistory].slice(0, MAX_FORECASTS) : state.save.calibrationHistory;
+    const save: SaveData = { ...state.save, lessons, runs: [summary, ...state.save.runs].slice(0, 50), calibrationHistory };
     persist(save);
-    set({ postMortem: pm, save });
+    set({ postMortem: pm, save, forecastEntry: entry });
   };
 
   const actions: GameActions = {
@@ -205,7 +236,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const plan = { moves: [...state.selected], tokensAgainst: { ...state.tokens } };
       const policy: Policy = { ...state.policy, [turn]: plan };
       const rec = run.step(turn, policy, rng) ?? null;
-      set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec });
+      const forecast: ForecastState = state.forecast.status === "open" ? { status: "skipped", pct: null } : state.forecast;
+      set({ policy, selected: [], tokens: {}, consults: [], drawerOpen: false, lastTurn: rec, forecast });
       if (run.finished) finishRun(run, run.scenario);
       return rec;
     },
@@ -277,6 +309,19 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       if (!entry.scenario || !entry.scenario.checkpoints.some((c) => c.id === checkpointId)) return;
       state = { ...state, scenarioId, checkpointId, difficulty };
       actions.startRun();
+    },
+    lockForecast(pct) {
+      const v = clampPct(pct);
+      if (!forecastEditable() || v === null) return;
+      set({ forecast: { status: "locked", pct: Math.round(v) } });
+    },
+    skipForecast() {
+      if (!forecastEditable()) return;
+      set({ forecast: { status: "skipped", pct: null } });
+    },
+    reopenForecast() {
+      if (!forecastEditable() || state.forecast.status === "open") return;
+      set({ forecast: { status: "open", pct: state.forecast.pct } });
     },
   };
 

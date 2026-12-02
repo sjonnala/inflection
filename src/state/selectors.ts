@@ -2,6 +2,7 @@
 import { getNarrative, SCENARIO_REGISTRY, type RegistryEntry } from "../data/registry";
 import type { MoveNarrative, TurnNarrative } from "../domain/narrative";
 import { getConcept } from "../domain/kb";
+import { COIN_FLIP_BRIER, FORECAST_PRESETS, summarize, type BiasLabel, type ForecastEntry } from "../domain/calibration";
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty, type EventCard, type MacroPeriod, type MoveDef, type Resolution, type Scenario } from "../domain/types";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { mulberry32 } from "../engine/prng";
@@ -256,4 +257,76 @@ export function policyLabel(name: string): string {
 // ---------- Playbook ----------
 export function activeRunInProgress(s: GameState): boolean {
   return s.run !== null && !s.run.finished;
+}
+
+// ---------- Calibration (GS-601): every calibration number is formatted here, never in a view. ----------
+export function formatBrier(v: number): string {
+  return v.toFixed(3);
+}
+
+export interface ForecastPromptView {
+  /** Shown only before the first turn of an unfinished run resolves. */
+  visible: boolean;
+  status: GameState["forecast"]["status"];
+  pct: number | null;
+  presets: readonly number[];
+}
+
+export function forecastPrompt(s: GameState): ForecastPromptView {
+  const run = s.run;
+  return {
+    visible: !!run && !run.finished && run.turns.length === 0,
+    status: s.forecast.status,
+    pct: s.forecast.pct,
+    presets: FORECAST_PRESETS,
+  };
+}
+
+export interface ScorecardView {
+  forecast: string;
+  engine: string;
+  outcome: "Survived" | "Killed";
+  brier: string;
+  brierVsEngine: string;
+  coinFlip: string;
+  accuracy: number;
+  bias: BiasLabel;
+  /** Signed gap between forecast and the engine, in percentage points, e.g. "+12.3 pts". */
+  gap: string;
+}
+
+export function scorecardOf(e: ForecastEntry): ScorecardView {
+  const sum = summarize([e]);
+  if (!sum) throw new Error("a single forecast always summarizes");
+  return {
+    forecast: formatPct(e.predictedSurvivalPct, 0),
+    engine: formatPct(e.actualSurvivalRatePct),
+    outcome: e.survivedBinary === 1 ? "Survived" : "Killed",
+    brier: formatBrier(sum.brierBinary),
+    brierVsEngine: formatBrier(sum.brierExpected),
+    coinFlip: formatBrier(COIN_FLIP_BRIER),
+    accuracy: sum.calibrationScore,
+    bias: sum.bias,
+    gap: `${formatSigned(e.predictedSurvivalPct - e.actualSurvivalRatePct, 1)} pts`,
+  };
+}
+
+/** Scorecard for the run that just finished, or null when the player skipped the forecast. */
+export function calibrationScorecard(s: GameState): ScorecardView | null {
+  return s.forecastEntry ? scorecardOf(s.forecastEntry) : null;
+}
+
+export interface TrackRecordView {
+  count: number;
+  survived: number;
+  avgBrier: string;
+  accuracy: number;
+  bias: BiasLabel;
+}
+
+/** Lobby strip: cumulative forecasts, average Brier score and bias tendency, or null before the first forecast. */
+export function trackRecord(s: GameState): TrackRecordView | null {
+  const sum = summarize(s.save.calibrationHistory);
+  if (!sum) return null;
+  return { count: sum.count, survived: sum.survived, avgBrier: formatBrier(sum.brierBinary), accuracy: sum.calibrationScore, bias: sum.bias };
 }

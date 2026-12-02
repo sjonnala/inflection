@@ -4,6 +4,7 @@ import { Button } from "../components/ui/Button";
 import { PRODUCT_NAME, PRODUCT_TAGLINE, type RegistryEntry } from "../data/registry";
 import { ARCHETYPE_LABEL, MODE_LABEL, type Difficulty } from "../domain/types";
 import { lobbyEntries, trackCounts, TRACKS } from "../state/selectors";
+import { TrackRecord } from "./CalibrationScorecard";
 
 const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
 
@@ -101,9 +102,11 @@ export function Lobby() {
           No cases match that search. <Button size="sm" variant="ghost" onClick={() => setSearch("")}>Clear search</Button>
         </p>
       )}
+      {s.save.runs.length === 0 && <TrackRecord />}
       {s.save.runs.length > 0 && (
         <section className="panel stack" aria-label="Recent runs">
           <span className="eyebrow">Recent runs · {s.save.lessons.length} lesson cards kept</span>
+          <TrackRecord />
           {s.save.runs.slice(0, 5).map((r) => (
             <div key={r.id} className="row">
               <span>{r.scenarioId}</span>

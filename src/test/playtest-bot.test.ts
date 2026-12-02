@@ -28,6 +28,7 @@ function fingerprint(s: GameState): string {
     screen: s.screen, scenarioId: s.scenarioId, checkpointId: s.checkpointId, difficulty: s.difficulty, seed: s.seed,
     policy: s.policy, selected: s.selected, tokens: s.tokens, drawerOpen: s.drawerOpen, consults: s.consults, lastTurn: s.lastTurn,
     postMortem: s.postMortem, playbookReturn: s.playbookReturn, lab: s.lab, notice: s.notice,
+    forecast: s.forecast, forecastEntry: s.forecastEntry,
     run: run && {
       checkpoint: run.checkpoint.id, state: run.state, turns: run.turns, status: run.status, belowCount: run.belowCount,
       killedAt: run.killedAt, killPitchUsed: run.killPitchUsed, nextTurn: run.nextTurn, difficultyBonus: run.difficultyBonus,
@@ -65,6 +66,7 @@ describe("state-reset fingerprint (New run hygiene, docs/TRAPS.md)", () => {
     // Leave half-made decisions and side screens behind, then switch difficulty, seed and scenario.
     const target = "amazon";
     store.actions.openScenario(target);
+    store.actions.lockForecast(80);
     playTurn(store, { moves: [] });
     const card = hand(store.getState()).find((h) => h.affordable);
     if (card) store.actions.toggleMove(card.move.id);
@@ -108,6 +110,8 @@ describe("state-reset fingerprint (New run hygiene, docs/TRAPS.md)", () => {
     expect(s.postMortem).toBeNull();
     expect(s.lab.result).toBeNull();
     expect(s.drawerOpen).toBe(false);
+    expect(s.forecast).toEqual({ status: "open", pct: null });
+    expect(s.forecastEntry).toBeNull();
 
     // The next resolved turn matches too, so the dice were re-seeded, not just the meters.
     expect(probeTurn(store)).toBe(probeTurn(pristine));

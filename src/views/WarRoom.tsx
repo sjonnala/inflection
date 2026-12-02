@@ -11,6 +11,7 @@ import {
 } from "../state/selectors";
 import { MAX_MOVES_PER_TURN } from "../state/store";
 import { AdvisorDrawer } from "./AdvisorDrawer";
+import { ForecastPrompt } from "./ForecastPrompt";
 import { ResolutionPanel } from "./ResolutionPanel";
 
 /** QA fix 6: a semantic container with one distinct select control; concept pills sit beside it, never inside it. */
@@ -108,6 +109,7 @@ export function WarRoom() {
         {tel.runway !== null && <div className="metric"><span className="eyebrow">Runway</span><span className="num" data-testid="runway">{tel.runway} turns</span></div>}
         <div className="metric"><span className="eyebrow">Cash</span><span className="num">{formatMoney(run.state.cashM)}</span></div>
         <div className="metric"><span className="eyebrow">Political capital</span><span className="num">{left}/{run.state.politicalCapital}</span></div>
+        {s.forecast.status === "locked" && <div className="metric"><span className="eyebrow">Forecast</span><span className="num" data-testid="forecast-metric">{s.forecast.pct}%</span></div>}
         <span className="spacer" />
         <Button variant="ghost" size="sm" onClick={a.goLobby}>Lobby</Button>
       </div>
@@ -124,6 +126,7 @@ export function WarRoom() {
               Fed funds <span className="num">{macro.fedFundsPct.toFixed(2)}%</span> · market <span className="num">{macro.marketIndex}</span> · competitor pulse <span className="num">{macro.competitorPulse}</span> · capital climate <span className="num">{macro.adVcClimate}</span>
             </p>
           )}
+          <ForecastPrompt />
           {tape && <Tape tape={tape} />}
           <span className="eyebrow">Your hand · up to three moves</span>
           {cards.length === 0 && (
