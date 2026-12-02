@@ -14,11 +14,15 @@ export interface TurnNarrative {
   briefing: string;
   weakSignals: string[];
   inbox: InboxCrisis[];
+  /** Optional provenance for the briefing and weak signals (GS-303 sourced dossiers). */
+  sources?: string[];
 }
 
 export interface Comparable {
   case: string;
   note: string;
+  /** Optional citation for a sourced comparable (GS-303). */
+  source?: string;
 }
 
 export interface MoveNarrative {
@@ -43,14 +47,24 @@ function parseTurn(v: unknown, where: string): TurnNarrative {
     if (!isObj(m) || !isStr(m.from) || !isStr(m.subject) || !isStr(m.prompt)) throw new Error(`${where}: bad inbox item ${i}`);
     return { from: m.from, subject: m.subject, prompt: m.prompt };
   });
-  return { turn: v.turn, title: v.title, briefing: v.briefing, weakSignals: v.weakSignals, inbox };
+  const turn: TurnNarrative = { turn: v.turn, title: v.title, briefing: v.briefing, weakSignals: v.weakSignals, inbox };
+  if (v.sources !== undefined) {
+    if (!isStrArr(v.sources) || v.sources.length < 1) throw new Error(`${where}: sources must be a non-empty list of strings`);
+    turn.sources = v.sources;
+  }
+  return turn;
 }
 
 function parseMove(v: unknown, where: string): MoveNarrative {
   if (!isObj(v) || !isStrArr(v.assumptions) || v.assumptions.length < 1 || v.assumptions.length > 2) throw new Error(`${where}: needs 1-2 assumptions`);
   const c = v.comparable;
   if (!isObj(c) || !isStr(c.case) || !isStr(c.note)) throw new Error(`${where}: needs a real comparable`);
-  return { assumptions: v.assumptions, comparable: { case: c.case, note: c.note } };
+  const comparable: Comparable = { case: c.case, note: c.note };
+  if (c.source !== undefined) {
+    if (!isStr(c.source)) throw new Error(`${where}: comparable source must be text`);
+    comparable.source = c.source;
+  }
+  return { assumptions: v.assumptions, comparable };
 }
 
 /** Validates one scenario's narrative and proves full coverage: a briefing for every turn, notes for every move. */

@@ -107,6 +107,18 @@ describe("Iteration 3 QA polish in the UI", () => {
     expect(within(row).getByText("Real comparable")).toBeTruthy();
     expect(within(row).getByLabelText("Odds band")).toBeTruthy();
   });
+  it("shows the Stadia briefing and a sourced comparable on a resolved move (GS-303)", () => {
+    const store = mount();
+    fireEvent.click(screen.getByTestId("scenario-stadia"));
+    expect(screen.getByText(/Google reveals Stadia at GDC/)).toBeTruthy();
+    const pick = hand(store.getState()).find((h) => h.affordable);
+    if (!pick) throw new Error("no affordable move");
+    fireEvent.click(screen.getByTestId(`move-${pick.move.id}`));
+    fireEvent.click(screen.getByTestId("resolve"));
+    const row = screen.getByTestId(`resolved-${pick.move.id}`);
+    expect(within(row).getByText("Real comparable")).toBeTruthy();
+    expect(within(row).getByTestId("comparable-source").textContent?.length ?? 0).toBeGreaterThan(10);
+  });
   it("labels Lab tabs in plain words and renders the tornado as readable rows (QA fix 5)", async () => {
     mount();
     fireEvent.click(screen.getByTestId("scenario-quibi"));

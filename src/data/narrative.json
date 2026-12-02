@@ -1119,6 +1119,667 @@
      }
     }
    }
+  },
+  "uber": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 2014: The land grab",
+     "briefing": "Ride-hail is spreading city by city and capital is cheap: the Fed's target range has sat at 0-0.25% since 2008. Every city is a two-sided market that tips to whoever reaches density first.",
+     "weakSignals": [
+      "Rivals copy each launch within weeks; first-mover advantage is local, not global."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Growth",
+       "subject": "Rival subsidies in three cities",
+       "prompt": "A competitor just doubled rider credits in three of our top cities. Do we match, or hold price?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 2015: Utilisation or subsidy?",
+     "briefing": "Growth is real but every new city burns cash. Investors still want growth, and late-stage rounds are oversubscribed.",
+     "weakSignals": [
+      "Driver hours sit idle between morning and evening peaks."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Burn review",
+       "prompt": "At this burn rate we have under two turns of runway without a raise. Which lever first: capital, utilisation, or cuts?"
+      }
+     ],
+     "sources": [
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 2015: Rates lift off",
+     "briefing": "The FOMC raises rates for the first time since 2008 (2015-12-17). In Toronto, a standalone UberEATS app launches on 2015-12-09 with 'over a hundred' restaurants.",
+     "weakSignals": [
+      "Lunch and dinner demand curves sit in the troughs of ride demand."
+     ],
+     "inbox": [
+      {
+       "from": "GM, Toronto",
+       "subject": "Food delivery pilot",
+       "prompt": "Our food pilot is running on the same drivers. Scale it, or keep the focus on rides?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table; uber.com newsroom, UberEATS app launch in Toronto, 2015-12-09",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 2016: The China war",
+     "briefing": "In China both Uber and Didi are 'investing billions of dollars' and neither has turned a profit; Uber China runs more than 150 million trips a month.",
+     "weakSignals": [
+      "Local regulators and capital markets favour the domestic champion."
+     ],
+     "inbox": [
+      {
+       "from": "Board member",
+       "subject": "China exposure",
+       "prompt": "The China burn now dominates our loss line. What is the end game?"
+      }
+     ],
+     "sources": [
+      "uber.com newsroom, 'Uber China Merges with Didi Chuxing', Travis Kalanick, 2016-08-01",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 2016: Trade or fight",
+     "briefing": "On 2016-08-01 Kalanick announces the intention to merge Uber China with Didi Chuxing. The Fed raises again in December (0.50-0.75%).",
+     "weakSignals": [
+      "Employee complaints about workplace culture are rising internally."
+     ],
+     "inbox": [
+      {
+       "from": "Chief People Officer (acting)",
+       "subject": "HR escalations",
+       "prompt": "Three escalations this month involve senior managers. Investigate formally now, or handle quietly?"
+      }
+     ],
+     "sources": [
+      "uber.com newsroom, 'Uber China Merges with Didi Chuxing', Travis Kalanick, 2016-08-01; federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2017: The governance crisis",
+     "briefing": "Culture and reputation problems go public. On 2017-06-12 the board adopts all Holder recommendations; on 2017-06-20 the founder-CEO steps aside after a shareholder revolt.",
+     "weakSignals": [
+      "Board confidence, not runway, is now the binding constraint."
+     ],
+     "inbox": [
+      {
+       "from": "Lead independent director",
+       "subject": "Board meeting Sunday",
+       "prompt": "Investors want controls on spending and HR, and a leadership plan, before they will fund again."
+      }
+     ],
+     "sources": [
+      "Reuters via Fortune, 'Uber board adopts recommendations', 2017-06-12; TechCrunch, 'Uber CEO Travis Kalanick resigns', 2017-06-20",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H2 2017: New CEO, old liabilities",
+     "briefing": "Dara Khosrowshahi becomes CEO in September 2017. On 2017-11-21 he discloses the concealed 2016 breach affecting 57 million users.",
+     "weakSignals": [
+      "Drivers are the network's other customer; their churn is rising."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Driver Operations",
+       "subject": "Driver churn",
+       "prompt": "Driver churn is up. Tipping and clearer earnings would cost little. Ship it?"
+      }
+     ],
+     "sources": [
+      "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov); uber.com newsroom, '2016 Data Security Incident', Dara Khosrowshahi, 2017-11-21",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H1 2018: Trim the map",
+     "briefing": "On 2018-03-25 Uber agrees to sell its Southeast Asia business to Grab for a 27.5% stake. The Fed keeps hiking (1.75-2.00% by June).",
+     "weakSignals": [
+      "City licence caps are being debated in several key markets."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Policy",
+       "subject": "Licence caps",
+       "prompt": "A licence cap vote is coming. Spend political capital to fight it, or absorb it?"
+      }
+     ],
+     "sources": [
+      "uber.com newsroom, Dara Khosrowshahi emails on the Grab deal, 2018-03-25; federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 9,
+     "title": "H2 2018: Scale without profit",
+     "briefing": "2018 gross bookings reach $49.8B and revenue $11.3B, but loss from operations is still $3.0B. The Fed reaches 2.25-2.50% in December.",
+     "weakSignals": [
+      "Public-market investors will price losses harder than private rounds did."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "IPO readiness",
+       "prompt": "Banks want a cleaner story: one platform, rides plus Eats, and a path to margin."
+      }
+     ],
+     "sources": [
+      "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov); federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 10,
+     "title": "H1 2019: The IPO review",
+     "briefing": "Uber files its S-1 on 2019-04-11 (91 million monthly active platform consumers) and prices its IPO at $45 on 2019-05-09. This turn ends in the IPO review.",
+     "weakSignals": [
+      "The S-1 warns: 'We have incurred significant losses since inception... and we may not achieve profitability.'"
+     ],
+     "inbox": [
+      {
+       "from": "General Counsel",
+       "subject": "Roadshow risk factors",
+       "prompt": "Do we lead the roadshow with the culture reset, or keep it in the risk factors?"
+      }
+     ],
+     "sources": [
+      "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov); investor.uber.com, 'Uber Announces Pricing of Initial Public Offering', 2019-05-09",
+      "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov)"
+     ]
+    }
+   ],
+   "moves": {
+    "U1": {
+     "assumptions": [
+      "Density compounds: shorter waits pull riders, riders pull drivers, until a city tips.",
+      "Subsidies are a time-boxed investment with a city-level payback line, not a permanent price."
+     ],
+     "comparable": {
+      "case": "Uber and Didi in China",
+      "note": "Both 'investing billions of dollars in China and both companies have yet to turn a profit there' (Kalanick, 2016-08-01).",
+      "source": "uber.com newsroom, 'Uber China Merges with Didi Chuxing', Travis Kalanick, 2016-08-01"
+     }
+    },
+    "U2": {
+     "assumptions": [
+      "A minority stake in the local winner is worth more than a share of a subsidy war you cannot win.",
+      "Freed cash and management attention are redeployed into markets where you can tip density."
+     ],
+     "comparable": {
+      "case": "Uber Southeast Asia to Grab (2018)",
+      "note": "Same playbook two years later: Uber took a 27.5% stake in the combined company after investing about $700 million in the region.",
+      "source": "uber.com newsroom, Dara Khosrowshahi emails on the Grab deal, 2018-03-25"
+     }
+    },
+    "U3": {
+     "assumptions": [
+      "Meal demand peaks at lunch and dinner, filling idle driver hours between ride peaks (pooling variability).",
+      "The same app, payments and driver supply lower the marginal cost of a second marketplace."
+     ],
+     "comparable": {
+      "case": "UberEATS by 2018",
+      "note": "Grew from a Toronto app with 'over a hundred' restaurants (Dec 2015) to $7.9B of 2018 gross bookings and 220,000+ restaurants in 500+ cities.",
+      "source": "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov); uber.com newsroom, UberEATS app launch in Toronto, 2015-12-09"
+     }
+    },
+    "U4": {
+     "assumptions": [
+      "The board's confidence is now the binding constraint, not the product.",
+      "Credible controls on spending and HR are a precondition for the next capital raise and any IPO."
+     ],
+     "comparable": {
+      "case": "Uber 2017",
+      "note": "Board adopted all Holder recommendations on 2017-06-12; new CEO hired September 2017 'following many challenges regarding our culture'.",
+      "source": "Reuters via Fortune, 'Uber board adopts recommendations', 2017-06-12; Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov)"
+     }
+    },
+    "U5": {
+     "assumptions": [
+      "Late-stage capital is available while the venture climate is hot; the window can close.",
+      "Dilution and tighter terms are the price of runway."
+     ],
+     "comparable": {
+      "case": "Amazon euro convertible (Feb 2000)",
+      "note": "Raised at the peak just before credit closed; the move the GS-202 dossier ranks as the top survival driver.",
+      "source": "Inflection library: Scenario-Amazon-1999-2002-Contrarian.md (GS-202, Director-approved)"
+     }
+    },
+    "U6": {
+     "assumptions": [
+      "A large investor will pay for a block if governance is fixed at the same time.",
+      "Fresh primary capital extends runway to an IPO window."
+     ],
+     "comparable": {
+      "case": "Uber 2018 investor block deal",
+      "note": "A large early-2018 investment paired with governance changes is widely reported; amount and terms were not verified from a primary page in this pass.",
+      "source": "not verified"
+     }
+    },
+    "U7": {
+     "assumptions": [
+      "Matching two riders on one trip raises revenue per driver hour more than it cuts price per rider.",
+      "Throughput rises if pickup detours stay short (Little's Law on wait time)."
+     ],
+     "comparable": {
+      "case": "Ride volume at scale",
+      "note": "Uber reported 1.5 billion trips in Q4 2018; pooling is one lever on cost per trip at that volume.",
+      "source": "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov)"
+     }
+    },
+    "U8": {
+     "assumptions": [
+      "Exit a market you cannot win, keep the upside as equity.",
+      "Redeploy the team and cash to core markets."
+     ],
+     "comparable": {
+      "case": "Uber-Grab (2018-03-25)",
+      "note": "Uber received 27.5% of the combined company; about 500 staff moved to Grab.",
+      "source": "uber.com newsroom, Dara Khosrowshahi emails on the Grab deal, 2018-03-25"
+     }
+    },
+    "U9": {
+     "assumptions": [
+      "Trust recovers faster when the company names the failure itself, before regulators or press do.",
+      "A specific plan with owners and dates is believed; generic contrition is not."
+     ],
+     "comparable": {
+      "case": "Uber breach disclosure (2017-11-21)",
+      "note": "The new CEO disclosed the 2016 breach and the failure to notify regulators in his own post.",
+      "source": "uber.com newsroom, '2016 Data Security Incident', Dara Khosrowshahi, 2017-11-21"
+     }
+    },
+    "U10": {
+     "assumptions": [
+      "Supply-side morale is the hidden constraint on a two-sided network.",
+      "Small defaults (tipping prompts, clear earnings) change behaviour at scale."
+     ],
+     "comparable": {
+      "case": "Driver supply as the platform's other customer",
+      "note": "Design comparable; the S-1 lists driver supply and incentives among its key operating risks (not quoted here).",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+     }
+    },
+    "U11": {
+     "assumptions": [
+      "Price signals pull more drivers onto the road at peak demand.",
+      "Riders accept surges they understand before booking; surprise surges cost trust."
+     ],
+     "comparable": {
+      "case": "Value-based pricing",
+      "note": "Design comparable from the KB concept card: pricing that signals scarcity must be communicated before purchase.",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+     }
+    },
+    "U12": {
+     "assumptions": [
+      "Concentrating cash on the US extends runway.",
+      "Competitors take the abandoned markets and the global network effect weakens."
+     ],
+     "comparable": {
+      "case": "Timid defense in the library",
+      "note": "GS-202: timid defense starves Amazon (0.0%) and FedEx (0.1%) survival.",
+      "source": "Inflection library: Scenario-Amazon-1999-2002-Contrarian.md (GS-202, Director-approved)"
+     }
+    },
+    "U13": {
+     "assumptions": [
+      "Investors reward early margin.",
+      "Subsidy cuts before a city tips hand density to the rival."
+     ],
+     "comparable": {
+      "case": "Quibi 2020",
+      "note": "Library case: a premium content bet without validated demand; margin optics did not save it.",
+      "source": "Inflection library: Scenario-Quibi-2020-Sprint.md (GS-102, Director-approved)"
+     }
+    },
+    "U14": {
+     "assumptions": [
+      "Outspend the local champion until it folds.",
+      "The champion has deeper local capital and regulatory goodwill."
+     ],
+     "comparable": {
+      "case": "Uber China (2016)",
+      "note": "Neither side profitable while both invested billions; Uber chose to merge instead (2016-08-01).",
+      "source": "uber.com newsroom, 'Uber China Merges with Didi Chuxing', Travis Kalanick, 2016-08-01"
+     }
+    }
+   }
+  },
+  "stadia": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H1 2019: The reveal",
+     "briefing": "Google reveals Stadia at GDC (2019-03-19): games streamed from Google data centres at up to 4K/60. In June it sets pricing: a $129.99 Founder's Edition, Stadia Pro at $9.99/month, and games bought separately.",
+     "weakSignals": [
+      "Free Stadia Base is deferred to 2020, so day-one players must buy hardware and full-price games."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Business Development",
+       "subject": "Pricing sign-off",
+       "prompt": "Publishers want full-price sales. Players expect a library. Which model do we launch with?"
+      }
+     ],
+     "sources": [
+      "blog.google, 'Stadia: a new way to play', Phil Harrison, 2019-03-19; blog.google, 'Become a Stadia founder with our first collection of games', John Justice, 2019-06-06",
+      "blog.google, 'Become a Stadia founder with our first collection of games', John Justice, 2019-06-06"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H2 2019: Launch",
+     "briefing": "Stadia launches in November in 14 countries. The Fed cuts three times in 2019 (to 1.50-1.75%).",
+     "weakSignals": [
+      "Engagement per Founder is below plan; reviewers focus on catalogue size."
+     ],
+     "inbox": [
+      {
+       "from": "YouTube partnerships lead",
+       "subject": "Click-to-play",
+       "prompt": "We can let viewers jump from a gaming video into the game. Prioritise it over new exclusives?"
+      }
+     ],
+     "sources": [
+      "blog.google, 'Become a Stadia founder with our first collection of games', John Justice, 2019-06-06; federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H1 2020: Lockdown demand",
+     "briefing": "Rates go to 0-0.25% (2020-03-16). On 2020-04-08 Stadia opens a free tier with two free months of Pro.",
+     "weakSignals": [
+      "Publishers ask for install-base numbers before committing ports."
+     ],
+     "inbox": [
+      {
+       "from": "SG&E studio head",
+       "subject": "Studio budget",
+       "prompt": "Our first exclusives need multi-year funding. Commit now or rethink?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table; blog.google, 'Play Stadia Pro for free, starting today', Phil Harrison, 2020-04-08",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H2 2020: Game Pass arrives",
+     "briefing": "On 2020-09-15 Xbox adds cloud gaming to Game Pass Ultimate at no extra cost: 150+ games in 22 countries.",
+     "weakSignals": [
+      "A bundled library is now the reference price for cloud play."
+     ],
+     "inbox": [
+      {
+       "from": "Cloud partnerships lead",
+       "subject": "Partner interest",
+       "prompt": "Two partners asked whether they can run their own branded streaming on our stack."
+      }
+     ],
+     "sources": [
+      "news.xbox.com, 'Cloud Gaming with Xbox Game Pass Ultimate Launches with More Than 150 Games', 2020-09-14",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H1 2021: Platform pivot",
+     "briefing": "On 2021-02-01 Google stops investing in exclusive first-party content, citing exponentially rising costs, and refocuses Stadia as a platform for partners.",
+     "weakSignals": [
+      "Studio closure costs goodwill with players who bought into exclusives."
+     ],
+     "inbox": [
+      {
+       "from": "Finance partner",
+       "subject": "Residual income",
+       "prompt": "Leadership wants EVA by the next review: serving cost, capital charge and partner revenue."
+      }
+     ],
+     "sources": [
+      "blog.google, 'Focusing on Stadia's future as a platform, and winding down SG&E', Phil Harrison, 2021-02-01",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H2 2021: Prove the stack",
+     "briefing": "Rates stay near zero (no FOMC changes in 2021). Partners are evaluating the streaming technology for their own products.",
+     "weakSignals": [
+      "Consumer growth is flat; B2B conversations are where momentum is."
+     ],
+     "inbox": [
+      {
+       "from": "Developer relations",
+       "subject": "Revenue share",
+       "prompt": "A better revenue share could bring two publishers' back catalogues. Approve?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H1 2022: The cost of money returns",
+     "briefing": "The FOMC starts hiking (0.25-0.50% in March, 1.50-1.75% by June). Big Tech budgets tighten.",
+     "weakSignals": [
+      "Low-traction bets are being listed for review across Alphabet."
+     ],
+     "inbox": [
+      {
+       "from": "Alphabet finance",
+       "subject": "Efficiency review",
+       "prompt": "Stadia is on the review list. Defend with data, or accept the cut?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H2 2022: The final review",
+     "briefing": "Rates reach 4.25-4.50% by December. On 2022-09-29 Google announces Stadia will wind down (play through 2023-01-18) with full refunds. This turn ends in the sponsor's final review.",
+     "weakSignals": [
+      "Google says the technology will go to YouTube, Google Play, AR and industry partners."
+     ],
+     "inbox": [
+      {
+       "from": "VP, Stadia",
+       "subject": "Final review deck",
+       "prompt": "Lead with the consumer service, or with the B2B streaming business?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table; blog.google, 'A message about Stadia and our long term streaming strategy', Phil Harrison, 2022-09-29",
+      "blog.google, 'A message about Stadia and our long term streaming strategy', Phil Harrison, 2022-09-29"
+     ]
+    }
+   ],
+   "moves": {
+    "S1": {
+     "assumptions": [
+      "Players compare total cost of play, not the monthly fee: $9.99 plus full-price games loses to a bundled library.",
+      "Library breadth matters more than resolution for casual adopters."
+     ],
+     "comparable": {
+      "case": "Xbox Game Pass Ultimate cloud (2020)",
+      "note": "150+ games streamed at no extra cost inside a $14.99/month subscription.",
+      "source": "news.xbox.com, 'Cloud Gaming with Xbox Game Pass Ultimate Launches with More Than 150 Games', 2020-09-14"
+     }
+    },
+    "S2": {
+     "assumptions": [
+      "Every free player is a buyer publishers can sell to; install base unlocks catalogue.",
+      "Free play removes the $129.99 hardware hurdle."
+     ],
+     "comparable": {
+      "case": "Stadia free tier (2020-04-08)",
+      "note": "Shipped five months after launch: 'two free months of Stadia Pro with instant access to nine games' in 14 countries.",
+      "source": "blog.google, 'Play Stadia Pro for free, starting today', Phil Harrison, 2020-04-08"
+     }
+    },
+    "S3": {
+     "assumptions": [
+      "Each concurrent player holds a server-class GPU; cost scales with play hours, not with users.",
+      "Pricing and catalogue must clear serving cost plus acquisition cost within a set payback period."
+     ],
+     "comparable": {
+      "case": "Stadia's own hardware claim",
+      "note": "Data centres with server-class GPU, CPU, memory and storage per session (GDC reveal).",
+      "source": "blog.google, 'Stadia: a new way to play', Phil Harrison, 2019-03-19"
+     }
+    },
+    "S4": {
+     "assumptions": [
+      "Commit spend in tranches tied to active players and retention.",
+      "A named kill line set early avoids a late, costly shutdown and full refunds."
+     ],
+     "comparable": {
+      "case": "Stadia shutdown (2022-09-29)",
+      "note": "Ended with full refunds of hardware and game purchases because it 'hasn't gained the traction with users that we expected'.",
+      "source": "blog.google, 'A message about Stadia and our long term streaming strategy', Phil Harrison, 2022-09-29"
+     }
+    },
+    "S5": {
+     "assumptions": [
+      "AAA development 'takes many years and significant investment, and the cost is going up exponentially'.",
+      "Platform value comes from partners' catalogues, not one studio."
+     ],
+     "comparable": {
+      "case": "Stadia SG&E (2021-02-01)",
+      "note": "Google stopped investing in exclusive first-party content and refocused on Stadia as a platform for partners.",
+      "source": "blog.google, 'Focusing on Stadia's future as a platform, and winding down SG&E', Phil Harrison, 2021-02-01"
+     }
+    },
+    "S6": {
+     "assumptions": [
+      "The streaming technology is worth more as infrastructure sold to many partners than as one consumer brand.",
+      "B2B revenue does not need a consumer install base."
+     ],
+     "comparable": {
+      "case": "Stadia technology after shutdown",
+      "note": "Google said it would apply the technology to YouTube, Google Play and AR and make it 'available to our industry partners'.",
+      "source": "blog.google, 'A message about Stadia and our long term streaming strategy', Phil Harrison, 2022-09-29"
+     }
+    },
+    "S7": {
+     "assumptions": [
+      "Bundling moves a new service onto an existing billing relationship (counter-positioning and scale).",
+      "Bundled users engage less per head but raise install base fast."
+     ],
+     "comparable": {
+      "case": "Game Pass as bundle",
+      "note": "Microsoft bundled cloud play into an existing subscription at no extra cost (2020).",
+      "source": "news.xbox.com, 'Cloud Gaming with Xbox Game Pass Ultimate Launches with More Than 150 Games', 2020-09-14"
+     }
+    },
+    "S8": {
+     "assumptions": [
+      "Turn YouTube's game viewers into players in one click.",
+      "Discovery is the funnel's top; streaming removes download friction."
+     ],
+     "comparable": {
+      "case": "Stadia's own thesis",
+      "note": "GDC reveal cited 'more than 200 million people watching game-related content daily on YouTube'.",
+      "source": "blog.google, 'Stadia: a new way to play', Phil Harrison, 2019-03-19"
+     }
+    },
+    "S9": {
+     "assumptions": [
+      "Publishers port when expected revenue per port beats the porting cost.",
+      "A better share is a cheap way to buy catalogue before the install base exists."
+     ],
+     "comparable": {
+      "case": "Platform economics",
+      "note": "Design comparable from the KB concept card on competitive dynamics; Stadia's actual share terms were not verified here.",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+     }
+    },
+    "S10": {
+     "assumptions": [
+      "Sponsors fund a bet longer when they hear bad news early with a plan.",
+      "EVA framing: show residual income, not vanity metrics."
+     ],
+     "comparable": {
+      "case": "Google Reader",
+      "note": "Library case: a loved product killed when its sponsor saw no strategic value.",
+      "source": "Inflection library: Scenario-Google-Reader-Verified.md (GS-102, Director-approved)"
+     }
+    },
+    "S11": {
+     "assumptions": [
+      "Exclusives drive console adoption.",
+      "Cloud players buy convenience, not exclusives, and the spend is sunk."
+     ],
+     "comparable": {
+      "case": "Stadia SG&E rationale",
+      "note": "Google itself cited exponentially rising content costs when it stopped exclusive content.",
+      "source": "blog.google, 'Focusing on Stadia's future as a platform, and winding down SG&E', Phil Harrison, 2021-02-01"
+     }
+    },
+    "S12": {
+     "assumptions": [
+      "In-house hits make a platform.",
+      "Years to ship; headcount raises the capital charge immediately."
+     ],
+     "comparable": {
+      "case": "Stadia SG&E (2019-2021)",
+      "note": "Built, then wound down before shipping its exclusive slate.",
+      "source": "blog.google, 'Focusing on Stadia's future as a platform, and winding down SG&E', Phil Harrison, 2021-02-01"
+     }
+    },
+    "S13": {
+     "assumptions": [
+      "Hardware bundles signal commitment and seed early adopters.",
+      "A $129.99 entry price narrows the funnel for a service meant to need no hardware."
+     ],
+     "comparable": {
+      "case": "Stadia Founder's Edition (2019)",
+      "note": "'Nearly $300 of value into just $129.99'; free Stadia Base deferred to 2020.",
+      "source": "blog.google, 'Become a Stadia founder with our first collection of games', John Justice, 2019-06-06"
+     }
+    },
+    "S14": {
+     "assumptions": [
+      "Pre-installed apps reach players who never buy a console.",
+      "Carriers market streaming to sell bandwidth."
+     ],
+     "comparable": {
+      "case": "Cloud gaming distribution",
+      "note": "Design comparable; specific Stadia carrier and TV deals were not verified in this pass.",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+     }
+    }
+   }
   }
  }
 }

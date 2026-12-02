@@ -217,6 +217,7 @@ const POLICY_LABELS: Record<string, string> = {
   sourcedStrategy: "Sourced strategy",
   timid: "Timid defense",
   reckless: "Reckless burn",
+  doNothing: "Do nothing",
 };
 export function policyLabel(name: string): string {
   return POLICY_LABELS[name] ?? name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());

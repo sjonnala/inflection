@@ -12,12 +12,12 @@ Live site (once GitHub Pages is enabled): https://sjonnala.github.io/inflection/
 | --- | --- | --- | --- |
 | Turnaround Cases | Google Reader (2005–2013) | Corporate GM | Playable |
 | Turnaround Cases | Quibi 2020 | Startup CEO | Playable |
+| Turnaround Cases | Google Stadia (2019–2023) | Corporate GM | Playable |
 | Contrarian Gauntlets | Amazon (1999–2002) | Startup CEO | Playable |
 | Contrarian Gauntlets | FedEx (1973–1976) | Startup CEO | Playable |
-| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | Locked preview |
-| Turnaround Cases | Google Stadia | Corporate GM | Locked preview |
+| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | Playable |
 
-To add a scenario, drop a validated JSON fixture in `src/data/`, add one import in `src/data/registry.ts` and one row in `src/data/registry.json`. No screen changes are needed.
+To add a scenario, drop a validated JSON fixture in `src/data/`, add one import in `src/data/registry.ts`, one row in `src/data/registry.json` and its briefings, weak signals, inbox crises, move assumptions and comparables in `src/data/narrative.json` (fixtures stay pure engine data). No screen changes are needed.
 
 ## Architecture
 

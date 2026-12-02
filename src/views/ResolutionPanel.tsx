@@ -50,6 +50,7 @@ export function ResolutionPanel() {
               <div className="stack">
                 <span className="eyebrow">Real comparable</span>
                 <p><strong>{notes.comparable.case}.</strong> <span className="muted">{notes.comparable.note}</span></p>
+                {notes.comparable.source && <span className="muted mono world-card__src" data-testid="comparable-source">{notes.comparable.source}</span>}
               </div>
             </div>
           )}

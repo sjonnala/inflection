@@ -1,0 +1,744 @@
+{
+ "id": "uber",
+ "title": "Uber (2014-2019) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 10,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 50,
+    "engagement": 62,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 80,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 3600,
+    "boardConfidence": 78
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 4,
+   "state": {
+    "users": 64,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 72,
+    "trust": 52,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 5200,
+    "boardConfidence": 72
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 6,
+   "state": {
+    "users": 70,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 60,
+    "trust": 44,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 6000,
+    "boardConfidence": 62
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 8,
+   "state": {
+    "users": 72,
+    "engagement": 68,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 58,
+    "trust": 42,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 5600,
+    "boardConfidence": 56
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2014",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 85,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 2015",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 60,
+   "adVcClimate": 85,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 2015",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 70,
+   "adVcClimate": 80,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 2016",
+   "fedFundsPct": 0.5,
+   "marketIndex": 55,
+   "competitorPulse": 80,
+   "adVcClimate": 80,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 2016",
+   "fedFundsPct": 0.5,
+   "marketIndex": 60,
+   "competitorPulse": 70,
+   "adVcClimate": 75,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2017",
+   "fedFundsPct": 0.75,
+   "marketIndex": 65,
+   "competitorPulse": 60,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H2 2017",
+   "fedFundsPct": 1.25,
+   "marketIndex": 60,
+   "competitorPulse": 60,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H1 2018",
+   "fedFundsPct": 1.5,
+   "marketIndex": 60,
+   "competitorPulse": 55,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 9,
+   "period": "H2 2018",
+   "fedFundsPct": 2,
+   "marketIndex": 50,
+   "competitorPulse": 55,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 10,
+   "period": "H1 2019 (IPO May 2019)",
+   "fedFundsPct": 2.5,
+   "marketIndex": 60,
+   "competitorPulse": 60,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-liftoff-2015",
+   "turn": 3,
+   "tier": "locked",
+   "title": "FOMC lift-off: target range raised 25bp to 0.25-0.50% (2015-12-17)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-fed-hike-2016",
+   "turn": 5,
+   "tier": "locked",
+   "title": "FOMC raises the range to 0.50-0.75% (2016-12-15)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-culture-crisis",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Workplace culture and reputation crisis breaks into public view (S-1: 'many challenges regarding our culture, workplace practices, and reputation')",
+   "deltas": {
+    "trust": -8,
+    "boardConfidence": -20,
+    "morale": -6
+   },
+   "sourceTag": "V",
+   "source": "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov)"
+  },
+  {
+   "id": "L-holder-report",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Board votes unanimously to adopt all recommendations of the Eric Holder report (2017-06-11/12)",
+   "deltas": {
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "Reuters via Fortune, 'Uber board adopts recommendations', 2017-06-12"
+  },
+  {
+   "id": "L-founder-steps-aside",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Founder-CEO steps aside after a shareholder revolt led by five investors, including Benchmark (2017-06-20)",
+   "deltas": {
+    "boardConfidence": -20,
+    "morale": -6
+   },
+   "sourceTag": "V",
+   "source": "TechCrunch, 'Uber CEO Travis Kalanick resigns', 2017-06-20"
+  },
+  {
+   "id": "L-fed-hikes-2017",
+   "turn": 6,
+   "tier": "locked",
+   "title": "FOMC raises to 0.75-1.00% (2017-03-16) and 1.00-1.25% (2017-06-15)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "I-investor-revolt",
+   "turn": 6,
+   "tier": "influenceable",
+   "title": "Investor faction escalates into a public board fight over control",
+   "deltas": {
+    "boardConfidence": -20
+   },
+   "baseOdds": 55,
+   "mitigationPerToken": 20,
+   "sourceTag": "D",
+   "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+  },
+  {
+   "id": "L-new-ceo",
+   "turn": 7,
+   "tier": "locked",
+   "title": "Dara Khosrowshahi hired as CEO (September 2017)",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Uber Technologies, Inc. Form S-1, filed 2019-04-11 (sec.gov)"
+  },
+  {
+   "id": "L-breach-disclosed",
+   "turn": 7,
+   "tier": "locked",
+   "title": "CEO discloses the concealed 2016 breach: 57 million users' data and about 600,000 US drivers' licence numbers; regulators were not notified (2017-11-21)",
+   "deltas": {
+    "trust": -6,
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "uber.com newsroom, '2016 Data Security Incident', Dara Khosrowshahi, 2017-11-21"
+  },
+  {
+   "id": "L-fed-hike-2017-12",
+   "turn": 7,
+   "tier": "locked",
+   "title": "FOMC raises to 1.25-1.50% (2017-12-14)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-fed-hikes-2018-h1",
+   "turn": 8,
+   "tier": "locked",
+   "title": "FOMC raises to 1.50-1.75% (2018-03-22) and 1.75-2.00% (2018-06-14)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "I-city-caps",
+   "turn": 8,
+   "tier": "influenceable",
+   "title": "City regulators move to cap ride-hail licences in key markets",
+   "deltas": {
+    "users": -6,
+    "boardConfidence": -4
+   },
+   "baseOdds": 60,
+   "mitigationPerToken": 20,
+   "sourceTag": "D",
+   "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+  },
+  {
+   "id": "L-fed-hikes-2018-h2",
+   "turn": 9,
+   "tier": "locked",
+   "title": "FOMC raises to 2.00-2.25% (2018-09-27) and 2.25-2.50% (2018-12-20)",
+   "deltas": {
+    "boardConfidence": -2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-ipo-priced",
+   "turn": 10,
+   "tier": "locked",
+   "title": "IPO priced at $45.00 a share, 180,000,000 shares, NYSE: UBER; trading from 2019-05-10",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "investor.uber.com, 'Uber Announces Pricing of Initial Public Offering', 2019-05-09"
+  }
+ ],
+ "moves": [
+  {
+   "id": "U1",
+   "title": "Two-sided liquidity blitz: subsidise riders and drivers city by city",
+   "earliestTurn": 1,
+   "latestTurn": 5,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 5,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "e510-04-first-mover-advantages-scope-endgames",
+    "e557-12-unit-economics-ltv-cac"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "U2",
+   "title": "Merge Uber China into Didi Chuxing in exchange for an equity stake",
+   "earliestTurn": 5,
+   "latestTurn": 5,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 3000,
+    "boardConfidence": 8,
+    "users": -3
+   },
+   "onFailure": {
+    "cashM": 900,
+    "boardConfidence": -3,
+    "users": -5
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "m502-04-competitive-dynamics-game-theory",
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "U3",
+   "title": "Launch UberEATS on the existing driver network",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 300
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 6,
+    "engagement": 10,
+    "cashM": 600,
+    "boardConfidence": 5
+   },
+   "onFailure": {
+    "boardConfidence": -5,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "op502-03-variability-queueing-pooling",
+    "m502-06-helmer-7-powers",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "U4",
+   "title": "Governance and culture reset: adopt the Holder recommendations, add independent directors, hand over to a new CEO",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 2,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "boardConfidence": 30,
+    "trust": 12,
+    "morale": 8
+   },
+   "onFailure": {
+    "boardConfidence": -2,
+    "morale": -3
+   },
+   "conceptIds": [
+    "m504-02-incentives-ethical-breakdowns",
+    "m550-01-fiduciary-duties-board-composition",
+    "m550-04-ceo-succession-activism"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "U5",
+   "title": "Raise a mega-round from late-stage and sovereign investors",
+   "earliestTurn": 1,
+   "latestTurn": 9,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 3000,
+    "boardConfidence": -1
+   },
+   "onFailure": {
+    "cashM": 300,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "e542-11-venture-term-sheets",
+    "e557-09-startup-valuation-vc-method"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U6",
+   "title": "Strategic block investment with governance reforms attached",
+   "earliestTurn": 7,
+   "latestTurn": 8,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 3000,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "cashM": 500,
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "m550-02-dual-class-control-related-party",
+    "e557-13-runway-bridge"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U7",
+   "title": "Launch pooled rides to raise utilisation per driver hour",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 300,
+    "engagement": 4,
+    "users": 3
+   },
+   "onFailure": {
+    "engagement": -2
+   },
+   "conceptIds": [
+    "op502-02-littles-law-lead-time-cycle-time",
+    "a501-02-contribution-margin-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U8",
+   "title": "Sell Southeast Asia to Grab for a 27.5% stake",
+   "earliestTurn": 8,
+   "latestTurn": 9,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "cashM": 1000,
+    "boardConfidence": 4,
+    "users": -2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks",
+    "m502-02-five-forces-industry-structure"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U9",
+   "title": "Own the crisis publicly: a plain bottom-line-up-front account and a fix plan",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "boardConfidence": 6,
+    "trust": 8
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "m510-01-executive-communication-bottom-line-up-front"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U10",
+   "title": "Driver-side reset: in-app tipping and pay transparency",
+   "earliestTurn": 7,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 200
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "morale": 8,
+    "engagement": 4,
+    "trust": 4,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "morale": -2
+   },
+   "conceptIds": [
+    "be500-04-behavioral-economics-choice-architecture",
+    "m500-01-first-time-manager-motivation"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U11",
+   "title": "Dynamic surge pricing with clear price communication",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 250,
+    "engagement": 2
+   },
+   "onFailure": {
+    "users": -3,
+    "trust": -3
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "mk501-04-value-based-pricing-price-communication"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U12",
+   "title": "Retreat: exit international markets to protect the US core",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 700,
+    "boardConfidence": 2,
+    "users": -10,
+    "engagement": -4
+   },
+   "onFailure": {
+    "users": -4
+   },
+   "conceptIds": [
+    "m502-01-strategy-vs-operational-effectiveness",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U13",
+   "title": "Cut driver and rider incentives to show margin early",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "cashM": 400,
+    "boardConfidence": 1,
+    "users": -6,
+    "engagement": -4,
+    "morale": -4
+   },
+   "onFailure": {
+    "users": -8
+   },
+   "conceptIds": [
+    "a500-03-income-statement-gross-margin",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "U14",
+   "title": "Fight the China subsidy war to the finish",
+   "earliestTurn": 3,
+   "latestTurn": 6,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 1500
+   },
+   "timeToEffect": 1,
+   "baseOdds": 35,
+   "onSuccess": {
+    "users": 8,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "users": -2
+   },
+   "conceptIds": [
+    "m502-03-competitive-advantage-wtp-cost-vrio",
+    "e557-13-runway-bridge"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 10,
+  "runway": {
+   "burnPerTurnM": 1500,
+   "boardSensitivity": 2,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

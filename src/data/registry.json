@@ -56,28 +56,28 @@
     },
     {
       "id": "uber",
-      "playable": false,
+      "playable": true,
       "name": "Uber",
       "years": "2014–2019",
       "archetype": "contrarian_gauntlet",
       "mode": "startup_ceo",
-      "era": "2014–2019",
-      "format": "Coming in a later iteration",
-      "lesson": "Dossier in preparation.",
-      "lessonConceptId": null,
+      "era": "2014–2019 · Ride-hailing subsidy wars",
+      "format": "10 half-year turns · 4 radical bets",
+      "lesson": "Keep raising while the window is open; subsidies only pay where they buy network density.",
+      "lessonConceptId": "m502-07-disruption-platforms-network-effects",
       "featured": false
     },
     {
       "id": "stadia",
-      "playable": false,
+      "playable": true,
       "name": "Google Stadia",
       "years": "2019–2023",
       "archetype": "graveyard_reversal",
       "mode": "corporate_gm",
-      "era": "2019–2023",
-      "format": "Coming in a later iteration",
-      "lesson": "Dossier in preparation.",
-      "lessonConceptId": null,
+      "era": "2019–2023 · Pandemic boom, then the 2022 rate shock",
+      "format": "8 half-year turns · 2 radical bets",
+      "lesson": "Prove serving-cost payback and a platform path before the sponsor review.",
+      "lessonConceptId": "mk554-05-ai-product-unit-economics-payback",
       "featured": false
     }
   ]

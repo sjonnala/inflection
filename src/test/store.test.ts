@@ -32,11 +32,14 @@ describe("headless game store", () => {
     expect(s.getState().screen).toBe("war");
     expect(s.getState().run?.checkpoint.id).toBe("C1");
   });
-  it("keeps locked previews out of play", () => {
-    const s = createGameStore(memStore());
-    s.actions.openScenario("stadia");
-    expect(s.getState().screen).toBe("lobby");
-    expect(s.getState().notice).toMatch(/not playable/);
+  it("opens Uber and Stadia like any other scenario (GS-303)", () => {
+    for (const id of ["uber", "stadia"]) {
+      const s = createGameStore(memStore());
+      s.actions.openScenario(id);
+      expect(s.getState().screen).toBe("war");
+      expect(s.getState().notice).toBeNull();
+      expect(s.getState().run?.checkpoint.id).toBe("C1");
+    }
   });
   it("caps the hand at three selected moves", () => {
     const s = createGameStore(memStore());
