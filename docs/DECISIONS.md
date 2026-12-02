@@ -51,6 +51,13 @@ Locked architectural and design decisions, oldest first. Each line is settled: c
 - `CLAUDE.md` is a menu under 120 lines; detail lives in `docs/`.
 - Post-mortem survival backtests are memoized per scenario (deterministic inputs, identical results).
 
+### GS-601 · PR #6 · Brier calibration and the Executive Forecasting Loop
+
+- The survival forecast is optional and run-scoped. It is offered in the War Room before the first turn of a run (from any checkpoint): five presets (10, 25, 50, 75, 90%) lock in one click, a slider covers the rest, and Skip, or simply resolving the turn, records nothing. It resets with every new run, rewind and scenario (`freshRunState`).
+- A forecast is scored when the run ends: against the binary outcome (`brierBinary`, the true Brier score; survived means status `won`) and against the 1,000-trial survival rate of the plan actually played, from the same checkpoint, seed and difficulty (`brierExpected`). That rate is the Post-Mortem's existing `policySurvivalPct`, so scoring adds no engine work.
+- The headline "Brier score" is `brierBinary`. "Calibration accuracy" is `calibrationScore(brierExpected)`, and the bias tag uses the mean signed error against the engine (inclusive 0.08 band). The math lives in `src/domain/calibration.ts`; every calibration number is formatted in `src/state/selectors.ts`.
+- Saves are `SAVE_SCHEMA_VERSION = 2` with `calibrationHistory` (newest first, capped at 100). v0 and v1 saves migrate with an empty history; `save-v2.json` is the new golden save.
+
 ## Rejections (Do Not Re-Propose)
 
 - Emojis anywhere in shipped source or UI copy.

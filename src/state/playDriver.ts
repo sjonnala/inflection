@@ -1,9 +1,10 @@
 // Headless play driver (GS-501): plays turns through the store's own actions (toggleMove, setTokens, resolveTurn), so
 // every turn runs the real Run.step. Used by the ?dev=1 Jump Bar and by the playtest smoke bot; never fakes state.
 import { getEntry, SCENARIO_REGISTRY } from "../data/registry";
+import { summarize, type CalibrationSummary, type ForecastEntry } from "../domain/calibration";
 import type { Metrics, TurnPlan } from "../domain/types";
 import { REFERENCE_POLICIES } from "../engine/policies";
-import type { GameState, GameStore, Screen } from "./store";
+import type { ForecastState, GameState, GameStore, Screen } from "./store";
 
 /** One turn through the store. Moves the engine would refuse are refused by toggleMove, exactly as for a player. */
 export function playTurn(store: GameStore, plan: TurnPlan | undefined): void {
@@ -105,8 +106,20 @@ export interface BugSnapshot {
   meters: Metrics | null;
   movesTaken: { turn: number; moves: string[] }[];
   killPitchUsed: boolean | null;
+  /** GS-601: the current run's forecast, the last scored forecast and the saved track record. */
+  calibration: CalibrationSnapshot;
   viewport: { width: number; height: number };
   url: string;
+}
+
+export interface CalibrationSnapshot {
+  forecast: ForecastState;
+  lastEntry: ForecastEntry | null;
+  history: CalibrationSummary | null;
+}
+
+export function calibrationSnapshot(state: GameState): CalibrationSnapshot {
+  return { forecast: { ...state.forecast }, lastEntry: state.forecastEntry, history: summarize(state.save.calibrationHistory) };
 }
 
 /** Structured diagnostic payload for a bug report. Pure: the view supplies the version, viewport and URL. */
@@ -125,6 +138,7 @@ export function bugSnapshot(state: GameState, env: SnapshotEnv): BugSnapshot {
     meters: run ? { ...run.state } : null,
     movesTaken: run ? run.turns.map((t) => ({ turn: t.turn, moves: [...t.declared] })) : [],
     killPitchUsed: run ? run.killPitchUsed : null,
+    calibration: calibrationSnapshot(state),
     viewport: env.viewport,
     url: env.url,
   };

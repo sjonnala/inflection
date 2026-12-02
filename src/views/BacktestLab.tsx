@@ -7,6 +7,7 @@ import { DIFFICULTY_BONUS } from "../domain/types";
 import { backtest, histogram } from "../engine/backtest";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { formatPct, policyLabel, realHistoryLine } from "../state/selectors";
+import { CalibrationScorecard } from "./CalibrationScorecard";
 
 /** Screen 5. QA fix 5: full-width hero fan, then a 42/58 diagnostics grid (survival + histogram + controls | tornado). */
 export function BacktestLab() {
@@ -57,6 +58,7 @@ export function BacktestLab() {
           {s.lab.tornado ? <TornadoChart bars={s.lab.tornado.bars} /> : <p className="muted">Run the tornado to see which moves and events swing survival most.</p>}
         </section>
       </div>
+      {s.run?.finished && <CalibrationScorecard compact />}
     </main>
   );
 }

@@ -1,6 +1,8 @@
-// GS-501: versioned save schema. Golden saves in src/test/fixtures/ are real payloads written by the game itself:
-// save-v0-legacy.json by the pre-GS-501 build (main @ 066b2a9), save-v1.json by this build. Never delete them;
-// every future schema bump adds a new golden save and keeps these passing (docs/TRAPS.md, docs/DECISIONS.md).
+// GS-501 / GS-601: versioned save schema. Golden saves in src/test/fixtures/ are real payloads written by the game
+// itself: save-v0-legacy.json by the pre-GS-501 build (main @ 066b2a9), save-v1.json by GS-501 (main @ 748e72d) and
+// save-v2.json by GS-601 (the store booted from save-v1.json, then four runs played through playDriver: three with a
+// locked forecast, one skipped). Never delete or edit them; every schema bump adds a new golden save and keeps the
+// older ones passing (docs/TRAPS.md, docs/DECISIONS.md).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -20,12 +22,13 @@ function memStore(seed?: string): KeyValueStore & { data: Map<string, string> } 
 }
 
 describe("save schema version", () => {
-  it("is 1 and is written into every save", () => {
-    expect(SAVE_SCHEMA_VERSION).toBe(1);
-    expect(emptySave().schemaVersion).toBe(1);
+  it("is 2 and is written into every save, with an empty calibration history", () => {
+    expect(SAVE_SCHEMA_VERSION).toBe(2);
+    expect(emptySave().schemaVersion).toBe(2);
+    expect(emptySave().calibrationHistory).toEqual([]);
     const kv = memStore();
     writeSave(emptySave(), kv);
-    expect(JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}").schemaVersion).toBe(1);
+    expect(JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}").schemaVersion).toBe(2);
   });
   it("keeps the storage key so pre-GS-501 saves are still found", () => {
     expect(STORAGE_KEY).toBe("inflection.save.v1");
@@ -39,10 +42,11 @@ describe("golden save v0 (pre-GS-501 shape, written by main @ 066b2a9)", () => {
     expect(raw.version).toBe(1);
     expect(raw.schemaVersion).toBeUndefined();
   });
-  it("migrates to v1 with every lesson, run, counter and flag intact", () => {
+  it("migrates to the current version with every lesson, run, counter and flag intact", () => {
     const { save, from } = migrateSavedStateWithOrigin(golden("save-v0-legacy.json"));
     expect(from).toBe(0);
-    expect(save.schemaVersion).toBe(1);
+    expect(save.schemaVersion).toBe(SAVE_SCHEMA_VERSION);
+    expect(save.calibrationHistory).toEqual([]);
     expect(save.lessons).toEqual(raw.lessons);
     expect(save.runs).toEqual(raw.runs);
     expect(save.drillCounters).toEqual(raw.drillCounters);
@@ -57,24 +61,40 @@ describe("golden save v0 (pre-GS-501 shape, written by main @ 066b2a9)", () => {
     expect(save.playbookNudgeDismissed).toBe(false);
     expect(save.lessons).toEqual(raw.lessons);
   });
-  it("boots a store from a legacy save and rewrites it as v1 on the next save", () => {
+  it("boots a store from a legacy save and rewrites it as the current version on the next save", () => {
     const kv = memStore(golden("save-v0-legacy.json"));
     const store = createGameStore(kv);
     expect(store.getState().save.lessons).toEqual(raw.lessons);
     store.actions.dismissPlaybookNudge();
     const rewritten = JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}") as Record<string, unknown>;
-    expect(rewritten.schemaVersion).toBe(1);
+    expect(rewritten.schemaVersion).toBe(2);
     expect(rewritten.lessons).toEqual(raw.lessons);
     expect(rewritten.runs).toEqual(raw.runs);
+    expect(rewritten.calibrationHistory).toEqual([]);
   });
 });
 
-describe("golden save v1 (written by this build)", () => {
+describe("golden save v1 (written by GS-501, main @ 748e72d)", () => {
   const raw = parsed("save-v1.json");
-  it("round-trips unchanged", () => {
+  it("is the exact v1 shape: schemaVersion 1 and no calibration history", () => {
+    expect(raw.schemaVersion).toBe(1);
+    expect(Object.keys(raw).sort()).toEqual(["drillCounters", "lessons", "playbookNudgeDismissed", "runs", "schemaVersion"]);
+  });
+  it("migrates to v2 with every v1 field unchanged and an empty calibration history", () => {
     const { save, from } = migrateSavedStateWithOrigin(golden("save-v1.json"));
     expect(from).toBe(1);
-    expect(save).toEqual(raw);
+    expect(save).toEqual({ ...raw, schemaVersion: 2, calibrationHistory: [] });
+  });
+  it("boots a store from a v1 save and rewrites it as v2 on the next save", () => {
+    const kv = memStore(golden("save-v1.json"));
+    const store = createGameStore(kv);
+    store.actions.dismissPlaybookNudge();
+    const rewritten = JSON.parse(kv.data.get(STORAGE_KEY) ?? "{}") as Record<string, unknown>;
+    expect(rewritten.schemaVersion).toBe(2);
+    expect(rewritten.lessons).toEqual(raw.lessons);
+    expect(rewritten.runs).toEqual(raw.runs);
+    expect(rewritten.drillCounters).toEqual(raw.drillCounters);
+    expect(rewritten.calibrationHistory).toEqual([]);
   });
   it("is stable: migrating twice gives the same save", () => {
     const once = migrateSavedState(golden("save-v1.json"));
@@ -82,6 +102,40 @@ describe("golden save v1 (written by this build)", () => {
   });
   it("accepts an already-parsed object as well as a JSON string", () => {
     expect(migrateSavedState(raw)).toEqual(migrateSavedState(golden("save-v1.json")));
+  });
+});
+
+describe("golden save v2 (written by GS-601)", () => {
+  const raw = parsed("save-v2.json");
+  it("carries scored forecasts, including a survived run", () => {
+    expect(raw.schemaVersion).toBe(2);
+    const history = raw.calibrationHistory as { survivedBinary: number }[];
+    expect(history.length).toBe(3);
+    expect(history.some((f) => f.survivedBinary === 1)).toBe(true);
+    expect(history.some((f) => f.survivedBinary === 0)).toBe(true);
+  });
+  it("round-trips unchanged", () => {
+    const { save, from } = migrateSavedStateWithOrigin(golden("save-v2.json"));
+    expect(from).toBe(2);
+    expect(save).toEqual(raw);
+  });
+  it("is stable: migrating twice gives the same save", () => {
+    const once = migrateSavedState(golden("save-v2.json"));
+    expect(migrateSavedState(JSON.stringify(once))).toEqual(once);
+  });
+  it("boots the Lobby track record from the saved history", () => {
+    const store = createGameStore(memStore(golden("save-v2.json")));
+    expect(store.getState().save.calibrationHistory).toEqual(raw.calibrationHistory);
+  });
+  it("drops only malformed forecasts and caps the history at 100", () => {
+    const history = raw.calibrationHistory as unknown[];
+    const mixed = {
+      ...raw,
+      calibrationHistory: [history[0], { scenarioId: "x" }, { ...(history[1] as object), predictedSurvivalPct: 140 }, { ...(history[1] as object), survivedBinary: 2 }, null, history[2]],
+    };
+    expect(migrateSavedState(JSON.stringify(mixed)).calibrationHistory).toEqual([history[0], history[2]]);
+    const many = migrateSavedState({ ...raw, calibrationHistory: Array.from({ length: 130 }, () => history[0]) });
+    expect(many.calibrationHistory).toHaveLength(100);
   });
 });
 

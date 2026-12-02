@@ -2,6 +2,8 @@
 // blocked storage and tests (no window) fall back to an in-memory copy.
 // GS-501: saves carry an explicit schemaVersion and every read goes through migrateSavedState, a pure function that
 // never throws. Golden saves for each version live in src/test/fixtures/ and must never be deleted (docs/TRAPS.md).
+// GS-601: schema v2 adds calibrationHistory (scored survival forecasts). v0 and v1 saves migrate with an empty history.
+import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
 import type { LessonCard } from "../domain/types";
 
 export interface RunSummary {
@@ -17,7 +19,7 @@ export interface RunSummary {
 }
 
 /** Bump when SaveData changes shape, add a migration step below and check in a golden save for the old version. */
-export const SAVE_SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
 
 export interface SaveData {
   schemaVersion: typeof SAVE_SCHEMA_VERSION;
@@ -26,6 +28,8 @@ export interface SaveData {
   drillCounters: Record<string, number>;
   /** The Lobby's "60-Second Playbook" nudge stays hidden once dismissed. */
   playbookNudgeDismissed: boolean;
+  /** GS-601: scored survival forecasts, newest first, capped at MAX_FORECASTS. */
+  calibrationHistory: ForecastEntry[];
 }
 
 /** The key never changes with the schema; the version lives inside the payload so old saves are found and migrated. */
@@ -53,13 +57,13 @@ function defaultStore(): KeyValueStore {
 }
 
 export function emptySave(): SaveData {
-  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons: [], runs: [], drillCounters: {}, playbookNudgeDismissed: false };
+  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons: [], runs: [], drillCounters: {}, playbookNudgeDismissed: false, calibrationHistory: [] };
 }
 
 // ---------- Migration (pure, deterministic, never throws) ----------
 
 /** Where a migrated save came from: a known schema version, nothing stored, unreadable data, or a newer build. */
-export type SaveOrigin = 0 | 1 | "empty" | "corrupt" | "future";
+export type SaveOrigin = 0 | 1 | 2 | "empty" | "corrupt" | "future";
 
 export interface MigrationResult {
   save: SaveData;
@@ -86,6 +90,16 @@ function runOf(v: unknown): RunSummary | null {
   return { id, scenarioId, checkpointId, difficulty: isStr(difficulty) ? difficulty : "standard", status, finalMeter, outcome, decisionQuality, at: isStr(at) ? at : "" };
 }
 
+const isPct = (v: unknown): v is number => isNum(v) && v >= 0 && v <= 100;
+
+function forecastOf(v: unknown): ForecastEntry | null {
+  if (!isObj(v)) return null;
+  const { scenarioId, checkpointId, turn, predictedSurvivalPct, actualSurvivalRatePct, survivedBinary, recordedAt } = v;
+  if (!isStr(scenarioId) || !isStr(checkpointId) || !isNum(turn)) return null;
+  if (!isPct(predictedSurvivalPct) || !isPct(actualSurvivalRatePct) || (survivedBinary !== 0 && survivedBinary !== 1)) return null;
+  return { scenarioId, checkpointId, turn, predictedSurvivalPct, actualSurvivalRatePct, survivedBinary, recordedAt: isStr(recordedAt) ? recordedAt : "" };
+}
+
 function countersOf(v: unknown): Record<string, number> {
   if (!isObj(v)) return {};
   const out: Record<string, number> = {};
@@ -95,14 +109,22 @@ function countersOf(v: unknown): Record<string, number> {
 
 /** Field-level read shared by every version: keeps each valid record, drops only malformed ones. */
 function readFields(p: Obj): SaveData {
+  const calibrationHistory = Array.isArray(p.calibrationHistory)
+    ? p.calibrationHistory.map(forecastOf).filter((f): f is ForecastEntry => f !== null).slice(0, MAX_FORECASTS)
+    : [];
   const lessons = Array.isArray(p.lessons) ? p.lessons.map(lessonOf).filter((l): l is LessonCard => l !== null) : [];
   const runs = Array.isArray(p.runs) ? p.runs.map(runOf).filter((r): r is RunSummary => r !== null).slice(0, MAX_RUNS) : [];
-  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons, runs, drillCounters: countersOf(p.drillCounters), playbookNudgeDismissed: p.playbookNudgeDismissed === true };
+  return { schemaVersion: SAVE_SCHEMA_VERSION, lessons, runs, drillCounters: countersOf(p.drillCounters), playbookNudgeDismissed: p.playbookNudgeDismissed === true, calibrationHistory };
 }
 
 /** v0 is every save written before GS-501: no schemaVersion field (GS-301+ builds wrote a fixed `version: 1` tag, GS-201 also lacked the Playbook flag). */
 function migrateV0(p: Obj): SaveData {
-  return readFields(p);
+  return { ...readFields(p), calibrationHistory: [] };
+}
+
+/** v1 (GS-501) had no calibration history; forecasting starts empty. */
+function migrateV1(p: Obj): SaveData {
+  return { ...readFields(p), calibrationHistory: [] };
 }
 
 /**
@@ -122,7 +144,8 @@ export function migrateSavedStateWithOrigin(raw: unknown): MigrationResult {
   if (!isObj(value)) return { save: emptySave(), from: "corrupt" };
   const v = value.schemaVersion;
   if (v === undefined) return { save: migrateV0(value), from: 0 };
-  if (v === 1) return { save: readFields(value), from: 1 };
+  if (v === 1) return { save: migrateV1(value), from: 1 };
+  if (v === 2) return { save: readFields(value), from: 2 };
   if (isNum(v) && v > SAVE_SCHEMA_VERSION) return { save: emptySave(), from: "future" };
   return { save: emptySave(), from: "corrupt" };
 }

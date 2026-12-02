@@ -219,3 +219,16 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .devbar__body { display: flex; flex-direction: column; gap: var(--gs-space-2); box-sizing: border-box; width: 100%; padding: var(--gs-space-3); background: var(--gs-surface); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); box-shadow: var(--gs-shadow); }
 .devbar__field { display: flex; flex-direction: column; gap: var(--gs-space-1); }
 .devbar__field select { min-height: 32px; background: var(--gs-surface-raised); color: var(--gs-text); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: 0 var(--gs-space-2); font: inherit; }
+
+/* GS-601 Executive Forecasting Loop: survival forecast prompt, calibration scorecard, Lobby track record */
+.forecast { display: flex; flex-direction: column; gap: var(--gs-space-3); padding: var(--gs-space-4); border: 1px dashed var(--gs-hairline-strong); border-radius: var(--gs-radius); background: var(--gs-surface); }
+.forecast--done { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); padding: var(--gs-space-3) var(--gs-space-4); }
+.forecast__custom { gap: var(--gs-space-2); }
+.forecast__slider { flex: 1 1 160px; min-width: 120px; min-height: var(--gs-tap); accent-color: var(--gs-ok); }
+.forecast__slider:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.calib { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gs-space-4); }
+.calib__value { font-size: var(--gs-text-xl); color: var(--gs-text-strong); }
+.track-record { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gs-space-3); padding: var(--gs-space-3) var(--gs-space-4); border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); background: var(--gs-surface-raised); font-size: var(--gs-text-sm); }
+@media (max-width: 767px) {
+  .calib { grid-template-columns: 1fr 1fr; }
+}

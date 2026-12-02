@@ -3,6 +3,7 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Button } from "../components/ui/Button";
 import { ConceptPill } from "../components/ui/ConceptPill";
 import type { DrillFile } from "../engine/drillExport";
+import { CalibrationScorecard } from "./CalibrationScorecard";
 
 function download(file: DrillFile, name: string): void {
   try {
@@ -51,6 +52,7 @@ export function PostMortem() {
           <p className="muted">{pm.scores.decisionLabel} · your plan <span className="num">{pm.scores.policySurvivalPct.toFixed(1)}%</span> vs do-nothing <span className="num">{pm.scores.baselineSurvivalPct.toFixed(1)}%</span></p>
         </div>
       </section>
+      <CalibrationScorecard />
       {pm.pointOfNoReturn && (
         <section className="panel stack">
           <span className="eyebrow">Point of no return · T<span className="num">{pm.pointOfNoReturn.turn}</span> · {pm.pointOfNoReturn.period}</span>
