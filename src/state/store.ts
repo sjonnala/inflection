@@ -23,6 +23,8 @@ export const MAX_MOVES_PER_TURN = 3;
 export interface GameState {
   screen: Screen;
   track: TrackFilter;
+  /** Lobby search text (GS-404); filters the case archive by name, years, era, lesson and concept. */
+  search: string;
   scenarioId: string | null;
   checkpointId: string;
   difficulty: Difficulty;
@@ -52,6 +54,7 @@ export interface GameStore {
 
 export interface GameActions {
   setTrack(t: TrackFilter): void;
+  setSearch(q: string): void;
   openScenario(id: string): void;
   setDifficulty(d: Difficulty): void;
   setCheckpoint(id: string): void;
@@ -82,7 +85,7 @@ export interface GameActions {
 
 function initialState(save: SaveData): GameState {
   return {
-    screen: "lobby", track: "all", scenarioId: null, checkpointId: "C1", difficulty: "standard", seed: DEFAULT_SEED,
+    screen: "lobby", track: "all", search: "", scenarioId: null, checkpointId: "C1", difficulty: "standard", seed: DEFAULT_SEED,
     version: 0, run: null, policy: {}, selected: [], tokens: {}, drawerOpen: false, consults: [], lastTurn: null,
     postMortem: null, playbookReturn: "lobby",
     lab: { result: null, tornado: null, tornadoBusy: false, policyName: "your plan" }, save, notice: null,
@@ -131,6 +134,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
 
   const actions: GameActions = {
     setTrack: (track) => set({ track }),
+    setSearch: (search) => set({ search }),
     openScenario(id) {
       const entry = getEntry(id);
       if (!entry.meta.playable || !entry.scenario) {

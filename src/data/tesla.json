@@ -1,0 +1,720 @@
+{
+ "id": "tesla",
+ "title": "Tesla (2008-2013) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 10,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 40,
+    "engagement": 52,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 58,
+    "trust": 50,
+    "sponsorSupport": 0,
+    "politicalCapital": 5,
+    "cashM": 320,
+    "boardConfidence": 56
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 44,
+    "engagement": 56,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 62,
+    "trust": 54,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 360,
+    "boardConfidence": 56
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 6,
+   "state": {
+    "users": 50,
+    "engagement": 60,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 66,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 520,
+    "boardConfidence": 60
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 8,
+   "state": {
+    "users": 54,
+    "engagement": 62,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 64,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 380,
+    "boardConfidence": 56
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2008",
+   "fedFundsPct": 2,
+   "marketIndex": 25,
+   "competitorPulse": 50,
+   "adVcClimate": 20,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 2009",
+   "fedFundsPct": 0.25,
+   "marketIndex": 35,
+   "competitorPulse": 45,
+   "adVcClimate": 30,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 2009",
+   "fedFundsPct": 0.25,
+   "marketIndex": 50,
+   "competitorPulse": 50,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 2010",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 55,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 2010",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 55,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 55,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H2 2011",
+   "fedFundsPct": 0.25,
+   "marketIndex": 45,
+   "competitorPulse": 55,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H1 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 9,
+   "period": "H2 2012",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 10,
+   "period": "H1 2013",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 60,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-cuts-2008",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC cuts from 2.00% to 1.50% and 1.00%, then to a 0-0.25% range (2008-10-08, 10-29, 12-16)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-gfc",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Recession: NBER announces (2008-12-01) that the business-cycle peak was December 2007",
+   "deltas": {
+    "boardConfidence": -8
+   },
+   "sourceTag": "V",
+   "source": "NBER Business Cycle Dating Committee announcement, 2008-12-01 (nber.org)"
+  },
+  {
+   "id": "I-supplier-squeeze",
+   "turn": 1,
+   "tier": "influenceable",
+   "title": "Suppliers demand cash up front as the auto sector wobbles",
+   "deltas": {
+    "cashM": -40,
+    "boardConfidence": -3
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-auto-bankruptcies",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Two of the three Detroit automakers file for Chapter 11 (2009-04-30 and 2009-06-01)",
+   "deltas": {
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "General Motors Form 8-K exhibit 99.1, 2009-06-01 (sec.gov); U.S. Treasury testimony, 2009-07-21 (home.treasury.gov)"
+  },
+  {
+   "id": "I-battery-recall",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Quality fixes and battery-cost overruns hit the Roadster (design pressure)",
+   "deltas": {
+    "trust": -4,
+    "cashM": -30
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 50,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-nummi-closes",
+   "turn": 4,
+   "tier": "locked",
+   "title": "The Fremont joint-venture auto plant ends vehicle production (2010-04-01)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "Toyota global newsroom, On Completion of Production at NUMMI, 2010-04-02"
+  },
+  {
+   "id": "I-short-attack",
+   "turn": 6,
+   "tier": "influenceable",
+   "title": "Short sellers bet against the stock ahead of the sedan launch",
+   "deltas": {
+    "boardConfidence": -6
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-solar-loan-failure",
+   "turn": 7,
+   "tier": "locked",
+   "title": "A solar maker with a DOE loan guarantee ceases operations and files for bankruptcy (September 2011); House hearings on the loan follow",
+   "deltas": {
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "DOE Office of Inspector General Special Report 11-0078-I, 2015-08-24 (energy.gov); House hearing CHRG-112hhrg74404, 2011-09-14 (govinfo.gov)"
+  },
+  {
+   "id": "L-sedan-deliveries",
+   "turn": 8,
+   "tier": "locked",
+   "title": "The first Model S sedans are delivered at the Fremont factory (2012-06-22)",
+   "deltas": {
+    "engagement": 2
+   },
+   "sourceTag": "V",
+   "source": "Tesla press release, 2012-06-22"
+  },
+  {
+   "id": "I-dealer-suits",
+   "turn": 9,
+   "tier": "influenceable",
+   "title": "Auto dealer associations sue to stop company-owned stores",
+   "deltas": {
+    "boardConfidence": -4,
+    "users": -2
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "I-cash-crunch",
+   "turn": 9,
+   "tier": "influenceable",
+   "title": "A slow production ramp burns cash faster than the plan",
+   "deltas": {
+    "cashM": -60,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-street-review",
+   "turn": 10,
+   "tier": "locked",
+   "title": "Q1 2013 results: the Street's verdict on the sedan and the loan",
+   "deltas": {},
+   "sourceTag": "D",
+   "source": "design calibration (the review date is the scenario's horizon)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "T1",
+   "title": "Buy the idle Fremont auto plant from the joint venture, with the Japanese automaker as partner",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 8,
+    "boardConfidence": 6,
+    "cashM": 130
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "a500-06-capex-depreciation"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 5
+  },
+  {
+   "id": "T2",
+   "title": "Sell direct through company stores and build a free fast-charging network",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 8,
+    "boardConfidence": 4,
+    "cashM": 110
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "m502-06-helmer-7-powers",
+    "op502-01-process-flow-bottleneck"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "T3",
+   "title": "Stage the risk: fund the sedan from Roadster sales and drivetrain contracts, freeze its scope",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 8,
+    "users": 4,
+    "boardConfidence": 6,
+    "cashM": 100
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "morale": -3
+   },
+   "conceptIds": [
+    "e532-03-mikesell-deep-tech-risk-retirement",
+    "f502-08-real-options-stage-gate"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 3
+  },
+  {
+   "id": "T4",
+   "title": "Close the $465M federal loan and match it with private equity",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "cashM": 300,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "f502-05-capital-structure"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 4
+  },
+  {
+   "id": "T5",
+   "title": "Close an insider-led bridge round before year end",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 120,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "cashM": 40,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "e542-11-venture-term-sheets"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 1
+  },
+  {
+   "id": "T6",
+   "title": "Sell a minority stake to a German automaker with a battery supply deal",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 100,
+    "boardConfidence": 4,
+    "trust": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "e579-02-value-proposition-ecosystem-map"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "T7",
+   "title": "Cut burn: layoffs, close a satellite office, defer non-core work",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 60,
+    "boardConfidence": 3,
+    "morale": -6
+   },
+   "onFailure": {
+    "morale": -8
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "T8",
+   "title": "List the shares in the 2010 window",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 240,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "cashM": 80,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "f502-16-capital-markets-emh-bond-duration",
+    "e557-09-startup-valuation-vc-method"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 5
+  },
+  {
+   "id": "T9",
+   "title": "Sell battery packs and drivetrains to other automakers",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 70,
+    "trust": 3,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "a501-02-contribution-margin-breakeven",
+    "m502-03-competitive-advantage-wtp-cost-vrio"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "T10",
+   "title": "Take refundable sedan reservations as a demand test and working capital",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "cashM": 80,
+    "users": 4
+   },
+   "onFailure": {
+    "trust": -3
+   },
+   "conceptIds": [
+    "a500-04-balance-sheet-working-capital",
+    "mk554-03-experiment-design-evidence-ladder"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "T11",
+   "title": "Sell the company to an incumbent automaker",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 80,
+    "boardConfidence": 2,
+    "users": -8,
+    "engagement": -8,
+    "morale": -10
+   },
+   "onFailure": {
+    "users": -4,
+    "morale": -8
+   },
+   "conceptIds": [
+    "m550-01-fiduciary-duties-board-composition",
+    "m550-04-ceo-succession-activism"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "T12",
+   "title": "Sign franchise dealers instead of opening company stores",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "users": 2,
+    "engagement": -6,
+    "cashM": 30
+   },
+   "onFailure": {
+    "users": -4,
+    "engagement": -4
+   },
+   "conceptIds": [
+    "mk501-05-blue-ocean-brand-archetypes-channel-icp",
+    "m502-02-five-forces-industry-structure"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "T13",
+   "title": "Build a greenfield factory and launch three models at once",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 150
+   },
+   "timeToEffect": 1,
+   "baseOdds": 40,
+   "onSuccess": {
+    "users": 6,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -10,
+    "cashM": -60
+   },
+   "conceptIds": [
+    "a500-06-capex-depreciation",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "T14",
+   "title": "Cut prices below cost to chase volume before battery costs fall",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 100
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -40
+   },
+   "conceptIds": [
+    "be500-02-marginal-cost-diminishing-returns",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 10,
+  "runway": {
+   "burnPerTurnM": 80,
+   "boardSensitivity": 4,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

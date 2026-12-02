@@ -1,0 +1,767 @@
+{
+ "id": "blockbuster",
+ "title": "Blockbuster (2000-2010) Turnaround Case",
+ "archetype": "graveyard_reversal",
+ "mode": "startup_ceo",
+ "turns": 10,
+ "turnLength": "about a year (T1 is H2 2000, T3 spans 2002-2003)",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 56,
+    "engagement": 44,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 66,
+    "trust": 52,
+    "sponsorSupport": 0,
+    "politicalCapital": 5,
+    "cashM": 900,
+    "boardConfidence": 66
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 4,
+   "state": {
+    "users": 52,
+    "engagement": 42,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 60,
+    "trust": 48,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 520,
+    "boardConfidence": 58
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 6,
+   "state": {
+    "users": 48,
+    "engagement": 40,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 54,
+    "trust": 44,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 380,
+    "boardConfidence": 46
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 8,
+   "state": {
+    "users": 42,
+    "engagement": 36,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 46,
+    "trust": 40,
+    "sponsorSupport": 0,
+    "politicalCapital": 2,
+    "cashM": 260,
+    "boardConfidence": 38
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2000",
+   "fedFundsPct": 6.5,
+   "marketIndex": 45,
+   "competitorPulse": 60,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "2001",
+   "fedFundsPct": 6.5,
+   "marketIndex": 40,
+   "competitorPulse": 60,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "2002-2003",
+   "fedFundsPct": 1.75,
+   "marketIndex": 45,
+   "competitorPulse": 65,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "2004",
+   "fedFundsPct": 1,
+   "marketIndex": 55,
+   "competitorPulse": 65,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "2005",
+   "fedFundsPct": 2.25,
+   "marketIndex": 55,
+   "competitorPulse": 70,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "2006",
+   "fedFundsPct": 4.25,
+   "marketIndex": 60,
+   "competitorPulse": 75,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "2007",
+   "fedFundsPct": 5.25,
+   "marketIndex": 55,
+   "competitorPulse": 80,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "2008",
+   "fedFundsPct": 4.25,
+   "marketIndex": 25,
+   "competitorPulse": 80,
+   "adVcClimate": 20,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 9,
+   "period": "2009",
+   "fedFundsPct": 0.25,
+   "marketIndex": 40,
+   "competitorPulse": 85,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 10,
+   "period": "2010",
+   "fedFundsPct": 0.25,
+   "marketIndex": 50,
+   "competitorPulse": 85,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-2000",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC target at 6.50% (raised 2000-05-16), the cycle peak",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-fed-cuts-2001",
+   "turn": 2,
+   "tier": "locked",
+   "title": "FOMC cuts the target from 6.50% to 1.75% in eleven steps during 2001",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-recession-2001",
+   "turn": 2,
+   "tier": "locked",
+   "title": "US recession: NBER dates the business-cycle peak to March 2001 and the trough to November 2001",
+   "deltas": {
+    "boardConfidence": -3
+   },
+   "sourceTag": "V",
+   "source": "NBER Business Cycle Dating Committee announcements, 2001-11-26 and 2003-07-17 (nber.org)"
+  },
+  {
+   "id": "I-mail-rival-scale",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "The by-mail rival keeps adding subscribers and studios start to court it (design pressure)",
+   "deltas": {
+    "users": -4,
+    "boardConfidence": -3
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 60,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-fed-low",
+   "turn": 4,
+   "tier": "locked",
+   "title": "FOMC target at 1.00% (cut 2003-06-25), the cycle low",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-splitoff",
+   "turn": 4,
+   "tier": "locked",
+   "title": "Parent media company completes the split-off (October 2004) after a $5-a-share special distribution of about $905.6M, funded with new debt",
+   "deltas": {
+    "cashM": -120,
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 10-K for fiscal 2004, filed 2005-03 (sec.gov)"
+  },
+  {
+   "id": "L-proxy-fight",
+   "turn": 5,
+   "tier": "locked",
+   "title": "Activist investor's slate wins all three contested board seats at the 2005-05-11 annual meeting",
+   "deltas": {
+    "boardConfidence": -6,
+    "morale": -4
+   },
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 8-K exhibit 99.1, May 2005 (sec.gov)"
+  },
+  {
+   "id": "I-ag-suit",
+   "turn": 5,
+   "tier": "influenceable",
+   "title": "State attorneys general challenge how the late-fee change was advertised",
+   "deltas": {
+    "trust": -6,
+    "cashM": -20
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 50,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-fed-peak",
+   "turn": 7,
+   "tier": "locked",
+   "title": "FOMC target at 5.25% (raised 2006-06-29), the cycle peak",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-streaming-launch",
+   "turn": 7,
+   "tier": "locked",
+   "title": "The by-mail rival adds instant watching to its subscriptions at no extra charge (2007-01-16)",
+   "deltas": {
+    "users": -4,
+    "engagement": -3
+   },
+   "sourceTag": "V",
+   "source": "Netflix press release, 2007-01-16 (about.netflix.com)"
+  },
+  {
+   "id": "L-ceo-exit",
+   "turn": 7,
+   "tier": "locked",
+   "title": "A new chairman and chief executive takes office (2007-07-02), replacing the prior chairman and chief executive",
+   "deltas": {
+    "boardConfidence": -3,
+    "morale": -3
+   },
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 8-K exhibit 99.1, July 2007 (sec.gov)"
+  },
+  {
+   "id": "I-kiosk-surge",
+   "turn": 8,
+   "tier": "influenceable",
+   "title": "Low-price rental kiosks spread through grocery and drug stores (design pressure)",
+   "deltas": {
+    "users": -6,
+    "engagement": -2
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 65,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-gfc-2008",
+   "turn": 8,
+   "tier": "locked",
+   "title": "Recession: NBER announces (2008-12-01) that the business-cycle peak was December 2007",
+   "deltas": {
+    "boardConfidence": -6,
+    "cashM": -40
+   },
+   "sourceTag": "V",
+   "source": "NBER Business Cycle Dating Committee announcement, 2008-12-01 (nber.org)"
+  },
+  {
+   "id": "L-fed-zirp",
+   "turn": 9,
+   "tier": "locked",
+   "title": "FOMC target range 0-0.25% (set 2008-12-16)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-2009-loss",
+   "turn": 9,
+   "tier": "locked",
+   "title": "Full-year 2009 net loss of $558.2M, with a going-concern warning in the annual report",
+   "deltas": {
+    "boardConfidence": -6
+   },
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 10-K for fiscal 2009, filed 2010-03 (sec.gov)"
+  },
+  {
+   "id": "L-delisting",
+   "turn": 10,
+   "tier": "locked",
+   "title": "The NYSE says it will delist the shares (2010-07-01); trading is suspended from 2010-07-07",
+   "deltas": {
+    "boardConfidence": -5
+   },
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 8-K exhibit 99.1, July 2010 (sec.gov)"
+  },
+  {
+   "id": "L-debt-review",
+   "turn": 10,
+   "tier": "locked",
+   "title": "Debt holders' review: in history the company filed a pre-arranged Chapter 11 case on 2010-09-23",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "Blockbuster Inc. Form 8-K exhibit 99.1, 2010-09-23 (sec.gov)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "B1",
+   "title": "Buy the by-mail DVD startup outright for about $50 million",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 50
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 10,
+    "boardConfidence": 4,
+    "cashM": 150
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "m502-05-corporate-scope-integration-alliances"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 1
+  },
+  {
+   "id": "B2",
+   "title": "Launch a by-mail subscription under the store brand, years ahead of plan",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 6,
+    "engagement": 6,
+    "boardConfidence": 3,
+    "cashM": 80
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "e510-03-nascent-markets-parallel-play"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 4
+  },
+  {
+   "id": "B3",
+   "title": "Refuse the debt-funded special distribution at split-off and keep leverage low",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "cashM": 250,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "morale": -3
+   },
+   "conceptIds": [
+    "f502-05-capital-structure",
+    "a500-09-debt-leases-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 4
+  },
+  {
+   "id": "B4",
+   "title": "Replace late fees with a priced monthly store pass",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 6,
+    "trust": 6,
+    "cashM": 100
+   },
+   "onFailure": {
+    "cashM": -40,
+    "trust": -3
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "be500-01-elasticity-pricing-power"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 6
+  },
+  {
+   "id": "B5",
+   "title": "Total Access: return mail rentals in any store, priced to take share",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 120
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 12,
+    "engagement": 8,
+    "boardConfidence": 6,
+    "cashM": 250
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -40
+   },
+   "conceptIds": [
+    "m502-04-competitive-dynamics-game-theory",
+    "m502-07-disruption-platforms-network-effects"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 7
+  },
+  {
+   "id": "B6",
+   "title": "Shrink the store base and renegotiate leases ahead of the decline",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 80,
+    "boardConfidence": 3,
+    "users": -2
+   },
+   "onFailure": {
+    "morale": -4,
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "a500-09-debt-leases-leverage",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "B7",
+   "title": "Settle with the activist: board seats plus a public succession plan",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "boardConfidence": 8,
+    "morale": 2
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m550-04-ceo-succession-activism",
+    "m550-01-fiduciary-duties-board-composition"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 6
+  },
+  {
+   "id": "B8",
+   "title": "Put rental kiosks in grocery stores before the kiosk rival scales",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 6,
+    "cashM": 120
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-04-competitive-dynamics-game-theory",
+    "op502-03-variability-queueing-pooling"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 8
+  },
+  {
+   "id": "B9",
+   "title": "Build a download and streaming service with studio deals",
+   "earliestTurn": 7,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 6,
+    "engagement": 8,
+    "boardConfidence": 4,
+    "cashM": 120
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "m502-07-disruption-platforms-network-effects",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "B10",
+   "title": "Refinance and push out debt maturities before credit tightens",
+   "earliestTurn": 6,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 180,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "f502-05-capital-structure"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 7
+  },
+  {
+   "id": "B11",
+   "title": "Bid for a bankrupt consumer-electronics chain",
+   "earliestTurn": 8,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 100
+   },
+   "timeToEffect": 1,
+   "baseOdds": 40,
+   "onSuccess": {
+    "users": 3,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -10,
+    "cashM": -60
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "a500-13-ma-goodwill"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 9
+  },
+  {
+   "id": "B12",
+   "title": "Raise counter prices and enforce late fees harder",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 60,
+    "users": -6,
+    "trust": -6
+   },
+   "onFailure": {
+    "users": -4,
+    "trust": -4
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "mk501-04-value-based-pricing-price-communication"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "B13",
+   "title": "Pay a special dividend and buy back stock",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 120
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks",
+    "a500-12-ratios-dupont"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "B14",
+   "title": "Open more company stores and buy out franchisees",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 100
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 3,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "a500-06-capex-depreciation",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 10,
+  "runway": {
+   "burnPerTurnM": 100,
+   "boardSensitivity": 5,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

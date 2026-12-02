@@ -1780,6 +1780,2417 @@
      }
     }
    }
+  },
+  "netflix": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H1 2011: Streaming at scale",
+     "briefing": "Netflix ended Q2 2011 with over 25 million global subscribers, 24.6 million of them in the US, and nearly 1 million in Canada after ten months. Money is cheap: the Fed's target range has sat at 0-0.25% since December 2008.",
+     "weakSignals": [
+      "Streaming content liabilities jumped by $420 million in one quarter as licence deals stack up.",
+      "Studios now see Netflix as a buyer to be priced like pay-TV, not a rerun outlet."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Content",
+       "subject": "Two seasons, sight unseen",
+       "prompt": "A star director and lead want a straight-to-series order for a political drama. Do we commit to 26 episodes before a single one is shot?"
+      }
+     ],
+     "sources": [
+      "Netflix Q2 2011 letter to shareholders, 2011-07-25, Form 8-K Ex. 99.1 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "Deadline Hollywood, Netflix House of Cards order, 2011-03",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H2 2011: The split and the backlash",
+     "briefing": "In July the company split DVD and streaming into separate plans, so the $9.99 hybrid became at least $15.98, an increase of up to 60%. In September it announced a separate DVD brand, Qwikster, then dropped it in October. Unique US subscribers fell by about 810,000 in Q3, and the shares lost more than half their value from a July high of 304.79.",
+     "weakSignals": [
+      "Members say they could live with the price; two websites and two bills are what they cannot stand.",
+      "Streaming launched in 43 Latin American countries in September, so the losses abroad grow just as the US stalls."
+     ],
+     "inbox": [
+      {
+       "from": "Board member",
+       "subject": "Is the plan still right?",
+       "prompt": "The price change and the brand split have cost trust and market value. Do we hold the course, reverse the split, or both?"
+      },
+      {
+       "from": "CFO",
+       "subject": "Raise while we still can",
+       "prompt": "Two long-term investors would put up $400 million in stock and convertible notes. It dilutes holders at a low price, but it buys runway."
+      }
+     ],
+     "sources": [
+      "CNNMoney, 'Netflix hikes prices for DVDs + streaming', 2011-07-12",
+      "NPR, 'Netflix Won't Send You DVDs Anymore', 2011-09-19",
+      "NPR The Two-Way, 2011-10-10",
+      "TechCrunch, 2011-09-20",
+      "Netflix Q3 2011 letter to shareholders, 2011-10-24, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2011 letter to shareholders, 2012-01-25, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H1 2012: Pause and rebuild",
+     "briefing": "Streaming opened in the UK and Ireland in January, and the company said it would pause new markets after that. Its first original series, Lilyhammer, debuted in February. A quarterly net loss is expected while international spend outruns revenue.",
+     "weakSignals": [
+      "DVD members keep falling, but each one still pays for streaming licences.",
+      "Content liabilities rose $1.5 billion in 2011, and they are payments due whether or not members return."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Network Engineering",
+       "subject": "Video is jamming the ISPs",
+       "prompt": "Our traffic share is large enough that ISPs talk about charging us. Build our own delivery network inside their networks, or keep renting CDNs?"
+      }
+     ],
+     "sources": [
+      "Netflix release via PR Newswire, 2011-10-24",
+      "Netflix Q3 2011 letter to shareholders, 2011-10-24, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2011 letter to shareholders, 2012-01-25, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2012 letter to shareholders, 2013-01-23, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H2 2012: Nordics and the first big original",
+     "briefing": "Netflix launched in four Nordic markets in Q4, reached over 27 million US members and over 6 million abroad, and lost $105 million in international contribution in the quarter. House of Cards is set to release every episode at once in all markets.",
+     "weakSignals": [
+      "Viewing data shows which directors, actors and genres overlap in members' histories.",
+      "DVD memberships fell to 8.2 million, more slowly than planned."
+     ],
+     "inbox": [
+      {
+       "from": "Investor relations",
+       "subject": "A large holder wants a sale",
+       "prompt": "A big outside investor is pressing the board to sell the company while streaming is still unproven. How do we answer?"
+      }
+     ],
+     "sources": [
+      "Netflix Q4 2012 letter to shareholders, 2013-01-23, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H1 2013: Every episode at once",
+     "briefing": "All 13 episodes of House of Cards went live on 1 February in every market. Arrested Development's fourth season followed in May, with Orange is the New Black also on the slate. In April Netflix added a $11.99 plan with four simultaneous streams to test tiering.",
+     "weakSignals": [
+      "Members binge whole seasons in days, so the release-week press is about the service, not one show.",
+      "Original series give members a reason to stay that no rival can license away."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Original Programming",
+       "subject": "One show or a slate?",
+       "prompt": "House of Cards worked. Do we commit to a slate of originals now, before we know whether lightning strikes twice?"
+      }
+     ],
+     "sources": [
+      "Netflix Q4 2012 letter to shareholders, 2013-01-23, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H2 2013: Award season",
+     "briefing": "Netflix launched in the Netherlands in Q3 and ended 2013 with over 44 million members. Its originals drew Emmy and Golden Globe recognition. It raised $500 million of debt during the year.",
+     "weakSignals": [
+      "International contribution loss is narrowing quarter by quarter.",
+      "Pay-TV networks now bid against Netflix for the same writers and stars."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "How fast into Europe?",
+       "prompt": "Expansion markets for 2014 are on the table. Every launch costs a year or two of losses before it pays."
+      }
+     ],
+     "sources": [
+      "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H1 2014: Testing pricing power",
+     "briefing": "In January Netflix raised the price for new members in Ireland from 6.99 to 7.99 euros and gave existing members two years of grandfathering. It said any US change would treat existing members the same way. It is raising another $400 million of debt, and season two of House of Cards came out in February.",
+     "weakSignals": [
+      "The 2011 backlash was about plan structure, not only price.",
+      "Peering disputes with large ISPs are slowing streams at peak hours."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Product",
+       "subject": "Raise the US price?",
+       "prompt": "A one-dollar rise for new members only, with existing members grandfathered. Do we do it, knowing 2011 is still in members' memory?"
+      }
+     ],
+     "sources": [
+      "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)",
+      "Netflix Q4 2014 letter to shareholders, 2015-01-20, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H2 2014: Europe and the verdict",
+     "briefing": "Netflix launched in France, Germany, Austria, Switzerland, Belgium and Luxembourg in Q3 and added a record 13 million members in 2014, ending at 57.4 million. Known streaming content obligations reached $9.5 billion, and it plans to raise at least $1 billion more of debt.",
+     "weakSignals": [
+      "The lead actor of House of Cards won a Golden Globe; the originals now win awards, not only subscribers.",
+      "US net additions slowed after the May price change, and the company judges most of that slowdown was not caused by price."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Year-end review",
+       "prompt": "The board will judge the streaming-first strategy on full-year 2014. What is the case for staying the course?"
+      }
+     ],
+     "sources": [
+      "Netflix Q4 2014 letter to shareholders, 2015-01-20, Form 8-K Ex. 99.1 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "N1": {
+     "assumptions": [
+      "A two-season commitment draws talent that a pilot-first network cannot.",
+      "Viewing data narrows the risk of an expensive drama before it is made."
+     ],
+     "comparable": {
+      "case": "HBO's original series",
+      "note": "A subscription network that used originals to give members a reason to stay, not only a reason to join."
+     }
+    },
+    "N2": {
+     "assumptions": [
+      "Members forgive a price change sooner than they forgive extra friction.",
+      "Admitting the mistake fast costs less than defending it for a year."
+     ],
+     "comparable": {
+      "case": "Coca-Cola, 1985",
+      "note": "Brought back its original formula within three months of replacing it after a consumer backlash."
+     }
+    },
+    "N3": {
+     "assumptions": [
+      "Each market loses money for a year or two, then streaming's fixed content cost spreads over more members.",
+      "Being first in a country sets the default before local rivals form."
+     ],
+     "comparable": {
+      "case": "Uber international expansion (2014-2016)",
+      "note": "City-by-city expansion ahead of profits, the Inflection Uber case."
+     }
+    },
+    "N4": {
+     "assumptions": [
+      "Members who already pay feel protected, so churn stays low.",
+      "New members judge the price against the library they see today."
+     ],
+     "comparable": {
+      "case": "Ireland price test",
+      "note": "Netflix raised the new-member price from 6.99 to 7.99 euros and grandfathered existing members for two years (January 2014).",
+      "source": "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)"
+     }
+    },
+    "N5": {
+     "assumptions": [
+      "Cash on hand ends the debate about survival and lets strategy run.",
+      "Long-term holders will hold through a bad year."
+     ],
+     "comparable": {
+      "case": "Netflix Q4 2011 financing",
+      "note": "$200 million of stock at $70 a share and $200 million of zero-coupon convertible notes from two long-term oriented shareholders.",
+      "source": "Netflix Q4 2011 letter to shareholders, 2012-01-25, Form 8-K Ex. 99.1 (sec.gov)"
+     }
+    },
+    "N6": {
+     "assumptions": [
+      "Members respond to a plain explanation and an apology.",
+      "Silence reads as arrogance."
+     ],
+     "comparable": {
+      "case": "Netflix October 2011 reversal",
+      "note": "The company kept one site for streaming and DVDs and said so publicly.",
+      "source": "NPR The Two-Way, 2011-10-10"
+     }
+    },
+    "N7": {
+     "assumptions": [
+      "Placing servers inside ISP networks cuts delivery cost and improves picture quality.",
+      "Owning delivery reduces dependence on third-party CDNs."
+     ],
+     "comparable": {
+      "case": "Amazon Web Services",
+      "note": "Built its own infrastructure first, then turned it into an advantage, as in the Inflection Amazon case."
+     }
+    },
+    "N8": {
+     "assumptions": [
+      "Viewing data shows which shows to make and which members to show them to.",
+      "Data improves the odds; it does not guarantee a hit."
+     ],
+     "comparable": {
+      "case": "Netflix recommendations",
+      "note": "The service already used viewing history to recommend titles to each member."
+     }
+    },
+    "N9": {
+     "assumptions": [
+      "DVD members still pay monthly at a low marginal cost.",
+      "Milking a declining line funds the growing one."
+     ],
+     "comparable": {
+      "case": "Netflix DVD by mail",
+      "note": "5.8 million US members still used the DVD service at the end of 2014.",
+      "source": "Netflix Q4 2014 letter to shareholders, 2015-01-20, Form 8-K Ex. 99.1 (sec.gov)"
+     }
+    },
+    "N10": {
+     "assumptions": [
+      "A slate spreads hit risk across many shows.",
+      "Exclusive originals cannot be licensed away by a rival."
+     ],
+     "comparable": {
+      "case": "Netflix 2013 slate",
+      "note": "House of Cards, Hemlock Grove, Arrested Development and Orange is the New Black all drew award nominations.",
+      "source": "Netflix Q4 2013 letter to shareholders, 2014-01-22, Form 8-K Ex. 99.1 (sec.gov)"
+     }
+    },
+    "N11": {
+     "assumptions": [
+      "Buying back stock near the top returns cash at a high price.",
+      "Spare cash looks safe until the business needs it."
+     ],
+     "comparable": {
+      "case": "Netflix 2011 buybacks",
+      "note": "The company spent $51.4 million in Q2 and $39.6 million in Q3 2011 repurchasing shares, then raised $400 million in Q4.",
+      "source": "Netflix Q3 2011 letter to shareholders, 2011-10-24, Form 8-K Ex. 99.1 (sec.gov)"
+     }
+    },
+    "N12": {
+     "assumptions": [
+      "Cutting content shows margin at once.",
+      "A thinner library gives members a reason to leave."
+     ],
+     "comparable": {
+      "case": "Blockbuster",
+      "note": "Defended its existing business while a streaming rival grew."
+     }
+    },
+    "N13": {
+     "assumptions": [
+      "Separate brands let each business be valued on its own.",
+      "Members will tolerate two sites and two bills."
+     ],
+     "comparable": {
+      "case": "Qwikster, 2011",
+      "note": "Announced in September 2011 and dropped weeks later after member backlash.",
+      "source": "NPR The Two-Way, 2011-10-10"
+     }
+    },
+    "N14": {
+     "assumptions": [
+      "Paying pay-TV prices for every output deal buys a full library.",
+      "Studios will keep raising prices as long as Netflix keeps paying."
+     ],
+     "comparable": {
+      "case": "Quibi",
+      "note": "Spent heavily on content before proving demand, as in the Inflection Quibi case."
+     }
+    }
+   }
+  },
+  "apple": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 1997: The cash crisis",
+     "briefing": "Apple has just lost $708 million in a single quarter and its CEO has resigned. The co-founder, back since the NeXT purchase, takes an expanded advisory role. Fiscal 1997 ends with a $1.045 billion loss on $7.08 billion of sales and $1.46 billion of cash and short-term investments. The Fed target sits at 5.50%.",
+     "weakSignals": [
+      "Clone makers sell Mac-compatible machines for less, taking sales from Apple's own line.",
+      "A rival PC maker's founder publicly suggests Apple should shut down and return the money to shareholders (second-hand reports)."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Microsoft has an offer",
+       "prompt": "Microsoft would invest $150 million in non-voting stock, keep shipping Office for the Mac and sign a broad patent cross-licence, and Internet Explorer would become the Mac's default browser. Do we take it?"
+      },
+      {
+       "from": "Head of Product Marketing",
+       "subject": "Too many models",
+       "prompt": "Dealers and buyers cannot tell our models apart. Do we cut the line to a handful of products?"
+      }
+     ],
+     "sources": [
+      "CNNfn, 1997-07-09",
+      "Apple press release via MacTech, 1997-07-09",
+      "Microsoft press release, Boston, 1997-08-06",
+      "Apple Computer, Inc. Form 10-K, fiscal 1997 (sec.gov)",
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "Fortune, 2013-02-05 (second-hand account of a 1997 remark)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 1998: Back in the black",
+     "briefing": "Apple reported a $47 million profit for the December quarter, its first quarterly profit in a year, though revenue fell 26% to $1.57 billion. It began selling direct online in November 1997 and decided not to renew Mac OS licences for clone makers.",
+     "weakSignals": [
+      "Channel partners hold weeks of unsold machines that will need discounts.",
+      "An all-in-one consumer Mac is ready to announce in May."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Operations",
+       "subject": "Inventory is cash",
+       "prompt": "Weeks of finished goods sit in warehouses. Do we move to build-to-order and run a few days of stock?"
+      }
+     ],
+     "sources": [
+      "CNNfn, 'Apple back in the black', 1998-01-14",
+      "CNNfn, 1998-01-06",
+      "Apple Computer, Inc. Form 10-K, fiscal 1997 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 1998: iMac",
+     "briefing": "The iMac, announced in May, shipped in August and sold 278,000 units in its first six weeks. Fiscal 1998 closed with $309 million of earnings on $5.94 billion of revenue, the first profitable year since 1995, and $2.3 billion of cash and short-term investments. The Fed cut three times to 4.75%.",
+     "weakSignals": [
+      "Newton, eMate and much of the printer and display line are gone.",
+      "Rivals copy the iMac's look within months."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Sales",
+       "subject": "Sell direct or through dealers?",
+       "prompt": "The online store is growing. Push more volume direct and build to order, or keep the dealer channel first?"
+      }
+     ],
+     "sources": [
+      "CNNfn, 1998-10-14",
+      "Apple Computer, Inc. Form 10-K, fiscal 1998 (sec.gov)",
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 1999: Keep the line short",
+     "briefing": "Apple is profitable on a short product line. The Fed target sits at 4.75% and technology stocks are rising fast.",
+     "weakSignals": [
+      "The consumer portable slot in the four-box grid is still empty.",
+      "Investors reward revenue growth at almost any price this year."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Industrial Design",
+       "subject": "More colors, more models?",
+       "prompt": "The iMac's success invites a long list of variants. Do we hold the four-box grid or widen it?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 1999: Boom",
+     "briefing": "The Fed raised rates three times, to 5.50% in November, and money still pours into technology. Apple's product grid is full.",
+     "weakSignals": [
+      "Component prices swing with the boom, and building ahead is tempting.",
+      "Rivals cut prices to win share in a hot market."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Spend while it is easy?",
+       "prompt": "Capital is cheap and investors are generous. Do we expand fast, or keep cash and inventory lean?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2000: The top",
+     "briefing": "The Fed raised to 6.50% by May. Apple is preparing new desktops, including a small cube-shaped Power Mac, and its next operating system for 2001.",
+     "weakSignals": [
+      "Education buyers are slowing their orders.",
+      "The online stores are on track for about $1.7 billion in sales this fiscal year."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Retail Strategy",
+       "subject": "Our own stores?",
+       "prompt": "Big-box retailers bury Macs among Windows PCs. Do we plan company-owned stores?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "Apple Computer, Inc. Form 10-K, fiscal 2000 (sec.gov)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H2 2000: The warning",
+     "briefing": "On 28 September Apple warned of a weak fiscal fourth quarter: September sales were soft, education was weak and the Power Mac G4 Cube started slowly. The shares fell 51% the next day, to $26.",
+     "weakSignals": [
+      "Distributors hold more machines than they can sell before Christmas.",
+      "Retail analysts doubt a computer maker can run its own stores."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Operations",
+       "subject": "Clear the channel",
+       "prompt": "Dealers are full. Take a loss now to drain channel inventory, or keep pushing product?"
+      }
+     ],
+     "sources": [
+      "Apple press release, 2000-09-28",
+      "CNNfn, 'Apple at the crossroads', 2000-09-29",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H1 2001: Stores into a recession",
+     "briefing": "Apple lost $195 million in the December quarter on revenue of $1 billion, down 57%, while holding over $4 billion of cash. The Fed cut from 6.50% to 3.75% in six steps. The first two Apple stores opened on 19 May in McLean, Virginia and Glendale, California, drawing 7,700 people and $599,000 of sales in two days. The recession that began in March is under way.",
+     "weakSignals": [
+      "Channel inventory is down to about five and a half weeks.",
+      "Press and analysts call the stores a costly mistake."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Year-end review",
+       "prompt": "The board will judge the turnaround on the first half of 2001. What is the case for the stores and the product plan?"
+      }
+     ],
+     "sources": [
+      "Apple press release, 2001-01-17",
+      "Apple press release, 2001-05-15",
+      "Apple press release, 2001-05-21",
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "NBER Business Cycle Dating Committee, 2001-11-26",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "P1": {
+     "assumptions": [
+      "A short line lets a small team do each product well.",
+      "Buyers who understand the line buy faster."
+     ],
+     "comparable": {
+      "case": "Apple fiscal 1998",
+      "note": "Apple discontinued Newton and eMate and cut imaging and display products while it focused the Mac line.",
+      "source": "Apple Computer, Inc. Form 10-K, fiscal 1998 (sec.gov)"
+     }
+    },
+    "P2": {
+     "assumptions": [
+      "Office for the Mac keeps business buyers who would otherwise leave.",
+      "Cash and peace with a rival matter more than pride this year."
+     ],
+     "comparable": {
+      "case": "Microsoft and Apple, August 1997",
+      "note": "Microsoft invested $150 million in non-voting stock, committed to future Office versions and signed a patent cross-licence.",
+      "source": "Microsoft press release, Boston, 1997-08-06"
+     }
+    },
+    "P3": {
+     "assumptions": [
+      "Every week of inventory is cash tied up in machines that lose value.",
+      "Suppliers will deliver more often if the forecast is honest."
+     ],
+     "comparable": {
+      "case": "Dell build-to-order",
+      "note": "A PC maker that grew by building to order and holding little finished stock."
+     }
+    },
+    "P4": {
+     "assumptions": [
+      "Buyers who see the product in use convert better than buyers in a big-box aisle.",
+      "Prime retail space is cheaper to lease in a downturn."
+     ],
+     "comparable": {
+      "case": "First Apple stores, May 2001",
+      "note": "7,700 visitors and $599,000 of sales in the first two days at two stores.",
+      "source": "Apple press release, 2001-05-21"
+     }
+    },
+    "P5": {
+     "assumptions": [
+      "A simple internet-ready Mac reaches first-time buyers.",
+      "Design can be a reason to buy."
+     ],
+     "comparable": {
+      "case": "iMac launch",
+      "note": "278,000 units sold in the first six weeks after release.",
+      "source": "CNNfn, 1998-10-14"
+     }
+    },
+    "P6": {
+     "assumptions": [
+      "Clones took Apple's own buyers more than they grew the platform.",
+      "Hardware margin funds the software."
+     ],
+     "comparable": {
+      "case": "Mac OS licensing, 1997",
+      "note": "Apple decided not to renew licences and agreed to buy the largest clone maker's Mac OS assets.",
+      "source": "Apple Computer, Inc. Form 10-K, fiscal 1997 (sec.gov)"
+     }
+    },
+    "P7": {
+     "assumptions": [
+      "Cost cuts buy time for the product plan.",
+      "Cutting too deep loses the people who build the next product."
+     ],
+     "comparable": {
+      "case": "Apple 1997 restructuring",
+      "note": "Restructuring charges, headcount cuts and discontinued lines in fiscal 1997 and 1998.",
+      "source": "Apple Computer, Inc. Form 10-K, fiscal 1998 (sec.gov)"
+     }
+    },
+    "P8": {
+     "assumptions": [
+      "Direct online sales cut channel inventory and keep the margin.",
+      "Dealers will accept a direct channel if it does not undercut them."
+     ],
+     "comparable": {
+      "case": "Apple online store",
+      "note": "Started direct online sales in November 1997; online stores reached about $1.7 billion in fiscal 2000.",
+      "source": "Apple Computer, Inc. Form 10-K, fiscal 2000 (sec.gov)"
+     }
+    },
+    "P9": {
+     "assumptions": [
+      "One brand story beats many product ads.",
+      "Employees need to believe in the company again."
+     ],
+     "comparable": {
+      "case": "Nike brand campaigns",
+      "note": "A consumer company that built demand around a brand idea rather than product specs."
+     }
+    },
+    "P10": {
+     "assumptions": [
+      "A smaller, aligned board decides faster.",
+      "Plain disclosure of the cash position stops rumors."
+     ],
+     "comparable": {
+      "case": "Amazon 1990s shareholder letters",
+      "note": "Plain letters that set expectations for a long-term strategy, as in the Inflection Amazon case."
+     }
+    },
+    "P11": {
+     "assumptions": [
+      "Shareholders get cash now.",
+      "The brand and team are worth more inside a buyer than alone."
+     ],
+     "comparable": {
+      "case": "Google Reader",
+      "note": "A product shut down while its users still cared, as in the Inflection Reader case."
+     }
+    },
+    "P12": {
+     "assumptions": [
+      "More licensed machines grow the platform.",
+      "Clones will not take Apple's own buyers."
+     ],
+     "comparable": {
+      "case": "Mac clones, 1995-1997",
+      "note": "Licensed clone makers sold cheaper compatible machines until Apple stopped renewing licences.",
+      "source": "Apple Computer, Inc. Form 10-K, fiscal 1997 (sec.gov)"
+     }
+    },
+    "P13": {
+     "assumptions": [
+      "Many new lines spread risk.",
+      "The team can execute many launches at once."
+     ],
+     "comparable": {
+      "case": "Quibi",
+      "note": "Launched big before proving demand, as in the Inflection Quibi case."
+     }
+    },
+    "P14": {
+     "assumptions": [
+      "Building ahead secures components in a boom.",
+      "Price cuts can clear whatever is left."
+     ],
+     "comparable": {
+      "case": "Apple fiscal Q4 2000",
+      "note": "Weak September sales left the channel with too much inventory.",
+      "source": "Apple press release, 2000-09-28"
+     }
+    }
+   }
+  },
+  "nokia": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "2007: The touch screen arrives",
+     "briefing": "Apple introduces iPhone on 2007-01-09 and puts it on sale in the US on 2007-06-29 at $499 (4GB) and $599 (8GB). Nokia closes 2007 with a 40% device market share in Q4, net sales of EUR 51.1B and operating profit of EUR 8.0B. The FOMC cuts from 5.25% to 4.25% across the autumn.",
+     "weakSignals": [
+      "Nokia ships 18.8 million of about 40.1 million converged devices in Q4 2007, a lead built on keypads and Symbian S60.",
+      "The iPhone has no third-party app store at launch, so the threat reads as a niche premium phone."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Smartphones",
+       "subject": "Respond to iPhone?",
+       "prompt": "Our share is at a high. Do we treat touch as a feature for the N-series, or as a new platform?"
+      }
+     ],
+     "sources": [
+      "apple.com/newsroom, 'Apple Reinvents the Phone with iPhone', 2007-01-09",
+      "apple.com/newsroom, 'iPhone Premieres This Friday Night at Apple Retail Stores', 2007-06-28",
+      "sec.gov, Nokia Form 6-K, Q4 and full-year 2007 results, 2008-01-24",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 2008: Rates fall, share holds",
+     "briefing": "The FOMC cuts four times between January and April 2008, from 4.25% to 2.00%. Nokia's lead in units holds, but carriers in the US are lining up behind touch phones and a Google-backed open OS.",
+     "weakSignals": [
+      "Developers ask for one SDK and one store across Nokia's device families."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Developer Relations",
+       "subject": "Store plan",
+       "prompt": "Developers want one place to sell apps. Do we unify our stores now or after the next Symbian release?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 2008: Apps, Android and a crash",
+     "briefing": "Apple's App Store passes 10 million downloads in its first weekend with more than 800 apps. T-Mobile unveils the G1, the first Android phone, at $179 on contract with Android Market. The FOMC cuts to 0-0.25% by 2008-12-16. Nokia completes its acquisition of Symbian Limited on 2008-12-02.",
+     "weakSignals": [
+      "The battle is shifting from devices to app catalogues and developer revenue.",
+      "Symbian staff join Nokia on 2009-02-01, adding headcount before any new product ships."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Financial Officer",
+       "subject": "Demand shock",
+       "prompt": "Handset demand is falling with the crisis. Do we protect margin or invest in a new platform?"
+      }
+     ],
+     "sources": [
+      "apple.com/newsroom, 'iPhone App Store Downloads Top 10 Million in First Weekend', 2008-07-14",
+      "t-mobile.com newsroom, 'T-Mobile Unveils the T-Mobile G1 - the First Phone Powered by Android', 2008-09-23",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "nokia.com newsroom, 'Nokia acquires Symbian Limited', 2008-12-02"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 2009: Zero rates, rising rivals",
+     "briefing": "Rates stay at 0-0.25%. Android makers ship more models each quarter, and iPhone developers keep compounding the App Store catalogue. Nokia's smartphone share is still large but its premium mix is softening.",
+     "weakSignals": [
+      "Mid-range buyers start comparing app counts, not hardware specifications."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Strategy",
+       "subject": "Platform choice",
+       "prompt": "Do we keep one OS, add a second, or license someone else's?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 2009: The touch gap widens",
+     "briefing": "Rates are unchanged at 0-0.25% (no FOMC changes are listed from 2009 through 2014). Competitors' touch phones set the user experience bar; Nokia's touch Symbian devices draw weak reviews.",
+     "weakSignals": [
+      "Carrier partners in the US ask for flagship touch devices with marketing support."
+     ],
+     "inbox": [
+      {
+       "from": "Head of North America",
+       "subject": "Carrier ask",
+       "prompt": "A major US carrier wants an exclusive flagship. Do we commit engineers to a US-specific device?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2010: Developers vote with their time",
+     "briefing": "App developers prioritise iOS and Android. Symbian's next release slips, and each delay makes the catalogue gap larger.",
+     "weakSignals": [
+      "Internal teams compete for the same platform roles across Symbian, Maemo and MeeGo."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Technology Officer",
+       "subject": "Release slip",
+       "prompt": "The next Symbian release is late. Do we ship it as is, delay again, or redirect the team?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H2 2010: A new CEO",
+     "briefing": "The board names a new President and CEO, who previously led Microsoft's Business Division, effective 2010-09-21. The organisation braces for a platform decision.",
+     "weakSignals": [
+      "Staff morale tracks rumours of an outside OS partner."
+     ],
+     "inbox": [
+      {
+       "from": "Board Chair",
+       "subject": "First 100 days",
+       "prompt": "The new CEO asks for a clear platform recommendation by February. What do you put in front of the board?"
+      }
+     ],
+     "sources": [
+      "globenewswire.com, 'Nokia appoints Stephen Elop to President and CEO as of September 21, 2010', 2010-09-10"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H1 2011: The Windows Phone pivot",
+     "briefing": "Nokia and Microsoft announce that Nokia will adopt Windows Phone as its principal smartphone strategy, with Bing as search and Nokia Maps at the core of Microsoft's mapping. The joint open letter says: \"Today, the battle is moving from one of mobile devices to one of mobile ecosystems\".",
+     "weakSignals": [
+      "Buyers and carriers hear that Symbian has an end date before the replacement ships."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Sales",
+       "subject": "Symbian buyers",
+       "prompt": "Carriers are cutting Symbian orders after the announcement. How do we hold volume until Windows Phone ships?"
+      }
+     ],
+     "sources": [
+      "news.microsoft.com, 'Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem', 2011-02-11",
+      "blogs.microsoft.com, open letter from the Nokia and Microsoft CEOs, 2011-02-11"
+     ]
+    },
+    {
+     "turn": 9,
+     "title": "H2 2011: Bridging the gap",
+     "briefing": "The Windows Phone line is still ramping. Symbian volumes fall, and the company must decide how much to spend defending a platform it has already announced it will leave.",
+     "weakSignals": [
+      "Emerging-market feature phones still carry most of the unit volume."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Mobile Phones",
+       "subject": "Feature phone price",
+       "prompt": "Low-cost Android phones are reaching our feature-phone price points. Do we cut price or hold margin?"
+      }
+     ],
+     "sources": [
+      "news.microsoft.com, 'Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem', 2011-02-11"
+     ]
+    },
+    {
+     "turn": 10,
+     "title": "H1 2012: Losses widen",
+     "briefing": "Q2 2012: group net sales of EUR 7.5B, a Devices & Services operating loss of EUR 474M, 4 million Lumia units and 10.2 million Smart Devices units, down 39% year on year. Gross cash is EUR 9.4B and net cash EUR 4.2B. Devices & Services restructuring charges are expected to reach about EUR 1.8B by the end of 2013.",
+     "weakSignals": [
+      "Mobile Phones still ship 73.5 million units a quarter, at low prices."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Financial Officer",
+       "subject": "Cash runway",
+       "prompt": "Net cash is EUR 4.2B and falling. Which programmes do we stop?"
+      }
+     ],
+     "sources": [
+      "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     ]
+    },
+    {
+     "turn": 11,
+     "title": "H2 2012: Price pressure",
+     "briefing": "Android makers undercut the mid-range. The Windows Phone app catalogue lags iOS and Android, and Lumia volumes depend on price promotions.",
+     "weakSignals": [
+      "Partners ask whether Nokia will remain an independent handset maker."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Corporate Development",
+       "subject": "Strategic options",
+       "prompt": "The board wants options: stay the course, partner deeper, or sell the devices business. What do you recommend?"
+      }
+     ],
+     "sources": [
+      "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     ]
+    },
+    {
+     "turn": 12,
+     "title": "2013: Sale to Microsoft",
+     "briefing": "On 2013-09-03 Microsoft agrees to buy Nokia's Devices & Services business for EUR 3.79B and license its patents for EUR 1.65B, a total of EUR 5.44B. About 32,000 people are expected to transfer. In Q2 2013 Nokia sold 7.4 million Lumia and 53.7 million Mobile Phones units.",
+     "weakSignals": [
+      "The sale is expected to close in Q1 2014, subject to approvals."
+     ],
+     "inbox": [
+      {
+       "from": "Board Chair",
+       "subject": "Final review",
+       "prompt": "This is the last board review before the sale. Is there a credible independent plan?"
+      }
+     ],
+     "sources": [
+      "news.microsoft.com, 'Microsoft to acquire Nokia's devices & services business, license Nokia's patents and mapping services', 2013-09-03"
+     ]
+    }
+   ],
+   "moves": {
+    "N1": {
+     "assumptions": [
+      "A second OS can ship within two half-years without killing Symbian revenue.",
+      "Carriers will promote an Android Nokia alongside Symbian models."
+     ],
+     "comparable": {
+      "case": "Samsung Bada and Android (2010)",
+      "note": "Samsung kept its own Bada OS while shipping Android Galaxy phones from 2010, and let Android carry the volume."
+     }
+    },
+    "N2": {
+     "assumptions": [
+      "Developers follow reach plus one simple store, not device count alone.",
+      "A single SDK across device families cuts porting cost enough to matter."
+     ],
+     "comparable": {
+      "case": "Apple App Store (2008)",
+      "note": "More than 10 million downloads in the first weekend, with more than 800 apps at launch.",
+      "source": "apple.com/newsroom, 'iPhone App Store Downloads Top 10 Million in First Weekend', 2008-07-14"
+     }
+    },
+    "N3": {
+     "assumptions": [
+      "Teams paid on hardware margin will not prioritise software and ecosystem metrics.",
+      "A visible incentive change shifts behaviour within a year."
+     ],
+     "comparable": {
+      "case": "Microsoft cloud reset (2014)",
+      "note": "A leadership change at Microsoft re-centred incentives and priorities on cloud services."
+     }
+    },
+    "N4": {
+     "assumptions": [
+      "A separate touch-OS track can be killed cleanly if it misses its gates."
+     ],
+     "comparable": {
+      "case": "Nokia N9 on MeeGo (2011)",
+      "note": "Nokia's own MeeGo touch phone shipped in 2011, after the Windows Phone decision, too late to change the platform outcome."
+     }
+    },
+    "N5": {
+     "assumptions": [
+      "Touch smartphones carry higher contribution margin per unit than the feature-phone mix.",
+      "The sales force can shift mix without losing carrier shelf space."
+     ],
+     "comparable": {
+      "case": "Nokia converged devices (Q4 2007)",
+      "note": "Nokia shipped 18.8 million of about 40.1 million industry converged devices in Q4 2007.",
+      "source": "sec.gov, Nokia Form 6-K, Q4 and full-year 2007 results, 2008-01-24"
+     }
+    },
+    "N6": {
+     "assumptions": [
+      "Overlapping SKUs and platform teams cost more than the volume they protect."
+     ],
+     "comparable": {
+      "case": "Nokia restructuring (2012)",
+      "note": "Devices & Services restructuring charges were expected to reach about EUR 1.8B by the end of 2013.",
+      "source": "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     }
+    },
+    "N7": {
+     "assumptions": [
+      "The board acts faster on share and developer metrics than on unit volume."
+     ],
+     "comparable": {
+      "case": "Nokia and Microsoft open letter (2011)",
+      "note": "The CEOs framed the shift as: \"Today, the battle is moving from one of mobile devices to one of mobile ecosystems\".",
+      "source": "blogs.microsoft.com, open letter from the Nokia and Microsoft CEOs, 2011-02-11"
+     }
+    },
+    "N8": {
+     "assumptions": [
+      "Buyers want touch-first browsing, maps and apps more than keypad speed.",
+      "Discovery can change the roadmap within one product cycle."
+     ],
+     "comparable": {
+      "case": "Apple iPhone (2007)",
+      "note": "Introduced 2007-01-09 and on sale in the US from 2007-06-29 at $499 (4GB) and $599 (8GB).",
+      "source": "apple.com/newsroom, 'iPhone Premieres This Friday Night at Apple Retail Stores', 2007-06-28"
+     }
+    },
+    "N9": {
+     "assumptions": [
+      "US carriers decide which phones premium buyers see first."
+     ],
+     "comparable": {
+      "case": "T-Mobile G1 (2008)",
+      "note": "The first Android phone sold for $179 with a two-year agreement, built with Google and HTC.",
+      "source": "t-mobile.com newsroom, 'T-Mobile Unveils the T-Mobile G1 - the First Phone Powered by Android', 2008-09-23"
+     }
+    },
+    "N10": {
+     "assumptions": [
+      "Emerging-market buyers are price sensitive enough that a cut protects volume."
+     ],
+     "comparable": {
+      "case": "Nokia Mobile Phones (Q2 2012)",
+      "note": "Mobile Phones shipped 73.5 million units in Q2 2012, against 10.2 million Smart Devices.",
+      "source": "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     }
+    },
+    "N11": {
+     "assumptions": [
+      "The installed base will wait for incremental Symbian upgrades instead of switching."
+     ],
+     "comparable": {
+      "case": "Nokia Smart Devices (Q2 2012)",
+      "note": "Smart Devices volumes fell to 10.2 million units, down 39% year on year.",
+      "source": "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     }
+    },
+    "N12": {
+     "assumptions": [
+      "Marketing can close an app-catalogue gap."
+     ],
+     "comparable": {
+      "case": "Nokia Lumia (Q2 2012)",
+      "note": "Lumia volumes reached 4 million units in Q2 2012.",
+      "source": "sec.gov, Nokia Form 6-K, Q2 2012 Interim Report, 2012-07-19"
+     }
+    },
+    "N13": {
+     "assumptions": [
+      "Buying a platform is faster than building one, and integration risk is manageable."
+     ],
+     "comparable": {
+      "case": "Microsoft and Nokia Devices (2013)",
+      "note": "Microsoft agreed to pay EUR 5.44B in total for Devices & Services and a patent licence.",
+      "source": "news.microsoft.com, 'Microsoft to acquire Nokia's devices & services business, license Nokia's patents and mapping services', 2013-09-03"
+     }
+    },
+    "N14": {
+     "assumptions": [
+      "A partner OS with Microsoft's support can reach third place in ecosystems before Symbian volume collapses."
+     ],
+     "comparable": {
+      "case": "Nokia and Microsoft partnership (2011)",
+      "note": "Nokia adopted Windows Phone as its principal smartphone strategy.",
+      "source": "news.microsoft.com, 'Nokia and Microsoft Announce Plans for a Broad Strategic Partnership to Build a New Global Mobile Ecosystem', 2011-02-11"
+     }
+    }
+   }
+  },
+  "glass": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H1 2012: The skydiving reveal",
+     "briefing": "At Google I/O on 2012-06-27, Google demos Glass live, streaming video from skydivers, mountain bikers and rappellers over Hangouts. A secondary report says the Explorer Edition is open for preorder, shipping early 2013 to US-based attendees at $1,500. Rates sit at 0-0.25%.",
+     "weakSignals": [
+      "The demo shows what Glass can film, not what wearers need it for every day."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Product",
+       "subject": "Who is it for?",
+       "prompt": "The reveal drew huge attention. Do we define a first customer now or let Explorers show us?"
+      }
+     ],
+     "sources": [
+      "blog.google, 'Project Glass demo: Hangouts IN Air', Sergey Brin, 2012-06-27",
+      "developers.google.com, Google I/O 2012, June 27-29, 2012, Moscone Center",
+      "eweek.com, 'Google Glass Available to U.S. I/O Attendees for $1,500 in Early 2013', 2012-06-28 (secondary)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H2 2012: Waiting for hardware",
+     "briefing": "Explorer units are promised for early 2013. Developers who paid for preorders have no hardware yet and no clear store or revenue model for Glassware.",
+     "weakSignals": [
+      "Early testers report short battery life during video capture."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Engineering",
+       "subject": "Ship date",
+       "prompt": "Hardware is close but battery and heat are not where we want them. Ship on time or slip?"
+      }
+     ],
+     "sources": [
+      "eweek.com, 'Google Glass Available to U.S. I/O Attendees for $1,500 in Early 2013', 2012-06-28 (secondary)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H1 2013: Explorers in public",
+     "briefing": "Explorer units reach early buyers. Eight members of the Congressional Bi-partisan Privacy Caucus send Google eight questions about Glass, with replies requested by June 14 (secondary report). Some venues begin turning wearers away.",
+     "weakSignals": [
+      "Bystanders cannot tell when Glass is recording."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Policy",
+       "subject": "Privacy letter",
+       "prompt": "Lawmakers want answers on recording and face recognition. What do we commit to?"
+      }
+     ],
+     "sources": [
+      "computerworld.com, report on the Congressional Bi-partisan Privacy Caucus letter to Google, 2013-05-16 (secondary)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H2 2013: Hardware exchange",
+     "briefing": "Google offers Explorers who bought before 2013-10-28 an exchange for updated hardware, with registration open until 2014-02-05. Units delivered after 2013-12-02 are the new version.",
+     "weakSignals": [
+      "Daily wear still runs into battery and heat limits."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Operations",
+       "subject": "Exchange cost",
+       "prompt": "The swap is expensive. Do we fund a wider rollout, or hold volume until the hardware is ready?"
+      }
+     ],
+     "sources": [
+      "support.google.com/glass/answer/3501111, Glass Explorer Edition exchange"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H1 2014: Etiquette and enterprise",
+     "briefing": "Google publishes a do's and don'ts list for Explorers (secondary report). A 'Glass at Work' programme for business developers begins in April 2014 (secondary report).",
+     "weakSignals": [
+      "Hospitals, factories and warehouses ask for hands-free instructions, not cameras."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Partnerships",
+       "subject": "Enterprise pilots",
+       "prompt": "Enterprise software firms want certified Glass partners. Do we prioritise them over consumer apps?"
+      }
+     ],
+     "sources": [
+      "techcrunch.com, report on Google's Glass Explorer do's and don'ts, 2014-02-18 (secondary)",
+      "9to5google.com, report on Glass Enterprise Edition, 2017-07-18 (secondary; 'Glass at Work' began April 2014)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H2 2014: Portfolio review",
+     "briefing": "Google X reviews its hardware bets. The consumer launch has no date, and the team must show either a path to a market or a smaller, cheaper plan.",
+     "weakSignals": [
+      "Leadership asks for unit cost, pilot results and a named customer segment."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Google X",
+       "subject": "Keep, cut or move?",
+       "prompt": "What evidence lets Glass survive the review?"
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H1 2015: Explorer closes",
+     "briefing": "On 2015-01-15 Google says Glass is graduating from Google[x] and closing the Explorer Program; 2015-01-19 is the last day to buy the Explorer Edition (secondary reports quoting Google's post). The enterprise edition later continues: Google says in 2019 that the team has moved from X to Google, and ends sales of Glass Enterprise Edition on 2023-03-15.",
+     "weakSignals": [
+      "Enterprise customers keep using Glass for hands-free work."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Glass",
+       "subject": "What survives?",
+       "prompt": "The consumer programme is closing. What do we carry into the next team?"
+      }
+     ],
+     "sources": [
+      "droid-life.com, 'January 19 is the Last Day to Blow $1500 on the Google Glass Explorer Edition', 2015-01-15 (secondary)",
+      "daringfireball.net, quoting Google's Glass post, 2015-01-15 (secondary)",
+      "blog.google, 'Glass Enterprise Edition 2', Jay Kothari, 2019-05-20",
+      "support.google.com, Glass Enterprise Edition FAQ, 2023-03-15"
+     ]
+    }
+   ],
+   "moves": {
+    "G1": {
+     "assumptions": [
+      "Frontline workers will pay for hands-free instructions where consumers will not.",
+      "Enterprise buyers accept a camera device inside controlled sites."
+     ],
+     "comparable": {
+      "case": "Glass Enterprise Edition 2 (2019)",
+      "note": "Google named AGCO, Deutsche Post DHL Group, Sutter Health and H.B. Fuller as Glass customers.",
+      "source": "blog.google, 'Glass Enterprise Edition 2', Jay Kothari, 2019-05-20"
+     }
+    },
+    "G2": {
+     "assumptions": [
+      "Visible recording cues reduce bystander objections enough to keep venues open.",
+      "Defaults decide behaviour more than written policies do."
+     ],
+     "comparable": {
+      "case": "Snap Spectacles (2016)",
+      "note": "Snap's camera glasses showed an outward light while recording."
+     }
+    },
+    "G3": {
+     "assumptions": [
+      "Battery and heat risk can be retired with one more hardware revision."
+     ],
+     "comparable": {
+      "case": "Glass Explorer exchange (2013)",
+      "note": "Google offered an exchange for Explorer units bought before 2013-10-28.",
+      "source": "support.google.com/glass/answer/3501111, Glass Explorer Edition exchange"
+     }
+    },
+    "G4": {
+     "assumptions": [
+      "A per-seat licence ties price to measured productivity gains."
+     ],
+     "comparable": {
+      "case": "Glass Enterprise Edition 2 (2019)",
+      "note": "Google described customer results as \"faster production times, improved quality, and reduced costs\".",
+      "source": "blog.google, 'Glass Enterprise Edition 2', Jay Kothari, 2019-05-20"
+     }
+    },
+    "G5": {
+     "assumptions": [
+      "Enterprise workflow vendors can bring customers faster than Google can sell directly."
+     ],
+     "comparable": {
+      "case": "Glass at Work (2014)",
+      "note": "A business developer programme for Glass began in April 2014.",
+      "source": "9to5google.com, report on Glass Enterprise Edition, 2017-07-18 (secondary; 'Glass at Work' began April 2014)"
+     }
+    },
+    "G6": {
+     "assumptions": [
+      "Frontline workers will name a repeated task worth automating."
+     ],
+     "comparable": {
+      "case": "Glass Enterprise Edition 2 (2019)",
+      "note": "AGCO, an agricultural equipment maker, is among the named customers.",
+      "source": "blog.google, 'Glass Enterprise Edition 2', Jay Kothari, 2019-05-20"
+     }
+    },
+    "G7": {
+     "assumptions": [
+      "Leadership funds bets that show pilots and unit cost, not demos."
+     ],
+     "comparable": {
+      "case": "Glass team move (2019)",
+      "note": "Google says the Glass team moved from X to Google.",
+      "source": "blog.google, 'Glass Enterprise Edition 2', Jay Kothari, 2019-05-20"
+     }
+    },
+    "G8": {
+     "assumptions": [
+      "A small enterprise core costs less than the consumer team and keeps the option alive."
+     ],
+     "comparable": {
+      "case": "Explorer Program close (2015)",
+      "note": "Explorer Edition sales ended after 2015-01-19.",
+      "source": "droid-life.com, 'January 19 is the Last Day to Blow $1500 on the Google Glass Explorer Edition', 2015-01-15 (secondary)"
+     }
+    },
+    "G9": {
+     "assumptions": [
+      "Clear public rules make venues and bystanders more tolerant."
+     ],
+     "comparable": {
+      "case": "Glass Explorer do's and don'ts (2014)",
+      "note": "Google published guidance on public behaviour for Explorers.",
+      "source": "techcrunch.com, report on Google's Glass Explorer do's and don'ts, 2014-02-18 (secondary)"
+     }
+    },
+    "G10": {
+     "assumptions": [
+      "Fashion and celebrity can make a face-worn camera socially acceptable."
+     ],
+     "comparable": {
+      "case": "Snap Spectacles (2016)",
+      "note": "Snap launched consumer camera glasses at $129.99."
+     }
+    },
+    "G11": {
+     "assumptions": [
+      "Early adopters at $1,500 represent a market that will scale."
+     ],
+     "comparable": {
+      "case": "Glass Explorer Edition (2012)",
+      "note": "A secondary report says Explorer units would ship early 2013 to US-based I/O attendees at $1,500.",
+      "source": "eweek.com, 'Google Glass Available to U.S. I/O Attendees for $1,500 in Early 2013', 2012-06-28 (secondary)"
+     }
+    },
+    "G12": {
+     "assumptions": [
+      "Consumer demand will absorb mass-produced units at a viable price."
+     ],
+     "comparable": {
+      "case": "Glass Enterprise Edition end of sale (2023)",
+      "note": "Google stopped selling Glass Enterprise Edition on 2023-03-15.",
+      "source": "support.google.com, Glass Enterprise Edition FAQ, 2023-03-15"
+     }
+    },
+    "G13": {
+     "assumptions": [
+      "Paid bounties create a self-sustaining app marketplace."
+     ],
+     "comparable": {
+      "case": "Google I/O 2012",
+      "note": "Glass was shown to developers at I/O, June 27-29, 2012.",
+      "source": "developers.google.com, Google I/O 2012, June 27-29, 2012, Moscone Center"
+     }
+    },
+    "G14": {
+     "assumptions": [
+      "Capture features drive adoption faster than privacy concerns slow it."
+     ],
+     "comparable": {
+      "case": "Congressional privacy letter (2013)",
+      "note": "Eight members of the Bi-partisan Privacy Caucus sent Google eight questions on Glass (secondary report).",
+      "source": "computerworld.com, report on the Congressional Bi-partisan Privacy Caucus letter to Google, 2013-05-16 (secondary)"
+     }
+    }
+   }
+  },
+  "blockbuster": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 2000: The store chain at its height",
+     "briefing": "The chain rents tapes and DVDs through thousands of stores and earns a large share of its rental revenue from late fees. The Fed's target is 6.50%, the top of the cycle. A small by-mail DVD rental startup is losing money. Both of its co-founders later wrote that it offered itself to the chain for about $50 million and was turned down; the chain's chief executive of the time disputes that serious talks took place.",
+     "weakSignals": [
+      "DVD players are spreading fast, and a DVD is light enough to mail.",
+      "Customers complain about late fees more than about price."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Strategy",
+       "subject": "A small mail-order startup",
+       "prompt": "A by-mail DVD rental company is looking for a buyer. It is small and unprofitable. Do we buy it, copy it, or ignore it?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "Newsweek fact check on the reported Netflix offer, citing the co-founders' books (second-hand account)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "2001: Rates fall, the mail rival grows",
+     "briefing": "The Fed cut its target eleven times during 2001, from 6.50% to 1.75%. The by-mail rival keeps growing subscribers while the chain's stores still carry most of the market.",
+     "weakSignals": [
+      "The mail rival's customers rent more titles per month than store customers.",
+      "Studios begin selling DVDs to own at prices close to a few rentals."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Stores",
+       "subject": "Our own mail service?",
+       "prompt": "We could test a by-mail subscription under our brand. It would compete with our own stores. Do we start now?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "2002-2003: Cheap money, slow change",
+     "briefing": "The Fed's target fell to 1.00% by June 2003. Store rentals still pay the bills, but each year more households buy DVDs outright or try mail rental.",
+     "weakSignals": [
+      "Leases signed in the 1990s run for years, whatever happens to store traffic.",
+      "The parent media company is preparing to separate the chain."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Leases and footprint",
+       "prompt": "Some leases come up for renewal. Do we start shrinking the store base now, while traffic still looks healthy?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "2004: Split-off and a big bet",
+     "briefing": "The parent media company completed the chain's split-off in October 2004. Before that, the chain paid a special distribution of $5 a share, about $905.6 million, financed with new debt including $300 million of 9.25% notes due 2012. The chain launched its US online rental service in August and announced it would end late fees from 1 January 2005. It reported a 2004 net loss of $1,248.8 million, including a $1,504.4 million impairment, on revenue of $6,053.2 million. The Fed's target is 1.00% at the start of the year.",
+     "weakSignals": [
+      "Long-term debt including capital leases stands at about $1,119.7 million at year end.",
+      "The company itself projected that ending late fees would cut 2005 revenue by $400 to $450 million."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "The distribution",
+       "prompt": "The parent wants the special distribution paid before the split-off. Do we accept the leverage, or push back?"
+      },
+      {
+       "from": "Head of Marketing",
+       "subject": "No more late fees",
+       "prompt": "Ending late fees will be popular and very expensive. Do we go ahead, or price a monthly pass instead?"
+      }
+     ],
+     "sources": [
+      "Blockbuster Inc. Form 10-K for fiscal 2004, filed 2005-03 (sec.gov)",
+      "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "2005: The activist and the cost of no late fees",
+     "briefing": "Late fees ended in US stores on 1 January. The chain later reported that the change cut rental revenue by over $500 million and cost about $60 million in marketing and implementation. Extended-viewing-fee revenue in the first half was $50.7 million against $334.1 million a year earlier. In March the chain settled with 47 states and the District of Columbia over how the change was advertised. At the annual meeting on 11 May, an activist investor's slate won all three contested board seats. The Fed's target is 2.25% at the start of the year.",
+     "weakSignals": [
+      "Online subscribers reach about 1.2 million by year end.",
+      "The new directors want cost cuts and a clear plan for the stores."
+     ],
+     "inbox": [
+      {
+       "from": "General Counsel",
+       "subject": "The activist",
+       "prompt": "The activist and two allies now sit on the board. Do we fight on, or settle with a public succession plan?"
+      }
+     ],
+     "sources": [
+      "Blockbuster Inc. Form 10-K for fiscal 2005, filed 2006-03 (sec.gov)",
+      "Blockbuster Inc. Form 10-Q for Q2 2005 (sec.gov)",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), May 2005",
+      "NBC News / Associated Press, 2005-03-29 (settlement amount second-hand)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "2006: Total Access",
+     "briefing": "The Fed raised its target to 5.25% by June 2006. On 1 November the chain announced Total Access, letting online subscribers return mail rentals in its stores for a free in-store rental. Online subscribers were about 1.5 million at the end of September and about 2.2 million by year end. Revenue for 2006 was $5.52 billion and stores fell to 8,360.",
+     "weakSignals": [
+      "Each in-store exchange costs the chain a rental it would have sold.",
+      "Debt including capital leases is about $984.2 million at year end."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Online",
+       "subject": "Total Access pricing",
+       "prompt": "Total Access is winning subscribers fast and costing money faster. Do we keep the price low to take share?"
+      }
+     ],
+     "sources": [
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2006-11-01",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2007-01",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "2007: Streaming arrives",
+     "briefing": "On 16 January the by-mail rival added instant watching to its subscriptions at no extra charge, starting with about 1,000 titles. The chain reached about 3.0 million online subscribers by the end of the first quarter, but lost $46.4 million in that quarter, including an extra $35 million advertising campaign. A new chairman and chief executive took office on 2 July. The chain bought the Movielink download service in August for $6.6 million. The Fed's target is 5.25% at the start of the year.",
+     "weakSignals": [
+      "Streaming starts small, but it needs no stores and no postage.",
+      "Free cash flow for the first quarter was about minus $155 million."
+     ],
+     "inbox": [
+      {
+       "from": "New chief executive",
+       "subject": "Where to spend",
+       "prompt": "We can fund Total Access, stores or digital, but not all three. Which do we cut?"
+      }
+     ],
+     "sources": [
+      "Netflix press release, 2007-01-16 (about.netflix.com)",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2007-04",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2007-07-02",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2007-08",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "2008: Kiosks and a credit crunch",
+     "briefing": "Rental kiosks spread through grocery and drug stores: the leading kiosk operator's parent reported 13,700 DVD kiosks at the end of 2008. The chain offered in February to buy a struggling electronics retailer, made the offer public in April and withdrew it on 1 July. Credit markets froze after the September failures. The Fed's target is 4.25% at the start of the year.",
+     "weakSignals": [
+      "Kiosk rentals are reported as about a dollar a night; that price is a second-hand figure.",
+      "Stores fell to 7,405 at the start of 2009."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "The electronics chain",
+       "prompt": "We could buy a bankrupt electronics retailer and fill its stores with our products. Do we bid?"
+      }
+     ],
+     "sources": [
+      "Coinstar, Inc. Forms 10-K for 2008, 2009 and 2010 (sec.gov)",
+      "CBS News / Associated Press, 2008-07-01",
+      "Blockbuster Inc. Form 10-K for fiscal 2009, filed 2010-03 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 9,
+     "title": "2009: Losses and a warning",
+     "briefing": "The Fed's target range has been 0-0.25% since 16 December 2008. The chain reported a 2009 net loss of $558.2 million, including a $369.2 million impairment, on revenue of $4.06 billion, and its annual report carried a going-concern warning. Kiosks reached 22,400 at the kiosk operator's parent. Stores fell to 6,520.",
+     "weakSignals": [
+      "Debt including capital leases is about $963.6 million.",
+      "Studios hold back new releases from kiosks to protect sales."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "Lenders want a plan",
+       "prompt": "Bondholders want to see how the debt gets paid. What do we put in front of them?"
+      }
+     ],
+     "sources": [
+      "Blockbuster Inc. Form 10-K for fiscal 2009, filed 2010-03 (sec.gov)",
+      "Coinstar, Inc. Forms 10-K for 2008, 2009 and 2010 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 10,
+     "title": "2010: The debt holders' review",
+     "briefing": "The NYSE said on 1 July that it would delist the shares, and trading was suspended from 7 July. In history the chain filed a pre-arranged Chapter 11 case on 23 September 2010, aiming to cut debt from nearly $1 billion to $100 million or less. The leading kiosk operator ran about 30,200 kiosks by year end.",
+     "weakSignals": [
+      "About 3,000 US stores remain in September.",
+      "A satellite TV company would later win the bankruptcy auction in April 2011."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "The final review",
+       "prompt": "The debt holders will judge the turnaround now. What is the case that the company should survive?"
+      }
+     ],
+     "sources": [
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2010-07-01",
+      "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2010-09-23",
+      "Coinstar, Inc. Forms 10-K for 2008, 2009 and 2010 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "B1": {
+     "assumptions": [
+      "A small online team inside a big chain can move at startup speed.",
+      "Mail rental will grow into a large business, not a niche."
+     ],
+     "comparable": {
+      "case": "Netflix offer account, 2000",
+      "note": "Both co-founders later wrote that the startup offered itself for about $50 million and was turned down; the chain's then chief executive disputes it. Second-hand account.",
+      "source": "Newsweek fact check citing the co-founders' books"
+     }
+    },
+    "B2": {
+     "assumptions": [
+      "Store customers will try mail rental under a brand they know.",
+      "Starting early is cheaper than catching up later."
+     ],
+     "comparable": {
+      "case": "Blockbuster Online, 2004",
+      "note": "The chain launched US online rental in August 2004 and reached about 1.2 million subscribers by the end of 2005.",
+      "source": "Blockbuster Inc. Form 10-K for fiscal 2005, filed 2006-03 (sec.gov)"
+     }
+    },
+    "B3": {
+     "assumptions": [
+      "Low leverage leaves room to fund the shift to mail and digital.",
+      "The parent will accept a smaller distribution to complete the separation."
+     ],
+     "comparable": {
+      "case": "Blockbuster split-off, 2004",
+      "note": "The chain paid a $5-a-share special distribution of about $905.6 million, financed with new debt, before the split-off.",
+      "source": "Blockbuster Inc. Form 10-K for fiscal 2004, filed 2005-03 (sec.gov)"
+     }
+    },
+    "B4": {
+     "assumptions": [
+      "Customers will pay a monthly price to be free of late fees.",
+      "A pass keeps some of the late-fee revenue that a full stop gives away."
+     ],
+     "comparable": {
+      "case": "End of late fees, 2005",
+      "note": "The chain later reported the change cut rental revenue by over $500 million.",
+      "source": "Blockbuster Inc. Form 10-K for fiscal 2005, filed 2006-03 (sec.gov)"
+     }
+    },
+    "B5": {
+     "assumptions": [
+      "In-store returns are a real advantage that a mail-only rival cannot copy.",
+      "Share won now will stay after the price rises."
+     ],
+     "comparable": {
+      "case": "Total Access, 2006-2007",
+      "note": "Online subscribers rose to about 3.0 million by early 2007 while the first quarter of 2007 lost $46.4 million.",
+      "source": "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), 2007-04"
+     }
+    },
+    "B6": {
+     "assumptions": [
+      "Store traffic will keep falling, so smaller is cheaper than later.",
+      "Landlords will renegotiate before the leases run out."
+     ],
+     "comparable": {
+      "case": "Blockbuster store count",
+      "note": "Stores fell from 9,094 at the end of 2004 to 6,520 at the start of 2010.",
+      "source": "Blockbuster Inc. Form 10-K for fiscal 2009, filed 2010-03 (sec.gov)"
+     }
+    },
+    "B7": {
+     "assumptions": [
+      "A settled board decides faster than a divided one.",
+      "A public succession plan calms lenders and staff."
+     ],
+     "comparable": {
+      "case": "2005 annual meeting",
+      "note": "An activist investor's slate won all three contested seats.",
+      "source": "Blockbuster Inc. Form 8-K exhibit 99.1 (sec.gov), May 2005"
+     }
+    },
+    "B8": {
+     "assumptions": [
+      "Kiosks reach customers who will not drive to a store.",
+      "Being first into the best grocery locations matters."
+     ],
+     "comparable": {
+      "case": "Redbox kiosks",
+      "note": "The kiosk operator's parent grew from 13,700 DVD kiosks in 2008 to about 30,200 Redbox kiosks in 2010.",
+      "source": "Coinstar, Inc. Forms 10-K for 2008, 2009 and 2010 (sec.gov)"
+     }
+    },
+    "B9": {
+     "assumptions": [
+      "Studios will license titles to a digital service they do not fear.",
+      "Customers will watch on screens other than a TV."
+     ],
+     "comparable": {
+      "case": "Netflix instant watching, 2007",
+      "note": "Launched at no extra charge with about 1,000 titles.",
+      "source": "Netflix press release, 2007-01-16 (about.netflix.com)"
+     }
+    },
+    "B10": {
+     "assumptions": [
+      "Lenders will extend now on better terms than later.",
+      "Time is worth more than a lower coupon."
+     ],
+     "comparable": {
+      "case": "Corporate refinancing before the 2008 credit crunch",
+      "note": "Firms that pushed out maturities before late 2008 had more time when credit froze."
+     }
+    },
+    "B11": {
+     "assumptions": [
+      "Bigger stores can sell more kinds of products.",
+      "A bankrupt chain is cheap enough to fix."
+     ],
+     "comparable": {
+      "case": "Circuit City offer, 2008",
+      "note": "The chain offered in February 2008, went public in April and withdrew on 1 July.",
+      "source": "CBS News / Associated Press, 2008-07-01"
+     }
+    },
+    "B12": {
+     "assumptions": [
+      "Customers have nowhere else to go.",
+      "Late fees are a fair price for holding a title."
+     ],
+     "comparable": {
+      "case": "Late-fee backlash",
+      "note": "Late fees were the main customer complaint the chain itself chose to end in 2005.",
+      "source": "Blockbuster Inc. Form 10-K for fiscal 2004, filed 2005-03 (sec.gov)"
+     }
+    },
+    "B13": {
+     "assumptions": [
+      "Shareholders value cash now over a costly transition.",
+      "The store business can carry the payout."
+     ],
+     "comparable": {
+      "case": "Quibi",
+      "note": "Spent its capital before proving demand, as in the Inflection Quibi case."
+     }
+    },
+    "B14": {
+     "assumptions": [
+      "More stores mean more share of a stable market.",
+      "Owning franchise stores keeps all the margin."
+     ],
+     "comparable": {
+      "case": "Nokia smartphone response",
+      "note": "Doubled down on its existing model while the market moved, as in the Inflection Nokia case."
+     }
+    }
+   }
+  },
+  "tesla": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 2008: Crisis and a new chief executive",
+     "briefing": "Tesla shipped its first Roadster in February 2008. On 15 October it changed chief executive, cut staff (about 60 people, its filing says), closed its Detroit-area office and pushed back the Model S sedan. On 2 November it announced a $40 million convertible financing commitment from major investors. The Fed cut from 2.00% to 1.50% and 1.00% in October, then to a 0-0.25% range on 16 December. Tesla lost $82.8 million in 2008.",
+     "weakSignals": [
+      "Suppliers ask for cash up front as the auto sector wobbles.",
+      "Each Roadster still costs more to build than planned."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Weeks of cash",
+       "prompt": "Cash covers only a few months. Do we close an insider bridge before year end, cut harder, or both?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "Tesla Motors press release, 2008-11-02",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "Fortune and VentureBeat, 2008-10-15",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 2009: Detroit falls, a partner arrives",
+     "briefing": "Chrysler filed for Chapter 11 on 30 April and General Motors on 1 June. Tesla unveiled the Model S on 26 March at $49,900 after a $7,500 tax credit. On 19 May a German automaker bought a stake of nearly 10% with a board seat. On 23 June the Department of Energy announced a loan of about $465 million, about $365 million for the sedan and about $100 million for a powertrain plant.",
+     "weakSignals": [
+      "Reservations for the sedan are coming in before the car exists.",
+      "The federal loan needs matching private money before it can be drawn."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Business Development",
+       "subject": "Loan terms",
+       "prompt": "The federal loan is announced but not signed. Do we commit to the matching equity and the milestones it demands?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "U.S. Department of Energy, loan announcement 2009-06-23",
+      "Tesla Motors press release, 2009-03-26",
+      "CBS News and Associated Press coverage, 2009-04-30 and 2009-06-01",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 2009: Roadsters out the door",
+     "briefing": "An Abu Dhabi investment firm bought 40% of the German automaker's stake on 13 July. Tesla sold 937 Roadsters by the end of 2009 and lost $55.7 million for the year, less than in 2008. Cash was $106.5 million at 30 September.",
+     "weakSignals": [
+      "Other automakers want battery packs and drivetrains for their own electric pilots.",
+      "Battery cost overruns still squeeze Roadster margins."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Powertrain",
+       "subject": "Sell our drivetrain?",
+       "prompt": "Two automakers want our battery packs. Selling to them earns cash and credibility, but takes engineers off the sedan."
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 2010: The loan and a factory",
+     "briefing": "The Department of Energy loan was signed on 20 January. The Fremont joint-venture plant built its last car on 1 April. By 31 March Tesla had sold 1,063 Roadsters in 22 countries, but cash was down to $61.5 million. On 20 May it announced that a Japanese automaker would buy $50 million of its stock at the IPO and that it would buy part of the idle Fremont plant site. Tesla priced its IPO on 28 June at $17 a share, raising $226.1 million gross; the shares closed their first day at $23.89.",
+     "weakSignals": [
+      "Building in an existing plant could save years and capital.",
+      "Some investors doubt a small automaker can ever earn a profit."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "The factory",
+       "prompt": "We can buy part of the Fremont plant cheaply with a partner. Do we take it, or build somewhere new?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "Tesla Motors press release, 2010-05-20",
+      "Toyota global newsroom, 2010-04-02",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 2010: Fremont is ours",
+     "briefing": "Tesla completed the purchase of part of the Fremont site, about 210 acres for about $42 million, on 19 October 2010. The sedan is planned to start production there. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Company-owned stores are drawing visitors in malls rather than on auto rows.",
+      "Dealers watch how a direct-sales automaker fares."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Sales",
+       "subject": "Stores or dealers?",
+       "prompt": "Franchise dealers would cost us nothing up front. Our own stores cost more but control the experience. Which way?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2011: Tooling up",
+     "briefing": "The sedan is in development at Fremont. Tesla funds tooling from its IPO proceeds, the federal loan and revenue from Roadsters and drivetrain contracts. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Short sellers bet against the shares ahead of the sedan launch.",
+      "Suppliers for a new sedan need volume commitments."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Manufacturing",
+       "subject": "Ramp plan",
+       "prompt": "A faster ramp brings revenue sooner and risks quality. A slower one burns cash for longer. Which do we plan for?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "H2 2011: Federal loans under attack",
+     "briefing": "A solar maker with a Department of Energy loan guarantee ceased operations and filed for bankruptcy in September 2011, and a House committee held hearings on the loan. The sedan's launch is set for mid-2012. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Critics lump every federally backed company together.",
+      "Reservation holders want a delivery date."
+     ],
+     "inbox": [
+      {
+       "from": "General Counsel",
+       "subject": "Loan covenants",
+       "prompt": "The federal loan's covenants are tight against the launch timing. Do we ask to amend them now or later?"
+      }
+     ],
+     "sources": [
+      "DOE Office of Inspector General Special Report 11-0078-I, 2015-08-24 (energy.gov)",
+      "House hearing CHRG-112hhrg74404, 2011-09-14 (govinfo.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "H1 2012: First sedans",
+     "briefing": "Tesla delivered the first Model S sedans at Fremont on 22 June 2012. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Early reviews praise the car; production is slow.",
+      "Every week of a slow ramp burns cash."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Charging",
+       "subject": "A charging network",
+       "prompt": "Long trips need fast chargers along highways. Do we build our own network and make it free for owners?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors press release, 2012-06-22",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 9,
+     "title": "H2 2012: Chargers, a raise and dealer suits",
+     "briefing": "On 24 September Tesla opened its first six free Supercharger stations in California, and the federal loan was amended the same day. It sold about 6.93 million shares at $28.25 in a follow-on offering of about $195.7 million. Dealer associations sued in Massachusetts and New York over company-owned stores. Tesla built about 2,650 Model S sedans in 2012 and lost $396.2 million for the year.",
+     "weakSignals": [
+      "Year-end cash is $201.9 million.",
+      "The production ramp is slower than the plan."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Cash before profit",
+       "prompt": "We may need cash before the first profitable quarter. Raise again now, or squeeze the ramp?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)",
+      "Tesla Motors press release, 2012-09-24",
+      "NPR, 2012-11-09",
+      "Tesla Motors, Inc. Form 10-K for 2012 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 10,
+     "title": "H1 2013: The Street's review",
+     "briefing": "Tesla reported a first-quarter net profit of $11.2 million on 8 May 2013, on revenue of $561.8 million and about 4,900 Model S deliveries, helped by about $68 million of emissions credits. In May it raised about $313 million in stock and $600 million in convertible notes, and on 22 May it repaid the remaining $451.8 million of the federal loan.",
+     "weakSignals": [
+      "Much of the quarter's profit came from selling emissions credits.",
+      "Short sellers now face a profitable quarter."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "The verdict",
+       "prompt": "The market will judge the sedan, the stores and the loan on this quarter. What is the case that the strategy worked?"
+      }
+     ],
+     "sources": [
+      "Tesla Motors Q1 2013 shareholder letter, 2013-05-08 (sec.gov)",
+      "Tesla Motors press release, 2013-05-22",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "T1": {
+     "assumptions": [
+      "An existing plant saves years of construction.",
+      "A partner's stake makes suppliers take a small automaker seriously."
+     ],
+     "comparable": {
+      "case": "Fremont site, 2010",
+      "note": "Tesla bought about 210 acres of the former joint-venture plant for about $42 million.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T2": {
+     "assumptions": [
+      "Owning the store lets the company explain an unfamiliar product.",
+      "Free fast charging removes the biggest objection to long trips."
+     ],
+     "comparable": {
+      "case": "Superchargers, 2012",
+      "note": "The first six free stations opened in California on 24 September 2012.",
+      "source": "Tesla Motors press release, 2012-09-24"
+     }
+    },
+    "T3": {
+     "assumptions": [
+      "Each stage proves a risk before the next spends money.",
+      "A frozen scope ships sooner."
+     ],
+     "comparable": {
+      "case": "Roadster to sedan",
+      "note": "Tesla sold 937 Roadsters by end-2009 while developing the sedan.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T4": {
+     "assumptions": [
+      "A low-cost federal loan funds a factory no private lender would.",
+      "Matching equity shows the lender others believe in the plan."
+     ],
+     "comparable": {
+      "case": "DOE loan, 2009-2010",
+      "note": "About $465 million announced in June 2009 and signed in January 2010.",
+      "source": "U.S. Department of Energy, loan announcement 2009-06-23"
+     }
+    },
+    "T5": {
+     "assumptions": [
+      "Insiders will put in more to protect what they own.",
+      "A bridge buys time for the next real round."
+     ],
+     "comparable": {
+      "case": "Tesla financing, November 2008",
+      "note": "A $40 million convertible financing commitment from major investors.",
+      "source": "Tesla Motors press release, 2008-11-02"
+     }
+    },
+    "T6": {
+     "assumptions": [
+      "A strategic investor adds credibility as well as cash.",
+      "A battery supply deal earns revenue from the same engineering."
+     ],
+     "comparable": {
+      "case": "German automaker stake, 2009",
+      "note": "Bought a stake of nearly 10% with a board seat on 19 May 2009.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T7": {
+     "assumptions": [
+      "Cutting non-core work extends runway without hurting the sedan.",
+      "The team will accept cuts if the plan is clear."
+     ],
+     "comparable": {
+      "case": "October 2008 cuts",
+      "note": "Tesla cut about 60 jobs and closed its Detroit-area office.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T8": {
+     "assumptions": [
+      "Public investors will fund growth before profit.",
+      "A listing gives suppliers and partners confidence."
+     ],
+     "comparable": {
+      "case": "Tesla IPO, 2010",
+      "note": "Priced at $17, raising $226.1 million gross; first-day close $23.89.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T9": {
+     "assumptions": [
+      "Selling packs and drivetrains earns cash and proves the technology.",
+      "Partners will not become competitors."
+     ],
+     "comparable": {
+      "case": "Drivetrain contracts",
+      "note": "Other automakers bought battery packs and drivetrains for electric pilots in 2009-2010.",
+      "source": "Tesla Motors, Inc. Form S-1 and S-1/A, 2010 (sec.gov)"
+     }
+    },
+    "T10": {
+     "assumptions": [
+      "Customers will put down deposits for a car they cannot yet drive.",
+      "Deposits are a demand signal investors will believe."
+     ],
+     "comparable": {
+      "case": "Model S unveiling, 2009",
+      "note": "Unveiled on 26 March 2009 at $49,900 after a tax credit.",
+      "source": "Tesla Motors press release, 2009-03-26"
+     }
+    },
+    "T11": {
+     "assumptions": [
+      "An incumbent will keep the brand and team.",
+      "Cash now beats an uncertain future."
+     ],
+     "comparable": {
+      "case": "Google Reader",
+      "note": "A product shut down while its users still cared, as in the Inflection Reader case."
+     }
+    },
+    "T12": {
+     "assumptions": [
+      "Dealers bring a network at no up-front cost.",
+      "Dealers will sell an electric car with enthusiasm."
+     ],
+     "comparable": {
+      "case": "Franchise auto retail",
+      "note": "Dealers earn much of their profit from service, which electric cars need less."
+     }
+    },
+    "T13": {
+     "assumptions": [
+      "Scale lowers cost per car fast enough to pay for itself.",
+      "The team can launch three vehicles at once."
+     ],
+     "comparable": {
+      "case": "Quibi",
+      "note": "Launched big before proving demand, as in the Inflection Quibi case."
+     }
+    },
+    "T14": {
+     "assumptions": [
+      "Volume now will drive battery costs down later.",
+      "Buyers will stay when prices rise."
+     ],
+     "comparable": {
+      "case": "Uber subsidies",
+      "note": "Subsidized prices to win share, as in the Inflection Uber case."
+     }
+    }
+   }
+  },
+  "airbnb": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "Q1 2020: The bookings collapse",
+     "briefing": "The WHO characterized COVID-19 as a pandemic on 11 March 2020 and travel stopped. Airbnb's gross nights and experiences booked fell 42% from a year earlier in March. The Fed cut to 1.00-1.25% on 3 March and to 0-0.25% on 15 March. On 30 March the company told hosts it would let guests cancel many bookings for a full refund or credit, and set up a $250 million fund to pay hosts 25% of what they would have received under their own cancellation policies, plus a $10 million Superhost relief fund.",
+     "weakSignals": [
+      "Hosts are angry that guests get refunds while they lose income.",
+      "Many bookings that remain are for stays close to home."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "Cash runway",
+       "prompt": "Revenue has nearly stopped. Do we take expensive rescue capital now, before we need it, or wait for better terms?"
+      },
+      {
+       "from": "Head of Community",
+       "subject": "Hosts are revolting",
+       "prompt": "Hosts say the refund policy breaks their trust. How do we support them without breaking guest trust?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)",
+      "Airbnb newsroom, letter to hosts, 2020-03-30",
+      "WHO Director-General remarks, 2020-03-11 (who.int)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "Q2 2020: Rescue capital and a hard cut",
+     "briefing": "On 6 April Airbnb announced $1 billion of debt and equity from two investment firms, then a second $1 billion term loan; its S-1 shows $2.0 billion of term loans taken in April. Gross nights and experiences booked fell 72% in April to 8.7 million. On 5 May the chief executive announced the company would cut nearly 1,900 of about 7,500 staff, about 25%, pause transportation and studios, and reduce hotels and luxury. The S-1 later gives about 1,800.",
+     "weakSignals": [
+      "Bookings recover first for stays within driving distance.",
+      "Longer stays rise as offices close."
+     ],
+     "inbox": [
+      {
+       "from": "Chief executive",
+       "subject": "The cut",
+       "prompt": "We have to cut about a quarter of the company. How do we do it so that those who stay still trust us?"
+      }
+     ],
+     "sources": [
+      "Airbnb newsroom, 2020-04-06",
+      "Airbnb newsroom, CEO memo to staff, 2020-05-05",
+      "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "Q3 2020: Profit returns",
+     "briefing": "Nearby stays recovered over the summer and Airbnb returned to a net profit of $219.3 million in the third quarter. For the first nine months of 2020 revenue was $2.52 billion, down 32%, with a net loss of $696.9 million. The company filed to go public on 16 November.",
+     "weakSignals": [
+      "Cities tighten short-term rental rules after party incidents.",
+      "The IPO window is open for growth companies."
+     ],
+     "inbox": [
+      {
+       "from": "CFO",
+       "subject": "IPO timing",
+       "prompt": "We could list in December. Investors are hungry, but the pandemic is not over. Go now or wait?"
+      }
+     ],
+     "sources": [
+      "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)",
+      "Airbnb Q3 2021 shareholder letter, 2021-11-02 (sec.gov Form 8-K)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "Q4 2020: The IPO",
+     "briefing": "Airbnb priced its IPO on 9 December at $68 a share, selling 51.3 million shares for about $3.4 billion gross. On its first trading day the shares opened at $146 and closed at $144.71. A winter infection wave slows the recovery. Fourth-quarter revenue was $859.3 million; full-year 2020 revenue was $3,378.2 million, down 30%, and the net loss was $4,584.7 million, mostly from IPO-related stock compensation and warrant charges.",
+     "weakSignals": [
+      "The FDA authorizes a first vaccine for emergency use on 11 December.",
+      "Online travel agencies spend to win vacation rentals."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Product",
+       "subject": "What to build next",
+       "prompt": "Guests do not know where they want to go, only that they want to get away. Do we rebuild search around flexibility?"
+      }
+     ],
+     "sources": [
+      "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)",
+      "Airbnb Q4 2020 shareholder letter, 2021-02 (sec.gov Form 8-K)",
+      "CNBC, 2020-12-10",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "Q1 2021: Vaccines and pent-up demand",
+     "briefing": "Vaccinations spread after the FDA authorized the first vaccine for emergency use on 11 December 2020. First-quarter revenue was $887 million. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Searches for summer stays climb.",
+      "Hosts who left during 2020 are slow to return."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Supply",
+       "subject": "Not enough hosts",
+       "prompt": "Demand is coming back faster than hosts. How do we bring hosts back?"
+      }
+     ],
+     "sources": [
+      "Airbnb Q4 2021 shareholder letter, 2022-02 (sec.gov Form 8-K)",
+      "U.S. FDA, Pfizer-BioNTech EUA letter and review memo (fda.gov)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "Q2 2021: Flexible search",
+     "briefing": "Airbnb shipped flexible search, I'm Flexible, in its 2021 product release on 24 May. Second-quarter revenue was $1,335 million.",
+     "weakSignals": [
+      "Online travel agencies push into vacation rentals.",
+      "Long stays are now a lasting share of nights."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Marketing",
+       "subject": "Paid ads or brand?",
+       "prompt": "Competitors are spending on search ads. Do we spend to match them, or keep leaning on brand and direct traffic?"
+      }
+     ],
+     "sources": [
+      "Airbnb newsroom, 2021 product release, 2021-05-24",
+      "Airbnb Q4 2021 shareholder letter, 2022-02 (sec.gov Form 8-K)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 7,
+     "title": "Q3 2021: Record quarter",
+     "briefing": "Third-quarter revenue was $2,237.4 million and net income $833.9 million, a record. More than 40% of gross nights were within 300 miles of guests' homes, up from 32% in Q3 2019, and stays of 28 nights or more were 20% of nights, up from 14%.",
+     "weakSignals": [
+      "The Omicron variant is about to appear.",
+      "Investors ask whether the pandemic patterns will last."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "What lasts?",
+       "prompt": "Nearby and long stays drove the recovery. Do we keep building around them as travel returns to normal?"
+      }
+     ],
+     "sources": [
+      "Airbnb Q3 2021 shareholder letter, 2021-11-02 (sec.gov Form 8-K)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 8,
+     "title": "Q4 2021: The Street's review",
+     "briefing": "Fourth-quarter revenue was $1,532.2 million and stays of 28 nights or more were 22% of nights. Full-year 2021 revenue was $5,991.8 million and the net loss $352.0 million. The WHO named Omicron a variant of concern on 26 November. The Fed's target range stays at 0-0.25%.",
+     "weakSignals": [
+      "Investors compare the company with online travel agencies on margin.",
+      "Rate rises are expected in 2022."
+     ],
+     "inbox": [
+      {
+       "from": "Board",
+       "subject": "The verdict",
+       "prompt": "The market will judge the restructuring and the product bets on 2021. What is the case that they worked?"
+      }
+     ],
+     "sources": [
+      "Airbnb Q4 2021 shareholder letter, 2022-02 (sec.gov Form 8-K)",
+      "WHO, Omicron variant of concern classification, 2021-11-26 (who.int)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "H1": {
+     "assumptions": [
+      "Focus on the core business recovers faster than spreading thin.",
+      "Paused bets can restart later if they still make sense."
+     ],
+     "comparable": {
+      "case": "Airbnb May 2020 restructuring",
+      "note": "Paused transportation and studios and reduced hotels and luxury.",
+      "source": "Airbnb newsroom, CEO memo to staff, 2020-05-05"
+     }
+    },
+    "H2": {
+     "assumptions": [
+      "Expensive capital now beats running out of cash later.",
+      "Lenders will not offer better terms if things get worse."
+     ],
+     "comparable": {
+      "case": "Airbnb April 2020 financing",
+      "note": "$2.0 billion of term loans in April 2020.",
+      "source": "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)"
+     }
+    },
+    "H3": {
+     "assumptions": [
+      "Hosts and staff who are treated fairly come back.",
+      "A transparent cut keeps the trust of those who stay."
+     ],
+     "comparable": {
+      "case": "Airbnb host fund and staff memo, 2020",
+      "note": "A $250 million host fund and severance terms set out in the chief executive's memo.",
+      "source": "Airbnb newsroom, 2020-03-30 and 2020-05-05"
+     }
+    },
+    "H4": {
+     "assumptions": [
+      "Guests will travel close to home and stay longer.",
+      "Search that matches how people travel now wins bookings."
+     ],
+     "comparable": {
+      "case": "Airbnb nearby and long stays",
+      "note": "Stays of 28 nights or more rose to 20% of Q3 2021 nights from 14% two years earlier.",
+      "source": "Airbnb Q3 2021 shareholder letter, 2021-11-02 (sec.gov Form 8-K)"
+     }
+    },
+    "H5": {
+     "assumptions": [
+      "Guests who get refunds trust the platform later.",
+      "Hosts can be compensated separately."
+     ],
+     "comparable": {
+      "case": "Extenuating-circumstances policy, 2020",
+      "note": "Full refunds or credits for many cancelled bookings, with a $250 million host fund.",
+      "source": "Airbnb newsroom, 2020-03-30"
+     }
+    },
+    "H6": {
+     "assumptions": [
+      "Brand and direct traffic hold up without paid ads.",
+      "Marketing spend buys little when nobody can travel."
+     ],
+     "comparable": {
+      "case": "Brand-led demand",
+      "note": "Consumer brands that rely on direct traffic can cut paid ads with less loss of demand."
+     }
+    },
+    "H7": {
+     "assumptions": [
+      "A single deep cut is better than repeated small ones.",
+      "Generous severance keeps the employer brand intact."
+     ],
+     "comparable": {
+      "case": "Airbnb May 2020 layoff",
+      "note": "Nearly 1,900 of about 7,500 staff, about 25%, per the memo; the S-1 gives about 1,800.",
+      "source": "Airbnb newsroom, CEO memo to staff, 2020-05-05"
+     }
+    },
+    "H8": {
+     "assumptions": [
+      "Guests stuck at home will pay for live experiences online.",
+      "Hosts can earn without travel."
+     ],
+     "comparable": {
+      "case": "Online experiences",
+      "note": "A virtual version of hosted activities, tested while travel was shut."
+     }
+    },
+    "H9": {
+     "assumptions": [
+      "Public investors will reward the recovery story.",
+      "An open window may close."
+     ],
+     "comparable": {
+      "case": "Airbnb IPO, 2020",
+      "note": "Priced at $68 on 9 December 2020 and closed its first day at $144.71.",
+      "source": "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)"
+     }
+    },
+    "H10": {
+     "assumptions": [
+      "Guests need proof that a stay is safe.",
+      "Hosts will follow a clear standard."
+     ],
+     "comparable": {
+      "case": "Hotel cleaning standards",
+      "note": "Hotel chains published cleaning standards to reassure guests during the pandemic."
+     }
+    },
+    "H11": {
+     "assumptions": [
+      "Guests who do not know where to go still want to book.",
+      "Flexible search spreads demand across more hosts."
+     ],
+     "comparable": {
+      "case": "I'm Flexible, 2021",
+      "note": "Shipped in the 2021 product release on 24 May.",
+      "source": "Airbnb newsroom, 2021-05-24"
+     }
+    },
+    "H12": {
+     "assumptions": [
+      "Travel will come back soon.",
+      "Keeping the team avoids rehiring costs."
+     ],
+     "comparable": {
+      "case": "Quibi",
+      "note": "Kept spending while demand failed to appear, as in the Inflection Quibi case."
+     }
+    },
+    "H13": {
+     "assumptions": [
+      "Paid ads can restart demand.",
+      "Competitors will cut first."
+     ],
+     "comparable": {
+      "case": "Uber marketing spend",
+      "note": "Spent heavily to buy growth, as in the Inflection Uber case."
+     }
+    },
+    "H14": {
+     "assumptions": [
+      "Hosts are the scarce side of the market.",
+      "Guests will accept the hosts' policies."
+     ],
+     "comparable": {
+      "case": "Host and guest trade-offs",
+      "note": "A marketplace that sides with one side in a crisis risks losing the other."
+     }
+    }
+   }
   }
  }
 }

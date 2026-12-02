@@ -1,0 +1,704 @@
+{
+ "id": "airbnb",
+ "title": "Airbnb (2020-2021) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 8,
+ "turnLength": "quarter",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 66,
+    "engagement": 62,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 76,
+    "trust": 66,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 340,
+    "boardConfidence": 76
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 44,
+    "engagement": 46,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 50,
+    "trust": 52,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 420,
+    "boardConfidence": 50
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 5,
+   "state": {
+    "users": 52,
+    "engagement": 54,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 60,
+    "trust": 58,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 520,
+    "boardConfidence": 58
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 7,
+   "state": {
+    "users": 58,
+    "engagement": 58,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 64,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 560,
+    "boardConfidence": 62
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "Q1 2020",
+   "fedFundsPct": 1.75,
+   "marketIndex": 30,
+   "competitorPulse": 50,
+   "adVcClimate": 25,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "Q2 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 40,
+   "competitorPulse": 45,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "Q3 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 50,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "Q4 2020",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "Q1 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 70,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "Q2 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "Q3 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 60,
+   "competitorPulse": 60,
+   "adVcClimate": 60,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "Q4 2021",
+   "fedFundsPct": 0.25,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-cuts-2020",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC cuts to 1.00-1.25% and then 0-0.25% (2020-03-03 and 2020-03-15)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-pandemic",
+   "turn": 1,
+   "tier": "locked",
+   "title": "WHO characterizes COVID-19 as a pandemic (2020-03-11); bookings collapse",
+   "deltas": {
+    "users": -16,
+    "engagement": -10,
+    "boardConfidence": -10
+   },
+   "sourceTag": "V",
+   "source": "WHO Director-General opening remarks at the media briefing on COVID-19, 2020-03-11 (who.int); Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)"
+  },
+  {
+   "id": "I-host-revolt",
+   "turn": 1,
+   "tier": "influenceable",
+   "title": "Hosts protest refunds that leave them unpaid",
+   "deltas": {
+    "trust": -8,
+    "users": -3
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 60,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-q2-trough",
+   "turn": 2,
+   "tier": "locked",
+   "title": "April 2020 gross nights booked fall 72% from a year earlier, to 8.7M",
+   "deltas": {
+    "users": -4,
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "Airbnb, Inc. Form S-1, 2020-11-16 (sec.gov)"
+  },
+  {
+   "id": "I-city-crackdown",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Cities tighten short-term rental rules after party incidents",
+   "deltas": {
+    "trust": -4,
+    "users": -2
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-q3-profit",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Q3 2020 returns to a net profit of $219.3M as nearby stays recover",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Airbnb, Inc. Form S-1/A and prospectus, 2020-12 (sec.gov)"
+  },
+  {
+   "id": "L-winter-wave",
+   "turn": 4,
+   "tier": "locked",
+   "title": "A winter infection wave slows the travel recovery (design pressure)",
+   "deltas": {
+    "users": -3
+   },
+   "sourceTag": "D",
+   "source": "design pressure (not a sourced event)"
+  },
+  {
+   "id": "L-vaccines",
+   "turn": 5,
+   "tier": "locked",
+   "title": "FDA issued an emergency use authorization for the Pfizer-BioNTech COVID-19 vaccine on 2020-12-11; vaccinations spread",
+   "deltas": {
+    "users": 3,
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "U.S. FDA, Pfizer-BioNTech EUA letter (reissued 2021-05-10) and EUA review memo, 2020-12-11 (fda.gov)"
+  },
+  {
+   "id": "I-ota-push",
+   "turn": 6,
+   "tier": "influenceable",
+   "title": "Online travel agencies pour money into vacation rentals",
+   "deltas": {
+    "users": -3,
+    "boardConfidence": -3
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-q3-2021",
+   "turn": 7,
+   "tier": "locked",
+   "title": "Q3 2021: revenue of $2,237.4M and net income of $833.9M",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Airbnb Q3 2021 shareholder letter, 2021-11-02"
+  },
+  {
+   "id": "L-omicron",
+   "turn": 8,
+   "tier": "locked",
+   "title": "WHO names Omicron a variant of concern (2021-11-26)",
+   "deltas": {
+    "users": -2,
+    "boardConfidence": -2
+   },
+   "sourceTag": "V",
+   "source": "WHO, Classification of Omicron (B.1.1.529) as a variant of concern, 2021-11-26 (who.int)"
+  },
+  {
+   "id": "L-street-review",
+   "turn": 8,
+   "tier": "locked",
+   "title": "Full-year 2021 results: the Street's verdict on the post-IPO company",
+   "deltas": {},
+   "sourceTag": "D",
+   "source": "design calibration (the review date is the scenario's horizon)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "H1",
+   "title": "Cut the non-core bets (hotels, transport, studios, luxury) to refocus on hosts",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 140,
+    "engagement": 6,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "morale": -4
+   },
+   "conceptIds": [
+    "m502-01-strategy-vs-operational-effectiveness",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 3
+  },
+  {
+   "id": "H2",
+   "title": "Take $2B of expensive rescue capital now, before the cash runs out",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 220,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "cashM": 120,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "e557-13-runway-bridge",
+    "f502-05-capital-structure"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 2
+  },
+  {
+   "id": "H3",
+   "title": "Fund host relief and run a humane, transparent restructuring",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "trust": 10,
+    "users": 4,
+    "morale": 4,
+    "boardConfidence": 8,
+    "cashM": 50
+   },
+   "onFailure": {
+    "boardConfidence": -4,
+    "trust": -2
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "m510-01-executive-communication-bottom-line-up-front"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 3
+  },
+  {
+   "id": "H4",
+   "title": "Rebuild search and merchandising around nearby trips and month-long stays",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 8,
+    "boardConfidence": 4,
+    "cashM": 70
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "mk554-01-pm-role-discovery-outcomes",
+    "be500-01-elasticity-pricing-power"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "H5",
+   "title": "Refund guests in full under an extenuating-circumstances policy",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "trust": 6,
+    "users": 2,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "trust": -2,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 1
+  },
+  {
+   "id": "H6",
+   "title": "Cut performance marketing to near zero and lean on direct traffic",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 80,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "users": -3
+   },
+   "conceptIds": [
+    "a501-09-budgeting-forecasting",
+    "mk501-03-brand-equity-iconic-brands"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 4
+  },
+  {
+   "id": "H7",
+   "title": "Cut a quarter of the workforce with generous severance",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 100,
+    "boardConfidence": 4,
+    "morale": -6
+   },
+   "onFailure": {
+    "morale": -10,
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "m510-02-feedback-difficult-conversations"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "H8",
+   "title": "Launch online experiences hosted over video",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 4,
+    "trust": 2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "e510-02-hypothesis-driven-mvp-sequencing",
+    "mk554-03-experiment-design-evidence-ladder"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 4
+  },
+  {
+   "id": "H9",
+   "title": "List the shares in the December 2020 window",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 220,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "cashM": 80,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "f502-16-capital-markets-emh-bond-duration",
+    "f502-15-trading-comps-valuation-multiples"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 4
+  },
+  {
+   "id": "H10",
+   "title": "Set an enhanced cleaning standard hosts must follow",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "trust": 6,
+    "engagement": 3
+   },
+   "onFailure": {
+    "trust": -2
+   },
+   "conceptIds": [
+    "op502-01-process-flow-bottleneck",
+    "mk501-01-three-cs-stp-positioning"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "H11",
+   "title": "Ship flexible-date search and a redesigned app for open-ended travel",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 6,
+    "engagement": 6,
+    "boardConfidence": 3,
+    "cashM": 60
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "mk554-02-pmf-needs-kano-jtbd",
+    "mk554-01-pm-role-discovery-outcomes"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "H12",
+   "title": "Keep every bet and every team; wait for travel to return",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "morale": 4,
+    "boardConfidence": -4
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "m500-02-team-design-psych-safety-groupthink",
+    "a501-01-cost-behavior-operating-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "H13",
+   "title": "Spend heavily on brand and paid ads to win back demand fast",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 120
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 6,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -40
+   },
+   "conceptIds": [
+    "mk501-02-customer-lifetime-value-breakeven",
+    "e557-12-unit-economics-ltv-cac"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "H14",
+   "title": "Side with hosts: refuse pandemic refunds beyond each host's own policy",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 40,
+    "trust": -10,
+    "users": -6
+   },
+   "onFailure": {
+    "trust": -8,
+    "users": -4
+   },
+   "conceptIds": [
+    "mk501-04-value-based-pricing-price-communication",
+    "m504-02-incentives-ethical-breakdowns"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 8,
+  "runway": {
+   "burnPerTurnM": 100,
+   "boardSensitivity": 5,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

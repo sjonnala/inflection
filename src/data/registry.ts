@@ -5,13 +5,20 @@ import { KB_IDS } from "../domain/kb";
 import { parseNarrative, type ScenarioNarrative } from "../domain/narrative";
 import { parseScenario } from "../domain/schema";
 import type { Archetype, KillMeterKind, Scenario } from "../domain/types";
+import airbnb from "./airbnb.json";
 import amazon from "./amazon.json";
+import apple from "./apple.json";
+import blockbuster from "./blockbuster.json";
 import fedex from "./fedex.json";
+import glass from "./glass.json";
 import narrativeJson from "./narrative.json";
+import netflix from "./netflix.json";
+import nokia from "./nokia.json";
 import quibi from "./quibi.json";
 import reader from "./reader.json";
 import registryJson from "./registry.json";
 import stadia from "./stadia.json";
+import tesla from "./tesla.json";
 import uber from "./uber.json";
 
 export interface ScenarioMeta {
@@ -34,7 +41,7 @@ export interface RegistryEntry {
   narrative: ScenarioNarrative | null;
 }
 
-const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex, uber, stadia };
+const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex, uber, stadia, netflix, apple, nokia, glass, blockbuster, tesla, airbnb };
 
 const ARCHETYPES: readonly string[] = ["graveyard_reversal", "contrarian_gauntlet"];
 const MODES: readonly string[] = ["corporate_gm", "startup_ceo"];

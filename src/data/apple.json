@@ -1,0 +1,728 @@
+{
+ "id": "apple",
+ "title": "Apple (1997-2001) Contrarian Gauntlet",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 8,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 48,
+    "engagement": 58,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 50,
+    "trust": 50,
+    "sponsorSupport": 0,
+    "politicalCapital": 4,
+    "cashM": 750,
+    "boardConfidence": 52
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 3,
+   "state": {
+    "users": 54,
+    "engagement": 62,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 62,
+    "trust": 56,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 700,
+    "boardConfidence": 58
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 5,
+   "state": {
+    "users": 60,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 68,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 800,
+    "boardConfidence": 64
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 7,
+   "state": {
+    "users": 62,
+    "engagement": 66,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 64,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 760,
+    "boardConfidence": 60
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 1997",
+   "fedFundsPct": 5.5,
+   "marketIndex": 55,
+   "competitorPulse": 70,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 1998",
+   "fedFundsPct": 5.5,
+   "marketIndex": 60,
+   "competitorPulse": 65,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 1998",
+   "fedFundsPct": 5.5,
+   "marketIndex": 55,
+   "competitorPulse": 60,
+   "adVcClimate": 55,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 1999",
+   "fedFundsPct": 4.75,
+   "marketIndex": 65,
+   "competitorPulse": 55,
+   "adVcClimate": 65,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 1999",
+   "fedFundsPct": 5,
+   "marketIndex": 70,
+   "competitorPulse": 55,
+   "adVcClimate": 75,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2000",
+   "fedFundsPct": 5.5,
+   "marketIndex": 75,
+   "competitorPulse": 55,
+   "adVcClimate": 80,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 7,
+   "period": "H2 2000",
+   "fedFundsPct": 6.5,
+   "marketIndex": 40,
+   "competitorPulse": 60,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 8,
+   "period": "H1 2001",
+   "fedFundsPct": 6.5,
+   "marketIndex": 30,
+   "competitorPulse": 55,
+   "adVcClimate": 25,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-ceo-resigns",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Chairman and CEO resigns after a $708M fiscal Q2 loss; co-founder takes an expanded advisory role (1997-07-09)",
+   "deltas": {
+    "boardConfidence": -4,
+    "morale": -4
+   },
+   "sourceTag": "V",
+   "source": "CNNfn 1997-07-09; Apple press release 1997-07-09 (via MacTech)"
+  },
+  {
+   "id": "L-fed-hold-1997",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC target held at 5.50% (set 1997-03-25)",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-fy97-loss",
+   "turn": 1,
+   "tier": "locked",
+   "title": "Fiscal 1997: net loss $1,045M on net sales $7,081M; cash and short-term investments $1,459M",
+   "deltas": {
+    "boardConfidence": -8
+   },
+   "sourceTag": "V",
+   "source": "Apple Computer, Inc. Form 10-K, fiscal year ended 1997-09-26 (sec.gov)"
+  },
+  {
+   "id": "L-back-in-black",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Fiscal Q1 1998 profit of $47M, first quarterly profit in a year (1998-01-14)",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "CNNfn, 'Apple back in the black', 1998-01-14"
+  },
+  {
+   "id": "L-fed-cuts-1998",
+   "turn": 3,
+   "tier": "locked",
+   "title": "FOMC cuts to 5.25%, 5.00% and 4.75% (1998-09-29, 10-15, 11-17)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-fy98-profit",
+   "turn": 3,
+   "tier": "locked",
+   "title": "Fiscal 1998: earnings of $309M on $5.94B revenue, first profitable year since 1995 (1998-10-14)",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "CNNfn 1998-10-14; Apple Form 10-K fiscal 1998 (sec.gov)"
+  },
+  {
+   "id": "L-fed-hikes-1999",
+   "turn": 5,
+   "tier": "locked",
+   "title": "FOMC raises to 5.00%, 5.25% and 5.50% (1999-06-30, 08-24, 11-16)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-fed-hikes-2000",
+   "turn": 6,
+   "tier": "locked",
+   "title": "FOMC raises to 5.75%, 6.00% and 6.50% (2000-02-02, 03-21, 05-16)",
+   "deltas": {
+    "boardConfidence": -1
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-q4-warning",
+   "turn": 7,
+   "tier": "locked",
+   "title": "Lower-than-expected fiscal Q4 2000: weak September sales, weak education, slow Power Mac G4 Cube start (2000-09-28)",
+   "deltas": {
+    "boardConfidence": -6,
+    "users": -3
+   },
+   "sourceTag": "V",
+   "source": "Apple press release, 'Apple to Report Lower than Expected Fourth Quarter Earnings', 2000-09-28"
+  },
+  {
+   "id": "L-stock-halves",
+   "turn": 7,
+   "tier": "locked",
+   "title": "Shares fall 51% in a day to $26 (2000-09-29)",
+   "deltas": {
+    "boardConfidence": -10
+   },
+   "sourceTag": "V",
+   "source": "CNNfn, 'Apple at the crossroads', 2000-09-29"
+  },
+  {
+   "id": "I-channel-glut",
+   "turn": 7,
+   "tier": "influenceable",
+   "title": "Distributors push excess inventory back up the channel",
+   "deltas": {
+    "cashM": -80,
+    "boardConfidence": -5
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 60,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-q1-fy01-loss",
+   "turn": 8,
+   "tier": "locked",
+   "title": "Fiscal Q1 2001: net loss $195M, revenue $1B down 57% (2001-01-17)",
+   "deltas": {
+    "boardConfidence": -6
+   },
+   "sourceTag": "V",
+   "source": "Apple press release, 'Apple Reports First Quarter Results', 2001-01-17"
+  },
+  {
+   "id": "L-fed-cuts-2001",
+   "turn": 8,
+   "tier": "locked",
+   "title": "FOMC cuts from 6.50% to 3.75% in six steps (2001-01-03 to 06-27)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations Archive: federal funds target rate changes"
+  },
+  {
+   "id": "L-recession-2001",
+   "turn": 8,
+   "tier": "locked",
+   "title": "US recession: NBER business-cycle peak in March 2001",
+   "deltas": {
+    "boardConfidence": -4,
+    "users": -2
+   },
+   "sourceTag": "V",
+   "source": "NBER Business Cycle Dating Committee announcement, 2001-11-26"
+  },
+  {
+   "id": "I-retail-skeptics",
+   "turn": 8,
+   "tier": "influenceable",
+   "title": "Analysts and press call company-owned stores an expensive mistake",
+   "deltas": {
+    "boardConfidence": -6
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  }
+ ],
+ "moves": [
+  {
+   "id": "P1",
+   "title": "Cut the product line to a 2x2 grid: consumer and pro, desktop and portable",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 150,
+    "engagement": 6,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "users": -4,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "m502-01-strategy-vs-operational-effectiveness",
+    "a501-03-cvp-sales-mix"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 3
+  },
+  {
+   "id": "P2",
+   "title": "Take Microsoft's $150M non-voting investment, Office for Mac and Internet Explorer as default",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 150,
+    "boardConfidence": 10,
+    "trust": 3
+   },
+   "onFailure": {
+    "cashM": 150,
+    "boardConfidence": -4,
+    "morale": -6
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "m502-04-competitive-dynamics-game-theory"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 1
+  },
+  {
+   "id": "P3",
+   "title": "Build to order and cut inventory from weeks to days",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "cashM": 170,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "users": -3
+   },
+   "conceptIds": [
+    "a500-07-inventory-valuation",
+    "a500-04-balance-sheet-working-capital"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "P4",
+   "title": "Open company-owned Apple stores into the 2001 downturn",
+   "earliestTurn": 7,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 8,
+    "boardConfidence": 9,
+    "cashM": 60
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "mk501-03-brand-equity-iconic-brands",
+    "mk501-05-blue-ocean-brand-archetypes-channel-icp"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "P5",
+   "title": "Ship an all-in-one consumer Mac built for the internet (iMac)",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 12,
+    "engagement": 6,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "mk501-01-three-cs-stp-positioning",
+    "mk554-02-pmf-needs-kano-jtbd"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P6",
+   "title": "End Mac OS licensing and buy back the largest clone maker's licence",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 100
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "boardConfidence": 4,
+    "engagement": 3
+   },
+   "onFailure": {
+    "users": -4,
+    "trust": -4
+   },
+   "conceptIds": [
+    "m502-03-competitive-advantage-wtp-cost-vrio",
+    "a501-05-relevant-costs-make-vs-buy"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "P7",
+   "title": "Restructure: cut headcount and discontinue Newton and eMate",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 100,
+    "boardConfidence": 5,
+    "morale": -8
+   },
+   "onFailure": {
+    "morale": -10,
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P8",
+   "title": "Sell direct online, built to order",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 30
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 60,
+    "users": 3,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "op502-02-littles-law-lead-time-cycle-time",
+    "e510-01-entrepreneurial-strategy-compass"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P9",
+   "title": "Rebuild the brand with one campaign instead of many product ads",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 50
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "trust": 6,
+    "engagement": 5,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "mk501-03-brand-equity-iconic-brands",
+    "m500-03-culture-schein-leading-change"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P10",
+   "title": "Reset the board and tell holders the plain cash position",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "boardConfidence": 8,
+    "trust": 4
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m550-01-fiduciary-duties-board-composition",
+    "m510-01-executive-communication-bottom-line-up-front"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "P11",
+   "title": "Shop the company and return cash to shareholders",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 100,
+    "boardConfidence": 3,
+    "users": -8,
+    "engagement": -6,
+    "morale": -10
+   },
+   "onFailure": {
+    "users": -4,
+    "morale": -8
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks",
+    "m550-04-ceo-succession-activism"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P12",
+   "title": "Widen clone licensing and chase share with commodity boxes",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 75,
+   "onSuccess": {
+    "users": 3,
+    "engagement": -8,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "users": -4,
+    "engagement": -6
+   },
+   "conceptIds": [
+    "m502-02-five-forces-industry-structure",
+    "be500-02-marginal-cost-diminishing-returns"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P13",
+   "title": "Launch many new product lines at once",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 150
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 6,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -8
+   },
+   "conceptIds": [
+    "e510-04-first-mover-advantages-scope-endgames",
+    "a501-04-activity-based-costing"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "P14",
+   "title": "Build inventory ahead of demand and cut prices to move it",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 150
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -50
+   },
+   "conceptIds": [
+    "a500-07-inventory-valuation",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 8,
+  "runway": {
+   "burnPerTurnM": 95,
+   "boardSensitivity": 3,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}
