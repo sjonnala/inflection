@@ -2,6 +2,7 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Overlay";
+import { maskIds, moveLabel } from "../state/blindSelectors";
 import { formatSigned, pitchModifier, resolvedMoves, type OddsBand } from "../state/selectors";
 
 /** GS-701/702: the role and perk terms appear only when they move the number (RPG Mode), each with its reason. */
@@ -39,7 +40,7 @@ export function ResolutionPanel() {
       {views.map(({ resolution: r, move, band, notes, deltas }) => (
         <article key={r.moveId} className="resolved stack" data-testid={`resolved-${r.moveId}`}>
           <div className="result-row">
-            <span><span className="num muted">{r.moveId}</span> {move?.title ?? r.moveId}</span>
+            <span><span className="num muted">{moveLabel(s, r.moveId)}</span> {move?.title ?? moveLabel(s, r.moveId)}</span>
             <span className="num">d100 {r.roll} ≤ {r.target}</span>
             <Badge tone={r.success ? "ok" : "danger"}>{r.success ? "Success" : "Miss"}</Badge>
           </div>
@@ -53,7 +54,7 @@ export function ResolutionPanel() {
             <div className="counterfactual">
               <div className="stack">
                 <span className="eyebrow">Assumptions</span>
-                <ul className="assumptions">{notes.assumptions.map((x) => <li key={x}>{x}</li>)}</ul>
+                <ul className="assumptions">{notes.assumptions.map((x) => <li key={x}>{maskIds(s, x)}</li>)}</ul>
               </div>
               <div className="stack">
                 <span className="eyebrow">Real comparable</span>
@@ -64,7 +65,7 @@ export function ResolutionPanel() {
           )}
         </article>
       ))}
-      {rec.skipped.length > 0 && <p className="muted">Skipped (unaffordable): <span className="num">{rec.skipped.join(", ")}</span></p>}
+      {rec.skipped.length > 0 && <p className="muted">Skipped (unaffordable): <span className="num">{rec.skipped.map((id) => moveLabel(s, id)).join(", ")}</span></p>}
       {rec.firedEvents.length > 0 && (
         <div className="stack">
           <span className="eyebrow">History fired</span>

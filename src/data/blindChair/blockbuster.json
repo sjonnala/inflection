@@ -1,0 +1,648 @@
+{
+  "caseId": "blockbuster",
+  "codename": "Meridian Video Corp.",
+  "disguisedIndustry": "Home entertainment rental retail",
+  "disguisedSubtitle": "A store chain at the top of its market, carrying leases, debt and a fee model customers resent",
+  "relativeSpan": "Y0-Y10",
+  "scaleK": 0.3719,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2000",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "2001",
+      "masked": "Y1"
+    },
+    {
+      "turn": 3,
+      "real": "2002-2003",
+      "masked": "Y2-Y3"
+    },
+    {
+      "turn": 4,
+      "real": "2004",
+      "masked": "Y4"
+    },
+    {
+      "turn": 5,
+      "real": "2005",
+      "masked": "Y5"
+    },
+    {
+      "turn": 6,
+      "real": "2006",
+      "masked": "Y6"
+    },
+    {
+      "turn": 7,
+      "real": "2007",
+      "masked": "Y7"
+    },
+    {
+      "turn": 8,
+      "real": "2008",
+      "masked": "Y8"
+    },
+    {
+      "turn": 9,
+      "real": "2009",
+      "masked": "Y9"
+    },
+    {
+      "turn": 10,
+      "real": "2010",
+      "masked": "Y10"
+    }
+  ],
+  "tellInventory": [
+    "Blockbuster",
+    "Netflix",
+    "Redbox",
+    "Coinstar",
+    "Viacom",
+    "Antioco",
+    "Keyes",
+    "Icahn",
+    "Reed Hastings",
+    "Randolph",
+    "Movielink",
+    "Circuit City",
+    "Dish Network",
+    "Hollywood Video",
+    "Movie Gallery",
+    "Total Access",
+    "Quibi",
+    "Nokia",
+    "NYSE"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Meridian Video Corp.",
+      "real": "Blockbuster Inc.",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Home entertainment rental retail",
+      "real": "Video and DVD rental store chain",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.3719)",
+      "real": "USD millions x 0.3719",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2000",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is the second half of 2000; the rate sequence is exact."
+    },
+    {
+      "masked": "the by-mail rival",
+      "real": "Netflix",
+      "kind": "fact"
+    },
+    {
+      "masked": "the kiosk operator",
+      "real": "Redbox (owned by Coinstar)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the media parent",
+      "real": "Viacom",
+      "kind": "fact"
+    },
+    {
+      "masked": "the activist investor",
+      "real": "Carl Icahn",
+      "kind": "fact"
+    },
+    {
+      "masked": "the in-store exchange program",
+      "real": "Total Access (2006-2007)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the download service bought in Y7",
+      "real": "Movielink",
+      "kind": "fact"
+    },
+    {
+      "masked": "the bankrupt electronics chain",
+      "real": "Circuit City",
+      "kind": "fact"
+    },
+    {
+      "masked": "the satellite TV buyer",
+      "real": "Dish Network",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-2 to FY Y9",
+      "real": "Approximate figures for fiscal 1998, 1999, 2004 and 2009",
+      "kind": "disguised",
+      "note": "Design calibration grounded in the company's reported structure (large goodwill, rental library, store leases); verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-2000": {
+      "title": "Rate-setting committee target at 6.50%, the cycle peak",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-2001": {
+      "title": "Rate-setting committee cuts the target from 6.50% to 1.75% in eleven steps during Y1",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-recession-2001": {
+      "title": "National recession: the business-cycle peak is dated to the first quarter of Y1 and the trough to the fourth",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "I-mail-rival-scale": {
+      "title": "The by-mail rival keeps adding subscribers and studios start to court it (design pressure)",
+      "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fed-low": {
+      "title": "Rate-setting committee target at 1.00%, the cycle low",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-splitoff": {
+      "title": "The media parent completes the split-off after a special distribution of about {{usd:905.6}}, funded with new debt",
+      "source": "Company annual report for FY Y4 (verified fact, source named after the reveal)"
+    },
+    "L-proxy-fight": {
+      "title": "An activist investor's slate wins all three contested board seats at the annual meeting",
+      "source": "Company current report, Y5 (verified fact, source named after the reveal)"
+    },
+    "I-ag-suit": {
+      "title": "State attorneys general challenge how the late-fee change was advertised",
+      "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fed-peak": {
+      "title": "Rate-setting committee target at 5.25%, the cycle peak",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-streaming-launch": {
+      "title": "The by-mail rival adds instant watching to its subscriptions at no extra charge",
+      "source": "Rival's press release, Y7 (verified fact, source named after the reveal)"
+    },
+    "L-ceo-exit": {
+      "title": "A new chairman and chief executive takes office, replacing the prior one",
+      "source": "Company current report, Y7 (verified fact, source named after the reveal)"
+    },
+    "I-kiosk-surge": {
+      "title": "Low-price rental kiosks spread through grocery and drug stores (design pressure)",
+      "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-gfc-2008": {
+      "title": "Recession: the business-cycle peak is dated to the end of Y7",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "L-fed-zirp": {
+      "title": "Rate-setting committee target range 0-0.25%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-2009-loss": {
+      "title": "Full-year net loss of {{usd:558.2}}, with a going-concern warning in the annual report",
+      "source": "Company annual report for FY Y9 (verified fact, source named after the reveal)"
+    },
+    "L-delisting": {
+      "title": "The stock exchange says it will delist the shares, and trading is suspended",
+      "source": "Company current report, Y10 (verified fact, source named after the reveal)"
+    },
+    "L-debt-review": {
+      "title": "Debt holders' review: lenders decide whether the turnaround earns more time",
+      "source": "Company current report, Y10 (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "B1": "Buy the by-mail DVD startup outright for about {{usd:50}}",
+    "B2": "Launch a by-mail subscription under the store brand, years ahead of plan",
+    "B3": "Refuse the debt-funded special distribution at split-off and keep leverage low",
+    "B4": "Replace late fees with a priced monthly store pass",
+    "B5": "In-store exchange: return mail rentals in any store, priced to take share",
+    "B6": "Shrink the store base and renegotiate leases ahead of the decline",
+    "B7": "Settle with the activist: board seats plus a public succession plan",
+    "B8": "Put rental kiosks in grocery stores before the kiosk rival scales",
+    "B9": "Build a download and streaming service with studio deals",
+    "B10": "Refinance and push out debt maturities before credit tightens",
+    "B11": "Bid for a bankrupt consumer-electronics chain",
+    "B12": "Raise counter prices and enforce late fees harder",
+    "B13": "Pay a special dividend and buy back stock",
+    "B14": "Open more company stores and buy out franchisees"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The store chain at its height",
+      "briefing": "The chain rents tapes and DVDs through thousands of stores and earns a large share of its rental revenue from late fees. The rate-setting committee's target is 6.50%, the top of the cycle. A small by-mail DVD rental startup is losing money, and accounts differ on whether it offered itself to the chain for about {{usd:50}}.",
+      "weakSignals": [
+        "DVD players are spreading fast, and a DVD is light enough to mail.",
+        "Customers complain about late fees more than about price."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Strategy",
+          "subject": "A small mail-order startup",
+          "prompt": "A by-mail DVD rental company is looking for a buyer. It is small and unprofitable. Do we buy it, copy it, or ignore it?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Rates fall, the mail rival grows",
+      "briefing": "The committee cut its target eleven times during Y1, from 6.50% to 1.75%. The by-mail rival keeps growing subscribers while the chain's stores still carry most of the market.",
+      "weakSignals": [
+        "The mail rival's customers rent more titles per month than store customers.",
+        "Studios begin selling DVDs to own at prices close to a few rentals."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Stores",
+          "subject": "Our own mail service?",
+          "prompt": "We could test a by-mail subscription under our brand. It would compete with our own stores. Do we start now?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Cheap money, slow change",
+      "briefing": "The committee's target fell to 1.00% by the middle of Y3. Store rentals still pay the bills, but each year more households buy DVDs outright or try mail rental.",
+      "weakSignals": [
+        "Leases signed a decade ago run for years, whatever happens to store traffic.",
+        "The media parent is preparing to separate the chain."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Leases and footprint",
+          "prompt": "Some leases come up for renewal. Do we start shrinking the store base now, while traffic still looks healthy?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Split-off and a big bet",
+      "briefing": "The media parent completed the chain's split-off late in the year. Before that, the chain paid a special distribution of about {{usd:905.6}}, financed with new debt including {{usd:300}} of 9.25% notes. The chain launched its online rental service and announced it would end late fees from the start of next year. It reported a net loss of {{usd:1248.8}}, including an impairment of {{usd:1504.4}}, on revenue of {{usd:6053.2}}. The committee's target is 1.00% at the start of the year.",
+      "weakSignals": [
+        "Long-term debt including capital leases stands at about {{usd:1119.7}} at year end.",
+        "The company itself projected that ending late fees would cut next year's revenue by {{usd:400}} to {{usd:450}}."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The distribution",
+          "prompt": "The parent wants the special distribution paid before the split-off. Do we accept the leverage, or push back?"
+        },
+        {
+          "from": "Head of Marketing",
+          "subject": "No more late fees",
+          "prompt": "Ending late fees will be popular and very expensive. Do we go ahead, or price a monthly pass instead?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "The activist and the cost of no late fees",
+      "briefing": "Late fees ended in domestic stores at the start of the year. The chain later reported that the change cut rental revenue by over {{usd:500}} and cost about {{usd:60}} in marketing and implementation. In the first quarter the chain settled with 47 states over how the change was advertised. At the annual meeting, an activist investor's slate won all three contested board seats. The committee's target is 2.25% at the start of the year.",
+      "weakSignals": [
+        "Online subscribers reach about 1.2 million by year end.",
+        "The new directors want cost cuts and a clear plan for the stores."
+      ],
+      "inbox": [
+        {
+          "from": "General Counsel",
+          "subject": "The activist",
+          "prompt": "The activist and two allies now sit on the board. Do we fight on, or settle with a public succession plan?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "In-store exchange",
+      "briefing": "The committee raised its target to 5.25% by mid-year. In the fourth quarter the chain launched an in-store exchange program, letting online subscribers return mail rentals in its stores for a free in-store rental. Online subscribers reached about 2.2 million by year end. Revenue was {{usd:5520}} and the store count fell to 8,360.",
+      "weakSignals": [
+        "Each in-store exchange costs the chain a rental it would have sold.",
+        "Debt including capital leases is about {{usd:984.2}} at year end."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Online",
+          "subject": "Exchange pricing",
+          "prompt": "The exchange program is winning subscribers fast and costing money faster. Do we keep the price low to take share?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Streaming arrives",
+      "briefing": "Early in the year the by-mail rival added instant watching to its subscriptions at no extra charge, starting with about 1,000 titles. The chain reached about 3.0 million online subscribers by the end of the first quarter, but lost {{usd:46.4}} in that quarter, including an extra {{usd:35}} advertising campaign. A new chairman and chief executive took office mid-year. The chain bought a small download service for {{usd:6.6}}. The committee's target is 5.25% at the start of the year.",
+      "weakSignals": [
+        "Streaming starts small, but it needs no stores and no postage.",
+        "Free cash flow for the first quarter was about minus {{usd:155}}."
+      ],
+      "inbox": [
+        {
+          "from": "New chief executive",
+          "subject": "Where to spend",
+          "prompt": "We can fund the exchange program, stores or digital, but not all three. Which do we cut?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Kiosks and a credit crunch",
+      "briefing": "Rental kiosks spread through grocery and drug stores: the leading kiosk operator reported 13,700 DVD kiosks at year end. The chain offered to buy a struggling electronics retailer, made the offer public, then withdrew it mid-year. Credit markets froze after the autumn bank failures. The committee's target is 4.25% at the start of the year.",
+      "weakSignals": [
+        "Kiosk rentals are priced far below a store rental; the exact price is a second-hand figure.",
+        "The store count fell to 7,405 by year end."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "The electronics chain",
+          "prompt": "We could buy a bankrupt electronics retailer and fill its stores with our products. Do we bid?"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "title": "Losses and a warning",
+      "briefing": "The committee's target range has been 0-0.25% since the end of Y8. The chain reported a net loss of {{usd:558.2}}, including an impairment of {{usd:369.2}}, on revenue of {{usd:4062}}, and its annual report carried a going-concern warning. The leading kiosk operator reached 22,400 kiosks. The store count fell to 6,520.",
+      "weakSignals": [
+        "Debt including capital leases is about {{usd:963.6}}.",
+        "Studios hold back new releases from kiosks to protect sales."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Lenders want a plan",
+          "prompt": "Bondholders want to see how the debt gets paid. What do we put in front of them?"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "title": "The debt holders' review",
+      "briefing": "The stock exchange said mid-year that it would delist the shares, and trading was suspended. Debt including capital leases is close to {{usd:1000}}, and lenders are deciding whether the turnaround earns more time. The leading kiosk operator runs about 30,200 kiosks.",
+      "weakSignals": [
+        "About 3,000 domestic stores remain.",
+        "Analysts ask whether any buyer would want the brand without the stores."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The final review",
+          "prompt": "The debt holders will judge the turnaround now. What is the case that the company should survive?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "B1": {
+      "assumptions": [
+        "A small online team inside a big chain can move at startup speed.",
+        "Mail rental will grow into a large business, not a niche."
+      ],
+      "pattern": "An incumbent offered a cheap stake in the model that later displaced it; accounts of the talks differ."
+    },
+    "B2": {
+      "assumptions": [
+        "Store customers will try mail rental under a brand they know.",
+        "Starting early is cheaper than catching up later."
+      ],
+      "pattern": "Incumbents that launch the new channel late usually pay more per customer to catch up."
+    },
+    "B3": {
+      "assumptions": [
+        "Low leverage leaves room to fund the shift to mail and digital.",
+        "The parent will accept a smaller distribution to complete the separation."
+      ],
+      "pattern": "A parent that loads debt onto a unit before separating it leaves the unit less room to adapt."
+    },
+    "B4": {
+      "assumptions": [
+        "Customers will pay a monthly price to be free of late fees.",
+        "A pass keeps some of the fee revenue that a full stop gives away."
+      ],
+      "pattern": "Dropping a resented fee wins goodwill but can remove much of the operating profit in one step."
+    },
+    "B5": {
+      "assumptions": [
+        "In-store returns are a real advantage that a mail-only rival cannot copy.",
+        "Share won now will stay after the price rises."
+      ],
+      "pattern": "A hybrid offer can win subscribers fast while each subscriber loses money."
+    },
+    "B6": {
+      "assumptions": [
+        "Store traffic will keep falling, so smaller is cheaper than later.",
+        "Landlords will renegotiate before the leases run out."
+      ],
+      "pattern": "Chains that shrink ahead of a traffic decline keep more cash than those that wait for leases to expire."
+    },
+    "B7": {
+      "assumptions": [
+        "A settled board decides faster than a divided one.",
+        "A public succession plan calms lenders and staff."
+      ],
+      "pattern": "Activist slates often win contested seats when results lag and a strategy is unclear."
+    },
+    "B8": {
+      "assumptions": [
+        "Kiosks reach customers who will not drive to a store.",
+        "Being first into the best grocery locations matters."
+      ],
+      "pattern": "Low-cost kiosks grew from thousands to tens of thousands of units in a few years."
+    },
+    "B9": {
+      "assumptions": [
+        "Studios will license titles to a digital service they do not fear.",
+        "Customers will watch on screens other than a TV."
+      ],
+      "pattern": "Streaming launched small, bundled at no extra charge, and grew once catalogs widened."
+    },
+    "B10": {
+      "assumptions": [
+        "Lenders will extend now on better terms than later.",
+        "Time is worth more than a lower coupon."
+      ],
+      "pattern": "Firms that pushed out maturities before a credit freeze had more time when it came."
+    },
+    "B11": {
+      "assumptions": [
+        "Bigger stores can sell more kinds of products.",
+        "A bankrupt chain is cheap enough to fix."
+      ],
+      "pattern": "A distressed buyer bidding for another distressed retailer rarely fixes either."
+    },
+    "B12": {
+      "assumptions": [
+        "Customers have nowhere else to go.",
+        "Late fees are a fair price for holding a title."
+      ],
+      "pattern": "Leaning harder on a fee customers resent invites the competitor that removes it."
+    },
+    "B13": {
+      "assumptions": [
+        "Shareholders value cash now over a costly transition.",
+        "The store business can carry the payout."
+      ],
+      "pattern": "Paying out capital before a transition is funded leaves nothing for the transition."
+    },
+    "B14": {
+      "assumptions": [
+        "More stores mean more share of a stable market.",
+        "Owning franchise stores keeps all the margin."
+      ],
+      "pattern": "Doubling down on the existing model while the market moves raises fixed costs just before revenue falls."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 1,
+      "prompt": "A large share of rental revenue comes from late fees customers say they resent."
+    },
+    {
+      "turn": 4,
+      "prompt": "A debt-funded special distribution leaves the company more leveraged just before a costly transition."
+    },
+    {
+      "turn": 5,
+      "prompt": "Regulators question how the end of late fees was advertised to customers."
+    },
+    {
+      "turn": 9,
+      "prompt": "The annual report must say plainly whether the company can continue as a going concern."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-2",
+      "realLabel": "FY1998",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 3893.4,
+        "cogs": 1650.2,
+        "sga": 1902.8,
+        "depreciation": 247.1,
+        "ebit": 93.3,
+        "netIncome": -336.6,
+        "cfo": 870.5,
+        "receivables": 96.4,
+        "inventory": 318.7,
+        "currentAssets": 612.9,
+        "ppe": 1702.4,
+        "securities": 3.1,
+        "totalAssets": 7901.3,
+        "payables": 548.2,
+        "currentLiabilities": 1192.6,
+        "longTermDebt": 1810.4,
+        "totalLiabilities": 3388.9,
+        "equity": 4512.4,
+        "retainedEarnings": -281.6,
+        "marketValueEquity": 2702.0,
+        "shares": 175.0
+      }
+    },
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY1999",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 4464.5,
+        "cogs": 1814.2,
+        "sga": 2148.0,
+        "depreciation": 268.3,
+        "ebit": 234.0,
+        "netIncome": -69.2,
+        "cfo": 1004.8,
+        "receivables": 112.3,
+        "inventory": 341.6,
+        "currentAssets": 684.1,
+        "ppe": 1791.7,
+        "securities": 2.8,
+        "totalAssets": 7783.2,
+        "payables": 590.7,
+        "currentLiabilities": 1251.9,
+        "longTermDebt": 1474.6,
+        "totalLiabilities": 3102.5,
+        "equity": 4680.7,
+        "retainedEarnings": -350.8,
+        "marketValueEquity": 2537.5,
+        "shares": 175.0
+      }
+    },
+    {
+      "label": "FY Y4",
+      "realLabel": "FY2004",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 6053.2,
+        "cogs": 2414.6,
+        "sga": 2876.3,
+        "depreciation": 262.9,
+        "ebit": -1005.0,
+        "netIncome": -1248.8,
+        "cfo": 887.3,
+        "receivables": 151.2,
+        "inventory": 552.4,
+        "currentAssets": 1103.9,
+        "ppe": 1694.5,
+        "securities": 2.2,
+        "totalAssets": 4396.1,
+        "payables": 702.4,
+        "currentLiabilities": 1611.8,
+        "longTermDebt": 1119.7,
+        "totalLiabilities": 3011.6,
+        "equity": 1384.5,
+        "retainedEarnings": -1902.3,
+        "marketValueEquity": 1732.9,
+        "shares": 182.4
+      }
+    },
+    {
+      "label": "FY Y9",
+      "realLabel": "FY2009",
+      "availableFromTurn": 10,
+      "lines": {
+        "revenue": 4062.4,
+        "cogs": 1797.3,
+        "sga": 2194.6,
+        "depreciation": 201.8,
+        "ebit": -500.5,
+        "netIncome": -558.2,
+        "cfo": 81.6,
+        "receivables": 79.4,
+        "inventory": 402.7,
+        "currentAssets": 903.5,
+        "ppe": 703.1,
+        "securities": 1.4,
+        "totalAssets": 1903.7,
+        "payables": 498.6,
+        "currentLiabilities": 1402.2,
+        "longTermDebt": 963.6,
+        "totalLiabilities": 2512.8,
+        "equity": -609.1,
+        "retainedEarnings": -3204.6,
+        "marketValueEquity": 118.7,
+        "shares": 194.8
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Blockbuster",
+    "realYears": "2000-2010",
+    "realOutcome": 0,
+    "outcomeNote": "The NYSE delisted the shares in July 2010 and the company filed a pre-arranged Chapter 11 case on 23 September 2010; Dish Network won the bankruptcy auction in April 2011.",
+    "sources": [
+      "Blockbuster Inc. Forms 10-K and 8-K, fiscal 2004-2010 (sec.gov)",
+      "federalreserve.gov, Open Market Operations Archive",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

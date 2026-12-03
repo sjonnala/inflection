@@ -20,11 +20,19 @@ export type GameEventType =
   | "STAKEHOLDER_SHIFT"
   | "KILL_REVIEW_TRIGGERED"
   | "RUN_COMPLETED"
-  | "ACHIEVEMENT_UNLOCKED";
+  | "ACHIEVEMENT_UNLOCKED"
+  | "BLIND_RECOGNITION"
+  | "STANCE_LOCKED"
+  | "REFORECAST_LOCKED"
+  | "FORENSIC_TOOL_RUN"
+  | "ETHICS_FLAGGED"
+  | "IDENTITY_REVEALED"
+  | "LINEUP_CHECKED";
 
 export const GAME_EVENT_TYPES: readonly GameEventType[] = [
   "RUN_STARTED", "TURN_RESOLVED", "FORECAST_LOCKED", "CONCEPT_REVIEWED", "AVATAR_SELECTED", "ROLE_CHANGED", "MODE_CHANGED",
   "XP_EARNED", "QUEST_COMPLETED", "LEVEL_UP", "STAKEHOLDER_SHIFT", "KILL_REVIEW_TRIGGERED", "RUN_COMPLETED", "ACHIEVEMENT_UNLOCKED",
+  "BLIND_RECOGNITION", "STANCE_LOCKED", "REFORECAST_LOCKED", "FORENSIC_TOOL_RUN", "ETHICS_FLAGGED", "IDENTITY_REVEALED", "LINEUP_CHECKED",
 ];
 
 /**
@@ -54,6 +62,19 @@ export interface GameEventPayloads {
   STAKEHOLDER_SHIFT: { stakeholderId: string; delta: number; trust: number; stance: string; turn: number; scenarioId: string };
   /** GS-703: an Act clear or the Board Legend Capstone, announced once per slot. */
   ACHIEVEMENT_UNLOCKED: { achievementId: string; title: string };
+  /**
+   * GS-801 Blind Chair. Payloads carry the case id and codes only, never a display name. recognition is a Recognition,
+   * bracket a Bracket (src/domain/blindChair.ts); hash is the stance's commitment hash.
+   */
+  BLIND_RECOGNITION: { caseId: string; recognition: string; bracket: string };
+  STANCE_LOCKED: { caseId: string; posture: string; pct: number; hash: string; checkpointId: string };
+  REFORECAST_LOCKED: { caseId: string; checkpointId: string; pct: number };
+  FORENSIC_TOOL_RUN: { caseId: string; toolId: string; turn: number; hours: number; hoursLeft: number };
+  ETHICS_FLAGGED: { caseId: string; turn: number; reason: string };
+  /** The reveal reached the company step; identityCorrect is null when no identity bet was placed. */
+  IDENTITY_REVEALED: { caseId: string; bracket: string; realBrier: number; identityCorrect: boolean | null };
+  /** GS-801 Identifying Industries: one rule-of-three check. lockedCount is out of 9. */
+  LINEUP_CHECKED: { outcome: string; lockedCount: number; attempts: number };
 }
 
 export type GameEvent = {

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useActions, useGameState } from "../app/useGameStore";
 import { Button } from "../components/ui/Button";
 import { FanChart, Histogram, TornadoChart } from "../components/ui/Charts";
-import { getEntry } from "../data/registry";
+import { caseTitle, identityHidden, labPolicyNames, tornadoView } from "../state/blindSelectors";
 import { DIFFICULTY_BONUS } from "../domain/types";
 import { backtest, histogram } from "../engine/backtest";
 import { REFERENCE_POLICIES } from "../engine/policies";
@@ -19,12 +19,13 @@ export function BacktestLab() {
     [sc, s.checkpointId, s.seed, s.difficulty],
   );
   if (!sc || !s.scenarioId) return null;
-  const names = ["your plan", ...Object.keys(REFERENCE_POLICIES[sc.id] ?? {})];
+  const hidden = identityHidden(s);
+  const names = labPolicyNames(s, ["your plan", ...Object.keys(REFERENCE_POLICIES[sc.id] ?? {})]);
   const r = s.lab.result;
   return (
     <main className="stack" aria-label="Backtest Lab">
       <div className="row">
-        <h2>Backtest Lab · {getEntry(s.scenarioId).meta.name}</h2>
+        <h2>Backtest Lab · {caseTitle(s).name}</h2>
         <span className="spacer" />
         <Button variant="ghost" size="sm" onClick={a.newRun} data-testid="new-run">New run</Button>
         <Button variant="ghost" size="sm" onClick={a.goLobby}>Lobby</Button>
@@ -35,13 +36,13 @@ export function BacktestLab() {
             <button key={n} type="button" className="chip" aria-pressed={s.lab.policyName === n} onClick={() => a.openLab(n)}>{policyLabel(n)}</button>
           ))}
         </div>
-        {r ? <FanChart fan={r.fan} threshold={sc.killMeter.threshold} history={realHistoryLine(sc, s.checkpointId, s.seed)} /> : <p className="muted">Run 1,000 histories from {s.checkpointId} to draw the P10 to P90 fan.</p>}
+        {r ? <FanChart fan={r.fan} threshold={sc.killMeter.threshold} history={hidden ? undefined : realHistoryLine(sc, s.checkpointId, s.seed)} /> : <p className="muted">Run 1,000 histories from {s.checkpointId} to draw the P10 to P90 fan.</p>}
       </section>
       <div className="lab-diag">
         <section className="panel stack" aria-label="Survival">
           <span className="eyebrow">Survival</span>
           <p className="big num" data-testid="survival">{r ? formatPct(r.survivalPct) : "—"}</p>
-          <p className="muted">Real history: <span className="num">{formatPct(historical)}</span></p>
+          {!hidden && <p className="muted">Real history: <span className="num">{formatPct(historical)}</span></p>}
           {r && <Histogram bins={histogram(r.finals)} />}
           {r && <p className="muted mono">fp {r.fingerprint} · {r.elapsedMs.toFixed(1)} ms · violations {r.violations}</p>}
           <label className="stack">
@@ -55,7 +56,7 @@ export function BacktestLab() {
         </section>
         <section className="panel stack" aria-label="Sensitivity">
           <span className="eyebrow">Sensitivity tornado · survival points per factor</span>
-          {s.lab.tornado ? <TornadoChart bars={s.lab.tornado.bars} /> : <p className="muted">Run the tornado to see which moves and events swing survival most.</p>}
+          {s.lab.tornado ? <TornadoChart bars={tornadoView(s, s.lab.tornado.bars)} /> : <p className="muted">Run the tornado to see which moves and events swing survival most.</p>}
         </section>
       </div>
       {s.run?.finished && <CalibrationScorecard compact />}

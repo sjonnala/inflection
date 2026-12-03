@@ -5,6 +5,7 @@
 import { profileOf, isAvatarId, isRoleId, isSimulationMode, defaultProfile, type AvatarId, type PlayerProfile, type RoleId, type SimulationMode } from "../domain/character";
 import { isPerkId, type PerkId } from "../domain/progression";
 import { DIFFICULTY_BONUS, type Difficulty, type Policy, type Scenario } from "../domain/types";
+import { BLIND_COMMAND_TYPES, parseBlindCommand, type BlindCommand } from "./blindCommands";
 import type { RoleContext } from "./characterModifiers";
 import { fnv1a, FNV_OFFSET, mulberry32, type Rng } from "./prng";
 import { Run } from "./run";
@@ -25,12 +26,14 @@ export type GameCommand =
   | { type: "ATTEMPT_KILL_PITCH"; turn: number }
   | { type: "REWIND_CHECKPOINT"; checkpointId: string }
   /** Learning telemetry (popover opened); never changes the run. */
-  | { type: "REVIEW_CONCEPT"; conceptId: string };
+  | { type: "REVIEW_CONCEPT"; conceptId: string }
+  /** GS-801 Blind Chair and drill telemetry (src/engine/blindCommands.ts); replay accepts and ignores them. */
+  | BlindCommand;
 
 export type GameCommandType = GameCommand["type"];
 export const GAME_COMMAND_TYPES: readonly GameCommandType[] = [
   "SELECT_PROFILE", "SET_SIMULATION_MODE", "SET_ACTIVE_PERKS", "START_RUN", "LOCK_FORECAST", "SKIP_FORECAST", "COMMIT_TURN", "ATTEMPT_KILL_PITCH",
-  "REWIND_CHECKPOINT", "REVIEW_CONCEPT",
+  "REWIND_CHECKPOINT", "REVIEW_CONCEPT", ...BLIND_COMMAND_TYPES,
 ];
 
 const DIFFICULTIES: readonly Difficulty[] = ["tutorial", "standard", "historian"];
@@ -74,7 +77,7 @@ export function parseCommand(v: unknown): GameCommand | null {
     case "REVIEW_CONCEPT":
       return isStr(v.conceptId) ? { type: "REVIEW_CONCEPT", conceptId: v.conceptId } : null;
     default:
-      return null;
+      return parseBlindCommand(v);
   }
 }
 
@@ -226,6 +229,9 @@ export function replayRunCommands(
       }
       case "REVIEW_CONCEPT":
         reviewedConcepts.push(cmd.conceptId);
+        break;
+      default:
+        // GS-801 Blind Chair commands never change the run: masking is presentation only.
         break;
     }
   }

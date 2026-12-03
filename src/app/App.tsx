@@ -10,6 +10,7 @@ import { isDevMode } from "../state/playDriver";
 import { DevJumpBar } from "../views/DevJumpBar";
 import { ProfilePill } from "../views/ProfilePicker";
 import { CodexDrawer } from "../views/CodexDrawer";
+import { IndustryLineup } from "../views/IndustryLineup";
 
 /** GS-501: the Dev Jump Bar exists only when the URL carries ?dev=1; read per mount, never stored. */
 function devEnabled(): boolean {
@@ -20,6 +21,7 @@ export function App() {
   const s = useGameState();
   const a = useActions();
   const inPlaybook = s.screen === "playbook";
+  const inDrill = s.screen === "drill";
   const [dev] = useState(devEnabled);
   return (
     <div className="app">
@@ -31,6 +33,9 @@ export function App() {
           <button type="button" className="chip" aria-pressed={inPlaybook} onClick={inPlaybook ? a.closePlaybook : a.openPlaybook} data-testid="nav-playbook">
             {inPlaybook ? "Close Playbook" : "Playbook"}
           </button>
+          <button type="button" className="chip" aria-pressed={inDrill} onClick={inDrill ? a.closeDrill : a.openDrill} data-testid="nav-drill">
+            Forensic Drill
+          </button>
           <button type="button" className="chip" aria-pressed={s.codexOpen} onClick={s.codexOpen ? a.closeCodex : a.openCodex} data-testid="nav-codex">
             Framework Codex
           </button>
@@ -41,6 +46,7 @@ export function App() {
       {s.screen === "lab" && <BacktestLab />}
       {s.screen === "review" && <PostMortem />}
       {inPlaybook && <Playbook />}
+      {inDrill && <IndustryLineup />}
       {s.codexOpen && <CodexDrawer />}
       {dev && <DevJumpBar />}
     </div>

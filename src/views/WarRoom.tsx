@@ -4,13 +4,15 @@ import { Button } from "../components/ui/Button";
 import { TrajectoryChart, Ecg } from "../components/ui/Charts";
 import { ConceptPills } from "../components/ui/ConceptPill";
 import { LockIcon, SignalIcon } from "../components/ui/Icons";
-import { getEntry } from "../data/registry";
+import { caseTitle, moneyLabel, moveLabel } from "../state/blindSelectors";
 import {
-  advanceLabel, currentMacro, formatMoney, hand, liveLine, pressures, realHistoryLine, telemetry, tokensLeft, worldTape,
+  advanceLabel, currentMacro, hand, liveLine, pressures, realHistoryLine, telemetry, tokensLeft, worldTape,
   type HandCard, type WorldTape,
 } from "../state/selectors";
 import { MAX_MOVES_PER_TURN } from "../state/store";
 import { AdvisorDrawer } from "./AdvisorDrawer";
+import { BlindDesk } from "./BlindChairPanels";
+import { ForensicBench } from "./ForensicBench";
 import { ForecastPrompt } from "./ForecastPrompt";
 import { QuestStrip } from "./QuestPanels";
 import { ResolutionPanel } from "./ResolutionPanel";
@@ -18,6 +20,7 @@ import { StakeholderStrip } from "./StakeholderStrip";
 
 /** QA fix 6: a semantic container with one distinct select control; concept pills sit beside it, never inside it. */
 function MoveCard({ card, index, onToggle }: { card: HandCard; index: number; onToggle: () => void }) {
+  const s = useGameState();
   const m = card.move;
   return (
     <article
@@ -33,11 +36,11 @@ function MoveCard({ card, index, onToggle }: { card: HandCard; index: number; on
         onClick={onToggle}
         data-testid={`move-${m.id}`}
       >
-        <span className="row"><span className="num muted">{m.id}</span>{card.radical && <RadicalBadge />}</span>
+        <span className="row"><span className="num muted">{moveLabel(s, m.id)}</span>{card.radical && <RadicalBadge />}</span>
         <strong>{m.title}</strong>
         <span className="muted">
           Odds <span className="num">{m.baseOdds}</span> · PC <span className="num">{m.cost.politicalCapital}</span>
-          {m.cost.cashM ? <> · <span className="num">{formatMoney(m.cost.cashM)}</span></> : null} · lands in <span className="num">{m.timeToEffect}</span>
+          {m.cost.cashM ? <> · <span className="num">{moneyLabel(s, m.cost.cashM)}</span></> : null} · lands in <span className="num">{m.timeToEffect}</span>
         </span>
       </button>
       <ConceptPills ids={m.conceptIds} />
@@ -46,7 +49,7 @@ function MoveCard({ card, index, onToggle }: { card: HandCard; index: number; on
 }
 
 /** QA fix 3: period briefing, locked world events, weak signals and inbox crises on every turn. */
-function Tape({ tape }: { tape: WorldTape }) {
+function Tape({ tape, blind }: { tape: WorldTape; blind: boolean }) {
   const n = tape.narrative;
   return (
     <section className="tape stack" aria-label="World tape">
@@ -58,8 +61,8 @@ function Tape({ tape }: { tape: WorldTape }) {
       {tape.locked.length > 0 && (
         <div className="stack" aria-label="Locked world events">
           <span className="eyebrow">Locked world · history fires this period</span>
-          {tape.locked.map((e) => (
-            <div key={e.id} className="world-card" data-testid={`locked-${e.id}`}>
+          {tape.locked.map((e, i) => (
+            <div key={e.id} className="world-card" data-testid={`locked-${blind ? `e${i + 1}` : e.id}`}>
               <span className="world-card__lock"><LockIcon /></span>
               <span className="stack world-card__body">
                 <span>{e.title}</span>
@@ -95,9 +98,11 @@ export function WarRoom() {
   const tape = worldTape(s);
   if (!run || !tel || !s.scenarioId) return null;
   const sc = run.scenario;
-  const meta = getEntry(s.scenarioId).meta;
+  const blind = s.blind !== null;
+  const meta = caseTitle(s);
   const macro = currentMacro(s);
-  const history = realHistoryLine(sc, run.checkpoint.id, s.seed);
+  // GS-801: a blind run never draws the real-history line, which would hint at how the company actually fared.
+  const history = blind ? [] : realHistoryLine(sc, run.checkpoint.id, s.seed);
   const labels = [run.checkpoint.id, ...Array.from({ length: sc.turns - run.checkpoint.turn + 1 }, (_, i) => `T${run.checkpoint.turn + i}`)];
   const left = tokensLeft(s);
   const cards = hand(s);
@@ -109,7 +114,7 @@ export function WarRoom() {
         <div className="metric"><span className="eyebrow">Turn</span><span className="num">{tel.turn}/{tel.turns}</span></div>
         <div className="metric"><span className="eyebrow">Period</span><span className="num">{tel.period}</span></div>
         {tel.runway !== null && <div className="metric"><span className="eyebrow">Runway</span><span className="num" data-testid="runway">{tel.runway} turns</span></div>}
-        <div className="metric"><span className="eyebrow">Cash</span><span className="num">{formatMoney(run.state.cashM)}</span></div>
+        <div className="metric"><span className="eyebrow">Cash</span><span className="num">{moneyLabel(s, run.state.cashM)}</span></div>
         <div className="metric"><span className="eyebrow">Political capital</span><span className="num">{left}/{run.state.politicalCapital}</span></div>
         {s.forecast.status === "locked" && <div className="metric"><span className="eyebrow">Forecast</span><span className="num" data-testid="forecast-metric">{s.forecast.pct}%</span></div>}
         <span className="spacer" />
@@ -123,13 +128,18 @@ export function WarRoom() {
             <span className="spacer" />
             <span className="muted"><span className="num">{s.selected.length}/{MAX_MOVES_PER_TURN}</span> moves</span>
           </div>
-          {macro && (
+          {macro && blind && (
+            <p className="muted" data-testid="macro-blind">
+              Competitor pulse <span className="num">{macro.competitorPulse}</span> · capital climate <span className="num">{macro.adVcClimate}</span>
+            </p>
+          )}
+          {macro && !blind && (
             <p className="muted">
               Fed funds <span className="num">{macro.fedFundsPct.toFixed(2)}%</span> · market <span className="num">{macro.marketIndex}</span> · competitor pulse <span className="num">{macro.competitorPulse}</span> · capital climate <span className="num">{macro.adVcClimate}</span>
             </p>
           )}
-          <ForecastPrompt />
-          {tape && <Tape tape={tape} />}
+          {blind ? <BlindDesk /> : <ForecastPrompt />}
+          {tape && <Tape tape={tape} blind={blind} />}
           <span className="eyebrow">Your hand · up to three moves</span>
           {cards.length === 0 && (
             <p className="panel muted" data-testid="empty-hand">
@@ -142,6 +152,7 @@ export function WarRoom() {
           {s.notice && <p className="notice" role="status">{s.notice}</p>}
         </section>
         <aside className="stack">
+          <ForensicBench />
           <QuestStrip />
           <StakeholderStrip />
           <section className="panel stack" aria-label="Pressures">
@@ -162,7 +173,7 @@ export function WarRoom() {
             })}
           </section>
           <section className="panel stack" aria-label="Checkpoint scrubber">
-            <span className="eyebrow">Halo checkpoints · solid = your run, dashed = real history</span>
+            <span className="eyebrow">Halo checkpoints · solid = your run{blind ? "" : ", dashed = real history"}</span>
             <TrajectoryChart live={liveLine(s)} history={history} threshold={tel.threshold} labels={labels} />
             <div className="scrubber" role="group" aria-label="Rewind to checkpoint">
               {sc.checkpoints.map((c) => (

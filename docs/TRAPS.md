@@ -66,3 +66,8 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 
 - **What happened:** GS-704 added stakeholder trust. Storing trust on the Run, or letting it adjust odds, would move the locked Monte Carlo fingerprints and break replay.
 - **Rule:** trust is derived, never stored: `src/engine/stakeholders.ts` folds it from the Run's scenario, checkpoint, role context and turn records. Nothing in `Run.step`, `backtest` or the tornado reads it. STAKEHOLDER_SHIFT is emitted in `resolveTurn` before `finishRun`, so it always lands before RUN_COMPLETED. Council concept IDs go through `KB_IDS` (`sanitizeBrief`) before any view sees them.
+
+## Ids and side channels that leak a disguised case
+
+- **What happened:** GS-801 masked every title, but the fixtures' event ids (`L-iphone`, `L-app-store`, `L-back-in-black`) and move-id prefixes still name the company, and the real-history line, the Lab's `historical` plan and the fed funds rate date it.
+- **Rule:** never rename ids in the engine (fingerprints, policies and replay key on them). Show ids only through `src/state/blindSelectors.ts` (`moveLabel`, `maskIds`, `tornadoView`), and gate every real-history channel on `identityHidden(s)`. When a new view shows an id, a date or a real-history figure, route it through those helpers and extend `blindChair.ui.test.tsx`.

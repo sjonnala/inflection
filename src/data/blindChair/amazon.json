@@ -1,0 +1,543 @@
+{
+  "caseId": "amazon",
+  "codename": "Cascade Direct Commerce",
+  "disguisedIndustry": "Online retail",
+  "disguisedSubtitle": "A fast-growing online store that loses money on purpose and owns its warehouses",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 0.6283,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 1999",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "Q1 2000",
+      "masked": "Y1 Q1"
+    },
+    {
+      "turn": 3,
+      "real": "Q2 2000",
+      "masked": "Y1 Q2"
+    },
+    {
+      "turn": 4,
+      "real": "H2 2000",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 5,
+      "real": "H1 2001",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 6,
+      "real": "H2 2001",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 7,
+      "real": "H1 2002",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 8,
+      "real": "H2 2002",
+      "masked": "Y3 H2"
+    }
+  ],
+  "tellInventory": [
+    "Amazon",
+    "Bezos",
+    "Seattle",
+    "Nasdaq",
+    "Lehman",
+    "Suria",
+    "Toys R Us",
+    "eBay",
+    "Dell",
+    "Walmart",
+    "Yahoo",
+    "Berkshire",
+    "Johnson & Johnson",
+    "Tylenol",
+    "eToys",
+    "Borders",
+    "JCPenney",
+    "Webvan",
+    "Pets.com",
+    "Super Bowl",
+    "Prime"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Cascade Direct Commerce",
+      "real": "Amazon.com",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Online retail",
+      "real": "Online retail",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.6283)",
+      "real": "USD millions x 0.6283",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "1999",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is the second half of 1999; the rate sequence is exact."
+    },
+    {
+      "masked": "the tech-heavy stock index",
+      "real": "Nasdaq Composite",
+      "kind": "fact"
+    },
+    {
+      "masked": "a rating agency",
+      "real": "Moody's",
+      "kind": "fact"
+    },
+    {
+      "masked": "an investment bank's convertible-bond analyst",
+      "real": "Ravi Suria, Lehman Brothers",
+      "kind": "fact"
+    },
+    {
+      "masked": "the euro convertible",
+      "real": "EUR 690M 6 7/8% convertible notes due 2010",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Approximate figures for fiscal 1998, 1999, 2000 and 2001",
+      "kind": "disguised",
+      "note": "Design calibration grounded in the company's reported structure (negative cash conversion cycle, heavy convertible debt, negative equity); verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-hikes-1999": {
+      "title": "Rate-setting committee raises its target to 5.00%, 5.25% and 5.50% in three steps",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-2000": {
+      "title": "Rate-setting committee raises its target to 5.75% and 6.00%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-nasdaq-peak": {
+      "title": "The tech-heavy stock index closes at a record high",
+      "source": "News report (verified fact, source named after the reveal)"
+    },
+    "L-moodys-caa3": {
+      "title": "A rating agency rates the euro convertible Caa3, 'highly speculative'",
+      "source": "Trade press report (verified fact, source named after the reveal)"
+    },
+    "L-dotcom-crash": {
+      "title": "Dot-com sell-off after the market peak; risk appetite collapses",
+      "source": "calibration of the post-peak sell-off (effect size is design)"
+    },
+    "L-fed-650": {
+      "title": "Rate-setting committee raises its target 50bp to 6.50%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-suria": {
+      "title": "A bank's convertible-bond report calls the credit 'extremely weak and deteriorating'; the stock falls 19%",
+      "source": "Financial news report (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-2001": {
+      "title": "Rate-setting committee cuts from 6.50% to 3.75% in six steps",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-recession-2001": {
+      "title": "National recession: the peak is dated to the first quarter of Y2 and the trough to the fourth",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "L-fed-175": {
+      "title": "Rate-setting committee cuts to 1.75% (eleven cuts in the year)",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fed-125": {
+      "title": "Rate-setting committee cuts to 1.25%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "I-shrink-fulfillment": {
+      "title": "Street pressure to sell distribution centres and shrink fulfillment",
+      "source": "fictional pressure (calibration)"
+    }
+  },
+  "moves": {
+    "A1": "Raise a euro convertible at the peak ({{usd:690}}, 6 7/8% coupon, ten-year term)",
+    "A2": "Open a third-party marketplace on the same product page",
+    "A3": "Hold fulfillment capacity and run the negative working-capital flywheel",
+    "A4": "Cut prices and add a free-shipping threshold",
+    "A5": "Restructure: close one DC and a service centre, cut ~15% of staff",
+    "A6": "Make free cash flow the north star; BLUF letter to holders",
+    "A7": "Run other retailers' e-commerce on your own platform",
+    "A8": "Answer the credit scare with a plain liquidity disclosure",
+    "A9": "Freeze fulfillment capex and sell distribution centres",
+    "A10": "Shelve third-party sellers to protect first-party margin",
+    "A11": "Raise prices and cut promotions to show margin",
+    "A12": "Category land grab: launch many new stores at once",
+    "A13": "Mass TV advertising blitz to buy growth"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Growth at any cost",
+      "briefing": "The company grows fast and loses money; it sold {{usd:1250}} of 4.75% convertibles early this year. The rate-setting committee raised its target to 5.00% at the end of the first half. Your moves open at the next financing window: use this turn to read the council and plan.",
+      "weakSignals": [
+        "Rates are rising while equity markets still reward growth."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "The window may open next quarter",
+          "prompt": "Banks say the convertible market should be open next quarter, maybe not after."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "The financing window",
+      "briefing": "The committee is at 5.50% and rising and the tech-heavy index is near record highs. Capital is available now and may not be later.",
+      "weakSignals": [
+        "A rating agency is reviewing how it will rate new subordinated notes."
+      ],
+      "inbox": [
+        {
+          "from": "Lead bank",
+          "subject": "Euro investors are ready",
+          "prompt": "The lead bank says euro investors will take a convertible this quarter."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Sell-off and credit scare",
+      "briefing": "The bubble has broken and the committee is at 6.00% and heading higher. Credit analysts are reading your balance sheet.",
+      "weakSignals": [
+        "Bond desks are questioning the cash burn."
+      ],
+      "inbox": [
+        {
+          "from": "Communications",
+          "subject": "An analyst report is coming",
+          "prompt": "A bond analyst is preparing a report on your credit; you need a liquidity answer."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Shrink or hold",
+      "briefing": "The committee is at 6.50%. The Street wants you to shrink the distribution network.",
+      "weakSignals": [
+        "Third-party sellers ask to list next to your own items."
+      ],
+      "inbox": [
+        {
+          "from": "Large investor",
+          "subject": "Sell the DCs",
+          "prompt": "A large holder asks you to sell distribution centres and show a profit path."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Recession",
+      "briefing": "A recession is starting and the committee has begun cutting.",
+      "weakSignals": [
+        "Vendor payment terms outlast the time it takes to collect from customers."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Cost plan this quarter",
+          "prompt": "The board wants a cost plan this quarter."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Price and shipping",
+      "briefing": "The committee is at 3.75% after six cuts. Customers are price-sensitive.",
+      "weakSignals": [
+        "Shoppers abandon carts when they see the shipping charge."
+      ],
+      "inbox": [
+        {
+          "from": "Merchandising",
+          "subject": "Test a shipping threshold?",
+          "prompt": "Merchandising asks to test free shipping above an order threshold."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Prove the engine",
+      "briefing": "The committee is at 1.75%. Investors want proof that the cash engine works.",
+      "weakSignals": [
+        "Repeat customers are a growing share of orders."
+      ],
+      "inbox": [
+        {
+          "from": "Analyst call",
+          "subject": "Was it a one-off?",
+          "prompt": "Analysts ask whether the latest quarter can be repeated."
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Final review",
+      "briefing": "Final investor review of the turnaround.",
+      "weakSignals": [
+        "The board asks for a runway story, not a vision."
+      ],
+      "inbox": [
+        {
+          "from": "Board chair",
+          "subject": "Final review",
+          "prompt": "The chair wants the runway case for next month's review."
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "A1": {
+      "assumptions": [
+        "Capital is cheap for one quarter and then shuts.",
+        "Euro investors will take subordinated convertible paper."
+      ],
+      "pattern": "Start-ups that raised too little at the peak ran out of cash within the year."
+    },
+    "A2": {
+      "assumptions": [
+        "Third-party listings add selection without inventory.",
+        "Customers trust a single product page with several sellers."
+      ],
+      "pattern": "A marketplace that held no inventory stayed profitable through the crash."
+    },
+    "A3": {
+      "assumptions": [
+        "Vendors are paid after customers pay you.",
+        "Volume through owned DCs lowers unit cost."
+      ],
+      "pattern": "A negative cash conversion cycle can fund growth from suppliers' money."
+    },
+    "A4": {
+      "assumptions": [
+        "Demand responds to delivered price.",
+        "Fixed fulfillment cost spreads over more orders."
+      ],
+      "pattern": "Everyday low prices raised volume enough to grow total margin for a large retailer."
+    },
+    "A5": {
+      "assumptions": [
+        "Cuts land fast and do not break growth.",
+        "The remaining DCs absorb the volume."
+      ],
+      "pattern": "Internet firms cut a tenth or more of staff as revenue fell in the downturn."
+    },
+    "A6": {
+      "assumptions": [
+        "Holders respond to one clear cash metric.",
+        "Plain writing beats spin."
+      ],
+      "pattern": "Plain, metric-first shareholder letters kept investor trust through bad years."
+    },
+    "A7": {
+      "assumptions": [
+        "Your platform has spare capacity to sell.",
+        "Partner fees help cash."
+      ],
+      "pattern": "A large toy retailer agreed to run its online store on another company's platform."
+    },
+    "A8": {
+      "assumptions": [
+        "The market lacks facts, not confidence.",
+        "A plain cash number answers a credit scare."
+      ],
+      "pattern": "Fast, transparent disclosure keeps trust during a scare."
+    },
+    "A9": {
+      "assumptions": [
+        "Cash saved now outweighs service lost.",
+        "Customers will not notice slower delivery."
+      ],
+      "pattern": "An online toy store cut back its warehouses and still filed for bankruptcy."
+    },
+    "A10": {
+      "assumptions": [
+        "First-party margin matters more than selection.",
+        "Third-party sellers would cannibalise sales."
+      ],
+      "pattern": "A bookseller protected its core and handed its online store to a rival."
+    },
+    "A11": {
+      "assumptions": [
+        "Customers stay at higher prices.",
+        "Margin impresses the Street."
+      ],
+      "pattern": "A department store that dropped promotions lost about a quarter of its sales."
+    },
+    "A12": {
+      "assumptions": [
+        "New categories reuse the same customers.",
+        "Scale arrives before the cash runs out."
+      ],
+      "pattern": "An online grocer built out fast on capital and went bankrupt within two years."
+    },
+    "A13": {
+      "assumptions": [
+        "Ads buy customers who stay.",
+        "Acquisition cost falls with scale."
+      ],
+      "pattern": "Expensive brand advertising did not create a profitable customer base for a pet-supply start-up."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 3,
+      "prompt": "Bond analysts question the cash burn; how plainly to disclose liquidity is a choice."
+    },
+    {
+      "turn": 4,
+      "prompt": "A large holder pushes for a quick profit path that may cut customer service."
+    },
+    {
+      "turn": 7,
+      "prompt": "Analysts ask whether a strong quarter can be repeated; the answer shapes expectations."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY1998",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 610.0,
+        "cogs": 476.2,
+        "sga": 233.5,
+        "depreciation": 9.4,
+        "ebit": -109.1,
+        "netIncome": -124.5,
+        "cfo": 31.0,
+        "receivables": 4.1,
+        "inventory": 29.5,
+        "currentAssets": 424.3,
+        "ppe": 29.8,
+        "securities": 1.2,
+        "totalAssets": 648.5,
+        "payables": 113.3,
+        "currentLiabilities": 161.6,
+        "longTermDebt": 348.1,
+        "totalLiabilities": 509.8,
+        "equity": 138.7,
+        "retainedEarnings": -162.1,
+        "marketValueEquity": 17100.0,
+        "shares": 159.0
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY1999",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 1639.8,
+        "cogs": 1349.2,
+        "sga": 859.6,
+        "depreciation": 36.8,
+        "ebit": -605.8,
+        "netIncome": -720.0,
+        "cfo": -90.9,
+        "receivables": 30.2,
+        "inventory": 220.6,
+        "currentAssets": 1012.2,
+        "ppe": 317.6,
+        "securities": 2.3,
+        "totalAssets": 2471.6,
+        "payables": 463.0,
+        "currentLiabilities": 738.9,
+        "longTermDebt": 1466.3,
+        "totalLiabilities": 2205.4,
+        "equity": 266.3,
+        "retainedEarnings": -882.2,
+        "marketValueEquity": 26300.0,
+        "shares": 345.2
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2000",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 2761.9,
+        "cogs": 2106.2,
+        "sga": 1435.1,
+        "depreciation": 84.5,
+        "ebit": -863.9,
+        "netIncome": -1411.3,
+        "cfo": -130.4,
+        "receivables": 48.7,
+        "inventory": 174.6,
+        "currentAssets": 1361.1,
+        "ppe": 366.4,
+        "securities": 1.9,
+        "totalAssets": 2135.2,
+        "payables": 485.4,
+        "currentLiabilities": 974.9,
+        "longTermDebt": 2127.5,
+        "totalLiabilities": 3102.8,
+        "equity": -967.3,
+        "retainedEarnings": -2293.4,
+        "marketValueEquity": 5555.4,
+        "shares": 357.1
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2001",
+      "availableFromTurn": 7,
+      "lines": {
+        "revenue": 3122.4,
+        "cogs": 2323.9,
+        "sga": 1126.1,
+        "depreciation": 84.7,
+        "ebit": -412.3,
+        "netIncome": -567.3,
+        "cfo": -119.8,
+        "receivables": 67.6,
+        "inventory": 143.7,
+        "currentAssets": 1207.9,
+        "ppe": 271.8,
+        "securities": 1.6,
+        "totalAssets": 1637.5,
+        "payables": 444.7,
+        "currentLiabilities": 921.4,
+        "longTermDebt": 2156.1,
+        "totalLiabilities": 3077.9,
+        "equity": -1440.4,
+        "retainedEarnings": -2860.6,
+        "marketValueEquity": 4038.2,
+        "shares": 373.2
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Amazon",
+    "realYears": "1999-2002",
+    "realOutcome": 1,
+    "outcomeNote": "Amazon survived the dot-com crash, reported its first full-year net profit in 2003 and kept its fulfillment network.",
+    "sources": [
+      "Amazon.com Forms 10-K, fiscal 1998-2002 (sec.gov)",
+      "federalreserve.gov, Open Market Operations archive",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

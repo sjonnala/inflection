@@ -74,6 +74,8 @@ export function devJump(store: GameStore, scenarioId: string, target: JumpTarget
   const policyName = referencePolicyName(scenarioId);
   const policy = REFERENCE_POLICIES[scenarioId]?.[policyName] ?? {};
   const { actions } = store;
+  // Dev jumps play the open case: the reference plan steps straight through, with no Recognition Gate or stance.
+  actions.setBlindMode(false);
   actions.quickStart(scenarioId, sc.checkpoints[0].id, store.getState().difficulty);
   const toEnd = target === "postmortem" || target === "lab";
   const stopTurn = target === "turn1" ? sc.checkpoints[0].turn : toEnd ? Infinity : (sc.checkpoints.find((c) => c.id === target)?.turn ?? sc.checkpoints[0].turn);

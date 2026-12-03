@@ -1,5 +1,5 @@
 // Pure selectors over GameState + reference data. No React.
-import { getNarrative, SCENARIO_REGISTRY, type RegistryEntry } from "../data/registry";
+import { SCENARIO_REGISTRY, type RegistryEntry } from "../data/registry";
 import type { MoveNarrative, TurnNarrative } from "../domain/narrative";
 import { getConcept } from "../domain/kb";
 import { COIN_FLIP_BRIER, FORECAST_PRESETS, summarize, type BiasLabel, type ForecastEntry } from "../domain/calibration";
@@ -10,6 +10,7 @@ import { perkMoveBreakdown, perkPitchBreakdown } from "../engine/perkModifiers";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { mulberry32 } from "../engine/prng";
 import { canAfford, isMoveAvailable, meterOf, moveTarget, Run, runwayTurns } from "../engine/run";
+import { narrativeOf } from "./blindNarrative";
 import { activeSlot } from "./persistence";
 import type { GameState, TrackFilter } from "./store";
 
@@ -180,7 +181,7 @@ export function worldTape(s: GameState): WorldTape | null {
   const run = s.run;
   if (!run || !s.scenarioId) return null;
   const turn = Math.min(run.nextTurn, run.scenario.turns);
-  const narrative = getNarrative(s.scenarioId).turns.find((t) => t.turn === turn) ?? null;
+  const narrative = narrativeOf(s)?.turns.find((t) => t.turn === turn) ?? null;
   return {
     turn,
     period: run.scenario.macro.find((m) => m.turn === turn)?.period ?? `T${turn}`,
@@ -196,7 +197,7 @@ export function advanceLabel(s: GameState): string {
   if (!run || !s.scenarioId) return "Resolve Turn (d100)";
   if (hand(s).length > 0 || run.nextTurn >= run.scenario.turns) return "Resolve Turn (d100)";
   const next = run.nextTurn + 1;
-  const title = getNarrative(s.scenarioId).turns.find((t) => t.turn === next)?.title;
+  const title = narrativeOf(s)?.turns.find((t) => t.turn === next)?.title;
   return `Advance to T${next}${title ? ` · ${title}` : ""}`;
 }
 
@@ -243,7 +244,7 @@ export function resolvedMoves(s: GameState): ResolvedMoveView[] {
   const run = s.run;
   const rec = s.lastTurn;
   if (!run || !rec || !s.scenarioId) return [];
-  const notes = getNarrative(s.scenarioId).moves;
+  const notes = narrativeOf(s)?.moves ?? {};
   const macro = run.scenario.macro.find((m) => m.turn === rec.turn);
   return rec.resolutions.map((r) => {
     const move = run.scenario.moves.find((m) => m.id === r.moveId) ?? null;

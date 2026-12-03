@@ -28,10 +28,15 @@ import {
 import { achievementTitle, combineAwards, settleAchievements, settleRunQuests, slotCampaign, withFreePlay, withQuestXp } from "./campaignSlice";
 import { settleReview, settleRun, settleTurnMastery, type RunXpSummary } from "./progressionSlice";
 import { runTornado } from "./tornadoClient";
+import { blindGate, createBlindActions, playScenarioFor, sessionFor, settleBlindRun, type BlindActions } from "./blindChairSlice";
+import type { BlindSession } from "../domain/blindSession";
+import type { ColumnId, IndustryId } from "../domain/industryLineup";
+import type { BlindReport } from "../engine/blindScoring";
+import { REVEAL_STEPS } from "../domain/blindSession";
 
-export type Screen = "lobby" | "war" | "lab" | "review" | "playbook";
-/** Screens the Playbook can return to. */
-export type BaseScreen = Exclude<Screen, "playbook">;
+export type Screen = "lobby" | "war" | "lab" | "review" | "playbook" | "drill";
+/** Screens the Playbook and the Forensic Drill can return to. */
+export type BaseScreen = Exclude<Screen, "playbook" | "drill">;
 export type TrackFilter = "all" | Archetype;
 /** GS-703 Lobby view: the guided Campaign Journey (Acts I-III) or the open Archive / Free Play list (the default). */
 export type LobbyView = "campaign" | "archive";
@@ -90,6 +95,17 @@ export interface GameState {
   questResults: QuestResult[] | null;
   /** GS-701: totals from the event bus and the current run's command log (for the dev Bug Snapshot). */
   telemetry: { eventCount: number; commandCount: number };
+  /** GS-801: Lobby Blind Chair toggle (session only). On, a blind-ready case opens disguised from the next run. */
+  blindMode: boolean;
+  /** GS-801: the current run's Blind Chair session; null for an open (unmasked) run. */
+  blind: BlindSession | null;
+  /** GS-801: the scored blind run that just finished (null while it runs; reset by every new run). */
+  blindReport: BlindReport | null;
+  /** GS-801 Identifying Industries: the open guesses waiting for a rule-of-three check, and the last check's message. */
+  lineupGuesses: Partial<Record<ColumnId, IndustryId>>;
+  lineupMessage: string | null;
+  /** Where "Close" leaves the Forensic Drill. */
+  drillReturn: BaseScreen;
 }
 
 export interface GameStore {
@@ -102,7 +118,7 @@ export interface GameStore {
   commands: CommandLog;
 }
 
-export interface GameActions {
+export interface GameActions extends BlindActions {
   setTrack(t: TrackFilter): void;
   setSearch(q: string): void;
   openScenario(id: string): void;
@@ -171,6 +187,7 @@ function initialState(save: SaveData): GameState {
     forecast: { status: "open", pct: null }, forecastEntry: null, save, notice: null,
     profile: { ...activeSlot(save).profile }, profileOpen: false, runXp: null, lobbyView: "archive", codexOpen: false, runQuests: [],
     questResults: null, telemetry: { eventCount: 0, commandCount: 0 },
+    blindMode: false, blind: null, blindReport: null, lineupGuesses: {}, lineupMessage: null, drillReturn: "lobby",
   };
 }
 
@@ -181,6 +198,7 @@ function freshRunState(prev: GameState, run: Run): Partial<GameState> {
     screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
     consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab,
     forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null, runXp: null, codexOpen: false, questResults: null,
+    blind: null, blindReport: null,
   };
 }
 
@@ -220,7 +238,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     const base = initialState(save);
     set({
       ...base, version: state.version, track: state.track, search: state.search, seed: state.seed, difficulty: state.difficulty,
-      profileOpen: state.profileOpen, lobbyView: state.lobbyView,
+      profileOpen: state.profileOpen, lobbyView: state.lobbyView, blindMode: state.blindMode,
     });
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
@@ -228,6 +246,10 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
   /** A forecast can change only before the first turn of an unfinished run resolves. */
   const forecastEditable = (): boolean => !!state.run && !state.run.finished && state.run.turns.length === 0;
   const scenario = (): Scenario | null => (state.scenarioId ? getScenario(state.scenarioId) : null);
+  /** The Lab simulates what the player is playing: the masked copy in a blind run (identical numbers, masked labels). */
+  const labScenario = (): Scenario | null => (state.blind && state.run ? state.run.scenario : scenario());
+  // GS-801: the "historical" reference plan replays what the company really did, so a blind run hides it until the reveal.
+  const labName = (name: string): string => (name === "historical" && state.blind && state.blind.revealStep < REVEAL_STEPS.indexOf("company") + 1 ? "your plan" : name);
   const checkpoint = (sc: Scenario): Checkpoint => sc.checkpoints.find((c) => c.id === state.checkpointId) ?? sc.checkpoints[0];
 
   const finishRun = (run: Run, sc: Scenario): void => {
@@ -263,8 +285,10 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     for (const q of quests.results) if (q.status === "completed") emit("QUEST_COMPLETED", { questId: q.questId, scenarioId: sc.id, xp: q.xp });
     emitAward(events, before, combineAwards(settled.award, quests.award), () => (eventCount += 1));
     for (const id of achieved.unlocked) emit("ACHIEVEMENT_UNLOCKED", { achievementId: id, title: achievementTitle(id) });
-    saveSlot(() => achieved.slot, {
+    const blind = state.blind ? settleBlindRun(achieved.slot, state.blind, run, pm, state.policy, state.seed, summary.at) : null;
+    saveSlot(() => blind?.slot ?? achieved.slot, {
       postMortem: pm, forecastEntry: entry, runXp: withQuestXp(settled.summary, settled.award, quests.award), questResults: quests.results,
+      ...(blind && state.blind ? { blindReport: blind.report, blind: { ...state.blind, revealStep: 1 } } : {}),
     });
   };
 
@@ -274,7 +298,10 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     const cp = checkpoint(sc);
     const perks = perkIds();
     const role = roleContextOf(state.profile, perks);
-    const run = new Run(sc, cp, undefined, DIFFICULTY_BONUS[state.difficulty], role);
+    // GS-801: a blind run plays the masked copy (same ids and numbers, disguised strings), so the engine is untouched.
+    const play = playScenarioFor(sc, state.blindMode);
+    const run = new Run(play.scenario, cp, undefined, DIFFICULTY_BONUS[state.difficulty], role);
+    const blind = sessionFor(play.caseId, state.blind, rewindTo !== null);
     const sameLog = rewindTo !== null && logStart !== null && logStart.seed === state.seed && logStart.difficulty === state.difficulty && commands.size > 0;
     if (sameLog) {
       record({ type: "REWIND_CHECKPOINT", checkpointId: cp.id });
@@ -287,8 +314,9 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       record({ type: "START_RUN", scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficulty: state.difficulty });
       logStart = { seed: state.seed, difficulty: state.difficulty };
     }
+    if (play.caseId) record({ type: "START_BLIND_RUN", caseId: play.caseId });
     emit("RUN_STARTED", { scenarioId: sc.id, checkpointId: cp.id, seed: state.seed, difficultyBonus: run.difficultyBonus, roleId: role.roleId, mode: role.mode });
-    set({ ...freshRunState(state, run), runQuests: assignQuests(sc, cp.turn, state.profile.roleId) });
+    set({ ...freshRunState(state, run), runQuests: assignQuests(sc, cp.turn, state.profile.roleId), blind });
   };
 
   const actions: GameActions = {
@@ -341,11 +369,20 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
       const cap = Math.max(0, run.state.politicalCapital - others);
       set({ tokens: { ...state.tokens, [eventId]: Math.max(0, Math.min(cap, Math.floor(n))) } });
     },
-    openDrawer: () => set({ drawerOpen: true }),
+    openDrawer() {
+      const wait = blindGate(state);
+      if (wait) set({ notice: wait });
+      else set({ drawerOpen: true });
+    },
     closeDrawer: () => set({ drawerOpen: false }),
     consult(advisorId) {
       const run = state.run;
       if (!run || run.finished) return null;
+      const wait = blindGate(state);
+      if (wait) {
+        set({ notice: wait });
+        return null;
+      }
       if (state.consults.length >= MAX_CONSULTS_PER_TURN) {
         set({ notice: "Two consults per turn." });
         return null;
@@ -358,6 +395,11 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     resolveTurn() {
       const run = state.run;
       if (!run || run.finished) return null;
+      const wait = blindGate(state);
+      if (wait) {
+        set({ notice: wait });
+        return null;
+      }
       const turn = run.nextTurn;
       const plan = { moves: [...state.selected], tokensAgainst: { ...state.tokens } };
       const policy: Policy = { ...state.policy, [turn]: plan };
@@ -390,21 +432,21 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     openLab(policyName) {
       const sc = scenario();
       if (!sc) return;
-      set({ screen: "lab", lab: { ...state.lab, policyName: policyName ?? state.lab.policyName, result: null, tornado: null } });
+      set({ screen: "lab", lab: { ...state.lab, policyName: labName(policyName ?? state.lab.policyName), result: null, tornado: null } });
     },
     runBacktest() {
-      const sc = scenario();
+      const sc = labScenario();
       if (!sc) return null;
-      const policy = labPolicy(sc.id, state.lab.policyName, state.policy);
+      const policy = labPolicy(sc.id, labName(state.lab.policyName), state.policy);
       const result = backtest(sc, state.checkpointId, policy, undefined, state.seed, DIFFICULTY_BONUS[state.difficulty], roleContext());
       set({ lab: { ...state.lab, result } });
       return result;
     },
     async requestTornado() {
-      const sc = scenario();
+      const sc = labScenario();
       if (!sc || state.lab.tornadoBusy) return null;
       set({ lab: { ...state.lab, tornadoBusy: true } });
-      const policy = labPolicy(sc.id, state.lab.policyName, state.policy);
+      const policy = labPolicy(sc.id, labName(state.lab.policyName), state.policy);
       const res = await runTornado({ scenario: sc, checkpointId: state.checkpointId, policy, seed: state.seed, difficultyBonus: DIFFICULTY_BONUS[state.difficulty], role: roleContext() });
       set({ lab: { ...state.lab, tornado: res, tornadoBusy: false } });
       return res;
@@ -420,6 +462,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     exportDrills() {
       const sc = scenario();
       if (!sc || !state.scenarioId) return null;
+      // GS-801: the Case Gym export names the real company, so a blind run unlocks it only at the debrief step.
+      if (state.blind && state.blind.revealStep < REVEAL_STEPS.length) return null;
       const name = getEntry(state.scenarioId).meta.name;
       const cards = state.postMortem?.lessons ?? slot().lessonCards.filter((l) => l.scenarioId === sc.id);
       if (cards.length === 0) return null;
@@ -432,7 +476,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     newRun: () => actions.startRun(),
     openPlaybook() {
       if (state.screen === "playbook") return;
-      set({ playbookReturn: state.screen, screen: "playbook", drawerOpen: false });
+      set({ playbookReturn: state.screen === "drill" ? state.drillReturn : state.screen, screen: "playbook", drawerOpen: false });
     },
     closePlaybook() {
       if (state.screen !== "playbook") return;
@@ -542,6 +586,11 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     },
     openCodex: () => set({ codexOpen: true, drawerOpen: false }),
     closeCodex: () => set({ codexOpen: false }),
+    ...createBlindActions({
+      get: () => state, set, saveSlot, slot, emit, record,
+      emitAward: (before, award) => emitAward(events, before, award, () => (eventCount += 1)),
+      lockForecast: (pct) => actions.lockForecast(pct),
+    }),
   };
 
   return {

@@ -14,7 +14,7 @@ import type { EventBus } from "./eventBus";
 import { calibratedForecasterActive } from "./perkModifiers";
 
 export type XpReason =
-  | "turns" | "decision_quality" | "survival" | "first_completion" | "calibration" | "calibrated_forecaster" | "concept_review" | "quest";
+  | "turns" | "decision_quality" | "survival" | "first_completion" | "calibration" | "calibrated_forecaster" | "concept_review" | "quest" | "forensic_drill";
 
 export const XP_REASON_LABEL: Record<XpReason, string> = {
   turns: "Turn execution",
@@ -25,6 +25,7 @@ export const XP_REASON_LABEL: Record<XpReason, string> = {
   calibrated_forecaster: "Calibrated Forecaster perk",
   concept_review: "Framework review",
   quest: "Quest rewards",
+  forensic_drill: "Forensic drill",
 };
 
 export interface XpLine {

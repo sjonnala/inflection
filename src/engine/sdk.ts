@@ -4,6 +4,7 @@
 // headless store, so every turn runs Run.step exactly as the War Room does and no engine state is faked.
 // Zero React, DOM, CSS or window coupling (src/test/architecture.test.ts); storage is injected and defaults to memory.
 // This is the one engine module that imports src/state: the SDK sits on top of the store, nothing below imports it.
+// GS-801 adds three namespaces on the same store: blindChair, forensics and industries.
 import { SCENARIO_REGISTRY, type ScenarioMeta } from "../data/registry";
 import {
   AVATAR_CATALOG, ROLE_CATALOG, type AvatarDef, type AvatarId, type PlayerProfile, type RoleDef, type RoleId, type SimulationMode,
@@ -24,6 +25,18 @@ import type { EventListener, GameEvent, GameEventType } from "./eventBus";
 import type { PostMortem } from "./postMortem";
 import { runStandings, trustTrack } from "./stakeholders";
 import type { MasterySummary } from "../domain/mastery";
+import type { BlindCaseId, EthicsReason, FilingLines, Posture, Recognition } from "../domain/blindChair";
+import type { BlindSession } from "../domain/blindSession";
+import { COLUMN_IDS, type ColumnId, type IndustryId } from "../domain/industryLineup";
+import {
+  blindDossiers, blindStatsOf, filingsView, hoursView, lineupView, revealView, toolCards,
+  type BlindDossier, type HoursView, type LineupView, type RevealView, type ToolCard,
+} from "../state/blindSelectors";
+import type { BlindReport, BlindStats } from "./blindScoring";
+import { FORENSIC_TOOLS, runTool, type ForensicOutput, type ForensicToolDef, type ForensicToolId } from "./forensics";
+import type { LineupCheck } from "./industryLineup";
+import type { FilingView } from "./masking";
+import { blindGate } from "../state/blindChairSlice";
 
 /** Injectable persistence: a synchronous key-value store such as localStorage, a file shim or a database row cache. */
 export type StorageAdapter = KeyValueStore;
@@ -78,6 +91,49 @@ export interface ReplayCheck {
   matches: boolean;
 }
 
+export interface StartBlindRunOptions extends Omit<StartRunOptions, "scenarioId"> {
+  caseId: BlindCaseId;
+}
+
+/** GS-801 Blind Chair: a disguised run, the Recognition Gate, the sealed stance, re-forecasts and the 7-step reveal. */
+export interface BlindChairApi {
+  listDossiers(): BlindDossier[];
+  /** Starts a masked run of a blind-ready case (Blind Chair mode on). Play waits for the gate, then the stance. */
+  startRun(options: StartBlindRunOptions): RunView | null;
+  answerRecognition(answer: Recognition): void;
+  lockStance(posture: Posture, pct: number): void;
+  reforecast(pct: number): void;
+  flagEthics(reason: EthicsReason): void;
+  placeIdentityBet(scenarioId: string | null): void;
+  getSession(): BlindSession | null;
+  getReport(): BlindReport | null;
+  getReveal(): RevealView | null;
+  /** Moves the reveal one step (the company is named at step 3) and returns the new view. */
+  advanceReveal(): RevealView | null;
+  getStats(): BlindStats;
+}
+
+/** GS-801 Forensic Bench: the live run's masked filings and the five tools, paid in Analyst Hours. */
+export interface ForensicsApi {
+  listTools(): ForensicToolDef[];
+  getHours(): HoursView | null;
+  listFilings(): FilingView[];
+  /** Each tool with why it cannot run right now (null when it can). */
+  getToolCards(): ToolCard[];
+  runTool(toolId: ForensicToolId): ForensicOutput | null;
+  /** Pure analysis of any statement pair, outside a run: no hours, no XP, no events. */
+  analyze(toolId: ForensicToolId, current: FilingLines, prior?: FilingLines | null): ForensicOutput | null;
+}
+
+/** GS-801 Identifying Industries drill: picks are checked three at a time and a miss never names the wrong column. */
+export interface IndustriesApi {
+  getLineup(): LineupView;
+  setGuess(column: ColumnId, industry: IndustryId | null): void;
+  clearGuesses(): void;
+  /** Checks the pending picks, or replaces them with the given three first. */
+  check(guesses?: Partial<Record<ColumnId, IndustryId>>): LineupCheck | null;
+}
+
 export interface InflectionEngine {
   /** The wrapped headless store, for hosts that need a selector the SDK does not surface. */
   readonly store: GameStore;
@@ -127,6 +183,10 @@ export interface InflectionEngine {
   replayCommands(commands?: readonly GameCommand[]): ReplayCheck | null;
   exportSlotJson(): string;
   importSlotJson(jsonText: string): { ok: boolean; error: string | null };
+  // GS-801.
+  readonly blindChair: BlindChairApi;
+  readonly forensics: ForensicsApi;
+  readonly industries: IndustriesApi;
 }
 
 export function createInflectionEngine(options: InflectionEngineOptions = {}): InflectionEngine {
@@ -143,9 +203,56 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
       meter: run.meter(), turns: run.turns, killPitchUsed: run.killPitchUsed, fingerprint: runFingerprint(run),
     };
   };
+  const blindChair: BlindChairApi = {
+    listDossiers: () => blindDossiers(),
+    startRun(o) {
+      if (o.seed !== undefined) actions.setSeed(o.seed);
+      const sc = SCENARIO_REGISTRY.find((e) => e.meta.id === o.caseId)?.scenario;
+      if (!sc) return null;
+      actions.setBlindMode(true);
+      actions.quickStart(sc.id, o.checkpointId ?? sc.checkpoints[0].id, o.difficulty ?? "standard");
+      return runView();
+    },
+    answerRecognition: (r) => actions.answerRecognition(r),
+    lockStance: (posture, pct) => actions.lockStance(posture, pct),
+    reforecast: (pct) => actions.reforecast(pct),
+    flagEthics: (reason) => actions.flagEthics(reason),
+    placeIdentityBet: (id) => actions.placeIdentityBet(id),
+    getSession: () => s().blind,
+    getReport: () => s().blindReport,
+    getReveal: () => revealView(s()),
+    advanceReveal() {
+      actions.advanceReveal();
+      return revealView(s());
+    },
+    getStats: () => blindStatsOf(s()),
+  };
+  const forensics: ForensicsApi = {
+    listTools: () => Object.values(FORENSIC_TOOLS),
+    getHours: () => hoursView(s()),
+    listFilings: () => filingsView(s()),
+    getToolCards: () => toolCards(s()),
+    runTool: (id) => actions.runForensicTool(id),
+    analyze: (id, cur, prior = null) => runTool(id, cur, prior),
+  };
+  const industries: IndustriesApi = {
+    getLineup: () => lineupView(s()),
+    setGuess: (col, ind) => actions.setLineupGuess(col, ind),
+    clearGuesses: () => actions.clearLineupGuesses(),
+    check(guesses) {
+      if (guesses) {
+        actions.clearLineupGuesses();
+        for (const c of COLUMN_IDS) { const g = guesses[c]; if (g) actions.setLineupGuess(c, g); }
+      }
+      return actions.checkLineup();
+    },
+  };
   return {
     store,
     getState: s,
+    blindChair,
+    forensics,
+    industries,
     getProfile: () => ({ ...s().profile }),
     listAvatars: () => AVATAR_CATALOG,
     listRoles: () => ROLE_CATALOG,
@@ -169,6 +276,7 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
       const entry = SCENARIO_REGISTRY.find((e) => e.meta.id === o.scenarioId);
       const sc = entry?.scenario;
       if (!sc) return null;
+      actions.setBlindMode(false);
       actions.quickStart(sc.id, o.checkpointId ?? sc.checkpoints[0].id, o.difficulty ?? "standard");
       return runView();
     },
@@ -201,13 +309,14 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
       const run = s().run;
       return run ? trustTrack(run) : [];
     },
+    // A blind run seals its stance before the Council speaks, exactly as the drawer does.
     askCouncil(selected) {
       const run = s().run;
-      return run ? councilBrief(run, selected ?? s().selected) : null;
+      return run && !blindGate(s()) ? councilBrief(run, selected ?? s().selected) : null;
     },
     async askCouncilAsync(selected) {
       const run = s().run;
-      return run ? askProvider(provider, run, selected ?? s().selected) : null;
+      return run && !blindGate(s()) ? askProvider(provider, run, selected ?? s().selected) : null;
     },
 
     getProgression: () => ({ rank: rankView(s()), perks: perksView(s()), mastery: masteryView(s()) }),

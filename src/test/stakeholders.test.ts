@@ -66,7 +66,7 @@ describe("GS-704 STAKEHOLDER_SHIFT on the EventBus", () => {
     eng.startRun({ scenarioId: "quibi" });
     const policy = REFERENCE_POLICIES.quibi.sourcedStrategy;
     while (!eng.getRun()?.finished) eng.commitTurn(policy[eng.getRun()?.nextTurn ?? 0]);
-    expect(GAME_EVENT_TYPES).toHaveLength(14);
+    expect(GAME_EVENT_TYPES).toHaveLength(21);
     const h = eng.getEvents();
     const shifts = h.filter((e) => e.type === "STAKEHOLDER_SHIFT");
     expect(shifts.length).toBeGreaterThan(0);

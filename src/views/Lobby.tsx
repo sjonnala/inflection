@@ -10,6 +10,8 @@ import { currentSlot, lessonCardCount, recentRuns } from "../state/progressionSe
 import { lobbyEntries, trackCounts, TRACKS } from "../state/selectors";
 import type { LobbyView } from "../state/store";
 import { TrackRecord } from "./CalibrationScorecard";
+import { isBlindCaseId } from "../domain/blindChair";
+import { BlindLobby, BlindToggle } from "./BlindChairLobby";
 import { CampaignJourney } from "./CampaignJourney";
 import { OnboardingPanel } from "./ProfilePicker";
 
@@ -38,6 +40,7 @@ function ScenarioCard({ entry, index, featured }: { entry: RegistryEntry; index:
         <Badge>{ARCHETYPE_LABEL[m.archetype]}</Badge>
         <Badge>{MODE_LABEL[m.mode]}</Badge>
         {locked && <Badge>Locked preview</Badge>}
+        {isBlindCaseId(m.id) && <Badge tone="ok">BLIND-READY</Badge>}
       </span>
       <h3>{m.name} <span className="num muted">{m.years}</span></h3>
       <span className="muted">{m.era}</span>
@@ -56,18 +59,19 @@ const VIEWS: readonly { id: LobbyView; label: string }[] = [
 /** GS-703: the Campaign Journey | Archive / Free Play switch and the per-slot Free Play toggle. */
 function ViewSwitch() {
   const s = useGameState();
-  const { setLobbyView, setFreePlay } = useActions();
+  const { setLobbyView, setFreePlay, setBlindMode } = useActions();
   const freePlay = slotCampaign(currentSlot(s)).freePlayUnlocked;
   return (
     <div className="row view-switch">
       <div className="row" role="group" aria-label="Lobby view">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" className="chip" aria-pressed={s.lobbyView === v.id} onClick={() => setLobbyView(v.id)} data-testid={`lobby-view-${v.id}`}>
+          <button key={v.id} type="button" className="chip" aria-pressed={!s.blindMode && s.lobbyView === v.id} onClick={() => { setBlindMode(false); setLobbyView(v.id); }} data-testid={`lobby-view-${v.id}`}>
             {v.label}
           </button>
         ))}
       </div>
       <span className="spacer" />
+      <BlindToggle />
       <button type="button" className="chip" aria-pressed={freePlay} onClick={() => setFreePlay(!freePlay)} data-testid="free-play-toggle">
         {freePlay ? "Free Play on" : "Unlock Free Play"}
       </button>
@@ -78,7 +82,8 @@ function ViewSwitch() {
 export function Lobby() {
   const s = useGameState();
   const [dev] = useState(() => typeof window !== "undefined" && isDevMode(window.location.search));
-  const campaign = s.lobbyView === "campaign";
+  const blind = s.blindMode;
+  const campaign = !blind && s.lobbyView === "campaign";
   const runs = recentRuns(s);
   const { setTrack, setSearch, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
   const entries = lobbyEntries(s.track, s.search);
@@ -96,13 +101,13 @@ export function Lobby() {
           <Button size="sm" variant="ghost" onClick={dismissPlaybookNudge} aria-label="Dismiss playbook nudge">Dismiss</Button>
         </aside>
       )}
-      <section className={`lobby-hero${campaign ? " lobby-hero--solo" : ""}`}>
+      <section className={`lobby-hero${campaign || blind ? " lobby-hero--solo" : ""}`}>
         <div className="panel stack">
           <span className="eyebrow">Executive backtesting simulator</span>
           <h1>{PRODUCT_NAME}</h1>
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
           <ViewSwitch />
-          {!campaign && <>
+          {!campaign && !blind && <>
           <div className="row" role="group" aria-label="Track">
             {TRACKS.map((t) => (
               <button key={t.id} type="button" className="chip" aria-pressed={s.track === t.id} onClick={() => setTrack(t.id)} data-testid={`track-${t.id}`}>
@@ -133,15 +138,16 @@ export function Lobby() {
           </div>
           {s.notice && <p className="notice" role="status">{s.notice}</p>}
         </div>
-        {!campaign && featured && <ScenarioCard entry={featured} index={0} featured />}
+        {!campaign && !blind && featured && <ScenarioCard entry={featured} index={0} featured />}
       </section>
       {campaign && <CampaignJourney dev={dev} />}
-      {!campaign && (
+      {blind && <BlindLobby />}
+      {!campaign && !blind && (
         <section className="lobby-grid" aria-label="Scenarios">
           {rest.map((e, i) => <ScenarioCard key={e.meta.id} entry={e} index={i + 1} />)}
         </section>
       )}
-      {!campaign && entries.length === 0 && (
+      {!campaign && !blind && entries.length === 0 && (
         <p className="panel muted" role="status" data-testid="lobby-empty">
           No cases match that search. <Button size="sm" variant="ghost" onClick={() => setSearch("")}>Clear search</Button>
         </p>

@@ -38,6 +38,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 - Executive profile (GS-701): 5 Roles, 6 Avatars, and simulation mode `rpg` (bounded role modifiers) or `pure_benchmark` (every modifier exactly 0, historical parity).
 - Campaign (GS-703): Acts I-III over the 13 cases (`act-1`, `act-2`, `act-3`), the Board Legend Capstone, per-slot Free Play, 3 quests per run, the Framework Codex. Locks gate only the Campaign Journey view; the Archive and ?dev=1 open everything.
 - Stakeholders (GS-704): `board_chair`, `cfo`, `product_lead`, `market_investors`, trust 0..100, stances Allied / Supportive / Skeptical / Hostile, neutral 60 in `pure_benchmark`. Trust is derived from the run, never stored; the Council gives three conflicting memos (board, finance, strategy) behind `AdvisorProvider`.
+- Blind Chair (GS-801): 5 disguised cases (blockbuster, nokia, fedex, amazon, apple; overlays in `src/data/blindChair/`), CU money, M# move ids, E# event ids. Masking is display-only: ids and numbers never change. Recognition Gate brackets: Blind / Suspect / Historian; sealed stance, REAL vs MODEL Brier, 7-step outcome-first reveal. Forensic Bench: 5 tools, Analyst Hours 4 + 2 per checkpoint. Identifying Industries drill: triple checks, +150 XP once.
 
 ## Architecture contract (zero-UI paths)
 
@@ -78,7 +79,7 @@ CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `de
 ## Doc index (read when)
 
 - `docs/DECISIONS.md`: before proposing any design, architecture or tooling change. Check the Rejections list first.
-- `docs/TRAPS.md`: before touching the store, overlays, popovers, keyboard handling, the tornado worker or KB IDs.
+- `docs/TRAPS.md`: before touching the store, overlays, popovers, Blind Chair masking, keyboard handling, the tornado worker or KB IDs.
 - `docs/routines/add-scenario.md`: adding or recalibrating a scenario fixture.
 - `docs/routines/finish-pr.md`: before you say a task is done or open a PR.
 - `docs/routines/visual-qa.md`: after any UI change, before handing back for browser QA.
@@ -88,3 +89,4 @@ CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `de
 - `src/test/saves.test.ts` and `src/test/fixtures/`: save schema and golden saves.
 - `src/test/campaign.test.ts` and `src/test/campaign.ui.test.tsx`: Acts, unlock rules, quests, quest XP idempotency and the Codex.
 - `src/test/stakeholders.test.ts`, `src/test/stakeholders.ui.test.tsx` and `src/test/rpg-stress.test.ts`: trust, the Council, the SDK and the 78-run stress test.
+- `src/test/blindChair.test.ts`, `src/test/blindSession.test.ts` and `src/test/blindChair.ui.test.tsx`: masking ratio invariance and zero-tell gates, brackets, Brier split, reveal, the bench and the drill.
