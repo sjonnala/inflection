@@ -284,7 +284,7 @@ describe("GS-802 Accrual Reversal Ledger", () => {
 
 describe("GS-802 Daily Tape", () => {
   it("builds the same challenge for the same date and draws from every scenario's checkpoints", () => {
-    expect(TAPE_SOURCES).toHaveLength(13);
+    expect(TAPE_SOURCES).toHaveLength(15);
     expect(tapePeriods(TAPE_SOURCES).length).toBeGreaterThanOrEqual(40);
     expect(buildDaily("2026-12-03", TAPE_SOURCES)).toEqual(buildDaily("2026-12-03", TAPE_SOURCES));
     const seen = new Set<string>();
@@ -298,7 +298,7 @@ describe("GS-802 Daily Tape", () => {
       expect(challengeStrings(challenge).join(" ")).not.toMatch(/\$|USD|CU \d|\bQ[1-4]\b/);
       d = previousDate(d);
     }
-    expect(seen.size).toBe(13);
+    expect(seen.size).toBe(15);
   });
 
   it("answers by track, in agreement with every Blind Chair overlay's real outcome", () => {

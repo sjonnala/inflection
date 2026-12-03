@@ -170,6 +170,32 @@
       "lesson": "Buy solvency early, even at a steep price, then cut back to the core business.",
       "lessonConceptId": "e557-13-runway-bridge",
       "featured": false
+    },
+    {
+      "id": "chegg",
+      "playable": true,
+      "name": "Chegg",
+      "years": "2022–2025",
+      "archetype": "graveyard_reversal",
+      "mode": "startup_ceo",
+      "era": "2022–2025 · The ChatGPT shock and the rate-hike cycle",
+      "format": "6 half-year turns · 4 radical bets",
+      "lesson": "When a free substitute answers the question, rebuild around what it cannot do and cut costs before revenue forces you to.",
+      "lessonConceptId": "m502-07-disruption-platforms-network-effects",
+      "featured": false
+    },
+    {
+      "id": "duolingo",
+      "playable": true,
+      "name": "Duolingo",
+      "years": "2022–2025",
+      "archetype": "contrarian_gauntlet",
+      "mode": "startup_ceo",
+      "era": "2022–2025 · Generative AI fear, then the inference-cost squeeze",
+      "format": "6 half-year turns · 4 radical bets",
+      "lesson": "Price AI features to cover their inference cost, and let the habit loop, not the model, be the moat.",
+      "lessonConceptId": "mk554-05-ai-product-unit-economics-payback",
+      "featured": false
     }
   ]
 }

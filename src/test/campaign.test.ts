@@ -45,15 +45,15 @@ function playOut(store: GameStore, scenarioId: string): void {
 }
 
 describe("GS-703 campaign graph", () => {
-  it("puts all 13 registry scenarios into Acts I-III exactly once, in the board's order", () => {
+  it("puts all 15 registry scenarios into Acts I-III exactly once, in the board's order", () => {
     expect(ACT_IDS).toEqual(["act-1", "act-2", "act-3"]);
     expect(ACTS.map((a) => a.scenarioIds)).toEqual([
       ["reader", "quibi", "airbnb"],
-      ["netflix", "nokia", "blockbuster", "glass", "stadia"],
-      ["amazon", "fedex", "uber", "apple", "tesla"],
+      ["netflix", "nokia", "blockbuster", "glass", "stadia", "chegg"],
+      ["amazon", "fedex", "uber", "apple", "tesla", "duolingo"],
     ]);
     const all = ACTS.flatMap((a) => a.scenarioIds);
-    expect(new Set(all).size).toBe(13);
+    expect(new Set(all).size).toBe(15);
     expect([...all].sort()).toEqual(SCENARIO_REGISTRY.map((e) => e.meta.id).sort());
     for (const id of all) expect(getEntry(id).meta.playable).toBe(true);
     expect(actOf("nokia")?.actId).toBe("act-2");

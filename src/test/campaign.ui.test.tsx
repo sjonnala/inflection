@@ -30,14 +30,14 @@ afterEach(() => {
 });
 
 describe("GS-703 Lobby view switch", () => {
-  it("lands on Archive / Free Play with all 13 cases, track filters and search intact", () => {
+  it("lands on Archive / Free Play with all 15 cases, track filters and search intact", () => {
     mountApp();
     expect(screen.getByTestId("lobby-view-archive").getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByTestId("track-all").textContent).toContain("(13)");
-    expect(screen.getByTestId("lobby-result-count").textContent).toBe("13 of 13");
+    expect(screen.getByTestId("track-all").textContent).toContain("(15)");
+    expect(screen.getByTestId("lobby-result-count").textContent).toBe("15 of 15");
     expect(screen.queryByTestId("campaign-journey")).toBeNull();
     fireEvent.change(screen.getByTestId("lobby-search"), { target: { value: "Nokia" } });
-    expect(screen.getByTestId("lobby-result-count").textContent).toBe("1 of 13");
+    expect(screen.getByTestId("lobby-result-count").textContent).toBe("1 of 15");
   });
 
   it("shows Acts I-III with counters, the unlock requirement and locked cards in the Campaign Journey", () => {
@@ -47,8 +47,8 @@ describe("GS-703 Lobby view switch", () => {
     expect(screen.getByTestId("campaign-journey")).toBeTruthy();
     expect(screen.queryByTestId("lobby-search")).toBeNull();
     expect(screen.getByTestId("act-count-act-1").textContent).toBe("0 / 3");
-    expect(screen.getByTestId("act-count-act-2").textContent).toBe("0 / 5");
-    expect(screen.getByTestId("act-count-act-3").textContent).toBe("0 / 5");
+    expect(screen.getByTestId("act-count-act-2").textContent).toBe("0 / 6");
+    expect(screen.getByTestId("act-count-act-3").textContent).toBe("0 / 6");
     expect(screen.getByTestId("act-gate-act-2").textContent).toContain("Win 2 Act I cases or reach 400 XP");
     expect(screen.getByTestId("campaign-reader").getAttribute("aria-disabled")).toBe("false");
     const nokia = screen.getByTestId("campaign-nokia");

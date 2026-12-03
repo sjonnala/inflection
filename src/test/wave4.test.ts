@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// GS-404: the 13-case library. The seven Wave 4 scenarios (GS-401, GS-402, GS-403) land unchanged from the approved
+// GS-404: the 13-case library (15 since GS-803). The seven Wave 4 scenarios (GS-401, GS-402, GS-403) land unchanged from the approved
 // Drive proofs: schema and semantic checks, narrative coverage, 100% KB concept IDs, survival parity and fingerprints
 // (seed 20051007, C1, 1,000 trials), plus the Lobby counts and search and the Concept Reference Popover Escape close.
 import { createHash } from "node:crypto";
@@ -225,13 +225,13 @@ describe("Wave 4 parity and fingerprints with the approved proofs", () => {
   });
 });
 
-describe("13-case library", () => {
-  it("registers 13 playable scenarios: 6 Turnaround Cases and 7 Contrarian Gauntlets", () => {
-    expect(SCENARIO_REGISTRY).toHaveLength(13);
+describe("15-case library", () => {
+  it("registers 15 playable scenarios: 7 Turnaround Cases and 8 Contrarian Gauntlets", () => {
+    expect(SCENARIO_REGISTRY).toHaveLength(15);
     expect(SCENARIO_REGISTRY.every((e) => e.meta.playable && e.scenario !== null && e.narrative !== null)).toBe(true);
-    expect(trackCounts()).toEqual({ all: 13, graveyard_reversal: 6, contrarian_gauntlet: 7 });
-    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id).sort()).toEqual(["blockbuster", "glass", "nokia", "quibi", "reader", "stadia"]);
-    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id).sort()).toEqual(["airbnb", "amazon", "apple", "fedex", "netflix", "tesla", "uber"]);
+    expect(trackCounts()).toEqual({ all: 15, graveyard_reversal: 7, contrarian_gauntlet: 8 });
+    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id).sort()).toEqual(["blockbuster", "chegg", "glass", "nokia", "quibi", "reader", "stadia"]);
+    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id).sort()).toEqual(["airbnb", "amazon", "apple", "duolingo", "fedex", "netflix", "tesla", "uber"]);
   });
   it("gives every scenario reference policies, including a disciplined sourced strategy", () => {
     for (const e of SCENARIO_REGISTRY) expect(REFERENCE_POLICIES[e.meta.id]?.sourcedStrategy).toBeDefined();
@@ -245,7 +245,7 @@ describe("Lobby search (selectors)", () => {
     expect(lobbyEntries("all", "credit freeze").map((e) => e.meta.id)).toEqual(["blockbuster"]);
     expect(lobbyEntries("all", "covid").map((e) => e.meta.id).sort()).toEqual(["airbnb", "quibi"]);
     expect(lobbyEntries("all", "inventory to days").map((e) => e.meta.id)).toEqual(["apple"]);
-    expect(lobbyEntries("all", "turnaround")).toHaveLength(6);
+    expect(lobbyEntries("all", "turnaround")).toHaveLength(7);
     const tesla = getEntry("tesla");
     const title = getConcept(tesla.meta.lessonConceptId as string)?.title ?? "";
     expect(title.length).toBeGreaterThan(0);
@@ -254,7 +254,7 @@ describe("Lobby search (selectors)", () => {
   it("combines the search with the track filter and returns everything for a blank query", () => {
     expect(lobbyEntries("contrarian_gauntlet", "google")).toEqual([]);
     expect(lobbyEntries("graveyard_reversal", "google").map((e) => e.meta.id)).toEqual(["reader", "stadia", "glass"]);
-    expect(lobbyEntries("all", "   ")).toHaveLength(13);
+    expect(lobbyEntries("all", "   ")).toHaveLength(15);
     expect(lobbyEntries("all", "zzz-no-such-case")).toEqual([]);
   });
 });
@@ -267,14 +267,14 @@ function mountApp(store: GameStore = createGameStore(kv())): GameStore {
 const cards = (): string[] => Array.from(document.querySelectorAll("[data-testid^='scenario-']")).map((n) => (n.getAttribute("data-testid") ?? "").replace("scenario-", ""));
 
 describe("Lobby counts and search (UI)", () => {
-  it("shows mono counts on the track pills: All (13), Turnaround Cases (6), Contrarian Gauntlets (7)", () => {
+  it("shows mono counts on the track pills: All (15), Turnaround Cases (7), Contrarian Gauntlets (8)", () => {
     mountApp();
     const group = screen.getByRole("group", { name: "Track" });
-    expect(within(group).getByRole("button", { name: "All (13)" })).toBeTruthy();
-    expect(within(group).getByRole("button", { name: "Turnaround Cases (6)" })).toBeTruthy();
-    expect(within(group).getByRole("button", { name: "Contrarian Gauntlets (7)" })).toBeTruthy();
+    expect(within(group).getByRole("button", { name: "All (15)" })).toBeTruthy();
+    expect(within(group).getByRole("button", { name: "Turnaround Cases (7)" })).toBeTruthy();
+    expect(within(group).getByRole("button", { name: "Contrarian Gauntlets (8)" })).toBeTruthy();
     expect(group.querySelectorAll(".chip__count.num")).toHaveLength(3);
-    expect(cards()).toHaveLength(13);
+    expect(cards()).toHaveLength(15);
   });
   it("filters the archive instantly as you type, alongside the track pills", () => {
     const store = mountApp();
@@ -283,13 +283,13 @@ describe("Lobby counts and search (UI)", () => {
     fireEvent.change(input, { target: { value: "google" } });
     expect(store.getState().search).toBe("google");
     expect(cards().sort()).toEqual(["glass", "reader", "stadia"]);
-    expect(screen.getByTestId("lobby-result-count").textContent).toBe("3 of 13");
-    fireEvent.click(screen.getByRole("button", { name: "Contrarian Gauntlets (7)" }));
+    expect(screen.getByTestId("lobby-result-count").textContent).toBe("3 of 15");
+    fireEvent.click(screen.getByRole("button", { name: "Contrarian Gauntlets (8)" }));
     expect(cards()).toEqual([]);
     expect(screen.getByTestId("lobby-empty")).toBeTruthy();
-    expect(screen.getByTestId("lobby-result-count").textContent).toBe("0 of 7");
+    expect(screen.getByTestId("lobby-result-count").textContent).toBe("0 of 8");
     fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
-    expect(cards()).toHaveLength(7);
+    expect(cards()).toHaveLength(8);
   });
   it("clears the search with Escape and opens a Wave 4 scenario from a search result", () => {
     mountApp();
@@ -297,7 +297,7 @@ describe("Lobby counts and search (UI)", () => {
     fireEvent.change(input, { target: { value: "tesla" } });
     expect(cards()).toEqual(["tesla"]);
     fireEvent.keyDown(input, { key: "Escape" });
-    expect(cards()).toHaveLength(13);
+    expect(cards()).toHaveLength(15);
     fireEvent.change(input, { target: { value: "airbnb" } });
     fireEvent.click(screen.getByTestId("scenario-airbnb"));
     expect(screen.getByRole("main", { name: "War Room" })).toBeTruthy();

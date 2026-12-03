@@ -1,7 +1,7 @@
-// GS-704 RPG stress test, strictly through the headless SDK in Node: 5 Roles x 13 scenarios (65 full RPG runs) plus
-// 13 Pure Benchmark runs. Proves 0 crashes, 0 NaN or Infinity, 0 invariant violations, trust bounded to integers in
+// GS-704 RPG stress test, strictly through the headless SDK in Node: 5 Roles x 15 scenarios (75 full RPG runs) plus
+// 15 Pure Benchmark runs. Proves 0 crashes, 0 NaN or Infinity, 0 invariant violations, trust bounded to integers in
 // 0..100, every Council concept ID valid, replay identical, balanced do-nothing traps and bit-for-bit Pure Benchmark
-// parity with the 13 locked sourced-strategy fingerprints.
+// parity with the 15 locked sourced-strategy fingerprints.
 import { describe, expect, it } from "vitest";
 import { SCENARIO_REGISTRY } from "../data/registry";
 import { ROLE_IDS, type RoleId } from "../domain/character";
@@ -17,7 +17,7 @@ const LOCKED: Record<string, [number, string]> = {
   reader: [38.4, "d66a1ac1"], quibi: [21.3, "369017f"], amazon: [31.9, "af81a882"], fedex: [25.4, "18ecc204"],
   uber: [35.8, "eceabc52"], stadia: [39.9, "a1d1d31e"], netflix: [37.8, "78719a7f"], apple: [36.5, "dd874639"],
   nokia: [35.1, "ff333520"], glass: [36.3, "fa9a1f8d"], blockbuster: [35.4, "8e1d2708"], tesla: [40.1, "a7efe79f"],
-  airbnb: [42.0, "573f4dbc"],
+  airbnb: [42.0, "573f4dbc"], chegg: [34.8, "59c0a986"], duolingo: [42.9, "16bf90e3"],
 };
 const PLAYABLE = SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id);
 const WAVE_M8 = [
@@ -97,20 +97,20 @@ function stressRun(scenarioId: string, role: RoleId | null, mode: "rpg" | "pure_
 }
 
 describe("GS-704 RPG stress through createInflectionEngine", () => {
-  it("covers 13 scenarios and 5 roles", () => {
-    expect(PLAYABLE).toHaveLength(13);
+  it("covers 15 scenarios and 5 roles", () => {
+    expect(PLAYABLE).toHaveLength(15);
     expect(ROLE_IDS).toHaveLength(5);
     expect(Object.keys(LOCKED).sort()).toEqual([...PLAYABLE].sort());
   });
 
-  it("plays 65 RPG runs and 13 Pure Benchmark runs with 0 crashes, 0 NaN, 0 violations and valid Council IDs", () => {
+  it("plays 75 RPG runs and 15 Pure Benchmark runs with 0 crashes, 0 NaN, 0 violations and valid Council IDs", () => {
     const results: StressResult[] = [];
     for (const id of PLAYABLE) {
       for (const role of ROLE_IDS) results.push(stressRun(id, role, "rpg"));
       results.push(stressRun(id, null, "pure_benchmark"));
     }
-    expect(results).toHaveLength(78);
-    expect(results.filter((r) => r.label !== "pure")).toHaveLength(65);
+    expect(results).toHaveLength(90);
+    expect(results.filter((r) => r.label !== "pure")).toHaveLength(75);
     const failures = results.filter((r) => r.problems.length > 0).map((r) => `${r.scenarioId}/${r.label}: ${r.problems.join("; ")}`);
     expect(failures).toEqual([]);
     for (const r of results) {

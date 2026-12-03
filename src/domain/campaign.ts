@@ -1,5 +1,5 @@
 // GS-703 RPG Engine Pillar 3: the guided 3-Act Executive Campaign. Pure TypeScript, no UI.
-// The campaign is a layer over the 13 locked scenarios: it never changes a fixture, it only groups them into three Acts
+// The campaign is a layer over the 15 playable scenarios: it never changes a fixture, it only groups them into three Acts
 // with unlock gates. Gates guide the Campaign Journey view; Free Play (a per-slot flag), the Archive view and ?dev=1
 // always open every case. Unlock math lives in src/engine/campaignEngine.ts.
 
@@ -18,7 +18,7 @@ export interface ActDef {
   numeral: "I" | "II" | "III";
   title: string;
   theme: string;
-  /** Scenario ids in journey order (registry ids, every one of the 13 exactly once across the three Acts). */
+  /** Scenario ids in journey order (registry ids, every one of the 15 exactly once across the three Acts). */
   scenarioIds: readonly string[];
   /** null for Act I, which is open from the start. */
   gate: ActGate | null;
@@ -31,11 +31,11 @@ export const ACTS: readonly ActDef[] = [
   },
   {
     actId: "act-2", numeral: "II", title: "Platform & Disruption Wars", theme: "Architectural pivots, incumbents and hardware risk",
-    scenarioIds: ["netflix", "nokia", "blockbuster", "glass", "stadia"], gate: { previousAct: "act-1", winsNeeded: 2, xpNeeded: 400 },
+    scenarioIds: ["netflix", "nokia", "blockbuster", "glass", "stadia", "chegg"], gate: { previousAct: "act-1", winsNeeded: 2, xpNeeded: 400 },
   },
   {
     actId: "act-3", numeral: "III", title: "Contrarian Legends", theme: "Extreme convexity and capital-market gauntlets",
-    scenarioIds: ["amazon", "fedex", "uber", "apple", "tesla"], gate: { previousAct: "act-2", winsNeeded: 2, xpNeeded: 1400 },
+    scenarioIds: ["amazon", "fedex", "uber", "apple", "tesla", "duolingo"], gate: { previousAct: "act-2", winsNeeded: 2, xpNeeded: 1400 },
   },
 ];
 

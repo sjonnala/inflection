@@ -1,0 +1,672 @@
+{
+ "id": "chegg",
+ "title": "Chegg (2022-2025) Turnaround Case: AI Disruption",
+ "archetype": "graveyard_reversal",
+ "mode": "startup_ceo",
+ "turns": 6,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 68,
+    "engagement": 60,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 72,
+    "trust": 66,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 1300,
+    "boardConfidence": 70
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 2,
+   "state": {
+    "users": 66,
+    "engagement": 58,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 66,
+    "trust": 60,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 1150,
+    "boardConfidence": 66
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 4,
+   "state": {
+    "users": 56,
+    "engagement": 50,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 56,
+    "trust": 52,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 900,
+    "boardConfidence": 47
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 5,
+   "state": {
+    "users": 52,
+    "engagement": 48,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 52,
+    "trust": 50,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 780,
+    "boardConfidence": 44
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2022",
+   "fedFundsPct": 4.5,
+   "marketIndex": 40,
+   "competitorPulse": 60,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 2023",
+   "fedFundsPct": 5.25,
+   "marketIndex": 50,
+   "competitorPulse": 85,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 2023",
+   "fedFundsPct": 5.5,
+   "marketIndex": 55,
+   "competitorPulse": 88,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 2024",
+   "fedFundsPct": 5.5,
+   "marketIndex": 60,
+   "competitorPulse": 90,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 2024",
+   "fedFundsPct": 4.5,
+   "marketIndex": 60,
+   "competitorPulse": 92,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2025",
+   "fedFundsPct": 4.5,
+   "marketIndex": 55,
+   "competitorPulse": 95,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-hikes-2022",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC lifts the target range to 4.25-4.50% by December 2022, up from 0.25-0.50% in March",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-chatgpt-launch",
+   "turn": 1,
+   "tier": "locked",
+   "title": "A general-purpose AI chatbot is released free to the public (2022-11-30)",
+   "deltas": {
+    "engagement": -3
+   },
+   "sourceTag": "V",
+   "source": "OpenAI, 'Introducing ChatGPT', 2022-11-30"
+  },
+  {
+   "id": "L-fy2022-results",
+   "turn": 2,
+   "tier": "locked",
+   "title": "FY2022: revenue $766.9M (down 1%), 8.2M Chegg Services subscribers, cash and investments of $1.3B (reported 2023)",
+   "deltas": {
+    "boardConfidence": 2
+   },
+   "sourceTag": "V",
+   "source": "Chegg Q4 and FY2022 results, Form 8-K Ex. 99.1 (sec.gov), 2023"
+  },
+  {
+   "id": "L-q1-2023-ai-impact",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Q1 2023: revenue $187.6M (down 7%), 5.1M subscribers (down 5%); management says student interest in ChatGPT is hurting new customer growth (2023-05-01)",
+   "deltas": {
+    "users": -12,
+    "engagement": -6,
+    "boardConfidence": -8
+   },
+   "sourceTag": "V",
+   "source": "Chegg Q1 2023 results, Form 8-K Ex. 99.1 (sec.gov), 2023-05-01"
+  },
+  {
+   "id": "L-stock-48pct",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Shares fall about 48% intraday to $9.01 the next day (2023-05-02)",
+   "deltas": {
+    "boardConfidence": -14
+   },
+   "sourceTag": "V",
+   "source": "CNBC, 'Chegg drops more than 40% after saying ChatGPT is killing its business', 2023-05-02"
+  },
+  {
+   "id": "I-free-homework-answers",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Free AI chatbots answer homework questions outright, step by step",
+   "deltas": {
+    "users": -8,
+    "engagement": -8,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 70,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-ceo-transition",
+   "turn": 4,
+   "tier": "locked",
+   "title": "A new chief executive takes over mid-2024 (Q2 2024 release: 'since assuming the CEO role 65 days ago')",
+   "deltas": {
+    "morale": -3
+   },
+   "sourceTag": "V",
+   "source": "Chegg Q2 2024 results, Form 8-K Ex. 99.1 (sec.gov), 2024-08"
+  },
+  {
+   "id": "I-search-answers",
+   "turn": 4,
+   "tier": "influenceable",
+   "title": "Search engines answer study queries on the results page and send less traffic onward",
+   "deltas": {
+    "users": -6,
+    "engagement": -4,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 65,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-q2-2024-impairment",
+   "turn": 5,
+   "tier": "locked",
+   "title": "Q2 2024: revenue $163.1M (down 11%), 4.4M subscribers (down 9%), net loss $616.9M including $481.5M of non-cash impairment",
+   "deltas": {
+    "boardConfidence": -8,
+    "users": -3
+   },
+   "sourceTag": "V",
+   "source": "Chegg Q2 2024 results, Form 8-K Ex. 99.1 (sec.gov), 2024-08"
+  },
+  {
+   "id": "I-convert-holders",
+   "turn": 5,
+   "tier": "influenceable",
+   "title": "Convertible noteholders press for early repayment as the share price falls",
+   "deltas": {
+    "cashM": -150,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 50,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-strategic-review",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Q4 2024: revenue $143.5M (down 24%), 3.6M subscribers (down 21%); a strategic review opens and a complaint is filed against Google (2025-02)",
+   "deltas": {
+    "users": -5,
+    "boardConfidence": -6
+   },
+   "sourceTag": "V",
+   "source": "Chegg Q4 and FY2024 results, BusinessWire, 2025-02"
+  },
+  {
+   "id": "L-board-review",
+   "turn": 6,
+   "tier": "locked",
+   "title": "The board weighs a sale, a take-private or standing alone",
+   "deltas": {},
+   "sourceTag": "D",
+   "source": "design calibration (the review date is the scenario's horizon)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "K1",
+   "title": "Rebuild the core product AI-native: a study assistant grounded in the verified Q&A library",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 3,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 80
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 10,
+    "boardConfidence": 8
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "engagement": -2
+   },
+   "conceptIds": [
+    "mk554-05-ai-product-unit-economics-payback",
+    "m502-07-disruption-platforms-network-effects"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 3
+  },
+  {
+   "id": "K2",
+   "title": "Retire convertible debt early at a discount while cash is plentiful",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 300
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "cashM": 360,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "cashM": 280,
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "f502-05-capital-structure",
+    "a500-09-debt-leases-leverage"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "K3",
+   "title": "Shrink to a profitable core: cut the cost base by a third before revenue forces it",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 150,
+    "boardConfidence": 6,
+    "morale": -8
+   },
+   "onFailure": {
+    "morale": -10,
+    "trust": -6,
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "a501-01-cost-behavior-operating-leverage",
+    "mk554-06-product-portfolio-kill-criteria"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "K4",
+   "title": "Price for the AI era: a cheaper tier plus pay-per-use expert help",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 20
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "users": -2
+   },
+   "conceptIds": [
+    "be500-01-elasticity-pricing-power",
+    "mk554-04-pricing-wtp-packaging"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "K5",
+   "title": "Partner with a frontier model lab on an AI study assistant",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 30
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "engagement": 6,
+    "boardConfidence": 5
+   },
+   "onFailure": {
+    "boardConfidence": -5
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "mk554-05-ai-product-unit-economics-payback"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 2
+  },
+  {
+   "id": "K6",
+   "title": "Tell investors plainly what AI is doing to new sign-ups and guide one quarter at a time",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "trust": 6,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "m504-01-crisis-response-stakeholder-trust"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "K7",
+   "title": "Buy back stock with spare cash to support the share price",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 300
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K8",
+   "title": "Defend the legacy answer library: more expert answers, more search pages",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "users": 2
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m502-01-strategy-vs-operational-effectiveness",
+    "mk554-06-product-portfolio-kill-criteria"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K9",
+   "title": "Write down goodwill and reset the story in one clean quarter",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "trust": 5,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "a500-13-ma-goodwill",
+    "a500-16-forensic-distress-manipulation-scores"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K10",
+   "title": "Prove with learning-outcome data that guided study beats a free chatbot",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 30
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "engagement": 7,
+    "users": 4,
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "mk554-03-experiment-design-evidence-ladder",
+    "qm500-01-hypothesis-testing-regression"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K11",
+   "title": "License the verified Q&A library to model developers",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "cashM": 120,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "trust": -3,
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "e579-02-value-proposition-ecosystem-map",
+    "mk554-05-ai-product-unit-economics-payback"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K12",
+   "title": "Cut marketing and product spend to protect the quarter's margin",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 60,
+    "boardConfidence": -3,
+    "users": -6,
+    "engagement": -6
+   },
+   "onFailure": {
+    "users": -4,
+    "engagement": -4
+   },
+   "conceptIds": [
+    "a500-03-income-statement-gross-margin",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "K13",
+   "title": "Pivot toward skills and career learning for adults on the same platform",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 40,
+   "onSuccess": {
+    "users": 10,
+    "engagement": 6,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "e510-03-nascent-markets-parallel-play",
+    "mk501-01-three-cs-stp-positioning"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "K14",
+   "title": "Sue over search answers built on publishers' content",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 40,
+   "onSuccess": {
+    "boardConfidence": 4,
+    "trust": 2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "m502-04-competitive-dynamics-game-theory",
+    "m504-01-crisis-response-stakeholder-trust"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 6,
+  "runway": {
+   "burnPerTurnM": 110,
+   "boardSensitivity": 5,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}
