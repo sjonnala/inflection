@@ -356,7 +356,8 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .blind-gate__choice { border-radius: var(--gs-radius-sm); display: flex; flex-direction: column; align-items: flex-start; gap: var(--gs-space-1); height: auto; padding: var(--gs-space-3); text-align: left; white-space: normal; }
 .blind-pct { flex-wrap: wrap; }
 .blind-pct input[type="range"] { flex: 1 1 140px; min-width: 120px; min-height: var(--gs-tap); accent-color: var(--gs-ok); }
-.blind-pct__num { width: 7ch; min-width: 0; }
+/* GS-803: reserve room for three digits plus the native spinbutton so 100 never clips, at 1440x900 and 390x844. */
+.blind-pct__num { flex: 0 0 auto; width: calc(4ch + var(--gs-space-6) + 2 * var(--gs-space-2)); min-width: calc(4ch + var(--gs-space-6)); padding: 0 var(--gs-space-2); text-align: right; font-variant-numeric: tabular-nums; }
 .blind-trajectory { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .bench__tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gs-space-3); }
 .bench__tool { min-width: 0; }
@@ -401,6 +402,7 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .quarter-end__option .muted { font-size: var(--gs-text-xs); }
 .daily-cta { gap: var(--gs-space-3); }
 .daily-cta .btn { white-space: normal; height: auto; }
+.daily-cta__note { max-width: 65ch; }
 .daily__clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gs-space-2); }
 .daily__question { font-size: var(--gs-text-lg); max-width: 65ch; }
 .daily .share-card { white-space: pre-wrap; overflow-wrap: anywhere; }

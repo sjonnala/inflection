@@ -23,6 +23,7 @@ import { realOutcomeOf, REAL_OUTCOME } from "../engine/dailyTape";
 import { FORENSIC_SCORES_CONCEPT_ID, FORENSIC_TOOLS } from "../engine/forensics";
 import { REFERENCE_POLICIES } from "../engine/policies";
 import { TAPE_SOURCES } from "../state/dailyTapeSlice";
+import { chunkFor } from "../../vite.config";
 
 const SRC = join(__dirname, "..");
 const sha = (rel: string): string => createHash("sha256").update(readFileSync(join(SRC, rel))).digest("hex");
@@ -199,5 +200,17 @@ describe("GS-803 library, Campaign and Daily Tape coverage", () => {
     expect(realOutcomeOf("chegg", "graveyard_reversal")).toBe(1);
     expect(realOutcomeOf("duolingo", "contrarian_gauntlet")).toBe(1);
     expect(realOutcomeOf("reader", "graveyard_reversal")).toBe(REAL_OUTCOME.graveyard_reversal);
+  });
+});
+
+describe("GS-803 Vite chunking", () => {
+  it("puts React in vendor-react, every src/data JSON in scenario-data and leaves app code to the default chunk", () => {
+    expect(chunkFor("/repo/node_modules/react-dom/cjs/react-dom.production.min.js")).toBe("vendor-react");
+    expect(chunkFor("C:\\repo\\node_modules\\scheduler\\index.js")).toBe("vendor-react");
+    expect(chunkFor("/repo/src/data/chegg.json")).toBe("scenario-data");
+    expect(chunkFor("/repo/src/data/blindChair/nokia.json")).toBe("scenario-data");
+    expect(chunkFor("/repo/src/data/registry.ts")).toBeUndefined();
+    expect(chunkFor("/repo/src/views/Lobby.tsx")).toBeUndefined();
+    expect(chunkFor("/repo/node_modules/react-router/index.js")).toBeUndefined();
   });
 });
