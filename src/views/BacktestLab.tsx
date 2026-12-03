@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useActions, useGameState } from "../app/useGameStore";
 import { Button } from "../components/ui/Button";
+import { SurvivalCurveChart } from "../components/SurvivalCurveChart";
 import { FanChart, Histogram, TornadoChart } from "../components/ui/Charts";
 import { caseTitle, identityHidden, labPolicyNames, tornadoView } from "../state/blindSelectors";
 import { DIFFICULTY_BONUS } from "../domain/types";
@@ -14,10 +15,12 @@ export function BacktestLab() {
   const s = useGameState();
   const a = useActions();
   const sc = s.run?.scenario;
-  const historical = useMemo(
-    () => (sc ? backtest(sc, s.checkpointId, REFERENCE_POLICIES[sc.id]?.historical ?? {}, undefined, s.seed, DIFFICULTY_BONUS[s.difficulty]).survivalPct : 0),
+  // GS-804: keep the whole historical result (not only its survival rate) so the survival chart can compare against it.
+  const baseline = useMemo(
+    () => (sc ? backtest(sc, s.checkpointId, REFERENCE_POLICIES[sc.id]?.historical ?? {}, undefined, s.seed, DIFFICULTY_BONUS[s.difficulty]) : null),
     [sc, s.checkpointId, s.seed, s.difficulty],
   );
+  const historical = baseline?.survivalPct ?? 0;
   if (!sc || !s.scenarioId) return null;
   const hidden = identityHidden(s);
   const names = labPolicyNames(s, ["your plan", ...Object.keys(REFERENCE_POLICIES[sc.id] ?? {})]);
@@ -38,6 +41,12 @@ export function BacktestLab() {
         </div>
         {r ? <FanChart fan={r.fan} threshold={sc.killMeter.threshold} history={hidden ? undefined : realHistoryLine(sc, s.checkpointId, s.seed)} /> : <p className="muted">Run 1,000 histories from {s.checkpointId} to draw the P10 to P90 fan.</p>}
       </section>
+      {r && (
+        <section className="panel stack" aria-label="Survival comparison" data-testid="survival-comparison">
+          <span className="eyebrow">1,000 histories · {hidden ? "your plan against the kill line" : "your plan against the historical baseline and the kill line"}</span>
+          <SurvivalCurveChart plan={r} planLabel={policyLabel(s.lab.policyName)} baseline={hidden ? null : baseline} threshold={sc.killMeter.threshold} />
+        </section>
+      )}
       <div className="lab-diag">
         <section className="panel stack" aria-label="Survival">
           <span className="eyebrow">Survival</span>

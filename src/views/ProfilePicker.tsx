@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useActions, useGameState } from "../app/useGameStore";
+import { AvatarPortrait } from "../components/ExecutivePortraits";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Modal } from "../components/ui/Overlay";
@@ -8,13 +9,25 @@ import { rankView } from "../state/progressionSelectors";
 import { AVATARS, profileView, ROLES, showOnboarding, statBars } from "../state/selectors";
 import { ProgressionPanel } from "./ProgressionPanel";
 
-/** Accent comes from a tokens.css alias; components never hold a raw color. */
-const accentStyle = (a: AvatarDef): CSSProperties => ({ ["--avatar-accent" as string]: `var(${a.accentToken})` }) as CSSProperties;
+/** GS-804: the avatar's editorial vector portrait (or its assetSlots.portrait2d art once it lands). */
+export function AvatarEmblem({ avatar, size = "md" }: { avatar: AvatarDef | null; size?: "sm" | "md" | "lg" }) {
+  return <AvatarPortrait avatar={avatar} size={size} />;
+}
 
-/** Editorial geometric emblem with the avatar's monogram. Future 2D/3D art drops into AvatarDef.assetSlots. */
-export function AvatarEmblem({ avatar, size = "md" }: { avatar: AvatarDef | null; size?: "sm" | "md" }) {
-  if (!avatar) return <span className={`emblem emblem--${size} emblem--empty`} aria-hidden="true">--</span>;
-  return <span className={`emblem emblem--${size}`} style={accentStyle(avatar)} aria-hidden="true">{avatar.monogram}</span>;
+/** GS-804 Lobby profile badge: who takes the chair, at a glance. Display only; the top-nav pill opens the editor. */
+export function LobbyProfileBadge() {
+  const s = useGameState();
+  const v = profileView(s);
+  const r = rankView(s);
+  return (
+    <div className="row lobby-badge" data-testid="lobby-profile-badge">
+      <AvatarEmblem avatar={v.avatar} size="lg" />
+      <span className="stack lobby-badge__text">
+        <strong>{v.displayName}</strong>
+        <span className="muted">{v.avatar ? v.avatar.archetype : "No avatar yet"} · {v.role ? v.role.title : "No role yet"} · {r.rank.title}</span>
+      </span>
+    </div>
+  );
 }
 
 const MODE_HINT = {
