@@ -14,9 +14,10 @@ import type { TornadoBar } from "../engine/tornado";
 import { beliefTrajectory, blindStats, ethicsLine, openReforecast, shareCard, translationTable, type BlindStats, type TranslationRow } from "../engine/blindScoring";
 import { FORENSIC_TOOL_IDS, FORENSIC_TOOLS, hoursEarned, isForensicToolId, hoursLeft, runTool, type ForensicOutput, type ForensicToolDef } from "../engine/forensics";
 import { lockedCount } from "../engine/industryLineup";
-import { availableFilings, displayMoveIds, filingView, formatCu, revealText, scaleLines, type FilingView } from "../engine/masking";
+import { displayMoveIds, filingView, formatCu, revealText, scaleLines, type FilingView } from "../engine/masking";
 import { activeSlot } from "./persistence";
 import { slotBlindChair } from "./blindChairSlice";
+import { ledgerFilingsOf } from "./ledgerSelectors";
 import { formatMoney } from "./selectors";
 import type { GameState } from "./store";
 
@@ -117,7 +118,9 @@ export function hoursView(s: GameState): HoursView | null {
 export function filingsView(s: GameState): FilingView[] {
   const o = blindOverlay(s);
   if (!o || !s.run) return [];
-  return availableFilings(o, s.run.nextTurn).map((f) => filingView(f, o.scaleK));
+  const next = s.run.nextTurn;
+  // GS-802: the bench reads the ledger-adjusted filings, so an aggressive quarter-end close shows up in later years.
+  return ledgerFilingsOf(s).filter((f) => f.availableFromTurn <= next).map((f) => filingView(f, o.scaleK));
 }
 
 export interface ToolCard {
@@ -147,8 +150,9 @@ export function toolCards(s: GameState): ToolCard[] {
 export function toolRunOutput(s: GameState, t: ToolRun): ForensicOutput | null {
   const o = blindOverlay(s);
   if (!o) return null;
-  const cur = o.filings.find((f) => f.label === t.filingLabel);
-  const prev = t.priorLabel ? o.filings.find((f) => f.label === t.priorLabel) ?? null : null;
+  const files = ledgerFilingsOf(s);
+  const cur = files.find((f) => f.label === t.filingLabel);
+  const prev = t.priorLabel ? files.find((f) => f.label === t.priorLabel) ?? null : null;
   if (!cur || !isForensicToolId(t.toolId)) return null;
   return runTool(t.toolId, scaleLines(cur.lines, o.scaleK), prev ? scaleLines(prev.lines, o.scaleK) : null);
 }

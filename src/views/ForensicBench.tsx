@@ -21,7 +21,14 @@ const pct = (v: number): string => `${(v * 100).toFixed(1)}%`;
 function Filing({ f }: { f: FilingView }) {
   return (
     <details className="filing" data-testid={`filing-${f.label}`}>
-      <summary><span className="num">{f.label}</span> · revenue <span className="num">{formatCu(f.lines.revenue, 1)}</span> · net income <span className="num">{formatCu(f.lines.netIncome, 1)}</span></summary>
+      <summary>
+        {/* GS-802 QA fix: each label stays glued to its figure, and the groups wrap with a token gap, never mid-figure. */}
+        <span className="filing__summary">
+          <span className="num filing__fact">{f.label}</span>
+          <span className="filing__fact" data-testid="filing-revenue">revenue <span className="num">{formatCu(f.lines.revenue, 1)}</span></span>
+          <span className="filing__fact">net income <span className="num">{formatCu(f.lines.netIncome, 1)}</span></span>
+        </span>
+      </summary>
       <div className="filing__grid">
         <dl className="filing__list">
           {KEY_LINES.map((l) => (

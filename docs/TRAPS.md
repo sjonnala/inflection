@@ -71,3 +71,14 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 
 - **What happened:** GS-801 masked every title, but the fixtures' event ids (`L-iphone`, `L-app-store`, `L-back-in-black`) and move-id prefixes still name the company, and the real-history line, the Lab's `historical` plan and the fed funds rate date it.
 - **Rule:** never rename ids in the engine (fingerprints, policies and replay key on them). Show ids only through `src/state/blindSelectors.ts` (`moveLabel`, `maskIds`, `tornadoView`), and gate every real-history channel on `identityHidden(s)`. When a new view shows an id, a date or a real-history figure, route it through those helpers and extend `blindChair.ui.test.tsx`.
+
+## Wall-clock dates in the store
+
+- **What happened:** GS-802's Daily Tape is keyed on the local calendar date. Reading `new Date()` inside actions or selectors made the tape depend on when a test ran, and a tab left open past midnight would have scored a call against yesterday's tape.
+- **Rule:** the store reads time only through its injectable clock (`createGameStore(storage, clock)`, `createInflectionEngine({ clock })`) and keeps the shown day in `dailyDate`. Selectors read `dailyDate`, never the clock. A play whose `dailyDate` is not today is refused and rolled to today's tape. Tests pass a fixed clock.
+
+## Side systems that move trust but must not move the run
+
+- **What happened:** GS-802's quarter-end closes needed to change trust and the filings. Adding them as `Run.step` deltas or fixture edits would have moved the locked fingerprints and the blind run's parity with its open case.
+- **Rule:** fold anything new into derived views: trust through `ledgerTrustTrack`, filings through `ledgerFilingsOf(s)`. Every view that shows trust in a blind run (strip, Council, panel) reads the ledger track, and the bench reads the ledger filings. The test "fingerprint matches a clean run bit for bit" in `panelAndDaily.test.ts` guards it.
+

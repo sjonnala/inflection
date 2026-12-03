@@ -8,6 +8,7 @@ import type { CouncilMemo } from "../engine/councilIntelligence";
 import { councilView } from "../state/intelligenceSelectors";
 import { currentMacro } from "../state/selectors";
 import { maskIds, moveLabel } from "../state/blindSelectors";
+import { PanelSection } from "./BoardroomPanels";
 
 const POSITION_LABEL: Record<CouncilMemo["position"], string> = { press: "Press", hold: "Hold", cut: "Cut" };
 
@@ -50,6 +51,7 @@ export function AdvisorDrawer() {
           {brief.memos.map((m) => <CouncilMemoCard key={m.seat} m={m} />)}
         </section>
       )}
+      <PanelSection />
       <span className="eyebrow">Consult one advisor in depth</span>
       <p className="muted"><span className="num">{left}</span> of <span className="num">{MAX_CONSULTS_PER_TURN}</span> consults left this turn.</p>
       <div className="advisors" role="group" aria-label="Choose an advisor">

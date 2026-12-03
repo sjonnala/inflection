@@ -27,12 +27,16 @@ export type GameEventType =
   | "FORENSIC_TOOL_RUN"
   | "ETHICS_FLAGGED"
   | "IDENTITY_REVEALED"
-  | "LINEUP_CHECKED";
+  | "LINEUP_CHECKED"
+  | "PANEL_CROSS_EXAMINED"
+  | "ACCRUAL_CHOSEN"
+  | "DAILY_TAPE_PLAYED";
 
 export const GAME_EVENT_TYPES: readonly GameEventType[] = [
   "RUN_STARTED", "TURN_RESOLVED", "FORECAST_LOCKED", "CONCEPT_REVIEWED", "AVATAR_SELECTED", "ROLE_CHANGED", "MODE_CHANGED",
   "XP_EARNED", "QUEST_COMPLETED", "LEVEL_UP", "STAKEHOLDER_SHIFT", "KILL_REVIEW_TRIGGERED", "RUN_COMPLETED", "ACHIEVEMENT_UNLOCKED",
   "BLIND_RECOGNITION", "STANCE_LOCKED", "REFORECAST_LOCKED", "FORENSIC_TOOL_RUN", "ETHICS_FLAGGED", "IDENTITY_REVEALED", "LINEUP_CHECKED",
+  "PANEL_CROSS_EXAMINED", "ACCRUAL_CHOSEN", "DAILY_TAPE_PLAYED",
 ];
 
 /**
@@ -75,6 +79,12 @@ export interface GameEventPayloads {
   IDENTITY_REVEALED: { caseId: string; bracket: string; realBrier: number; identityCorrect: boolean | null };
   /** GS-801 Identifying Industries: one rule-of-three check. lockedCount is out of 9. */
   LINEUP_CHECKED: { outcome: string; lockedCount: number; attempts: number };
+  /** GS-802: one cross-examination question put to a C-Suite Panel seat; left is the turn's remaining budget. */
+  PANEL_CROSS_EXAMINED: { scenarioId: string; seatId: string; questionId: string; turn: number; left: number };
+  /** GS-802 Accrual Reversal Ledger: a quarter-end close booked in a Blind Chair run (case id only, never a name). */
+  ACCRUAL_CHOSEN: { caseId: string; turn: number; optionId: string; aggressive: boolean };
+  /** GS-802 Daily Tape: the day's play. xp is what it paid now (0 on a repeat play the same day). */
+  DAILY_TAPE_PLAYED: { date: string; brier: number; streak: number; xp: number };
 }
 
 export type GameEvent = {

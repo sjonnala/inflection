@@ -7,7 +7,8 @@
 import { getRole, type RoleId, type SimulationMode } from "../domain/character";
 import { getConcept, KB_IDS, type PillarId } from "../domain/kb";
 import {
-  getStakeholder, KILL_RISK_TRUST, STANCE_FLOOR, STANCE_LABEL, type StakeholderId, type StakeholderStanding, type StanceId,
+  getStakeholder, KILL_RISK_TRUST, STANCE_FLOOR, STANCE_LABEL, standingsOf, type StakeholderId, type StakeholderStanding, type StanceId,
+  type TrustMap,
 } from "../domain/stakeholders";
 import type { Archetype, Checkpoint, KillMeterKind, Metrics, Scenario, TurnRecord } from "../domain/types";
 import { movePillars, roleMoveBreakdown, type RoleContext } from "./characterModifiers";
@@ -121,7 +122,8 @@ export interface CouncilRunView {
 
 const DELTA_UPSIDE: readonly (keyof Metrics)[] = ["users", "engagement", "strategicValue"];
 
-export function buildCouncilContext(run: CouncilRunView, selectedMoveIds: readonly string[] = []): CouncilContext {
+/** trust overrides the run's derived trust (GS-802: a Blind Chair run passes the ledger-adjusted map). */
+export function buildCouncilContext(run: CouncilRunView, selectedMoveIds: readonly string[] = [], trust?: TrustMap): CouncilContext {
   const sc = run.scenario;
   const turn = Math.min(run.nextTurn, sc.turns);
   const macro = sc.macro.find((m) => m.turn === turn) ?? sc.macro[sc.macro.length - 1];
@@ -143,7 +145,7 @@ export function buildCouncilContext(run: CouncilRunView, selectedMoveIds: readon
     period: macro?.period ?? `T${turn}`, meter, threshold: sc.killMeter.threshold, meterGap: meter - sc.killMeter.threshold,
     runwayTurns: runwayTurns(sc, run.state), cashM: run.state.cashM,
     residual: eva ? run.state.strategicValue - eva.capitalChargePerHead * run.state.team : null,
-    politicalCapital: run.state.politicalCapital, killPitchUsed: run.killPitchUsed, stakeholders: runStandings(run),
+    politicalCapital: run.state.politicalCapital, killPitchUsed: run.killPitchUsed, stakeholders: trust ? standingsOf(trust, sc.mode) : runStandings(run),
     roleId: run.role?.roleId ?? null, simulationMode: run.role?.mode ?? "rpg", hand, selectedMoveIds: [...selectedMoveIds],
   };
 }
@@ -314,8 +316,8 @@ export function sanitizeBrief(brief: CouncilBrief, ctx: CouncilContext): Council
 }
 
 /** Synchronous council for the store and the UI: the rules provider, validated. */
-export function councilBrief(run: CouncilRunView, selectedMoveIds: readonly string[] = []): CouncilBrief {
-  const ctx = buildCouncilContext(run, selectedMoveIds);
+export function councilBrief(run: CouncilRunView, selectedMoveIds: readonly string[] = [], trust?: TrustMap): CouncilBrief {
+  const ctx = buildCouncilContext(run, selectedMoveIds, trust);
   const brief = rulesAdvisorProvider.brief(ctx);
   if (brief instanceof Promise) throw new Error("rules provider must be synchronous");
   return sanitizeBrief(brief, ctx);
