@@ -4,7 +4,8 @@
 // headless store, so every turn runs Run.step exactly as the War Room does and no engine state is faked.
 // Zero React, DOM, CSS or window coupling (src/test/architecture.test.ts); storage is injected and defaults to memory.
 // This is the one engine module that imports src/state: the SDK sits on top of the store, nothing below imports it.
-// GS-801 adds three namespaces on the same store: blindChair, forensics and industries.
+// GS-801 adds three namespaces on the same store: blindChair, forensics and industries. GS-802 adds panel (C-Suite
+// Panel v2 cross-examination), accruals (the Accrual Reversal Ledger) and dailyTape, plus an injectable clock.
 import { SCENARIO_REGISTRY, type ScenarioMeta } from "../data/registry";
 import {
   AVATAR_CATALOG, ROLE_CATALOG, type AvatarDef, type AvatarId, type PlayerProfile, type RoleDef, type RoleId, type SimulationMode,
@@ -37,6 +38,17 @@ import { FORENSIC_TOOLS, runTool, type ForensicOutput, type ForensicToolDef, typ
 import type { LineupCheck } from "./industryLineup";
 import type { FilingView } from "./masking";
 import { blindGate } from "../state/blindChairSlice";
+import type { CrossExamAnswer, CrossExamId, IncentiveCard, PanelSeatId } from "../domain/panel";
+import type { DailyTapePlay, DailyTapeProgress } from "../domain/dailyTape";
+import type { AccrualEntry, AccrualOptionId, ResolvedChoice } from "./accrualLedger";
+import { incentiveCards } from "./panelEngine";
+import { dailyView, slotDailyTape, type DailyView } from "../state/dailyTapeSlice";
+import { ledgerChoices, ledgerTrustOf } from "../state/ledgerSelectors";
+import {
+  incentivesVisible, ledgerRevealView, panelView, pressureView, questionsLeft, scorecardView,
+  type LedgerRevealView, type PanelView, type PressureView, type ScorecardView,
+} from "../state/panelSelectors";
+import { activeSlot } from "../state/persistence";
 
 /** Injectable persistence: a synchronous key-value store such as localStorage, a file shim or a database row cache. */
 export type StorageAdapter = KeyValueStore;
@@ -55,6 +67,8 @@ export interface InflectionEngineOptions {
   storage?: StorageAdapter;
   /** Council provider for askCouncilAsync; the deterministic rules provider by default. Output is always validated. */
   advisorProvider?: AdvisorProvider;
+  /** GS-802: the clock the Daily Tape reads its local calendar date from; the system time by default. */
+  clock?: () => Date;
 }
 
 export interface StartRunOptions {
@@ -134,6 +148,38 @@ export interface IndustriesApi {
   check(guesses?: Partial<Record<ColumnId, IndustryId>>): LineupCheck | null;
 }
 
+/** GS-802 C-Suite Panel v2: five seats with sealed incentive cards and three cross-examination questions per turn. */
+export interface PanelApi {
+  /** The five seats' testimony for the turn in front of the player (masked in a Blind Chair run). */
+  getPanel(): PanelView | null;
+  crossExamine(seatId: PanelSeatId, questionId: CrossExamId): CrossExamAnswer | null;
+  questionsLeft(): number;
+  /** Post-Mortem Panel Scorecard (finished runs only). */
+  getScorecard(): ScorecardView | null;
+  /** The run's incentive cards once they are visible (Blind Chair reveal step 4, or a finished open run); else null. */
+  getIncentiveCards(): IncentiveCard[] | null;
+}
+
+/** GS-802 Accrual Reversal Ledger: two quarter-end consensus gaps per Blind Chair run. */
+export interface AccrualsApi {
+  /** The quarter-end choice on the turn about to resolve, open or booked. */
+  getPressure(): PressureView | null;
+  choose(optionId: AccrualOptionId): AccrualEntry | null;
+  /** Booked closes plus clean reports for events that resolved unanswered. */
+  getChoices(): ResolvedChoice[];
+  /** Trust after each resolved turn with the ledger folded in (null outside a Blind Chair run). */
+  getTrustHistory(): TrustMap[] | null;
+  /** Reveal step 4 ledger summary (beat, drag, M-Score shift). */
+  getReveal(): LedgerRevealView | null;
+}
+
+/** GS-802 Daily Tape: one date-seeded weak-signal call per local calendar day. */
+export interface DailyTapeApi {
+  today(): DailyView | null;
+  play(pct: number): DailyTapePlay | null;
+  getProgress(): DailyTapeProgress;
+}
+
 export interface InflectionEngine {
   /** The wrapped headless store, for hosts that need a selector the SDK does not surface. */
   readonly store: GameStore;
@@ -187,10 +233,14 @@ export interface InflectionEngine {
   readonly blindChair: BlindChairApi;
   readonly forensics: ForensicsApi;
   readonly industries: IndustriesApi;
+  // GS-802.
+  readonly panel: PanelApi;
+  readonly accruals: AccrualsApi;
+  readonly dailyTape: DailyTapeApi;
 }
 
 export function createInflectionEngine(options: InflectionEngineOptions = {}): InflectionEngine {
-  const store = createGameStore(options.storage ?? createMemoryStorage());
+  const store = createGameStore(options.storage ?? createMemoryStorage(), options.clock);
   const provider = options.advisorProvider ?? rulesAdvisorProvider;
   const { actions } = store;
   const s = (): GameState => store.getState();
@@ -247,12 +297,44 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
       return actions.checkLineup();
     },
   };
+  const panel: PanelApi = {
+    getPanel: () => panelView(s()),
+    crossExamine: (seat, q) => actions.crossExamine(seat, q),
+    questionsLeft: () => questionsLeft(s()),
+    getScorecard: () => scorecardView(s()),
+    getIncentiveCards() {
+      const st = s();
+      const id = st.scenarioId ?? st.run?.scenario.id;
+      return id && incentivesVisible(st) ? incentiveCards(id) : null;
+    },
+  };
+  const accruals: AccrualsApi = {
+    getPressure: () => pressureView(s()),
+    choose: (id) => actions.chooseAccrual(id),
+    getChoices: () => ledgerChoices(s()),
+    getTrustHistory: () => ledgerTrustOf(s()),
+    getReveal: () => ledgerRevealView(s()),
+  };
+  const dailyTape: DailyTapeApi = {
+    today() {
+      actions.syncDailyDate();
+      return dailyView(s());
+    },
+    play(pct) {
+      actions.syncDailyDate();
+      return actions.playDailyTape(pct);
+    },
+    getProgress: () => slotDailyTape(activeSlot(s().save)),
+  };
   return {
     store,
     getState: s,
     blindChair,
     forensics,
     industries,
+    panel,
+    accruals,
+    dailyTape,
     getProfile: () => ({ ...s().profile }),
     listAvatars: () => AVATAR_CATALOG,
     listRoles: () => ROLE_CATALOG,

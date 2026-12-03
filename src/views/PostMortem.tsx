@@ -7,6 +7,7 @@ import { REVEAL_STEPS } from "../domain/blindSession";
 import { revealedText } from "../state/blindSelectors";
 import { BlindReveal } from "./BlindReveal";
 import { CalibrationScorecard } from "./CalibrationScorecard";
+import { PanelScorecard } from "./BoardroomPanels";
 import { QuestResults } from "./QuestPanels";
 import { RunXpCard } from "./RunXpCard";
 
@@ -64,6 +65,7 @@ export function PostMortem() {
       <QuestResults />
       <RunXpCard />
       <CalibrationScorecard />
+      <PanelScorecard />
       {pm.pointOfNoReturn && (
         <section className="panel stack">
           <span className="eyebrow">Point of no return · T<span className="num">{pm.pointOfNoReturn.turn}</span> · {pm.pointOfNoReturn.period}</span>

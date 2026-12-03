@@ -5,6 +5,7 @@ import { Button } from "../components/ui/Button";
 import { BRACKET_LABEL } from "../domain/blindChair";
 import { postureLabel, type BlindReport } from "../engine/blindScoring";
 import { identityOptions, revealView, type RevealView } from "../state/blindSelectors";
+import { LedgerReveal } from "./BoardroomPanels";
 
 const b3 = (v: number): string => v.toFixed(3);
 
@@ -136,7 +137,7 @@ export function BlindReveal() {
       {v.key === "receipt" && <Receipt r={r} />}
       {v.key === "real_outcome" && <RealOutcome r={r} v={v} />}
       {v.key === "company" && <Company r={r} v={v} />}
-      {v.key === "translation" && <Translation v={v} />}
+      {v.key === "translation" && <><Translation v={v} /><LedgerReveal /></>}
       {v.key === "percentile" && <Percentile r={r} v={v} />}
       {v.key === "share" && <Share v={v} />}
       {v.key === "debrief" && <p className="muted" data-testid="reveal-debrief">{v.realName} · the eight lenses and the Case Gym export follow below.</p>}

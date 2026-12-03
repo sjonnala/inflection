@@ -28,15 +28,20 @@ import {
 import { achievementTitle, combineAwards, settleAchievements, settleRunQuests, slotCampaign, withFreePlay, withQuestXp } from "./campaignSlice";
 import { settleReview, settleRun, settleTurnMastery, type RunXpSummary } from "./progressionSlice";
 import { runTornado } from "./tornadoClient";
-import { blindGate, createBlindActions, playScenarioFor, sessionFor, settleBlindRun, type BlindActions } from "./blindChairSlice";
+import { blindGate, createBlindActions, playScenarioFor, sessionFor, settleBlindRun, type BlindActions, type BlindContext } from "./blindChairSlice";
 import type { BlindSession } from "../domain/blindSession";
 import type { ColumnId, IndustryId } from "../domain/industryLineup";
 import type { BlindReport } from "../engine/blindScoring";
 import { REVEAL_STEPS } from "../domain/blindSession";
+import { emptyPanelState, type PanelState } from "../domain/panel";
+import type { AccrualEntry } from "../engine/accrualLedger";
+import { localDate } from "../engine/dailyTape";
+import { createBoardroomActions, type BoardroomActions } from "./boardroomSlice";
+import { createDailyTapeActions, type DailyTapeActions } from "./dailyTapeSlice";
 
-export type Screen = "lobby" | "war" | "lab" | "review" | "playbook" | "drill";
-/** Screens the Playbook and the Forensic Drill can return to. */
-export type BaseScreen = Exclude<Screen, "playbook" | "drill">;
+export type Screen = "lobby" | "war" | "lab" | "review" | "playbook" | "drill" | "tape";
+/** Screens the Playbook, the Forensic Drill and the Daily Tape can return to. */
+export type BaseScreen = Exclude<Screen, "playbook" | "drill" | "tape">;
 export type TrackFilter = "all" | Archetype;
 /** GS-703 Lobby view: the guided Campaign Journey (Acts I-III) or the open Archive / Free Play list (the default). */
 export type LobbyView = "campaign" | "archive";
@@ -106,6 +111,14 @@ export interface GameState {
   lineupMessage: string | null;
   /** Where "Close" leaves the Forensic Drill. */
   drillReturn: BaseScreen;
+  /** GS-802: the C-Suite Panel's cross-examination answers for the turn in front of the player (run-scoped). */
+  panel: PanelState;
+  /** GS-802: the quarter-end closes booked this run (Blind Chair only; run-scoped). */
+  accruals: AccrualEntry[];
+  /** GS-802: where "Close" leaves the Daily Tape. */
+  dailyReturn: BaseScreen;
+  /** GS-802: the Daily Tape's local calendar date (YYYY-MM-DD) from the store clock, refreshed when the tape opens. */
+  dailyDate: string;
 }
 
 export interface GameStore {
@@ -118,7 +131,7 @@ export interface GameStore {
   commands: CommandLog;
 }
 
-export interface GameActions extends BlindActions {
+export interface GameActions extends BlindActions, BoardroomActions, DailyTapeActions {
   setTrack(t: TrackFilter): void;
   setSearch(q: string): void;
   openScenario(id: string): void;
@@ -178,7 +191,7 @@ export interface GameActions extends BlindActions {
   closeCodex(): void;
 }
 
-function initialState(save: SaveData): GameState {
+function initialState(save: SaveData, dailyDate = ""): GameState {
   return {
     screen: "lobby", track: "all", search: "", scenarioId: null, checkpointId: "C1", difficulty: "standard", seed: DEFAULT_SEED,
     version: 0, run: null, policy: {}, selected: [], tokens: {}, drawerOpen: false, consults: [], lastTurn: null,
@@ -188,6 +201,7 @@ function initialState(save: SaveData): GameState {
     profile: { ...activeSlot(save).profile }, profileOpen: false, runXp: null, lobbyView: "archive", codexOpen: false, runQuests: [],
     questResults: null, telemetry: { eventCount: 0, commandCount: 0 },
     blindMode: false, blind: null, blindReport: null, lineupGuesses: {}, lineupMessage: null, drillReturn: "lobby",
+    panel: emptyPanelState(), accruals: [], dailyReturn: "lobby", dailyDate,
   };
 }
 
@@ -198,12 +212,13 @@ function freshRunState(prev: GameState, run: Run): Partial<GameState> {
     screen: "war", run, policy: base.policy, selected: base.selected, tokens: base.tokens, drawerOpen: false,
     consults: base.consults, lastTurn: null, postMortem: null, playbookReturn: base.playbookReturn, lab: base.lab,
     forecast: base.forecast, forecastEntry: base.forecastEntry, notice: null, runXp: null, codexOpen: false, questResults: null,
-    blind: null, blindReport: null,
+    blind: null, blindReport: null, panel: base.panel, accruals: base.accruals,
   };
 }
 
-export function createGameStore(storage?: KeyValueStore): GameStore {
-  let state = initialState(storage ? loadSave(storage) : loadSave());
+/** The clock defaults to the system time; tests and SDK hosts pass their own so the Daily Tape date is deterministic. */
+export function createGameStore(storage?: KeyValueStore, clock: () => Date = () => new Date()): GameStore {
+  let state = initialState(storage ? loadSave(storage) : loadSave(), localDate(clock()));
   let rng: Rng = mulberry32(state.seed);
   const listeners = new Set<() => void>();
   const events = createEventBus();
@@ -238,7 +253,7 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     const base = initialState(save);
     set({
       ...base, version: state.version, track: state.track, search: state.search, seed: state.seed, difficulty: state.difficulty,
-      profileOpen: state.profileOpen, lobbyView: state.lobbyView, blindMode: state.blindMode,
+      profileOpen: state.profileOpen, lobbyView: state.lobbyView, blindMode: state.blindMode, dailyDate: state.dailyDate,
     });
   };
   const persist = (save: SaveData): void => (storage ? writeSave(save, storage) : writeSave(save));
@@ -319,6 +334,11 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     set({ ...freshRunState(state, run), runQuests: assignQuests(sc, cp.turn, state.profile.roleId), blind });
   };
 
+  const ctx: BlindContext = {
+    get: () => state, set, saveSlot, slot, emit, record,
+    emitAward: (before, award) => emitAward(events, before, award, () => (eventCount += 1)),
+    lockForecast: (pct) => actions.lockForecast(pct),
+  };
   const actions: GameActions = {
     setTrack: (track) => set({ track }),
     setSearch: (search) => set({ search }),
@@ -476,7 +496,8 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     newRun: () => actions.startRun(),
     openPlaybook() {
       if (state.screen === "playbook") return;
-      set({ playbookReturn: state.screen === "drill" ? state.drillReturn : state.screen, screen: "playbook", drawerOpen: false });
+      const from = state.screen === "drill" ? state.drillReturn : state.screen === "tape" ? state.dailyReturn : state.screen;
+      set({ playbookReturn: from, screen: "playbook", drawerOpen: false });
     },
     closePlaybook() {
       if (state.screen !== "playbook") return;
@@ -586,11 +607,9 @@ export function createGameStore(storage?: KeyValueStore): GameStore {
     },
     openCodex: () => set({ codexOpen: true, drawerOpen: false }),
     closeCodex: () => set({ codexOpen: false }),
-    ...createBlindActions({
-      get: () => state, set, saveSlot, slot, emit, record,
-      emitAward: (before, award) => emitAward(events, before, award, () => (eventCount += 1)),
-      lockForecast: (pct) => actions.lockForecast(pct),
-    }),
+    ...createBlindActions(ctx),
+    ...createBoardroomActions(ctx),
+    ...createDailyTapeActions(ctx, clock),
   };
 
   return {

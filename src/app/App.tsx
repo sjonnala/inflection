@@ -11,6 +11,8 @@ import { DevJumpBar } from "../views/DevJumpBar";
 import { ProfilePill } from "../views/ProfilePicker";
 import { CodexDrawer } from "../views/CodexDrawer";
 import { IndustryLineup } from "../views/IndustryLineup";
+import { DailyTape } from "../views/DailyTape";
+import { dailyBadge } from "../state/dailyTapeSlice";
 
 /** GS-501: the Dev Jump Bar exists only when the URL carries ?dev=1; read per mount, never stored. */
 function devEnabled(): boolean {
@@ -22,6 +24,8 @@ export function App() {
   const a = useActions();
   const inPlaybook = s.screen === "playbook";
   const inDrill = s.screen === "drill";
+  const inTape = s.screen === "tape";
+  const tape = dailyBadge(s);
   const [dev] = useState(devEnabled);
   return (
     <div className="app">
@@ -32,6 +36,9 @@ export function App() {
           <ProfilePill />
           <button type="button" className="chip" aria-pressed={inPlaybook} onClick={inPlaybook ? a.closePlaybook : a.openPlaybook} data-testid="nav-playbook">
             {inPlaybook ? "Close Playbook" : "Playbook"}
+          </button>
+          <button type="button" className="chip" aria-pressed={inTape} onClick={inTape ? a.closeDailyTape : a.openDailyTape} data-testid="nav-daily">
+            Daily Tape{tape.streak > 0 && <span className="num chip__count">{tape.streak}</span>}
           </button>
           <button type="button" className="chip" aria-pressed={inDrill} onClick={inDrill ? a.closeDrill : a.openDrill} data-testid="nav-drill">
             Forensic Drill
@@ -47,6 +54,7 @@ export function App() {
       {s.screen === "review" && <PostMortem />}
       {inPlaybook && <Playbook />}
       {inDrill && <IndustryLineup />}
+      {inTape && <DailyTape />}
       {s.codexOpen && <CodexDrawer />}
       {dev && <DevJumpBar />}
     </div>

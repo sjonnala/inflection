@@ -255,7 +255,7 @@ describe("GS-701 event bus", () => {
     for (let i = 0; i < 5; i++) bus.emit("XP_EARNED", { amount: 1, reason: "test", totalXp: i + 1 });
     expect(got).toEqual([1, 2, 3, 4, 5]);
     expect(bus.getHistory().map((e) => e.seq)).toEqual([3, 4, 5]);
-    expect(GAME_EVENT_TYPES).toHaveLength(21);
+    expect(GAME_EVENT_TYPES).toHaveLength(24);
   });
 
   it("emits store events in play order: RUN_STARTED, TURN_RESOLVED per turn, RUN_COMPLETED, then quests, XP awards and achievements", () => {

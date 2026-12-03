@@ -14,6 +14,7 @@ import { isBlindCaseId } from "../domain/blindChair";
 import { BlindLobby, BlindToggle } from "./BlindChairLobby";
 import { CampaignJourney } from "./CampaignJourney";
 import { OnboardingPanel } from "./ProfilePicker";
+import { dailyBadge } from "../state/dailyTapeSlice";
 
 const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
 
@@ -85,7 +86,8 @@ export function Lobby() {
   const blind = s.blindMode;
   const campaign = !blind && s.lobbyView === "campaign";
   const runs = recentRuns(s);
-  const { setTrack, setSearch, setDifficulty, openPlaybook, dismissPlaybookNudge } = useActions();
+  const { setTrack, setSearch, setDifficulty, openPlaybook, dismissPlaybookNudge, openDailyTape } = useActions();
+  const tape = dailyBadge(s);
   const entries = lobbyEntries(s.track, s.search);
   const counts = trackCounts();
   const featured = entries.find((e) => e.meta.featured) ?? entries.find((e) => e.meta.playable);
@@ -106,6 +108,10 @@ export function Lobby() {
           <span className="eyebrow">Executive backtesting simulator</span>
           <h1>{PRODUCT_NAME}</h1>
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
+          <div className="row daily-cta">
+            <Button variant="primary" onClick={openDailyTape} data-testid="lobby-daily">{tape.played ? "Today's tape is in" : "Play today's Daily Tape"}</Button>
+            <span className="muted">Two minutes, one weak signal, a REAL Brier{tape.streak > 0 ? <> · streak <span className="num">{tape.streak}</span></> : ""}.</span>
+          </div>
           <ViewSwitch />
           {!campaign && !blind && <>
           <div className="row" role="group" aria-label="Track">

@@ -15,10 +15,11 @@ import type { GameCommand } from "../engine/commandLog";
 import type { GameEventPayloads, GameEventType } from "../engine/eventBus";
 import { FORENSIC_TOOLS, headline, hoursEarned, hoursLeft, runTool, type ForensicOutput, type ForensicToolId } from "../engine/forensics";
 import { lockedCount, rewardLineup, validateGroup, type LineupCheck } from "../engine/industryLineup";
-import { availableFilings, maskScenario, scaleLines } from "../engine/masking";
+import { maskScenario, scaleLines } from "../engine/masking";
 import type { AwardResult } from "../engine/progressionEngine";
 import type { PostMortem } from "../engine/postMortem";
 import type { Run } from "../engine/run";
+import { ledgerFilingsOf } from "./ledgerSelectors";
 import { settleReview } from "./progressionSlice";
 import type { SlotData } from "./saveRecords";
 import type { BaseScreen, GameState } from "./store";
@@ -145,7 +146,7 @@ export function createBlindActions(ctx: BlindContext): BlindActions {
       const l = live();
       if (!l) return null;
       const o = getOverlay(l.b.caseId);
-      const files = availableFilings(o, l.run.nextTurn);
+      const files = ledgerFilingsOf(ctx.get()).filter((f) => f.availableFromTurn <= l.run.nextTurn);
       const def = FORENSIC_TOOLS[toolId];
       const cur = files[files.length - 1];
       const prev = files.length > 1 ? files[files.length - 2] : null;
@@ -222,7 +223,7 @@ export function createBlindActions(ctx: BlindContext): BlindActions {
     openDrill() {
       const s = ctx.get();
       if (s.screen === "drill") return;
-      const back: BaseScreen = s.screen === "playbook" ? s.playbookReturn : s.screen;
+      const back: BaseScreen = s.screen === "playbook" ? s.playbookReturn : s.screen === "tape" ? s.dailyReturn : s.screen;
       ctx.set({ screen: "drill", drillReturn: back, drawerOpen: false, lineupMessage: null });
     },
     closeDrill() {

@@ -1,5 +1,6 @@
 // Field-level parsers for persisted records, and the GS-702 profile slot. Pure: no storage, no clock, never throws.
 // Each parser keeps a valid record and drops a malformed one, so one bad entry never costs the rest of a save.
+import { dailyTapeOf, type DailyTapeProgress } from "../domain/dailyTape";
 import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
 import { blindChairOf, type BlindChairProgress } from "../domain/blindSession";
 import { campaignOf, type CampaignProgress } from "../domain/campaign";
@@ -53,6 +54,8 @@ export interface SlotData {
    * until first used, exactly like campaign, so SAVE_SCHEMA_VERSION stays 3 and every golden save round-trips unchanged.
    */
   blindChair?: BlindChairProgress;
+  /** GS-802 Daily Tape plays and streak. Optional and absent until the first play, exactly like campaign and blindChair. */
+  dailyTape?: DailyTapeProgress;
 }
 
 export function emptySlot(slotId: SlotId): SlotData {
@@ -127,5 +130,6 @@ export function slotOf(v: unknown, slotId: SlotId): SlotData {
     drillCounters: countersOf(v.drillCounters),
     ...(isObj(v.campaign) ? { campaign: campaignOf(v.campaign) } : {}),
     ...(isObj(v.blindChair) ? { blindChair: blindChairOf(v.blindChair) } : {}),
+    ...(isObj(v.dailyTape) ? { dailyTape: dailyTapeOf(v.dailyTape) } : {}),
   };
 }

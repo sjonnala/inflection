@@ -364,7 +364,9 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .bench__results { list-style: none; margin: 0; padding: 0; }
 .bench__result { padding: var(--gs-space-2) var(--gs-space-3); border-left: 2px solid var(--gs-ok); background: var(--gs-surface-raised); border-radius: var(--gs-radius-sm); font-size: var(--gs-text-xs); overflow-wrap: anywhere; }
 .filing { border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); padding: var(--gs-space-2) var(--gs-space-3); font-size: var(--gs-text-sm); }
-.filing summary { cursor: pointer; overflow-wrap: anywhere; }
+.filing summary { cursor: pointer; min-height: var(--gs-tap); display: list-item; }
+.filing__summary { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--gs-space-1) var(--gs-space-3); vertical-align: top; max-width: calc(100% - var(--gs-space-5)); }
+.filing__fact { white-space: nowrap; }
 .filing__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gs-space-3); margin-top: var(--gs-space-3); }
 .filing__list { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .filing__row { display: flex; justify-content: space-between; gap: var(--gs-space-2); font-size: var(--gs-text-xs); }
@@ -387,3 +389,21 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .lineup__select { min-width: 12ch; max-width: 18ch; font-size: var(--gs-text-xs); }
 .lineup__locked { color: var(--gs-ok); white-space: normal; display: inline-block; min-width: 12ch; text-align: right; }
 .lineup__status { flex-wrap: wrap; }
+
+/* GS-802 C-Suite Panel v2, Accrual Reversal Ledger and Daily Tape. Tokens only. */
+.cross-exam { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: var(--gs-space-2); align-items: center; }
+.cross-exam select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.incentive { margin: 0; padding: var(--gs-space-2) var(--gs-space-3); border-left: 2px solid var(--gs-radical); background: var(--gs-amber-soft); border-radius: var(--gs-radius-sm); display: flex; flex-direction: column; gap: var(--gs-space-1); font-size: var(--gs-text-xs); }
+.incentive dd { margin: 0; max-width: 65ch; }
+.incentive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gs-space-3); }
+.quarter-end__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gs-space-2); }
+.quarter-end__option { height: auto; min-height: var(--gs-tap); padding: var(--gs-space-3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--gs-space-1); text-align: left; white-space: normal; }
+.quarter-end__option .muted { font-size: var(--gs-text-xs); }
+.daily-cta { gap: var(--gs-space-3); }
+.daily-cta .btn { white-space: normal; height: auto; }
+.daily__clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gs-space-2); }
+.daily__question { font-size: var(--gs-text-lg); max-width: 65ch; }
+.daily .share-card { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .cross-exam { grid-template-columns: minmax(0, 1fr); }
+}

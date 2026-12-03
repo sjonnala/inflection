@@ -3,6 +3,8 @@
 // presentation only, and the bench, stance, flags and drill never feed the engine). Pure, never throws.
 import { isBlindCaseId, type BlindCaseId, type EthicsReason, type Posture, type Recognition } from "../domain/blindChair";
 import { isEthicsReason, isPosture, isRecognition } from "../domain/blindSession";
+import { isCrossExamId, isPanelSeatId, type CrossExamId, type PanelSeatId } from "../domain/panel";
+import { isAccrualOptionId, type AccrualOptionId } from "./accrualLedger";
 import { isForensicToolId, type ForensicToolId } from "./forensics";
 
 export type BlindCommand =
@@ -13,11 +15,16 @@ export type BlindCommand =
   | { type: "RUN_FORENSIC_TOOL"; toolId: ForensicToolId; turn: number }
   | { type: "FLAG_ETHICS"; turn: number; reason: EthicsReason }
   | { type: "PLACE_IDENTITY_BET"; guess: string }
-  | { type: "CHECK_LINEUP"; guesses: Record<string, string> };
+  | { type: "CHECK_LINEUP"; guesses: Record<string, string> }
+  // GS-802: C-Suite Panel cross-examination and the Accrual Reversal Ledger's quarter-end close. Both read or annotate
+  // the run and never feed Run.step, so replay accepts them and changes nothing.
+  | { type: "CROSS_EXAMINE"; seatId: PanelSeatId; questionId: CrossExamId; turn: number }
+  | { type: "CHOOSE_ACCRUAL"; turn: number; optionId: AccrualOptionId };
 
 export type BlindCommandType = BlindCommand["type"];
 export const BLIND_COMMAND_TYPES: readonly BlindCommandType[] = [
   "START_BLIND_RUN", "ANSWER_RECOGNITION", "LOCK_STANCE", "REFORECAST", "RUN_FORENSIC_TOOL", "FLAG_ETHICS", "PLACE_IDENTITY_BET", "CHECK_LINEUP",
+  "CROSS_EXAMINE", "CHOOSE_ACCRUAL",
 ];
 
 const isPct = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100;
@@ -48,6 +55,10 @@ export function parseBlindCommand(v: Record<string, unknown>): BlindCommand | nu
       if (!entries.every(([, x]) => typeof x === "string")) return null;
       return { type: "CHECK_LINEUP", guesses: Object.fromEntries(entries) as Record<string, string> };
     }
+    case "CROSS_EXAMINE":
+      return isPanelSeatId(v.seatId) && isCrossExamId(v.questionId) && isInt(v.turn) ? { type: "CROSS_EXAMINE", seatId: v.seatId, questionId: v.questionId, turn: v.turn } : null;
+    case "CHOOSE_ACCRUAL":
+      return isInt(v.turn) && isAccrualOptionId(v.optionId) ? { type: "CHOOSE_ACCRUAL", turn: v.turn, optionId: v.optionId } : null;
     default:
       return null;
   }

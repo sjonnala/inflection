@@ -6,6 +6,7 @@ import {
   BRACKET_LABEL, BRACKET_OF, ETHICS_REASON_LABEL, ETHICS_REASONS, POSTURE_LABEL, POSTURES, type EthicsReason, type Posture, type Recognition,
 } from "../domain/blindChair";
 import { ethicsPrompt, reforecastOpen, trajectoryOf } from "../state/blindSelectors";
+import { QuarterEndPressure } from "./BoardroomPanels";
 
 const GATE: readonly { id: Recognition; label: string; note: string }[] = [
   { id: "no", label: "No, it is new to me", note: "Scored in the Blind Bracket." },
@@ -33,7 +34,7 @@ function RecognitionGate() {
   );
 }
 
-function PctInput({ value, onChange, label, testId }: { value: number; onChange: (v: number) => void; label: string; testId: string }) {
+export function PctInput({ value, onChange, label, testId }: { value: number; onChange: (v: number) => void; label: string; testId: string }) {
   return (
     <label className="row blind-pct">
       <span className="eyebrow">{label}</span>
@@ -134,6 +135,7 @@ export function BlindDesk() {
     <div className="stack" data-testid="blind-desk">
       <StancePanel />
       <ReforecastPanel />
+      {b.stance && <QuarterEndPressure />}
       {b.stance && <EthicsRadar />}
     </div>
   );
