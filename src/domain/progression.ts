@@ -22,7 +22,7 @@ export const XP = {
   wellCalibrated: 120,
   /** Locked forecast with a Brier score (against the binary outcome) at or under BRIER_BONUS_MAX. Non-stacking. */
   brierBonus: 50,
-  /** First review of each of the 104 concepts. */
+  /** First review of each of the 106 concepts. */
   conceptReview: 15,
 } as const;
 

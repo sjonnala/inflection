@@ -67,11 +67,11 @@ describe("GS-702 Progression tab", () => {
     expect(store.getState().save.slots["slot-1"].progression.activePerkIds).toEqual(["stage_gate_discipline"]);
   });
 
-  it("renders the 5-pillar mastery tree with 104 concepts and live counts", () => {
+  it("renders the 5-pillar mastery tree with 106 concepts and live counts", () => {
     const store = mountApp();
     openProgression();
     for (const p of ["P1", "P2", "P3", "P4", "P5"]) expect(screen.getByTestId(`mastery-${p}`)).toBeTruthy();
-    expect(document.querySelectorAll(".mastery-cells .mastery-cell")).toHaveLength(104);
+    expect(document.querySelectorAll(".mastery-cells .mastery-cell")).toHaveLength(106);
     expect(screen.getByTestId("mastery-overall").textContent).toContain("0 reviewed");
     reachDirector(store);
     expect(screen.getByTestId("mastery-overall").textContent).toContain("27 reviewed");
@@ -182,7 +182,7 @@ describe("GS-702 ?dev=1 Bug Snapshot", () => {
     await act(async () => { fireEvent.click(screen.getByTestId("dev-copy")); });
     const payload = JSON.parse(writeText.mock.calls[0][0] as string) as { progression: unknown };
     expect(payload.progression).toEqual({
-      activeSlotId: "slot-1", totalXp: 405, rankId: "director", activePerkIds: ["board_whisperer"], masteryCounts: { total: 104, reviewed: 27, applied: 0, mastered: 0 },
+      activeSlotId: "slot-1", totalXp: 405, rankId: "director", activePerkIds: ["board_whisperer"], masteryCounts: { total: 106, reviewed: 27, applied: 0, mastered: 0 },
     });
     Reflect.deleteProperty(navigator, "clipboard");
   });

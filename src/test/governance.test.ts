@@ -8,8 +8,8 @@ import kb from "../data/kb-skill-tree.json";
 
 const ROOT = join(__dirname, "..", "..");
 const SRC = join(ROOT, "src");
-const PINNED_COMMIT = "30d36f3";
-const PINNED_HASH = "sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47";
+const PINNED_COMMIT = "35b6027";
+const PINNED_HASH = "sha256:7009691036c5da76a356ecdfad7b53ce173c3bc73bbcb51f87543f56a7259904";
 
 /** sha256 over ASCII-sorted "id|pillarId|courseCode\n" lines. */
 export function conceptSetHash(concepts: readonly { id: string; pillarId: string; courseCode: string }[]): string {
@@ -21,7 +21,7 @@ describe("KB pin", () => {
   it("records the pinned source repo, commit and count", () => {
     expect(kb.source.repo).toBe("sjonnala/mba-business-os");
     expect(kb.source.commit).toBe(PINNED_COMMIT);
-    expect(kb.source.conceptCount).toBe(104);
+    expect(kb.source.conceptCount).toBe(106);
     expect(kb.concepts.length).toBe(kb.source.conceptCount);
   });
   it("matches the pinned concept-set hash", () => {

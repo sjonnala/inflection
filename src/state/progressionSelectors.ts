@@ -1,4 +1,4 @@
-// GS-702 selectors: rank and XP, perks, the 104-concept mastery tree and profile slots. Pure, no React.
+// GS-702 selectors: rank and XP, perks, the 106-concept mastery tree and profile slots. Pure, no React.
 import { CONCEPTS } from "../domain/kb";
 import { PILLAR_IDS, stageOf, summarizeMastery, type MasteryStage, type MasterySummary, type PillarMastery } from "../domain/mastery";
 import {

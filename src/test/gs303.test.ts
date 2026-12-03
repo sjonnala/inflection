@@ -143,12 +143,12 @@ describe.each(["uber", "stadia"])("%s fixture under the unified PR #2 schema", (
     expect(e.scenario?.mode).toBe(id === "uber" ? "startup_ceo" : "corporate_gm");
     expect(e.scenario?.killMeter.kind).toBe(e.scenario?.mode);
   });
-  it("cites only concept IDs that exist in the pinned 104-concept KB (100% coverage)", () => {
+  it("cites only concept IDs that exist in the pinned 106-concept KB (100% coverage)", () => {
     const sc = getScenario(id);
     const cited = sc.moves.flatMap((m) => m.conceptIds);
     expect(cited.length).toBeGreaterThan(0);
     expect(cited.filter((c) => !KB_IDS.has(c))).toEqual([]);
-    expect(kb.concepts.length).toBe(104);
+    expect(kb.concepts.length).toBe(106);
     const lesson = getEntry(id).meta.lessonConceptId;
     expect(lesson).not.toBeNull();
     expect(() => requireConcept(lesson as string)).not.toThrow();

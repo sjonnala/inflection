@@ -1,6 +1,6 @@
 // GS-703 RPG Engine Pillar 3, headless: the 3-Act campaign graph and unlock rules, the Board Legend Capstone, Free Play
 // and the ?dev=1 bypass, quest assignment and evaluation across roles and scenarios, idempotent quest XP, achievements,
-// backward-compatible saves and the 104-concept Framework Codex index. Every run is driven through the real store.
+// backward-compatible saves and the 106-concept Framework Codex index. Every run is driven through the real store.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -334,10 +334,10 @@ describe("GS-703 achievements", () => {
 
 describe("GS-703 Framework Codex index", () => {
   const scenarios = SCENARIO_REGISTRY.flatMap((e) => (e.scenario ? [{ id: e.meta.id, name: e.meta.name, moves: e.scenario.moves }] : []));
-  it("indexes all 104 concepts with pillar, course, lever, rule, mastery, citing cases and a deep link", () => {
+  it("indexes all 106 concepts with pillar, course, lever, rule, mastery, citing cases and a deep link", () => {
     const idx = buildCodexIndex(CONCEPTS, scenarios, {});
-    expect(idx).toHaveLength(104);
-    expect(new Set(idx.map((e) => e.id)).size).toBe(104);
+    expect(idx).toHaveLength(106);
+    expect(new Set(idx.map((e) => e.id)).size).toBe(106);
     for (const p of PILLAR_IDS) expect(idx.some((e) => e.pillarId === p)).toBe(true);
     for (const e of idx) {
       expect(e.url).toBe(conceptUrl(e.id));
@@ -352,9 +352,9 @@ describe("GS-703 Framework Codex index", () => {
 
   it("filters by pillar, mastery and search", () => {
     const idx = buildCodexIndex(CONCEPTS, scenarios, { [CONCEPTS[0].id]: "mastered", [CONCEPTS[1].id]: "reviewed" });
-    expect(PILLAR_IDS.reduce((n, p) => n + filterCodex(idx, { ...DEFAULT_CODEX_FILTER, pillar: p }).length, 0)).toBe(104);
+    expect(PILLAR_IDS.reduce((n, p) => n + filterCodex(idx, { ...DEFAULT_CODEX_FILTER, pillar: p }).length, 0)).toBe(106);
     expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, mastery: "mastered" }).map((e) => e.id)).toEqual([CONCEPTS[0].id]);
-    expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, mastery: "unseen" })).toHaveLength(102);
+    expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, mastery: "unseen" })).toHaveLength(104);
     expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, query: CONCEPTS[5].title.toUpperCase() }).map((e) => e.id)).toContain(CONCEPTS[5].id);
     expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, query: "Nokia" }).length).toBeGreaterThan(0);
     expect(filterCodex(idx, { ...DEFAULT_CODEX_FILTER, query: "zzz-no-such-concept" })).toEqual([]);

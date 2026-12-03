@@ -142,12 +142,12 @@ describe.each(WAVE4)("%s fixture", (id) => {
     expect(sc.moves.filter((m) => m.riskTier === "radical")).toHaveLength(SHAPE[id].radical);
     expect(sc.checkpoints.map((c) => c.id)).toEqual(["C1", "C2", "C3", "C4"]);
   });
-  it("cites only concept IDs from the pinned 104-concept KB (100% coverage), including its lesson concept", () => {
+  it("cites only concept IDs from the pinned 106-concept KB (100% coverage), including its lesson concept", () => {
     const sc = getScenario(id);
     const cited = sc.moves.flatMap((m) => m.conceptIds);
     expect(cited.length).toBeGreaterThan(0);
     expect(cited.filter((c) => !KB_IDS.has(c))).toEqual([]);
-    expect(kb.concepts.length).toBe(104);
+    expect(kb.concepts.length).toBe(106);
     const lesson = getEntry(id).meta.lessonConceptId;
     expect(lesson).not.toBeNull();
     expect(() => requireConcept(lesson as string)).not.toThrow();

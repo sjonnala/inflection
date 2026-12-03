@@ -14,7 +14,7 @@ import { buildCouncilContext, type CouncilContext, type CouncilMove, type Counci
 import { perkStartingCashM } from "./perkModifiers";
 import { BENEISH_THRESHOLD } from "./forensics";
 
-/** Concepts the panel cites. Each is checked against the pinned 104-concept tree in panelAndDaily.test.ts. */
+/** Concepts the panel cites. Each is checked against the pinned 106-concept tree in panelAndDaily.test.ts. */
 export const PANEL_ANCHORS = {
   stageGate: "f502-08-real-options-stage-gate",
   pitch: "e532-01-pitch-narrative-four-beliefs",

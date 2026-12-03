@@ -1,9 +1,9 @@
 {
  "source": {
   "repo": "sjonnala/mba-business-os",
-  "commit": "30d36f3",
-  "conceptCount": 104,
-  "conceptSetHash": "sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47"
+  "commit": "35b6027",
+  "conceptCount": 106,
+  "conceptSetHash": "sha256:7009691036c5da76a356ecdfad7b53ce173c3bc73bbcb51f87543f56a7259904"
  },
  "siteUrl": "https://sjonnala.github.io/mba-business-os/",
  "concepts": [
@@ -156,6 +156,26 @@
    "title": "How to Read a Tech Company 10-K in 15 Minutes (Step-by-Step Executive Routine)",
    "lever": "Finance & reporting",
    "ruleOfThumb": "Go in with questions; the routine shows where to look in minutes."
+  },
+  {
+   "id": "a500-16-forensic-distress-manipulation-scores",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Forensic Distress and Manipulation Scores: Altman Z, Piotroski F, Beneish M and Common-Size Industry Signatures",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "Ratios ask questions, they never give mechanical answers: a bad score tells you where to read the footnotes, and receivables growing faster than sales (DSRI above 1) is the first line to check."
+  },
+  {
+   "id": "a500-17-earnings-management-incentive-kink",
+   "pillarId": "P1",
+   "pillarName": "Accounting",
+   "advisor": "CFO",
+   "courseCode": "ACCTG 500",
+   "title": "Earnings Management, Accrual Reversals and the Zero-Threshold Kink: GAAP Discretion versus Economic Reality",
+   "lever": "Finance & reporting",
+   "ruleOfThumb": "A pile-up of results just above zero or just above consensus, with a hole just below, is the fingerprint of management, not luck; every accrual borrowed today must reverse."
   },
   {
    "id": "a501-01-cost-behavior-operating-leverage",

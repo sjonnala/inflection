@@ -35,7 +35,7 @@ function CodexItem({ e, open, onToggle }: { e: CodexEntry; open: boolean; onTogg
   );
 }
 
-/** GS-703 Framework Codex: all 104 concepts with mastery, citing cases and MBA Business OS links. */
+/** GS-703 Framework Codex: all 106 concepts with mastery, citing cases and MBA Business OS links. */
 export function CodexDrawer() {
   const s = useGameState();
   const { closeCodex, reviewConcept } = useActions();

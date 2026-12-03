@@ -1,4 +1,4 @@
-// Knowledge-base skill tree (104 MBA Business OS concepts). Pure data access, no UI.
+// Knowledge-base skill tree (106 MBA Business OS concepts). Pure data access, no UI.
 import kbData from "../data/kb-skill-tree.json";
 
 export type PillarId = "P1" | "P2" | "P3" | "P4" | "P5";

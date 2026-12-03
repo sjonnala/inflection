@@ -1,5 +1,5 @@
 // GS-703 RPG Engine Pillar 3: the Framework Codex index. Pure and deterministic: no React, DOM, storage or clock.
-// One entry per knowledge-base concept (104 at the pinned commit) with its mastery stage in the active slot, the
+// One entry per knowledge-base concept (106 at the pinned commit) with its mastery stage in the active slot, the
 // scenarios whose moves cite it, and its MBA Business OS deep link. Reading the Codex never changes the skill tree.
 import { conceptUrl, type Concept, type PillarId } from "../domain/kb";
 import { stageOf, type MasteryMap, type MasteryStage } from "../domain/mastery";

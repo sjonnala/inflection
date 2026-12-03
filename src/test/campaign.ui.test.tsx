@@ -117,17 +117,17 @@ describe("GS-703 War Room Quests strip and Post-Mortem Quest Results", () => {
 });
 
 describe("GS-703 Framework Codex drawer", () => {
-  it("opens from the top nav next to Playbook with all 104 concepts, filters by pillar and mastery, and searches", () => {
+  it("opens from the top nav next to Playbook with all 106 concepts, filters by pillar and mastery, and searches", () => {
     mountApp();
     const nav = screen.getByTestId("nav-playbook").parentElement;
     expect(nav && within(nav).getByTestId("nav-codex")).toBeTruthy();
     fireEvent.click(screen.getByTestId("nav-codex"));
     const drawer = screen.getByRole("dialog", { name: "Framework Codex" });
-    expect(within(drawer).getByTestId("codex-pillar-all").textContent).toContain("(104)");
-    expect(within(drawer).getByTestId("codex-count").textContent).toBe("104 of 104");
+    expect(within(drawer).getByTestId("codex-pillar-all").textContent).toContain("(106)");
+    expect(within(drawer).getByTestId("codex-count").textContent).toBe("106 of 106");
     fireEvent.click(within(drawer).getByTestId("codex-pillar-P1"));
     const p1 = CONCEPTS.filter((c) => c.pillarId === "P1").length;
-    expect(within(drawer).getByTestId("codex-count").textContent).toBe(`${p1} of 104`);
+    expect(within(drawer).getByTestId("codex-count").textContent).toBe(`${p1} of 106`);
     fireEvent.click(within(drawer).getByTestId("codex-pillar-all"));
     fireEvent.change(within(drawer).getByTestId("codex-search"), { target: { value: CONCEPTS[10].title } });
     expect(within(drawer).getByTestId(`codex-${CONCEPTS[10].id}`)).toBeTruthy();
@@ -135,7 +135,7 @@ describe("GS-703 Framework Codex drawer", () => {
     expect(within(drawer).getByTestId("codex-empty")).toBeTruthy();
     fireEvent.change(within(drawer).getByTestId("codex-search"), { target: { value: "" } });
     fireEvent.click(within(drawer).getByTestId("codex-mastery-filter-mastered"));
-    expect(within(drawer).getByTestId("codex-count").textContent).toBe("0 of 104");
+    expect(within(drawer).getByTestId("codex-count").textContent).toBe("0 of 106");
   });
 
   it("records a review and pays +15 XP only the first time a concept is opened", () => {

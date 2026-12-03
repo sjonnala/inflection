@@ -135,7 +135,7 @@ function PerksSelector() {
   );
 }
 
-/** The 104-concept skill tree, one branch per pillar. */
+/** The 106-concept skill tree, one branch per pillar. */
 function MasteryTree() {
   const s = useGameState();
   const total = masteryView(s).overall;

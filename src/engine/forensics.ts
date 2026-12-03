@@ -19,12 +19,15 @@ export interface ForensicToolDef {
   blurb: string;
 }
 
+/** GS-803: the Wave M9 concept every distress or manipulation score on the bench is taught by (pinned KB, 106 concepts). */
+export const FORENSIC_SCORES_CONCEPT_ID = "a500-16-forensic-distress-manipulation-scores";
+
 export const FORENSIC_TOOLS: Record<ForensicToolId, ForensicToolDef> = {
   dupont: { id: "dupont", name: "DuPont ROE", hours: 1, periods: 1, conceptIds: ["a500-12-ratios-dupont"], blurb: "Margin x turnover x leverage: where the return on equity really comes from." },
   working_capital: { id: "working_capital", name: "Working Capital Pulse", hours: 1, periods: 1, conceptIds: ["a500-04-balance-sheet-working-capital"], blurb: "DSO, DIO, DPO and the cash conversion cycle." },
-  altman_z: { id: "altman_z", name: "Altman Z-Score", hours: 2, periods: 1, conceptIds: ["a500-09-debt-leases-leverage", "a500-12-ratios-dupont"], blurb: "Five weighted ratios that sort a balance sheet into safe, grey or distressed." },
-  piotroski_f: { id: "piotroski_f", name: "Piotroski F-Score", hours: 2, periods: 2, conceptIds: ["a500-05-cash-flow-fcf", "a500-12-ratios-dupont"], blurb: "A 9-point checklist across profitability, leverage and liquidity, and efficiency." },
-  beneish_m: { id: "beneish_m", name: "Beneish M-Score", hours: 2, periods: 2, conceptIds: ["a500-11-earnings-quality", "a500-02-accrual-revenue-recognition"], blurb: "Eight indices that flag earnings that may be overstated." },
+  altman_z: { id: "altman_z", name: "Altman Z-Score", hours: 2, periods: 1, conceptIds: [FORENSIC_SCORES_CONCEPT_ID, "a500-09-debt-leases-leverage", "a500-12-ratios-dupont"], blurb: "Five weighted ratios that sort a balance sheet into safe, grey or distressed." },
+  piotroski_f: { id: "piotroski_f", name: "Piotroski F-Score", hours: 2, periods: 2, conceptIds: [FORENSIC_SCORES_CONCEPT_ID, "a500-05-cash-flow-fcf", "a500-12-ratios-dupont"], blurb: "A 9-point checklist across profitability, leverage and liquidity, and efficiency." },
+  beneish_m: { id: "beneish_m", name: "Beneish M-Score", hours: 2, periods: 2, conceptIds: [FORENSIC_SCORES_CONCEPT_ID, "a500-11-earnings-quality", "a500-02-accrual-revenue-recognition"], blurb: "Eight indices that flag earnings that may be overstated." },
 };
 
 // ---------- The tools ----------

@@ -165,7 +165,7 @@ describe("GS-802 C-Suite Panel v2", () => {
     expect(eng.accruals.getReveal()?.cards).toHaveLength(5);
   });
 
-  it("cites only concept IDs from the pinned 104-concept tree and gives the same testimony twice", () => {
+  it("cites only concept IDs from the pinned 106-concept tree and gives the same testimony twice", () => {
     for (const id of Object.values(PANEL_ANCHORS)) expect(KB_IDS.has(id)).toBe(true);
     for (const o of ACCRUAL_OPTION_IDS) for (const c of ACCRUAL_OPTIONS[o].conceptIds) expect(KB_IDS.has(c)).toBe(true);
     const run = (): string => {
