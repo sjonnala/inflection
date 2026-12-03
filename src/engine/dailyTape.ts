@@ -42,10 +42,19 @@ export const QUESTION: Record<Archetype, string> = {
 };
 
 /**
- * The REAL answer per track: every Turnaround Case's product was shut, sold or wound down; every Contrarian Gauntlet
- * firm came through independent. panelAndDaily.test.ts checks this against each Blind Chair overlay's realOutcome.
+ * The REAL answer per track: the original six Turnaround Cases' products were shut, sold or wound down; every Contrarian
+ * Gauntlet firm came through independent. panelAndDaily.test.ts checks this against each Blind Chair overlay's realOutcome.
  */
 export const REAL_OUTCOME: Record<Archetype, 0 | 1> = { graveyard_reversal: 0, contrarian_gauntlet: 1 };
+
+/**
+ * GS-803: per-case exceptions to the track rule. Chegg is a Turnaround Case whose core study product was still sold at
+ * the end of the case window (H1 2025, during its strategic review), so its REAL answer to the track question is yes.
+ */
+export const REAL_OUTCOME_OVERRIDE: Readonly<Record<string, 0 | 1>> = { chegg: 1 };
+
+/** The REAL answer for one case: its override if it has one, else its track's. */
+export const realOutcomeOf = (caseId: string, archetype: Archetype): 0 | 1 => REAL_OUTCOME_OVERRIDE[caseId] ?? REAL_OUTCOME[archetype];
 
 export interface DailyChallenge {
   date: string;
@@ -109,7 +118,7 @@ export function buildDaily(date: string, sources: readonly TapeSource[]): { chal
   const meter = meterOf(sc, cp.state);
   const briefing = `${MODE_NOUN[sc.mode]} is at period ${cp.turn} of ${sc.turns}. Its kill meter reads ${fmt(meter)} against a review line of ${sc.killMeter.threshold}. `
     + `Competitor pressure is ${level(macro.competitorPulse)} (${macro.competitorPulse} of 100) and the capital climate is ${climate(macro.adVcClimate)} (${macro.adVcClimate} of 100).`;
-  const outcome = REAL_OUTCOME[sc.archetype];
+  const outcome = realOutcomeOf(src.id, sc.archetype);
   const what = sc.archetype === "graveyard_reversal"
     ? (outcome ? "the core product came through the cycle." : "the core product did not survive the cycle.")
     : (outcome ? "the firm stayed independent and came through." : "the firm did not stay independent.");

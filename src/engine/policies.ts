@@ -4,6 +4,8 @@
 // GS-404: the seven Wave 4 sets (Netflix, Apple, Nokia, Glass, Blockbuster, Tesla, Airbnb) are copied unchanged from the
 // Director-approved GS-401, GS-402 and GS-403 proof files. Where a Wave 4 "historical" set is non-empty it is the
 // company's own path; "doNothing" is the empty plan.
+// GS-803: the two AI-Era sets (Chegg, Duolingo) were designed and calibrated in GS-803 (no Wave proof file); "historical" is
+// the do-nothing baseline, as for the other Turnaround and Contrarian cases.
 import type { Policy } from "../domain/types";
 
 export const REFERENCE_POLICIES: Record<string, Record<string, Policy>> = {
@@ -329,6 +331,60 @@ export const REFERENCE_POLICIES: Record<string, Record<string, Policy>> = {
       6: { moves: ["H4", "H11"] },
       7: { moves: ["H11"] },
       8: { moves: ["H4"] },
+    },
+  },
+  chegg: {
+    historical: {},
+    timid: {
+      1: { moves: ["K7", "K12"] },
+      2: { moves: ["K12", "K8"] },
+      3: { moves: ["K12", "K8"] },
+      4: { moves: ["K12", "K8"] },
+      5: { moves: ["K12"] },
+      6: { moves: ["K12"] },
+    },
+    reckless: {
+      1: { moves: ["K1", "K7", "K8"] },
+      2: { moves: ["K4", "K3", "K7"] },
+      3: { moves: ["K13", "K4", "K7"] },
+      4: { moves: ["K13", "K4"] },
+      5: { moves: ["K13", "K4"] },
+      6: { moves: ["K13", "K4"] },
+    },
+    sourcedStrategy: {
+      1: { moves: ["K1", "K2", "K5"] },
+      2: { moves: ["K3", "K4", "K6"] },
+      3: { moves: ["K10", "K11", "K9"], tokensAgainst: { "I-free-homework-answers": 1 } },
+      4: { moves: ["K13", "K10", "K11"] },
+      5: { moves: ["K13", "K10", "K14"] },
+      6: { moves: ["K10", "K11"] },
+    },
+  },
+  duolingo: {
+    historical: {},
+    timid: {
+      1: { moves: ["W10", "W6"] },
+      2: { moves: ["W10", "W11"] },
+      3: { moves: ["W10", "W11"] },
+      4: { moves: ["W10"] },
+      5: { moves: ["W10"] },
+      6: { moves: ["W10"] },
+    },
+    reckless: {
+      1: { moves: ["W1", "W9"] },
+      2: { moves: ["W3", "W4", "W14"] },
+      3: { moves: ["W4", "W14", "W9"] },
+      4: { moves: ["W2", "W4", "W9"] },
+      5: { moves: ["W2", "W14"] },
+      6: { moves: ["W2", "W14"] },
+    },
+    sourcedStrategy: {
+      1: { moves: ["W1", "W5", "W6"] },
+      2: { moves: ["W3", "W8", "W12"] },
+      3: { moves: ["W7", "W5", "W6"], tokensAgainst: { "I-inference-costs": 1 } },
+      4: { moves: ["W2", "W7", "W5"] },
+      5: { moves: ["W7", "W8", "W13"] },
+      6: { moves: ["W7", "W5", "W8"] },
     },
   },
 };

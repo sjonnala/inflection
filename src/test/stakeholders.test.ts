@@ -168,7 +168,7 @@ describe("GS-704 createInflectionEngine SDK", () => {
     const eng = createInflectionEngine({ storage });
     expect(eng.listAvatars()).toHaveLength(6);
     expect(eng.listRoles()).toHaveLength(5);
-    expect(eng.listScenarios()).toHaveLength(13);
+    expect(eng.listScenarios()).toHaveLength(15);
     expect(eng.listSlots()).toHaveLength(3);
     const seen: string[] = [];
     const off = eng.subscribe((e) => seen.push(e.type));

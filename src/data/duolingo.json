@@ -1,0 +1,694 @@
+{
+ "id": "duolingo",
+ "title": "Duolingo (2022-2025) Contrarian Gauntlet: AI-First Platform",
+ "archetype": "contrarian_gauntlet",
+ "mode": "startup_ceo",
+ "turns": 6,
+ "turnLength": "half-year",
+ "checkpoints": [
+  {
+   "id": "C1",
+   "turn": 1,
+   "state": {
+    "users": 48,
+    "engagement": 58,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 78,
+    "trust": 72,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 800,
+    "boardConfidence": 46
+   }
+  },
+  {
+   "id": "C2",
+   "turn": 2,
+   "state": {
+    "users": 50,
+    "engagement": 60,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 76,
+    "trust": 70,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 760,
+    "boardConfidence": 40
+   }
+  },
+  {
+   "id": "C3",
+   "turn": 4,
+   "state": {
+    "users": 50,
+    "engagement": 56,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 74,
+    "trust": 68,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 700,
+    "boardConfidence": 36
+   }
+  },
+  {
+   "id": "C4",
+   "turn": 5,
+   "state": {
+    "users": 50,
+    "engagement": 56,
+    "strategicValue": 0,
+    "team": 8,
+    "budget": 4,
+    "morale": 72,
+    "trust": 66,
+    "sponsorSupport": 0,
+    "politicalCapital": 3,
+    "cashM": 640,
+    "boardConfidence": 35
+   }
+  }
+ ],
+ "macro": [
+  {
+   "turn": 1,
+   "period": "H2 2022",
+   "fedFundsPct": 4.5,
+   "marketIndex": 40,
+   "competitorPulse": 55,
+   "adVcClimate": 35,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 2,
+   "period": "H1 2023",
+   "fedFundsPct": 5.25,
+   "marketIndex": 50,
+   "competitorPulse": 70,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 3,
+   "period": "H2 2023",
+   "fedFundsPct": 5.5,
+   "marketIndex": 55,
+   "competitorPulse": 72,
+   "adVcClimate": 40,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 4,
+   "period": "H1 2024",
+   "fedFundsPct": 5.5,
+   "marketIndex": 60,
+   "competitorPulse": 75,
+   "adVcClimate": 45,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 5,
+   "period": "H2 2024",
+   "fedFundsPct": 4.5,
+   "marketIndex": 60,
+   "competitorPulse": 78,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  },
+  {
+   "turn": 6,
+   "period": "H1 2025",
+   "fedFundsPct": 4.5,
+   "marketIndex": 55,
+   "competitorPulse": 80,
+   "adVcClimate": 50,
+   "sourceTag": "V"
+  }
+ ],
+ "events": [
+  {
+   "id": "L-fed-hikes-2022",
+   "turn": 1,
+   "tier": "locked",
+   "title": "FOMC lifts the target range to 4.25-4.50% by December 2022, up from 0.25-0.50% in March",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-chatgpt-launch",
+   "turn": 1,
+   "tier": "locked",
+   "title": "A general-purpose AI chatbot is released free to the public (2022-11-30)",
+   "deltas": {
+    "boardConfidence": -4
+   },
+   "sourceTag": "V",
+   "source": "OpenAI, 'Introducing ChatGPT', 2022-11-30"
+  },
+  {
+   "id": "L-q4-2022-results",
+   "turn": 2,
+   "tier": "locked",
+   "title": "Q4 2022: 16.3M daily active users (up 62%), 4.2M paid subscribers, revenue $103.8M, net loss $13.9M; 2023 guide of a 10-12% adjusted EBITDA margin (2023-02-28)",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Duolingo Q4 and FY2022 shareholder letter (sec.gov) and release, 2023-02-28"
+  },
+  {
+   "id": "I-ai-tutor-fear",
+   "turn": 2,
+   "tier": "influenceable",
+   "title": "Investors price in free chatbots as language tutors and mark down learning apps",
+   "deltas": {
+    "boardConfidence": -14
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 65,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "I-chatbot-practice",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Casual learners try general chatbots for conversation practice and drift away",
+   "deltas": {
+    "users": -6,
+    "engagement": -6,
+    "boardConfidence": -3
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 80,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "I-inference-costs",
+   "turn": 3,
+   "tier": "influenceable",
+   "title": "Model inference costs per learner run well above plan",
+   "deltas": {
+    "cashM": -80,
+    "boardConfidence": -5
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-fy2023-profit",
+   "turn": 4,
+   "tier": "locked",
+   "title": "FY2023 net income of $16.1M, after a $59.6M net loss in FY2022 (reported 2024)",
+   "deltas": {
+    "boardConfidence": 3
+   },
+   "sourceTag": "V",
+   "source": "Duolingo Q4 and FY2024 shareholder letter (comparative FY2023 column), 2025-02-27; Q4 and FY2022 letter (sec.gov), 2023-02-28"
+  },
+  {
+   "id": "I-rival-ai-tutor",
+   "turn": 4,
+   "tier": "influenceable",
+   "title": "A well-funded rival launches a free AI conversation tutor",
+   "deltas": {
+    "users": -6,
+    "engagement": -4,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 65,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "I-ai-native-rivals",
+   "turn": 5,
+   "tier": "influenceable",
+   "title": "AI-native language apps undercut on price with unlimited tutoring",
+   "deltas": {
+    "users": -6,
+    "engagement": -4,
+    "boardConfidence": -4
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 75,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-fed-cuts-2024",
+   "turn": 5,
+   "tier": "locked",
+   "title": "FOMC cuts the target range to 4.25-4.50% by December 2024 from 5.25-5.50%",
+   "deltas": {},
+   "sourceTag": "V",
+   "source": "federalreserve.gov, Open Market Operations: FOMC target range changes table"
+  },
+  {
+   "id": "L-q4-2024-results",
+   "turn": 6,
+   "tier": "locked",
+   "title": "Q4 2024: 40.5M daily active users (up 51%), 9.5M paid subscribers; FY2024 revenue $748.0M and net income $88.6M; Q4 gross margin 71.9%, down about 120 basis points on generative AI costs (2025-02-27)",
+   "deltas": {
+    "boardConfidence": 4
+   },
+   "sourceTag": "V",
+   "source": "Duolingo Q4 and FY2024 shareholder letter and release, 2025-02-27"
+  },
+  {
+   "id": "I-ai-first-backlash",
+   "turn": 6,
+   "tier": "influenceable",
+   "title": "A public backlash over AI replacing human contributors spreads on social media",
+   "deltas": {
+    "trust": -10,
+    "boardConfidence": -6
+   },
+   "sourceTag": "D",
+   "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)",
+   "baseOdds": 55,
+   "mitigationPerToken": 25
+  },
+  {
+   "id": "L-board-review",
+   "turn": 6,
+   "tier": "locked",
+   "title": "The market's verdict on the AI-first plan",
+   "deltas": {},
+   "sourceTag": "D",
+   "source": "design calibration (the review date is the scenario's horizon)"
+  }
+ ],
+ "moves": [
+  {
+   "id": "W1",
+   "title": "Ship a GPT-4 premium tier above Super, priced to cover inference",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "engagement": 8,
+    "users": 4,
+    "boardConfidence": 6,
+    "cashM": 60
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "mk554-05-ai-product-unit-economics-payback",
+    "mk554-04-pricing-wtp-packaging"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 2
+  },
+  {
+   "id": "W2",
+   "title": "Real-time AI video calls with a character tutor",
+   "earliestTurn": 4,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 60
+   },
+   "timeToEffect": 1,
+   "baseOdds": 45,
+   "onSuccess": {
+    "users": 8,
+    "engagement": 10,
+    "boardConfidence": 6
+   },
+   "onFailure": {
+    "boardConfidence": -8,
+    "cashM": -30
+   },
+   "conceptIds": [
+    "mk554-02-pmf-needs-kano-jtbd",
+    "mk554-05-ai-product-unit-economics-payback"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "W3",
+   "title": "Go AI-first on content: models draft courses, humans review",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 1,
+    "cashM": 20
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 6,
+    "engagement": 6,
+    "cashM": 80,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "trust": -8,
+    "morale": -6,
+    "boardConfidence": -6
+   },
+   "conceptIds": [
+    "be500-03-labor-economics-mrp-ai-automation",
+    "m504-03-psychology-ethical-decisions-ai-bias"
+   ],
+   "hindsight": false,
+   "riskTier": "radical"
+  },
+  {
+   "id": "W4",
+   "title": "Expand from languages into math and music on the same habit engine",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 2,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 40
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "users": 8,
+    "boardConfidence": 4
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -20
+   },
+   "conceptIds": [
+    "m502-05-corporate-scope-integration-alliances",
+    "e510-04-first-mover-advantages-scope-endgames"
+   ],
+   "hindsight": false,
+   "riskTier": "radical",
+   "latestTurn": 4
+  },
+  {
+   "id": "W5",
+   "title": "Tune streaks and leagues with A/B tests",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "engagement": 6,
+    "users": 3,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "mk554-03-experiment-design-evidence-ladder",
+    "be500-04-behavioral-economics-choice-architecture"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W6",
+   "title": "Guide investors to margin expansion while funding AI",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 70,
+   "onSuccess": {
+    "boardConfidence": 5,
+    "trust": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m510-01-executive-communication-bottom-line-up-front",
+    "a501-09-budgeting-forecasting"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 3
+  },
+  {
+   "id": "W7",
+   "title": "Route easy tasks to cheaper models to hold gross margin",
+   "earliestTurn": 3,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 60,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "engagement": -3,
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "mk554-05-ai-product-unit-economics-payback",
+    "a501-02-contribution-margin-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W8",
+   "title": "Family plan and annual pricing to lift conversion",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "cashM": 50,
+    "users": 2,
+    "boardConfidence": 1
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "mk554-04-pricing-wtp-packaging",
+    "mk501-02-customer-lifetime-value-breakeven"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W9",
+   "title": "Give every AI feature away free to grow daily users",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 80
+   },
+   "timeToEffect": 1,
+   "baseOdds": 55,
+   "onSuccess": {
+    "users": 5,
+    "engagement": 3,
+    "cashM": -80,
+    "boardConfidence": -4
+   },
+   "onFailure": {
+    "boardConfidence": -6,
+    "cashM": -40
+   },
+   "conceptIds": [
+    "e557-12-unit-economics-ltv-cac",
+    "mk554-05-ai-product-unit-economics-payback"
+   ],
+   "hindsight": false,
+   "riskTier": "standard",
+   "latestTurn": 4
+  },
+  {
+   "id": "W10",
+   "title": "Pause AI work until model costs fall",
+   "earliestTurn": 1,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "cashM": 30,
+    "boardConfidence": -4,
+    "engagement": -4
+   },
+   "onFailure": {
+    "users": -3,
+    "engagement": -3
+   },
+   "conceptIds": [
+    "f502-08-real-options-stage-gate",
+    "qm501-02-decision-quality-vs-outcome"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W11",
+   "title": "Buy back stock instead of funding AI",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 200
+   },
+   "timeToEffect": 1,
+   "baseOdds": 80,
+   "onSuccess": {
+    "boardConfidence": 3
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "f502-06-capital-allocation-buybacks"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W12",
+   "title": "Publish learning-outcome research mapped to proficiency standards",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 1,
+    "politicalCapital": 0,
+    "cashM": 10
+   },
+   "timeToEffect": 1,
+   "baseOdds": 60,
+   "onSuccess": {
+    "trust": 6,
+    "boardConfidence": 2,
+    "users": 2
+   },
+   "onFailure": {
+    "boardConfidence": -2
+   },
+   "conceptIds": [
+    "qm500-01-hypothesis-testing-regression",
+    "mk501-03-brand-equity-iconic-brands"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W13",
+   "title": "Put human reviewers back in the loop and say so publicly",
+   "earliestTurn": 5,
+   "cost": {
+    "team": 0,
+    "budget": 0,
+    "politicalCapital": 1,
+    "cashM": 0
+   },
+   "timeToEffect": 1,
+   "baseOdds": 65,
+   "onSuccess": {
+    "trust": 8,
+    "boardConfidence": 3,
+    "morale": 4
+   },
+   "onFailure": {
+    "boardConfidence": -3
+   },
+   "conceptIds": [
+    "m504-01-crisis-response-stakeholder-trust",
+    "m500-03-culture-schein-leading-change"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  },
+  {
+   "id": "W14",
+   "title": "Acquire an animation studio to build AI characters faster",
+   "earliestTurn": 2,
+   "cost": {
+    "team": 1,
+    "budget": 0,
+    "politicalCapital": 0,
+    "cashM": 80
+   },
+   "timeToEffect": 1,
+   "baseOdds": 50,
+   "onSuccess": {
+    "engagement": 5,
+    "boardConfidence": 2
+   },
+   "onFailure": {
+    "cashM": -20,
+    "boardConfidence": -4
+   },
+   "conceptIds": [
+    "a500-13-ma-goodwill",
+    "m502-05-corporate-scope-integration-alliances"
+   ],
+   "hindsight": false,
+   "riskTier": "standard"
+  }
+ ],
+ "killMeter": {
+  "kind": "startup_ceo",
+  "threshold": 25,
+  "consecutiveTurns": 2,
+  "historicalKillTurn": 6,
+  "runway": {
+   "burnPerTurnM": 80,
+   "boardSensitivity": 7,
+   "vcClimateWeight": 0.15
+  }
+ },
+ "executionNoise": 2
+}

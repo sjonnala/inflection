@@ -1,4 +1,4 @@
-// GS-702 RPG Engine Pillar 2: XP economy, ranks, perks, 104-concept mastery and profile slots.
+// GS-702 RPG Engine Pillar 2: XP economy, ranks, perks, 106-concept mastery and profile slots.
 // Every run here is played through the real store (Run.step on every turn) or built with the real Run constructor.
 import { describe, expect, it } from "vitest";
 import { getScenario, SCENARIO_REGISTRY } from "../data/registry";
@@ -173,16 +173,16 @@ describe("XP economy", () => {
     expect(awardConceptReview(emptyProgression(), "not-a-concept", KB_IDS).awarded).toBe(0);
   });
 
-  it("caps concept-review XP at 104 x 15 = 1,560 and emits XP_EARNED and LEVEL_UP on the bus", () => {
+  it("caps concept-review XP at 106 x 15 = 1,590 and emits XP_EARNED and LEVEL_UP on the bus", () => {
     const store = createGameStore(memStore());
     reviewConcepts(store, CONCEPTS.length);
     reviewConcepts(store, CONCEPTS.length);
-    expect(CONCEPTS.length).toBe(104);
-    expect(xp(store)).toBe(1560);
+    expect(CONCEPTS.length).toBe(106);
+    expect(xp(store)).toBe(1590);
     const h = store.events.getHistory();
     const earned = h.filter((e) => e.type === "XP_EARNED");
-    expect(earned).toHaveLength(104);
-    expect(earned[earned.length - 1].payload).toEqual({ amount: 15, reason: "concept_review", totalXp: 1560 });
+    expect(earned).toHaveLength(106);
+    expect(earned[earned.length - 1].payload).toEqual({ amount: 15, reason: "concept_review", totalXp: 1590 });
     const ups = h.filter((e) => e.type === "LEVEL_UP").map((e) => e.payload);
     expect(ups).toEqual([
       { level: 2, rankId: "director", title: "Director", totalXp: 405 },
@@ -314,7 +314,7 @@ describe("perks are bounded, transparent and exactly 0 outside RPG Mode", () => 
   });
 });
 
-describe("104-concept mastery", () => {
+describe("106-concept mastery", () => {
   it("only moves up: unseen -> reviewed -> applied -> mastered", () => {
     const id = CONCEPTS[0].id;
     let m: MasteryMap = {};
@@ -325,11 +325,11 @@ describe("104-concept mastery", () => {
     expect(masteryOf({ [id]: "mastered", bogus: "mastered", [CONCEPTS[1].id]: "legendary" }, KB_IDS)).toEqual({ [id]: "mastered" });
   });
 
-  it("summarizes P1-P5 with counts out of 104", () => {
+  it("summarizes P1-P5 with counts out of 106", () => {
     const sum = summarizeMastery({}, CONCEPTS);
-    expect(sum.overall).toEqual({ total: 104, reviewed: 0, applied: 0, mastered: 0, pct: 0 });
+    expect(sum.overall).toEqual({ total: 106, reviewed: 0, applied: 0, mastered: 0, pct: 0 });
     expect(sum.pillars.map((p) => [p.pillarId, p.label, p.total])).toEqual([
-      ["P1", "Accounting", 25], ["P2", "Finance & VC", 16], ["P3", "Strategy & Ops", 25], ["P4", "AI Founder & PM", 18], ["P5", "Leadership & Boards", 20],
+      ["P1", "Accounting", 27], ["P2", "Finance & VC", 16], ["P3", "Strategy & Ops", 25], ["P4", "AI Founder & PM", 18], ["P5", "Leadership & Boards", 20],
     ]);
     const all: MasteryMap = Object.fromEntries(CONCEPTS.map((c) => [c.id, "mastered" as const]));
     expect(summarizeMastery(all, CONCEPTS).overall.pct).toBe(100);
@@ -355,7 +355,7 @@ describe("104-concept mastery", () => {
     }
     expect(Object.keys(m).length).toBeGreaterThan(0);
     const tree = masteryTree(store.getState());
-    expect(tree.reduce((n, b) => n + b.concepts.length, 0)).toBe(104);
+    expect(tree.reduce((n, b) => n + b.concepts.length, 0)).toBe(106);
   });
 
   it("marks a reviewed concept reviewed, never downgrading an applied one", () => {
@@ -449,7 +449,7 @@ describe("dev Bug Snapshot", () => {
     reviewConcepts(store, 27);
     store.actions.togglePerk("board_whisperer");
     const p = bugSnapshot(store.getState(), ENV).progression;
-    expect(p).toEqual({ activeSlotId: "slot-1", totalXp: 405, rankId: "director", activePerkIds: ["board_whisperer"], masteryCounts: { total: 104, reviewed: 27, applied: 0, mastered: 0 } });
+    expect(p).toEqual({ activeSlotId: "slot-1", totalXp: 405, rankId: "director", activePerkIds: ["board_whisperer"], masteryCounts: { total: 106, reviewed: 27, applied: 0, mastered: 0 } });
   });
 });
 

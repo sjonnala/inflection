@@ -9,6 +9,8 @@ import airbnb from "./airbnb.json";
 import amazon from "./amazon.json";
 import apple from "./apple.json";
 import blockbuster from "./blockbuster.json";
+import chegg from "./chegg.json";
+import duolingo from "./duolingo.json";
 import fedex from "./fedex.json";
 import glass from "./glass.json";
 import narrativeJson from "./narrative.json";
@@ -41,7 +43,7 @@ export interface RegistryEntry {
   narrative: ScenarioNarrative | null;
 }
 
-const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex, uber, stadia, netflix, apple, nokia, glass, blockbuster, tesla, airbnb };
+const FIXTURES: Record<string, unknown> = { reader, quibi, amazon, fedex, uber, stadia, netflix, apple, nokia, glass, blockbuster, tesla, airbnb, chegg, duolingo };
 
 const ARCHETYPES: readonly string[] = ["graveyard_reversal", "contrarian_gauntlet"];
 const MODES: readonly string[] = ["corporate_gm", "startup_ceo"];

@@ -1,4 +1,4 @@
-// GS-702: 104-concept mastery skill tree (P1-P5). Pure TypeScript, no UI.
+// GS-702: 106-concept mastery skill tree (P1-P5). Pure TypeScript, no UI.
 // Each concept moves one way only: unseen -> reviewed (Concept Reference Popover opened) -> applied (a committed move
 // cited it) -> mastered (a move citing it succeeded). The map is sparse: a concept not in it is unseen.
 import type { Concept, PillarId } from "./kb";

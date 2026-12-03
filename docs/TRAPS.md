@@ -82,3 +82,8 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 - **What happened:** GS-802's quarter-end closes needed to change trust and the filings. Adding them as `Run.step` deltas or fixture edits would have moved the locked fingerprints and the blind run's parity with its open case.
 - **Rule:** fold anything new into derived views: trust through `ledgerTrustTrack`, filings through `ledgerFilingsOf(s)`. Every view that shows trust in a blind run (strip, Council, panel) reads the ledger track, and the bench reads the ledger filings. The test "fingerprint matches a clean run bit for bit" in `panelAndDaily.test.ts` guards it.
 
+
+## Case counts hard-coded across the suite
+
+- **What happened:** GS-803 added two cases and 20 tests in 10 files failed on literal 13s (track pill labels, result counts, Act counters, the Dev Jump Bar, the Daily Tape pool, the stress and persona bots).
+- **Rule:** a new case touches `campaign`, `domain`, `wave4`, `ui`, `studio.ui`, `campaign.ui`, `panelAndDaily`, `playtest-bot`, `rpg-stress` (add its LOCKED fingerprint) and `stakeholders` tests. Grep `src/test` for the old count before running the suite, and add the case to an Act in `src/domain/campaign.ts`, or the Acts no longer cover the library.

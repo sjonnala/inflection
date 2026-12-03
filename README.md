@@ -4,58 +4,111 @@ Replay history's defining business inflection points.
 
 Inflection is an executive backtesting simulator. You take the chair at a real company's turning point, play the period with only what was knowable then, and backtest your plan across 1,000 simulated histories.
 
-Live site (once GitHub Pages is enabled): https://sjonnala.github.io/inflection/
+- **Live demo:** https://sjonnala.github.io/inflection/
+- **Companion knowledge base:** [MBA Business OS](https://sjonnala.github.io/mba-business-os/), 106 concepts that every move, drill and Codex entry links into.
+
+## Try it in 60 seconds
+
+1. **Daily Tape:** press *Daily Tape · 60-second blind forecast* on the Lobby. You get one masked checkpoint and one weak signal, you seal a probability, and a REAL Brier score tells you how calibrated you were. One tape per day, with a streak.
+2. **Blind Chair and the Forensic Bench:** turn on *Blind Chair* in the Archive, pick a disguised dossier and say whether you recognise it. Then spend Analyst Hours on Altman Z, Piotroski F and Beneish M before you commit. The company is revealed only at the end.
+3. **Identifying Industries drill:** press *Forensic Drill* in the top bar and match nine unlabelled common-size statements to their industries (+150 XP the first time you clear it).
+
+## What's inside
+
+| | |
+| --- | --- |
+| Cases | 15 playable: 7 Turnaround Cases and 8 Contrarian Gauntlets, from FedEx 1973 to Duolingo 2025 |
+| Knowledge base | 106 MBA concepts, pinned to mba-business-os `35b6027` by a SHA-256 concept-set hash that CI recomputes |
+| Executive profile | 5 Roles, 6 Avatars, RPG mode with bounded modifiers or Pure Benchmark with exact historical parity |
+| Campaign | Acts I to III, a Board Legend Capstone, 3 quests per run, the Framework Codex and per-slot Free Play |
+| Boardroom | Four stakeholders with derived trust, a three-memo Council, the C-Suite Panel v2 with sealed incentive cards |
+| Forensics | Blind Chair with 5 disguised cases, the Forensic Bench, the Accrual Reversal Ledger, REAL vs MODEL Brier |
+| Persistence | 3 save slots with versioned schemas, golden-save migration tests and portable JSON export |
+| Proof | 730+ Vitest tests, 15 locked Monte Carlo fingerprints, a 15 x 4 persona playtest bot and a 90-run Node stress bot through the headless SDK |
 
 ## Scenarios
 
-Thirteen playable cases: 6 Turnaround Cases and 7 Contrarian Gauntlets. The Lobby filters them by track and by a search over names, years, eras and lessons.
+| Track | Scenario | Mode | Turns |
+| --- | --- | --- | --- |
+| Turnaround Cases | Google Reader (2005–2013) | Corporate GM | 16 half-years |
+| Turnaround Cases | Quibi 2020 (2019–2020) | Startup CEO | 6 |
+| Turnaround Cases | Google Stadia (2019–2023) | Corporate GM | 8 half-years |
+| Turnaround Cases | Nokia Mobile (2007–2013) | Corporate GM | 12 half-years |
+| Turnaround Cases | Google Glass (2012–2015) | Corporate GM | 7 half-years |
+| Turnaround Cases | Blockbuster (2000–2010) | Startup CEO | 10 |
+| Turnaround Cases | Chegg (2022–2025): AI Disruption | Startup CEO | 6 half-years |
+| Contrarian Gauntlets | Amazon (1999–2002) | Startup CEO | 8 |
+| Contrarian Gauntlets | FedEx (1973–1976) | Startup CEO | 7 |
+| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | 10 half-years |
+| Contrarian Gauntlets | Netflix (2011–2014) | Startup CEO | 8 half-years |
+| Contrarian Gauntlets | Apple (1997–2001) | Startup CEO | 8 half-years |
+| Contrarian Gauntlets | Tesla (2008–2013) | Startup CEO | 10 half-years |
+| Contrarian Gauntlets | Airbnb (2020–2021) | Startup CEO | 8 quarters |
+| Contrarian Gauntlets | Duolingo (2022–2025): AI-First Platform | Startup CEO | 6 half-years |
 
-| Track | Scenario | Mode | Turns | Status |
-| --- | --- | --- | --- | --- |
-| Turnaround Cases | Google Reader (2005–2013) | Corporate GM | 16 half-years | Playable |
-| Turnaround Cases | Quibi 2020 (2019–2020) | Startup CEO | 6 | Playable |
-| Turnaround Cases | Google Stadia (2019–2023) | Corporate GM | 8 half-years | Playable |
-| Turnaround Cases | Nokia Mobile (2007–2013) | Corporate GM | 12 half-years | Playable |
-| Turnaround Cases | Google Glass (2012–2015) | Corporate GM | 7 half-years | Playable |
-| Turnaround Cases | Blockbuster (2000–2010) | Startup CEO | 10 | Playable |
-| Contrarian Gauntlets | Amazon (1999–2002) | Startup CEO | 8 | Playable |
-| Contrarian Gauntlets | FedEx (1973–1976) | Startup CEO | 7 | Playable |
-| Contrarian Gauntlets | Uber (2014–2019) | Startup CEO | 10 half-years | Playable |
-| Contrarian Gauntlets | Netflix (2011–2014) | Startup CEO | 8 half-years | Playable |
-| Contrarian Gauntlets | Apple (1997–2001) | Startup CEO | 8 half-years | Playable |
-| Contrarian Gauntlets | Tesla (2008–2013) | Startup CEO | 10 half-years | Playable |
-| Contrarian Gauntlets | Airbnb (2020–2021) | Startup CEO | 8 quarters | Playable |
+Briefings use only what was public at each date, with sources listed per turn. Invented pressures and in-game details are labelled as fiction, and real executives appear by role only.
 
-To add a scenario, drop a validated JSON fixture in `src/data/`, add one import in `src/data/registry.ts`, one row in `src/data/registry.json` and its briefings, weak signals, inbox crises, move assumptions and comparables in `src/data/narrative.json` (fixtures stay pure engine data). No screen changes are needed.
+Engine numbers are locked at seed 20051007, checkpoint C1, 1,000 trials. Disciplined (sourced-strategy) survival is Reader 38.4%, Quibi 21.3%, Amazon 31.9%, FedEx 25.4%, Uber 35.8%, Stadia 39.9%, Netflix 37.8%, Apple 36.5%, Nokia 35.1%, Glass 36.3%, Blockbuster 35.4%, Tesla 40.1%, Airbnb 42.0%, Chegg 34.8% and Duolingo 42.9%. Historical and trap plays stay under 5%. Fingerprints are pinned in `src/test/parity.test.ts`, `gs303.test.ts`, `wave4.test.ts` and `gs803.test.ts`.
 
 ## Architecture
 
-```
-src/domain   types, JSON-schema validator, knowledge-bank lookups (pure TS)
-src/engine   PRNG, Run aggregate, backtest, tornado (+ Web Worker), advisors, post-mortem, Case Gym exporter (pure TS)
-src/state    headless store, selectors, persistence, tornado client (no React)
-src/app      React bindings (useSyncExternalStore) and App shell
-src/views    Lobby, War Room, Advisor drawer, Resolution, Backtest Lab, Kill review
-src/components/ui   Buttons, badges, concept pills, overlays, SVG charts
-src/styles   tokens.css (every color, font and motion value) + app.css (var() only)
+The engine is pure TypeScript with no React, DOM or CSS. A headless store sits on top, and React is one thin binding. The same engine runs in the browser, in the tornado Web Worker and in Node.
+
+```mermaid
+flowchart LR
+  subgraph Hosts
+    UI["React views<br/>(useSyncExternalStore)"]
+    Node["Node hosts<br/>stress bot, tests"]
+  end
+  SDK["createInflectionEngine<br/>(src/engine/sdk.ts)"]
+  Store["Headless store<br/>(src/state)"]
+  subgraph Engine["Pure engine (src/engine)"]
+    Run["Run.step + backtest<br/>1,000 seeded histories"]
+    Brier["Blind scoring<br/>REAL vs MODEL Brier"]
+    Panel["C-Suite Panel v2"]
+    Ledger["Accrual Reversal Ledger"]
+    Tape["Daily Tape"]
+    Bench["Forensic Bench"]
+  end
+  Bus["EventBus<br/>(typed events)"]
+  Log["CommandLog<br/>(replayable)"]
+  Data[("Scenario JSON<br/>narrative.json<br/>kb-skill-tree.json")]
+  UI --> Store
+  Node --> SDK --> Store
+  Store --> Run & Brier & Panel & Ledger & Tape & Bench
+  Store -. emits .-> Bus
+  Store -. records .-> Log
+  Data --> Store
 ```
 
-The UX/Design Flexibility Contract is enforced by `src/test/architecture.test.ts`: no React, DOM or CSS in `domain`, `engine` or `state`; no hex colors outside `tokens.css`; no `any`.
+```
+src/domain           types, JSON-schema validator, knowledge-base lookups (pure TS)
+src/engine           PRNG, Run aggregate, backtest, tornado, forensics, panel, ledger, Daily Tape, SDK (pure TS)
+src/state            headless store, slices, selectors, persistence and save migration (no React)
+src/app              React binding (useSyncExternalStore) and the App shell
+src/views            Lobby, War Room, Blind Chair, Daily Tape, Backtest Lab, Post-Mortem and drawers
+src/components/ui    buttons, badges, concept pills, overlays, SVG charts
+src/styles           tokens.css (every color, font and motion value) and app.css (var() only)
+```
 
-## Commands
+The EventBus and CommandLog are observations only: the store emits and records, and the engine never reads them back, so a run replays to the same fingerprint. `src/test/architecture.test.ts` and `src/test/governance.test.ts` enforce the contract: no React in the pure layers, no raw hex outside `tokens.css`, no `any`, no emojis and no source file over 800 lines.
+
+The production build splits into three chunks, all under 800 kB: `vendor-react`, `scenario-data` (every fixture and the narrative) and the app.
+
+## Run it locally
 
 ```
 npm ci
-npm run dev       # local dev server
+npm run dev       # then open http://localhost:5173/inflection/
 npm run verify    # typecheck + tests + production build
 ```
 
-Add `?dev=1` to the URL (for example http://localhost:5173/inflection/?dev=1) to show the Dev Jump Bar: jump any scenario to Turn 1, a checkpoint, the Post-Mortem or the Backtest Lab by playing its reference plan through the real engine, and copy a JSON bug snapshot. It is absent without the flag.
+Add `?dev=1` to the URL to show the Dev Jump Bar. It jumps any scenario to Turn 1, a checkpoint, the Post-Mortem or the Backtest Lab by playing its reference plan through the real engine, and copies a JSON bug snapshot.
+
+To add a scenario, put a validated JSON fixture in `src/data/`, add one import in `src/data/registry.ts`, one row in `src/data/registry.json` and its briefings, weak signals, inbox items, move assumptions and comparables in `src/data/narrative.json`. Fixtures stay pure engine data, and no screen changes are needed. The full routine is in `docs/routines/add-scenario.md`.
 
 Repo memory for contributors and agents lives in `CLAUDE.md` (a short menu) and `docs/` (decisions, traps, routines).
 
-Engine numbers reproduce the Director-approved dossiers exactly (seed 20051007, checkpoint C1, 1,000 trials). Sourced-strategy survival: Reader 38.4%, Quibi 21.3%, Amazon 31.9%, FedEx 25.4%, Uber 35.8%, Stadia 39.9%, Netflix 37.8%, Apple 36.5%, Nokia 35.1%, Glass 36.3%, Blockbuster 35.4%, Tesla 40.1%, Airbnb 42.0%. Fingerprints are pinned in `src/test/parity.test.ts`, `src/test/gs303.test.ts` and `src/test/wave4.test.ts`.
-
 ## Deploy
 
-`.github/workflows/deploy-pages.yml` builds and deploys on every push to `main`. Enable it once in the repository: Settings → Pages → Source: GitHub Actions.
+`.github/workflows/ci.yml` runs `npm ci && npm run verify` on every pull request. `.github/workflows/deploy-pages.yml` builds and publishes `main` to GitHub Pages.

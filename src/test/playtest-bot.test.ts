@@ -1,4 +1,4 @@
-// GS-501: permanent state-reset fingerprint test and the 13 x 4 multi-persona playtest smoke bot.
+// GS-501: permanent state-reset fingerprint test and the 15 x 4 multi-persona playtest smoke bot.
 // Every turn goes through the store (toggleMove, setTokens, resolveTurn) via playTurn, so each playthrough runs the
 // real Run.step; nothing here copies the engine loop.
 import { describe, expect, it } from "vitest";
@@ -208,16 +208,16 @@ function playthrough(scenarioId: string, persona: Persona): Playthrough {
   }
 }
 
-describe("multi-persona playtest smoke bot (13 scenarios x 4 personas)", () => {
-  it("covers all 13 playable scenarios and 4 personas", () => {
-    expect(PLAYABLE).toHaveLength(13);
+describe("multi-persona playtest smoke bot (15 scenarios x 4 personas)", () => {
+  it("covers all 15 playable scenarios and 4 personas", () => {
+    expect(PLAYABLE).toHaveLength(15);
     expect(PERSONAS).toHaveLength(4);
   });
-  it("plays 52 complete runs with zero errors, zero NaN or Infinity and zero invariant violations in under 6s", () => {
+  it("plays 60 complete runs with zero errors, zero NaN or Infinity and zero invariant violations in under 6s", () => {
     const t0 = performance.now();
     const results = PLAYABLE.flatMap((id) => PERSONAS.map((p) => playthrough(id, p)));
     const elapsed = performance.now() - t0;
-    expect(results).toHaveLength(52);
+    expect(results).toHaveLength(60);
     const failures = results.filter((r) => r.problems.length > 0).map((r) => `${r.scenarioId}/${r.persona}: ${r.problems.join("; ")}`);
     expect(failures).toEqual([]);
     for (const r of results) expect(r.turns).toBeGreaterThan(0);

@@ -4191,6 +4191,555 @@
      }
     }
    }
+  },
+  "chegg": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 2022: The subscription peak",
+     "briefing": "Chegg closes 2022 with 8.2 million Chegg Services subscribers over the year and $1.3 billion in cash and investments, but total revenue is slipping about 1% a year. On 2022-11-30 a free general-purpose AI chatbot is released to the public. The Fed has lifted rates to 4.25-4.50% since March.",
+     "weakSignals": [
+      "Most revenue is a single job: an answer to a specific homework question, delivered fast.",
+      "Convertible notes carried at about $1.19 billion sit against the cash pile."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Product Officer",
+       "subject": "The chatbot demo",
+       "prompt": "Students are pasting our questions into a free chatbot and getting a worked answer. Do we rebuild the product around AI now, or wait for evidence it is more than a novelty?"
+      }
+     ],
+     "sources": [
+      "Chegg Q4 and FY2022 results, Form 8-K Ex. 99.1 (sec.gov), 2023",
+      "OpenAI, 'Introducing ChatGPT', 2022-11-30",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 2023: 'Since March we saw a significant spike'",
+     "briefing": "On 2023-05-01 Chegg reports Q1 revenue of $187.6 million, down 7%, and 5.1 million subscribers, down 5%. Management says student interest in ChatGPT since March is hurting new customer growth, announces an AI assistant built with OpenAI, and stops giving full-year guidance. The next day the shares trade down about 48% to $9.01.",
+     "weakSignals": [
+      "New sign-ups move first; renewals hide the damage for a semester or two.",
+      "The market now prices the company as a melting asset, which makes equity a costly currency."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Financial Officer",
+       "subject": "Guidance and the cost base",
+       "prompt": "We can guide one quarter at a time and cut a third of the cost base now, or protect spend and hope the AI product wins back sign-ups. Which story do we tell?"
+      }
+     ],
+     "sources": [
+      "Chegg Q1 2023 results, Form 8-K Ex. 99.1 (sec.gov), 2023-05-01",
+      "CNBC, 'Chegg drops more than 40% after saying ChatGPT is killing its business', 2023-05-02",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 2023: Answers become free",
+     "briefing": "Free AI chatbots keep improving at step-by-step explanations, the job Chegg's library was built for. Rates peak at 5.25-5.50% in July. In this case file the second half of 2023 is shown as a fictional pressure: the size of the subscriber loss is tuned for play, not reported.",
+     "weakSignals": [
+      "Students who never subscribed are the first to stop arriving.",
+      "A verified answer library may be worth more to model builders than to students."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Partnerships",
+       "subject": "A licensing approach",
+       "prompt": "A model developer wants to license our verified question-and-answer library. Do we sell the asset our product is built on?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 2024: New hands at the top",
+     "briefing": "A new chief executive takes over mid-2024; the Q2 2024 release speaks of 'assuming the CEO role 65 days ago'. Search results pages begin answering study questions directly, a fictional pressure in this case file sized for play.",
+     "weakSignals": [
+      "Organic search traffic is the top of the funnel for a homework-help business.",
+      "Leadership transitions buy a window to reset the plan, not unlimited time."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Executive Officer (new)",
+       "subject": "First hundred days",
+       "prompt": "Do we pivot toward adult skills and career learning on the same platform, or double down on students?"
+      }
+     ],
+     "sources": [
+      "Chegg Q2 2024 results, Form 8-K Ex. 99.1 (sec.gov), 2024-08",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 2024: The write-down",
+     "briefing": "Q2 2024 revenue is $163.1 million, down 11%, with 4.4 million subscribers, down 9%. The net loss is $616.9 million, including $481.5 million of non-cash impairment. Restructuring is expected to save $40-50 million of non-GAAP expense in 2025. The Fed starts cutting in September.",
+     "weakSignals": [
+      "Goodwill written down is the accounting admission that the acquired growth will not come back.",
+      "Noteholders watch the cash line, not the story."
+     ],
+     "inbox": [
+      {
+       "from": "General Counsel",
+       "subject": "Search answers built on our content",
+       "prompt": "We believe search answers draw on publishers' content and divert our traffic. Do we sue, knowing it will not restore traffic this year?"
+      }
+     ],
+     "sources": [
+      "Chegg Q2 2024 results, Form 8-K Ex. 99.1 (sec.gov), 2024-08",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2025: The strategic review",
+     "briefing": "Q4 2024 revenue is $143.5 million, down 24%, with 3.6 million subscribers, down 21%. FY2024 net loss is $837.1 million. In February 2025 the company opens a strategic review covering a sale, a take-private or staying public, and files a complaint against Google; it says non-subscriber traffic fell 49% in January 2025. Cash and investments stand at $528 million, net cash $42 million.",
+     "weakSignals": [
+      "More than 700 employees were laid off across two 2024 restructurings.",
+      "A review that lists every option tells the market no option is yet preferred."
+     ],
+     "inbox": [
+      {
+       "from": "Board Chair",
+       "subject": "The review",
+       "prompt": "The board will weigh a sale, a take-private or standing alone. What do we bring to that meeting that shows the core product has a future?"
+      }
+     ],
+     "sources": [
+      "Chegg Q4 and FY2024 results, BusinessWire, 2025-02",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "K1": {
+     "assumptions": [
+      "Students will pay for answers that are verified and tied to their course, even when a free chatbot answers fast.",
+      "The library is a grounding asset, not only a content archive."
+     ],
+     "comparable": {
+      "case": "Encyclopaedia Britannica",
+      "note": "Ended its print edition in 2012 and moved to subscriptions and education services after free online reference took the general reader."
+     }
+    },
+    "K2": {
+     "assumptions": [
+      "Buying back notes below par turns a cash pile into lower future obligations.",
+      "A strong balance sheet buys time for the product rebuild."
+     ],
+     "comparable": {
+      "case": "Chegg's own note repurchases",
+      "note": "The Q4 2022 release reports buying back $500 million of convertible principal for about $400 million; the Q4 2024 release reports $116.6 million of 2026 notes bought at a $20 million discount.",
+      "source": "Chegg Q4 2022 and Q4 2024 results releases"
+     }
+    },
+    "K3": {
+     "assumptions": [
+      "Revenue will keep falling for several quarters whatever the product does.",
+      "Cutting before the market forces it keeps morale and options intact."
+     ],
+     "comparable": {
+      "case": "Yahoo",
+      "note": "Cut costs repeatedly while its core lost relevance, and was sold rather than rebuilt."
+     }
+    },
+    "K4": {
+     "assumptions": [
+      "A lower price point wins back price-sensitive students now using free tools.",
+      "Pay-per-use expert help captures the hard questions a chatbot gets wrong."
+     ],
+     "comparable": {
+      "case": "Microsoft Encarta",
+      "note": "A paid reference product that could not price against a free substitute and was discontinued in 2009."
+     }
+    },
+    "K5": {
+     "assumptions": [
+      "A frontier model partner gets a product to market faster than an in-house build.",
+      "The partner's model may also serve students directly."
+     ],
+     "comparable": {
+      "case": "Chegg's announced assistant",
+      "note": "Chegg announced an AI study assistant built with OpenAI in its Q1 2023 release; its results are left open in this case.",
+      "source": "Chegg Q1 2023 results release"
+     }
+    },
+    "K6": {
+     "assumptions": [
+      "Plain disclosure limits the next surprise.",
+      "Quarter-only guidance signals uncertainty but keeps credibility."
+     ],
+     "comparable": {
+      "case": "Netflix 2011",
+      "note": "Reversed the Qwikster split within weeks and explained the decision to members."
+     }
+    },
+    "K7": {
+     "assumptions": [
+      "The share price is below intrinsic value.",
+      "Buybacks signal confidence."
+     ],
+     "comparable": {
+      "case": "Bed Bath & Beyond",
+      "note": "Spent heavily on buybacks while its core retail business weakened, then filed for bankruptcy in 2023."
+     }
+    },
+    "K8": {
+     "assumptions": [
+      "More pages and more expert answers keep search traffic.",
+      "The substitute is a fad."
+     ],
+     "comparable": {
+      "case": "Blockbuster",
+      "note": "Defended its store business while a new way of serving the same need grew."
+     }
+    },
+    "K9": {
+     "assumptions": [
+      "A single clean write-down resets expectations.",
+      "Investors reward candour more than a slow drip of charges."
+     ],
+     "comparable": {
+      "case": "Chegg's 2024 impairment",
+      "note": "The Q2 2024 release reported $481.5 million of non-cash impairment charges in one quarter.",
+      "source": "Chegg Q2 2024 results release"
+     }
+    },
+    "K10": {
+     "assumptions": [
+      "Outcome data can show guided study beats a free answer.",
+      "Schools and parents pay for proof, not for answers."
+     ],
+     "comparable": {
+      "case": "Khan Academy",
+      "note": "Built a free learning platform and later an AI tutor positioned around learning rather than answer-giving."
+     }
+    },
+    "K11": {
+     "assumptions": [
+      "Model developers will pay for verified, structured data.",
+      "Licensing does not hollow out the student product."
+     ],
+     "comparable": {
+      "case": "Stack Overflow",
+      "note": "Announced data-licensing arrangements with AI developers as question traffic to the site fell."
+     }
+    },
+    "K12": {
+     "assumptions": [
+      "Margin now matters more than growth.",
+      "Cuts to marketing will not reach the product."
+     ],
+     "comparable": {
+      "case": "Kodak",
+      "note": "Protected margins on film while digital imaging took the market."
+     }
+    },
+    "K13": {
+     "assumptions": [
+      "Adult learners pay more and churn less than students.",
+      "The platform and brand carry over to a new segment."
+     ],
+     "comparable": {
+      "case": "Coursera",
+      "note": "Built a paid business on career and skills credentials for adult learners."
+     }
+    },
+    "K14": {
+     "assumptions": [
+      "Litigation can change the terms on which search uses publishers' content.",
+      "A suit signals resolve to the market."
+     ],
+     "comparable": {
+      "case": "Publishers versus search engines",
+      "note": "News publishers have repeatedly fought search engines over the use of their content, with mixed results over many years."
+     }
+    }
+   }
+  },
+  "duolingo": {
+   "turns": [
+    {
+     "turn": 1,
+     "title": "H2 2022: The fear trade",
+     "briefing": "Duolingo ends 2022 with 16.3 million daily active users, up 62%, and 4.2 million paid subscribers, up 67%. FY2022 revenue is $369.5 million with a $59.6 million net loss and a 4.2% adjusted EBITDA margin. On 2022-11-30 a free general-purpose AI chatbot is released; many investors read it as a free language tutor. The Fed has lifted rates to 4.25-4.50%.",
+     "weakSignals": [
+      "The habit loop (streaks, leagues, reminders) is the product, more than any single lesson.",
+      "Gross margin was 73.1% in 2022; AI features carry a variable cost per use."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Product Officer",
+       "subject": "A tier above Super",
+       "prompt": "We have early access to a much stronger model. Do we ship a premium tier with AI features now, and price it to cover inference?"
+      }
+     ],
+     "sources": [
+      "Duolingo Q4 and FY2022 shareholder letter, Form 8-K (sec.gov), and release, 2023-02-28",
+      "OpenAI, 'Introducing ChatGPT', 2022-11-30",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 2,
+     "title": "H1 2023: Duolingo Max",
+     "briefing": "On 2023-03-14 Duolingo announces Duolingo Max, a subscription tier above Super built on OpenAI's GPT-4, with Explain My Answer and Roleplay, first on iOS in the US and select markets. The company guides to a 10-12% adjusted EBITDA margin for 2023. Investor fear that chatbots replace language apps is shown here as a fictional pressure sized for play.",
+     "weakSignals": [
+      "The Max price is not in the launch release; treat any price you have heard as verify before reuse.",
+      "Generative content can multiply course output if humans still review it."
+     ],
+     "inbox": [
+      {
+       "from": "Head of Learning Content",
+       "subject": "Models draft, humans review",
+       "prompt": "Models can draft course content far faster than our contributors. Do we go AI-first on content, and how do we tell the people who built the courses?"
+      }
+     ],
+     "sources": [
+      "Duolingo release, 'Duolingo Max Shows the Future of AI Education', 2023-03-14 (investors.duolingo.com)",
+      "Duolingo Q4 and FY2022 shareholder letter, Form 8-K (sec.gov), and release, 2023-02-28",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 3,
+     "title": "H2 2023: The cost of every answer",
+     "briefing": "Rates peak at 5.25-5.50% in July. In this case file, casual learners trying chatbots for practice and inference costs running above plan are fictional pressures sized for play, not reported figures.",
+     "weakSignals": [
+      "Each AI conversation has a cost that a flat subscription does not adjust for.",
+      "Cheaper models can serve the easy turns of a lesson."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Financial Officer",
+       "subject": "Inference bill",
+       "prompt": "The AI bill per Max subscriber is running above plan. Do we route easy tasks to cheaper models, or hold quality and absorb the margin hit?"
+      }
+     ],
+     "sources": [
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 4,
+     "title": "H1 2024: Proof of profit",
+     "briefing": "Duolingo reports FY2023 net income of $16.1 million after a $59.6 million net loss in FY2022. A rival's free AI conversation tutor is a fictional pressure in this case file.",
+     "weakSignals": [
+      "Profitability makes the AI spend a choice, not a necessity.",
+      "Speaking practice is the job learners say apps do worst."
+     ],
+     "inbox": [
+      {
+       "from": "Head of AI",
+       "subject": "A call with a character",
+       "prompt": "We can let learners hold a real-time video call with a character tutor. It is our most expensive feature per minute. Do we ship it?"
+      }
+     ],
+     "sources": [
+      "Duolingo Q4 and FY2024 shareholder letter and release, 2025-02-27 (investors.duolingo.com)",
+      "Duolingo Q4 and FY2022 shareholder letter, Form 8-K (sec.gov), and release, 2023-02-28",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 5,
+     "title": "H2 2024: Video Call",
+     "briefing": "Duolingo introduces Video Call, a real-time conversation feature, in Q3 2024; the company later calls it a key driver of Max adoption. The Fed cuts from 5.25-5.50% to 4.25-4.50% by December. AI-native rivals undercutting on price are a fictional pressure.",
+     "weakSignals": [
+      "Max reached 5% of paid subscribers by the end of 2024.",
+      "Q4 2024 gross margin fell about 120 basis points, which the company attributed to generative AI costs."
+     ],
+     "inbox": [
+      {
+       "from": "Chief Communications Officer",
+       "subject": "Humans in the loop",
+       "prompt": "Contributors and learners are asking whether AI replaced the people behind the courses. Do we put human reviewers back in the loop and say so?"
+      }
+     ],
+     "sources": [
+      "Duolingo Q4 and FY2024 shareholder letter and release, 2025-02-27 (investors.duolingo.com)",
+      "federalreserve.gov, Open Market Operations: FOMC target range changes table",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    },
+    {
+     "turn": 6,
+     "title": "H1 2025: The verdict",
+     "briefing": "Q4 2024: 40.5 million daily active users, up 51%, and 9.5 million paid subscribers. FY2024 revenue is $748.0 million and net income $88.6 million, with a 25.7% adjusted EBITDA margin. The company says it will expand margins at a more measured pace because of AI investment and Video Call's variable costs. A public backlash over AI replacing human contributors is a fictional pressure in this case file.",
+     "weakSignals": [
+      "The 2025 guide is a 27-28% adjusted EBITDA margin.",
+      "Growth now comes with a variable AI cost that rises with engagement."
+     ],
+     "inbox": [
+      {
+       "from": "Board Chair",
+       "subject": "Year-end review",
+       "prompt": "Investors will ask whether AI is a moat or a margin leak. What evidence do we show?"
+      }
+     ],
+     "sources": [
+      "Duolingo Q4 and FY2024 shareholder letter and release, 2025-02-27 (investors.duolingo.com)",
+      "design calibration (fiction; effect sizes are tuned, not historical)"
+     ]
+    }
+   ],
+   "moves": {
+    "W1": {
+     "assumptions": [
+      "Some learners will pay a premium for AI explanations and practice.",
+      "Pricing above Super keeps inference costs covered."
+     ],
+     "comparable": {
+      "case": "Duolingo Max",
+      "note": "Announced 2023-03-14 as a tier above Super built on GPT-4; it reached 5% of paid subscribers by the end of 2024.",
+      "source": "Duolingo release 2023-03-14; Q4 2024 shareholder letter"
+     }
+    },
+    "W2": {
+     "assumptions": [
+      "Speaking practice is the job learners most want and apps do worst.",
+      "Engagement gains outweigh the per-minute cost."
+     ],
+     "comparable": {
+      "case": "Duolingo Video Call",
+      "note": "Introduced in Q3 2024 and described by the company as a key driver of Max adoption.",
+      "source": "Duolingo Q4 2024 shareholder letter"
+     }
+    },
+    "W3": {
+     "assumptions": [
+      "Models can draft courses far faster than people.",
+      "Human review keeps quality and trust."
+     ],
+     "comparable": {
+      "case": "Machine translation in localisation",
+      "note": "Translation vendors moved to machine drafts with human post-editing, cutting cost and turnaround while editors raised quality concerns."
+     }
+    },
+    "W4": {
+     "assumptions": [
+      "The habit engine transfers to other subjects.",
+      "New subjects widen the daily reason to open the app."
+     ],
+     "comparable": {
+      "case": "Amazon",
+      "note": "Extended a single habit and infrastructure from books into many categories."
+     }
+    },
+    "W5": {
+     "assumptions": [
+      "Small tested changes to streaks and leagues compound.",
+      "Engagement drives conversion."
+     ],
+     "comparable": {
+      "case": "Booking.com",
+      "note": "Runs thousands of controlled experiments a year to tune its product."
+     }
+    },
+    "W6": {
+     "assumptions": [
+      "A clear margin path lets investors fund the AI bet.",
+      "Guidance builds credibility if met."
+     ],
+     "comparable": {
+      "case": "Duolingo's 2023 guidance",
+      "note": "The Q4 2022 letter guided to a 10-12% adjusted EBITDA margin for 2023, up from about 4% in 2022.",
+      "source": "Duolingo Q4 2022 shareholder letter"
+     }
+    },
+    "W7": {
+     "assumptions": [
+      "Most lesson turns do not need the strongest model.",
+      "Learners will not notice the routing."
+     ],
+     "comparable": {
+      "case": "Cloud cost tiering",
+      "note": "Software companies route workloads to cheaper compute tiers to protect gross margin."
+     }
+    },
+    "W8": {
+     "assumptions": [
+      "Annual and family plans lift conversion and lower churn.",
+      "Price discrimination fits a freemium base."
+     ],
+     "comparable": {
+      "case": "Spotify",
+      "note": "Used family and student plans to widen paid subscriptions."
+     }
+    },
+    "W9": {
+     "assumptions": [
+      "Free AI features grow users fast enough to pay back later.",
+      "Inference costs will fall soon."
+     ],
+     "comparable": {
+      "case": "MoviePass",
+      "note": "Subsidised unlimited use below cost and ran out of money."
+     }
+    },
+    "W10": {
+     "assumptions": [
+      "Model costs will fall if we wait.",
+      "Rivals will not move first."
+     ],
+     "comparable": {
+      "case": "Nokia",
+      "note": "Waited on the smartphone platform shift while rivals built ecosystems."
+     }
+    },
+    "W11": {
+     "assumptions": [
+      "Cash is better returned than invested in AI.",
+      "The core will hold without AI."
+     ],
+     "comparable": {
+      "case": "IBM",
+      "note": "Spent heavily on buybacks during years when its revenue declined."
+     }
+    },
+    "W12": {
+     "assumptions": [
+      "Published outcome studies build trust with learners and schools.",
+      "Evidence beats marketing claims."
+     ],
+     "comparable": {
+      "case": "Pearson",
+      "note": "Publishes efficacy research on its learning products."
+     }
+    },
+    "W13": {
+     "assumptions": [
+      "Showing humans in the loop repairs trust.",
+      "Review adds cost but protects the brand."
+     ],
+     "comparable": {
+      "case": "Content moderation at large platforms",
+      "note": "Platforms combine automated filters with human reviewers to keep public trust."
+     }
+    },
+    "W14": {
+     "assumptions": [
+      "Buying a studio is faster than building animation in house.",
+      "Characters raise engagement."
+     ],
+     "comparable": {
+      "case": "Disney and Pixar",
+      "note": "Disney bought Pixar in 2006 to bring animation capability in house."
+     }
+    }
+   }
   }
  }
 }

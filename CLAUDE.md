@@ -11,7 +11,7 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 | Area | Owner |
 | --- | --- |
 | This repo, `sjonnala/inflection` (code, CI, Pages deploy) | #mba-ai |
-| Knowledge base, `sjonnala/mba-business-os` (the 104 MBA concepts) | #mba-knowledge-bank |
+| Knowledge base, `sjonnala/mba-business-os` (the 106 MBA concepts) | #mba-knowledge-bank |
 | Game design, Figma prototype and playtesting | Game building |
 
 - **Director** owns design, taste and approval: what ships, how it looks, which numbers are locked. Only the Director marks a task APPROVED.
@@ -30,13 +30,13 @@ This file is a menu. Read it whole, then open only the doc the task needs (index
 
 ## Domain vocabulary
 
-- Archetypes: `graveyard_reversal` (6 Turnaround Cases: Google Reader, Quibi, Stadia, Nokia Mobile, Google Glass, Blockbuster) and `contrarian_gauntlet` (7 Contrarian Gauntlets: Amazon, FedEx, Uber, Netflix, Apple, Tesla, Airbnb). Every fixture declares one.
+- Archetypes: `graveyard_reversal` (7 Turnaround Cases: Google Reader, Quibi, Stadia, Nokia Mobile, Google Glass, Blockbuster, Chegg) and `contrarian_gauntlet` (8 Contrarian Gauntlets: Amazon, FedEx, Uber, Netflix, Apple, Tesla, Airbnb, Duolingo). Every fixture declares one.
 - Modes: `corporate_gm` (kill meter is Sponsor Support = EVA residual + fit - macro drag) and `startup_ceo` (kill meter is min(Board Confidence, Runway Turns x 20)).
 - Move risk tiers: `riskTier: "radical"` marks the amber RADICAL BET; everything else is a standard move.
 - Variable tiers: Locked World (sourced events), Influenceable Pressures (Political Capital tokens), Your 3-Move Hand.
 - One kill-review pitch per run (`Run.killPitchUsed`). A second breach terminates straight into the Post-Mortem.
 - Executive profile (GS-701): 5 Roles, 6 Avatars, and simulation mode `rpg` (bounded role modifiers) or `pure_benchmark` (every modifier exactly 0, historical parity).
-- Campaign (GS-703): Acts I-III over the 13 cases (`act-1`, `act-2`, `act-3`), the Board Legend Capstone, per-slot Free Play, 3 quests per run, the Framework Codex. Locks gate only the Campaign Journey view; the Archive and ?dev=1 open everything.
+- Campaign (GS-703): Acts I-III over the 15 cases (`act-1`, `act-2`, `act-3`), the Board Legend Capstone, per-slot Free Play, 3 quests per run, the Framework Codex. Locks gate only the Campaign Journey view; the Archive and ?dev=1 open everything.
 - Stakeholders (GS-704): `board_chair`, `cfo`, `product_lead`, `market_investors`, trust 0..100, stances Allied / Supportive / Skeptical / Hostile, neutral 60 in `pure_benchmark`. Trust is derived from the run, never stored; the Council gives three conflicting memos (board, finance, strategy) behind `AdvisorProvider`.
 - Blind Chair (GS-801): 5 disguised cases (blockbuster, nokia, fedex, amazon, apple; overlays in `src/data/blindChair/`), CU money, M# move ids, E# event ids. Masking is display-only: ids and numbers never change. Recognition Gate brackets: Blind / Suspect / Historian; sealed stance, REAL vs MODEL Brier, 7-step outcome-first reveal. Forensic Bench: 5 tools, Analyst Hours 4 + 2 per checkpoint. Identifying Industries drill: triple checks, +150 XP once.
 - Boardroom (GS-802): C-Suite Panel v2 (`ceo`, `cfo`, `general_counsel`, `audit_chair`, `short_seller`), sealed incentive cards (open at run end, blind at reveal step 4), 3 cross-exam questions per turn. Accrual Reversal Ledger: 2 quarter-end gaps per blind run, beat then compounding drag in derived trust and later filings' Beneish M, never in `Run.step`. Daily Tape: date-seeded, REAL Brier, streak, +40 XP once a day, optional `dailyTape` slot record, injectable store clock.
@@ -61,9 +61,9 @@ UI follows DESIGN.md from the Figma prototype: Obsidian/Bunker/Graphite surfaces
 
 `src/data/kb-skill-tree.json` is generated from `sjonnala/mba-business-os` and pinned:
 
-- commit `30d36f3` (merge of mba-business-os PR #10, Wave M8)
-- `conceptCount` 104
-- `conceptSetHash` `sha256:5a2c7b0da3ef664f566888c75ab27e8c90fa4271ec271842f04db590eb458b47`
+- commit `35b6027` (merge of mba-business-os PR #11, Wave M9: adds `a500-16` and `a500-17`)
+- `conceptCount` 106
+- `conceptSetHash` `sha256:7009691036c5da76a356ecdfad7b53ce173c3bc73bbcb51f87543f56a7259904`
 
 The hash is SHA-256 over ASCII-sorted `id|pillarId|courseCode\n` lines; CI recomputes it. To move the pin, regenerate the JSON from the new commit and update `source` and this file together (Director approval).
 
@@ -85,8 +85,8 @@ CI (`.github/workflows/ci.yml`) runs `npm ci && npm run verify` on every PR. `de
 - `docs/routines/finish-pr.md`: before you say a task is done or open a PR.
 - `docs/routines/visual-qa.md`: after any UI change, before handing back for browser QA.
 - `README.md`: product overview, scenario table, approved survival numbers.
-- `src/test/parity.test.ts`, `src/test/gs303.test.ts`, `src/test/wave4.test.ts`: the locked fingerprints.
-- `src/test/playtest-bot.test.ts`: the 13 x 4 persona smoke bot and the New run fingerprint test.
+- `src/test/parity.test.ts`, `src/test/gs303.test.ts`, `src/test/wave4.test.ts`, `src/test/gs803.test.ts`: the locked fingerprints (gs803 also pins the 13 earlier fixtures, overlays and golden saves byte-for-byte).
+- `src/test/playtest-bot.test.ts`: the 15 x 4 persona smoke bot and the New run fingerprint test.
 - `src/test/saves.test.ts` and `src/test/fixtures/`: save schema and golden saves.
 - `src/test/campaign.test.ts` and `src/test/campaign.ui.test.tsx`: Acts, unlock rules, quests, quest XP idempotency and the Codex.
 - `src/test/stakeholders.test.ts`, `src/test/stakeholders.ui.test.tsx` and `src/test/rpg-stress.test.ts`: trust, the Council, the SDK and the 78-run stress test.

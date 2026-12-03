@@ -1,7 +1,7 @@
 // GS-704 Pillar 4: state-aware Council intelligence. Pure TypeScript, no UI, no RNG.
 // "Ask the council" returns three conflicting executive memos (Board / Sponsor, CFO / Finance, Product / Strategy Lead)
 // grounded in the live kill meter, runway or capital charge, turns left, stakeholder trust, the player's role and the
-// moves in hand. Every cited concept ID is validated against the pinned 104-concept tree before it leaves this file.
+// moves in hand. Every cited concept ID is validated against the pinned 106-concept tree before it leaves this file.
 // The rules provider is the default; any other AdvisorProvider (an LLM port, a scripted tutor) plugs in behind the
 // same interface and is validated the same way, so a provider can never put an unknown concept ID in front of a player.
 import { getRole, type RoleId, type SimulationMode } from "../domain/character";

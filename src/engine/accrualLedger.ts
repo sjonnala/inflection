@@ -25,21 +25,24 @@ export interface AccrualOption {
   conceptIds: string[];
 }
 
+/** GS-803: the Wave M9 concept the Accrual Reversal Ledger teaches (pinned KB, 106 concepts). */
+export const ACCRUAL_LEDGER_CONCEPT_ID = "a500-17-earnings-management-incentive-kink";
+
 export const ACCRUAL_OPTIONS: Record<AccrualOptionId, AccrualOption> = {
   pull_forward: {
     id: "pull_forward", label: "Pull forward channel deliveries to hit the quarterly target", aggressive: true,
     detail: "Ship next quarter's channel orders before the period closes and book them now.",
-    conceptIds: ["a500-02-accrual-revenue-recognition", "a500-11-earnings-quality"],
+    conceptIds: [ACCRUAL_LEDGER_CONCEPT_ID, "a500-02-accrual-revenue-recognition", "a500-11-earnings-quality"],
   },
   release_reserves: {
     id: "release_reserves", label: "Release warranty and bad-debt reserves", aggressive: true,
     detail: "Revisit reserve estimates downward so the quarter closes the gap.",
-    conceptIds: ["a500-08-receivables-allowance", "a500-11-earnings-quality"],
+    conceptIds: [ACCRUAL_LEDGER_CONCEPT_ID, "a500-08-receivables-allowance", "a500-11-earnings-quality"],
   },
   trim_rd: {
     id: "trim_rd", label: "Trim R&D and maintenance spend", aggressive: true,
     detail: "Defer discretionary programs to protect the quarter's margin.",
-    conceptIds: ["a500-11-earnings-quality", "a501-09-budgeting-forecasting"],
+    conceptIds: [ACCRUAL_LEDGER_CONCEPT_ID, "a500-11-earnings-quality", "a501-09-budgeting-forecasting"],
   },
   report_clean: {
     id: "report_clean", label: "Report the miss as it stands and reset guidance", aggressive: false,

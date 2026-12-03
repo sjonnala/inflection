@@ -109,8 +109,8 @@ export function Lobby() {
           <h1>{PRODUCT_NAME}</h1>
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>
           <div className="row daily-cta">
-            <Button variant="primary" onClick={openDailyTape} data-testid="lobby-daily">{tape.played ? "Today's tape is in" : "Play today's Daily Tape"}</Button>
-            <span className="muted">Two minutes, one weak signal, a REAL Brier{tape.streak > 0 ? <> · streak <span className="num">{tape.streak}</span></> : ""}.</span>
+            <Button variant="primary" onClick={openDailyTape} data-testid="lobby-daily">{tape.played ? "Today's tape is in" : "Daily Tape · 60-second blind forecast"}</Button>
+            <span className="muted daily-cta__note" data-testid="lobby-daily-note">{tape.played ? "Come back tomorrow for a new tape." : "One masked checkpoint, one weak signal, one sealed call, scored by REAL Brier."}{tape.streak > 0 ? <> Streak <span className="num">{tape.streak}</span>.</> : ""}</span>
           </div>
           <ViewSwitch />
           {!campaign && !blind && <>

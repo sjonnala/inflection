@@ -14,11 +14,11 @@ function mount(store: GameStore = createGameStore(kv())) {
 }
 
 describe("UI smoke", () => {
-  it("renders the lobby with all thirteen scenario cards and the track filter", () => {
+  it("renders the lobby with all fifteen scenario cards and the track filter", () => {
     mount();
     expect(screen.getByRole("heading", { name: "Inflection" })).toBeTruthy();
-    for (const id of ["reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb"]) expect(screen.getByTestId(`scenario-${id}`)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Contrarian Gauntlets (7)" }));
+    for (const id of ["reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb", "chegg", "duolingo"]) expect(screen.getByTestId(`scenario-${id}`)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Contrarian Gauntlets (8)" }));
     expect(screen.queryByTestId("scenario-reader")).toBeNull();
     expect(screen.getByTestId("scenario-amazon")).toBeTruthy();
   });

@@ -3,6 +3,7 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Button } from "../components/ui/Button";
 import { ConceptPills } from "../components/ui/ConceptPill";
 import type { FilingLines } from "../domain/blindChair";
+import { FORENSIC_SCORES_CONCEPT_ID } from "../engine/forensics";
 import { formatCu, type FilingView } from "../engine/masking";
 import { filingsView, hoursView, toolCards } from "../state/blindSelectors";
 
@@ -93,7 +94,7 @@ export function ForensicBench() {
               ))}
             </ol>
           )}
-          <ConceptPills ids={[...new Set(cards.flatMap((c) => c.def.conceptIds))]} />
+          <ConceptPills ids={[...new Set([FORENSIC_SCORES_CONCEPT_ID, ...cards.flatMap((c) => c.def.conceptIds)])]} />
         </>
       )}
     </section>

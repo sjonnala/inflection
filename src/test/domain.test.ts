@@ -61,9 +61,9 @@ describe("scenario registry", () => {
     expect(PRODUCT_NAME).toBe("Inflection");
     expect(PRODUCT_TAGLINE).toMatch(/inflection points/);
   });
-  it("ships all 13 scenarios as playable, with no locked previews left (GS-303, GS-404)", () => {
+  it("ships all 15 scenarios as playable, with no locked previews left (GS-303, GS-404)", () => {
     expect(SCENARIO_REGISTRY.filter((e) => e.meta.playable).map((e) => e.meta.id)).toEqual([
-      "reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb",
+      "reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb", "chegg", "duolingo",
     ]);
     expect(SCENARIO_REGISTRY.filter((e) => !e.meta.playable)).toHaveLength(0);
   });
@@ -79,9 +79,9 @@ describe("scenario registry", () => {
     expect(ARCHETYPE_LABEL.contrarian_gauntlet).toBe("Contrarian Gauntlet");
   });
   it("filters the lobby by track", () => {
-    expect(lobbyEntries("all")).toHaveLength(13);
-    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id)).toEqual(["reader", "quibi", "stadia", "nokia", "glass", "blockbuster"]);
-    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id)).toEqual(["amazon", "fedex", "uber", "netflix", "apple", "tesla", "airbnb"]);
+    expect(lobbyEntries("all")).toHaveLength(15);
+    expect(lobbyEntries("graveyard_reversal").map((e) => e.meta.id)).toEqual(["reader", "quibi", "stadia", "nokia", "glass", "blockbuster", "chegg"]);
+    expect(lobbyEntries("contrarian_gauntlet").map((e) => e.meta.id)).toEqual(["amazon", "fedex", "uber", "netflix", "apple", "tesla", "airbnb", "duolingo"]);
   });
   it("sets difficulty bonuses to +10 / 0 / -10", () => {
     expect(DIFFICULTY_BONUS).toEqual({ tutorial: 10, standard: 0, historian: -10 });
@@ -89,8 +89,8 @@ describe("scenario registry", () => {
 });
 
 describe("knowledge bank", () => {
-  it("loads the 104-concept skill tree", () => {
-    expect(CONCEPTS.length).toBe(104);
+  it("loads the 106-concept skill tree", () => {
+    expect(CONCEPTS.length).toBe(106);
   });
   it("links concepts into mba-business-os", () => {
     expect(conceptUrl("e557-13-runway-bridge")).toBe("https://sjonnala.github.io/mba-business-os/#/concept/e557-13-runway-bridge");

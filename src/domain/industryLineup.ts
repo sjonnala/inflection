@@ -70,6 +70,6 @@ export const LINEUP: readonly LineupColumn[] = [
 export const answerOf = (col: ColumnId): IndustryId => (LINEUP.find((c) => c.id === col) as LineupColumn).industryId;
 
 /** Concepts the drill credits when solved. */
-export const LINEUP_CONCEPT_IDS = ["a500-12-ratios-dupont", "a500-04-balance-sheet-working-capital"] as const;
+export const LINEUP_CONCEPT_IDS = ["a500-12-ratios-dupont", "a500-04-balance-sheet-working-capital", "a500-16-forensic-distress-manipulation-scores"] as const;
 export const LINEUP_XP = 150;
 export const LINEUP_GROUP_SIZE = 3;

@@ -6,6 +6,8 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { ConceptPills } from "../components/ui/ConceptPill";
+import { ACCRUAL_LEDGER_CONCEPT_ID } from "../engine/accrualLedger";
+import { FORENSIC_SCORES_CONCEPT_ID } from "../engine/forensics";
 import { CROSS_EXAM_IDS, CROSS_EXAM_LABEL, MAX_CROSS_EXAM_PER_TURN, PANEL_SEAT_IDS, PANEL_SEATS, type CrossExamId, type IncentiveCard, type PanelSeatId } from "../domain/panel";
 import { ledgerRevealView, panelView, pressureView, scorecardView, type SeatView } from "../state/panelSelectors";
 
@@ -131,6 +133,7 @@ export function LedgerReveal() {
         Market trust <span className="num">{signed(v.summary.marketCost)}</span>, board trust <span className="num">{signed(v.summary.boardCost)}</span> against the
         same run reported clean{m !== null ? <>; latest Beneish M <span className="num">{m >= 0 ? "+" : ""}{m.toFixed(2)}</span></> : ""}.
       </p>
+      <ConceptPills ids={[ACCRUAL_LEDGER_CONCEPT_ID, FORENSIC_SCORES_CONCEPT_ID]} />
     </section>
   );
 }

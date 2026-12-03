@@ -35,7 +35,7 @@ export interface SlotData {
   slotId: SlotId;
   profile: PlayerProfile;
   progression: ProgressionState;
-  /** 104-concept mastery map (sparse: absent means unseen). */
+  /** 106-concept mastery map (sparse: absent means unseen). */
   conceptMastery: MasteryMap;
   /** Newest first, capped at MAX_RUNS. */
   recentRuns: RunSummary[];

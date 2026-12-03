@@ -113,14 +113,14 @@ describe("Dev Jump Bar (?dev=1)", () => {
     expect(screen.queryByTestId("dev-jump-bar")).toBeNull();
     expect(screen.queryByText("Dev tools")).toBeNull();
   });
-  it("renders collapsed with ?dev=1 and expands to the 13 scenarios and jump targets", () => {
+  it("renders collapsed with ?dev=1 and expands to the 15 scenarios and jump targets", () => {
     setUrl("?dev=1");
     mountApp();
     expect(screen.getByTestId("dev-jump-bar")).toBeTruthy();
     expect(screen.queryByTestId("dev-scenario")).toBeNull();
     fireEvent.click(screen.getByTestId("dev-toggle"));
     const scenarios = screen.getByTestId("dev-scenario") as HTMLSelectElement;
-    expect(scenarios.options).toHaveLength(13);
+    expect(scenarios.options).toHaveLength(15);
     const targets = Array.from((screen.getByTestId("dev-target") as HTMLSelectElement).options).map((o) => o.value);
     expect(targets).toEqual(["turn1", "C1", "C2", "C3", "C4", "postmortem", "lab"]);
   });
@@ -175,9 +175,9 @@ describe("devJump steps the real engine (never fakes state)", () => {
       expect(res.reached).toBe(!ref.finished);
     }
   });
-  it("reaches Turn 1, every checkpoint C1 to C4, the Post-Mortem and the Backtest Lab on all 13 scenarios", () => {
+  it("reaches Turn 1, every checkpoint C1 to C4, the Post-Mortem and the Backtest Lab on all 15 scenarios", () => {
     const store = createGameStore(memStore());
-    for (const entry of ["reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb"]) {
+    for (const entry of ["reader", "quibi", "amazon", "fedex", "uber", "stadia", "netflix", "apple", "nokia", "glass", "blockbuster", "tesla", "airbnb", "chegg", "duolingo"]) {
       const t1 = devJump(store, entry, "turn1");
       expect(t1.turn).toBe(1);
       expect(store.getState().run?.turns).toEqual([]);
