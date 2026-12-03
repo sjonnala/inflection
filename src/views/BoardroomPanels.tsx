@@ -3,6 +3,7 @@
 // Each reads state through selectors; nothing here computes game rules.
 import { useState } from "react";
 import { useActions, useGameState } from "../app/useGameStore";
+import { SeatPortrait } from "../components/ExecutivePortraits";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { ConceptPills } from "../components/ui/ConceptPill";
@@ -27,7 +28,8 @@ function CardFace({ card, title }: { card: IncentiveCard; title: string }) {
 function SeatCard({ seat }: { seat: SeatView }) {
   return (
     <article className="memo enter" data-testid={`panel-seat-${seat.seatId}`}>
-      <span className="row">
+      <span className="row seat-head">
+        <SeatPortrait seatId={seat.seatId} />
         <span className="eyebrow">{seat.title}</span>
         <span className="spacer" />
         <span className="muted">{seat.card ? "Card open" : "Card sealed"}</span>
@@ -159,7 +161,7 @@ export function PanelScorecard() {
           <tbody>
             {v.rows.map((r) => (
               <tr key={r.seatId} data-testid={`scorecard-${r.seatId}`}>
-                <th scope="row">{r.title}</th>
+                <th scope="row"><span className="seat-cell"><SeatPortrait seatId={r.seatId} size="sm" />{r.title}</span></th>
                 <td className="num">{r.calls}</td>
                 <td className="num">{r.seatId === "short_seller" ? "n/a" : r.followed}</td>
                 <td className="num">{r.hits}</td>

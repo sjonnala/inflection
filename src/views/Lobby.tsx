@@ -13,7 +13,7 @@ import { TrackRecord } from "./CalibrationScorecard";
 import { isBlindCaseId } from "../domain/blindChair";
 import { BlindLobby, BlindToggle } from "./BlindChairLobby";
 import { CampaignJourney } from "./CampaignJourney";
-import { OnboardingPanel } from "./ProfilePicker";
+import { LobbyProfileBadge, OnboardingPanel } from "./ProfilePicker";
 import { dailyBadge } from "../state/dailyTapeSlice";
 
 const SEARCH_PLACEHOLDER = "Search cases, eras, or lessons...";
@@ -105,6 +105,7 @@ export function Lobby() {
       )}
       <section className={`lobby-hero${campaign || blind ? " lobby-hero--solo" : ""}`}>
         <div className="panel stack">
+          <LobbyProfileBadge />
           <span className="eyebrow">Executive backtesting simulator</span>
           <h1>{PRODUCT_NAME}</h1>
           <p className="muted">{PRODUCT_TAGLINE} Sit in the chair at the moment it was decided, play the period with only what was knowable then, and backtest your plan across 1,000 histories.</p>

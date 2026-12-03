@@ -233,11 +233,7 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
   .calib { grid-template-columns: 1fr 1fr; }
 }
 
-/* GS-701 executive profile: emblem, avatar and role pickers, stat bars, nav pill, onboarding. Tokens only. */
-.emblem { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--gs-bg); background: var(--avatar-accent, var(--gs-hairline-strong)); font-family: var(--gs-font-mono); font-weight: 600; letter-spacing: 0.04em; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.emblem--md { width: 40px; height: 40px; font-size: var(--gs-text-sm); }
-.emblem--sm { width: 22px; height: 22px; font-size: 0.625rem; }
-.emblem--empty { color: var(--gs-text-muted); background: var(--gs-hairline-strong); }
+/* GS-701 executive profile: avatar and role pickers, stat bars, nav pill, onboarding. Tokens only. */
 .profile-picker { max-width: 65ch; }
 .profile-picker__name .search__input { max-width: 32ch; }
 .avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--gs-space-2); }
@@ -408,4 +404,87 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 .daily .share-card { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 639px) {
   .cross-exam { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* GS-804 Diegetic 2D visuals: forensic gauges and sparkline, editorial portraits, trust meters, survival chart.
+   Tokens only. Vermilion marks danger (distress zone, red-flag region, kill line); Sage marks success and the plan;
+   Amber stays reserved for radical bets. Motion is transform and opacity only and stops under reduced motion. */
+.vgauge, .vspark { display: block; width: 100%; max-width: 420px; height: auto; margin-top: var(--gs-space-2); }
+.vgauge__seg { stroke: none; }
+.vgauge__seg--danger { fill: var(--gs-vermilion-soft); }
+.vgauge__seg--grey { fill: var(--gs-hairline-strong); }
+.vgauge__seg--ok { fill: var(--gs-sage-fan); }
+.vgauge__cut { stroke: var(--gs-text-muted); stroke-width: 1; }
+.vgauge__threshold { stroke: var(--gs-danger); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.vgauge__tick, .vgauge__zone { fill: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: 9px; }
+.vgauge__zone { letter-spacing: 0.06em; text-transform: uppercase; }
+.vgauge__value { fill: var(--gs-text-strong); font-family: var(--gs-font-mono); font-size: 10px; font-variant-numeric: tabular-nums; }
+.vgauge__needle line { stroke: var(--gs-text-strong); stroke-width: 2; }
+.vgauge__needle circle { fill: var(--gs-text-strong); stroke: var(--gs-bg); stroke-width: 1.5; }
+.vgauge__needle--distressed line { stroke: var(--gs-danger); }
+.vgauge__needle--distressed circle { fill: var(--gs-danger); }
+.vgauge__needle--safe line { stroke: var(--gs-ok); }
+.vgauge__needle--safe circle { fill: var(--gs-ok); }
+.vgauge__shift line { stroke: var(--gs-text-muted); stroke-width: 1; stroke-dasharray: 2 2; }
+.vgauge__ghost { fill: none; stroke: var(--gs-text-muted); stroke-width: 1.5; }
+.vpip { fill: var(--gs-hairline-strong); }
+.vpip--on { fill: var(--gs-text-muted); }
+.vpip--strong { fill: var(--gs-ok); }
+.vpip--weak { fill: var(--gs-danger); }
+.vspark__title { fill: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; }
+.vspark__end { fill: var(--gs-text-strong); font-family: var(--gs-font-mono); font-size: 10px; font-variant-numeric: tabular-nums; }
+.vspark__line { fill: none; stroke: var(--gs-text-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.vspark__line--down { stroke: var(--gs-text-muted); }
+.vspark__dot { fill: var(--gs-bg); stroke: var(--gs-text-strong); stroke-width: 1.5; }
+.bench__trend { gap: var(--gs-space-1); }
+
+.vportrait { display: block; flex: 0 0 auto; }
+.vportrait--sm { width: 22px; height: 22px; }
+.vportrait--md { width: 40px; height: 40px; }
+.vportrait--lg { width: 56px; height: 56px; }
+img.vportrait { border-radius: var(--gs-radius-sm); object-fit: cover; }
+.vportrait__frame { fill: var(--gs-surface-raised); stroke: var(--avatar-accent, var(--gs-hairline-strong)); stroke-width: 1.5; }
+.vportrait__rule { stroke: var(--avatar-accent, var(--gs-text-muted)); stroke-width: 1.5; }
+.vportrait__bust { fill: var(--avatar-accent, var(--gs-text-muted)); opacity: 0.88; }
+.vportrait__mark { fill: none; stroke: var(--gs-bg); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vportrait--empty .vportrait__bust { fill: var(--gs-hairline-strong); opacity: 1; }
+.vportrait--seat .vportrait__frame { stroke: var(--gs-hairline-strong); }
+.vportrait--seat .vportrait__bust { fill: var(--gs-bone); opacity: 0.18; }
+.vportrait--seat .vportrait__mark { stroke: var(--gs-text-strong); }
+.seat-head { gap: var(--gs-space-2); }
+.seat-cell { display: inline-flex; align-items: center; gap: var(--gs-space-2); }
+.lobby-badge { gap: var(--gs-space-3); flex-wrap: nowrap; min-width: 0; }
+.lobby-badge__text { gap: 0; min-width: 0; font-size: var(--gs-text-sm); }
+.lobby-badge__text strong { color: var(--gs-text-strong); }
+.lobby-badge__text .muted { overflow-wrap: anywhere; }
+
+.trust__track { position: relative; height: 6px; border-radius: 3px; overflow: visible; }
+.trust__fill { width: 100%; border-radius: 3px; transform-origin: left center; transition: transform var(--gs-enter-ms) var(--gs-ease-out); }
+.trust__tick { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--gs-hairline-strong); }
+.delta-pill { justify-self: end; padding: 0 var(--gs-space-1); border-radius: var(--gs-radius-sm); font-size: var(--gs-text-xs); line-height: 1.5; border: 1px solid var(--gs-hairline-strong); color: var(--gs-text); animation: delta-in var(--gs-enter-ms) var(--gs-ease-out); }
+.delta-pill--up { border-color: var(--gs-ok); color: var(--gs-ok); }
+.delta-pill--down { border-color: var(--gs-danger); color: var(--gs-danger); }
+@keyframes delta-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+.vchart { margin: 0; gap: var(--gs-space-3); }
+.vchart__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gs-space-4); }
+.vchart__svg { width: 100%; height: auto; display: block; }
+.vchart__axis { stroke: var(--gs-hairline-strong); stroke-width: 1; }
+.vchart__label { fill: var(--gs-text-muted); font-family: var(--gs-font-mono); font-size: 9px; }
+.vchart__band--plan { fill: var(--gs-sage-fan); stroke: none; }
+.vchart__band--base { fill: none; stroke: var(--gs-history); stroke-width: 1; stroke-dasharray: 2 3; }
+.vchart__line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.vchart__line--plan { stroke: var(--gs-ok); }
+.vchart__line--base { stroke: var(--gs-history); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.vchart__kill { stroke: var(--gs-danger); stroke-width: 1; stroke-dasharray: 2 3; }
+.vchart__dot { fill: var(--gs-ok); stroke: var(--gs-bg); stroke-width: 1.5; }
+.vchart__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gs-space-2) var(--gs-space-4); font-size: var(--gs-text-xs); color: var(--gs-text-muted); }
+.vchart__legend li { display: inline-flex; align-items: center; gap: var(--gs-space-2); }
+.vchart__key { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--gs-ok); }
+.vchart__key--base { border-top: 2px dashed var(--gs-history); }
+.vchart__key--kill { border-top: 1px dashed var(--gs-danger); }
+.vchart__caption { max-width: 65ch; font-size: var(--gs-text-xs); }
+@media (prefers-reduced-motion: reduce) {
+  .trust__fill { transition: none; }
+  .delta-pill { animation: none; }
 }
