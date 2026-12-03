@@ -10,8 +10,10 @@ Inflection is an executive backtesting simulator. You take the chair at a real c
 ## Try it in 60 seconds
 
 1. **Daily Tape:** press *Daily Tape · 60-second blind forecast* on the Lobby. You get one masked checkpoint and one weak signal, you seal a probability, and a REAL Brier score tells you how calibrated you were. One tape per day, with a streak.
-2. **Blind Chair and the Forensic Bench:** turn on *Blind Chair* in the Archive, pick a disguised dossier and say whether you recognise it. Then spend Analyst Hours on Altman Z, Piotroski F and Beneish M before you commit. The company is revealed only at the end.
-3. **Identifying Industries drill:** press *Forensic Drill* in the top bar and match nine unlabelled common-size statements to their industries (+150 XP the first time you clear it).
+2. **Blind Chair and the Forensic Bench:** turn on *Blind Chair* in the Archive, pick one of 10 disguised dossiers and say whether you recognise it. Then spend Analyst Hours on Altman Z, Piotroski F and Beneish M before you commit. The company is revealed only at the end.
+3. **Send a classmate the same blind case:** press *Copy blind invite link* on a dossier (or on the reveal). The link names only the codename, for example [https://sjonnala.github.io/inflection/?blind=summit-study-systems](https://sjonnala.github.io/inflection/?blind=summit-study-systems), and opens straight into that disguised case; add `&role=turnaround_cfo` to preselect a role.
+4. **Classroom Cohort Compare:** press *Cohort Compare* on the Lobby, the reveal or the Daily Tape, paste two or more share cards (or press *Load sample 4-student classroom cohort*) and see a live leaderboard ranked by REAL Brier, with the cohort mean and spread. No server: everything stays in the browser.
+5. **Identifying Industries drill:** press *Forensic Drill* in the top bar and match nine unlabelled common-size statements to their industries (+150 XP the first time you clear it).
 
 ## What's inside
 
@@ -22,9 +24,10 @@ Inflection is an executive backtesting simulator. You take the chair at a real c
 | Executive profile | 5 Roles, 6 Avatars, RPG mode with bounded modifiers or Pure Benchmark with exact historical parity |
 | Campaign | Acts I to III, a Board Legend Capstone, 3 quests per run, the Framework Codex and per-slot Free Play |
 | Boardroom | Four stakeholders with derived trust, a three-memo Council, the C-Suite Panel v2 with sealed incentive cards |
-| Forensics | Blind Chair with 5 disguised cases, the Forensic Bench, the Accrual Reversal Ledger, REAL vs MODEL Brier |
+| Forensics | Blind Chair with 10 BLIND-READY disguised cases, the Forensic Bench, the Accrual Reversal Ledger, REAL vs MODEL Brier |
+| Classroom | Spoiler-free `?blind=<codename>` invite links and a static Cohort Compare leaderboard built from pasted share cards |
 | Persistence | 3 save slots with versioned schemas, golden-save migration tests and portable JSON export |
-| Proof | 730+ Vitest tests, 15 locked Monte Carlo fingerprints, a 15 x 4 persona playtest bot and a 90-run Node stress bot through the headless SDK |
+| Proof | 810+ Vitest tests, 15 locked Monte Carlo fingerprints, a 15 x 4 persona playtest bot and a 90-run Node stress bot through the headless SDK |
 
 ## Scenarios
 

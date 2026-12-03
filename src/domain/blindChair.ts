@@ -3,8 +3,8 @@
 // calendar, masked copy for every string the player sees, a ledger mapping each disguise to the real fact, the
 // forbidden "tell" nouns, and 3-4 annual filings. Pure types plus a strict parser: no React, DOM or storage.
 
-/** The five crowded-era cases that ship with a Blind Chair overlay. */
-export const BLIND_CASE_IDS = ["blockbuster", "nokia", "fedex", "amazon", "apple"] as const;
+/** The cases that ship with a Blind Chair overlay: five crowded-era cases (GS-801) plus Pack #2 (GS-805). */
+export const BLIND_CASE_IDS = ["blockbuster", "nokia", "fedex", "amazon", "apple", "chegg", "duolingo", "netflix", "tesla", "airbnb"] as const;
 export type BlindCaseId = (typeof BLIND_CASE_IDS)[number];
 export const isBlindCaseId = (id: string | null | undefined): id is BlindCaseId => !!id && (BLIND_CASE_IDS as readonly string[]).includes(id);
 

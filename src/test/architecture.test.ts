@@ -119,4 +119,15 @@ describe("headless SDK (GS-704)", () => {
     expect(eng.getStakeholders()).toHaveLength(4);
     expect(eng.replayCommands()?.matches).toBe(true);
   });
+  it("reaches the GS-805 cohort parser and ?blind= resolver through the SDK, both UI-free, and runs them in Node", async () => {
+    const reach = closure(join(SRC, "engine", "sdk.ts")).map(rel);
+    for (const f of [join("domain", "cohortCompare.ts"), join("domain", "blindLink.ts")]) {
+      expect(reach).toContain(f);
+      expect(readFileSync(join(SRC, f), "utf8")).not.toMatch(/from\s+["'](react|react-dom)[^"']*["']|\b(document|window|navigator|localStorage)\./);
+    }
+    const { createInflectionEngine } = await import("../engine/sdk");
+    const eng = createInflectionEngine();
+    expect(eng.cohort.compare(eng.cohort.sampleText()).count).toBe(4);
+    expect(eng.blindChair.openLink("?blind=summit-study-systems")?.caseId).toBe("chegg");
+  });
 });

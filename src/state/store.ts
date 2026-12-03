@@ -33,6 +33,8 @@ import type { BlindSession } from "../domain/blindSession";
 import type { ColumnId, IndustryId } from "../domain/industryLineup";
 import type { BlindReport } from "../engine/blindScoring";
 import { REVEAL_STEPS } from "../domain/blindSession";
+import { resolveBlindLink, type BlindLinkTarget } from "../domain/blindLink";
+import { blindDossiers } from "./blindSelectors";
 import { emptyPanelState, type PanelState } from "../domain/panel";
 import type { AccrualEntry } from "../engine/accrualLedger";
 import { localDate } from "../engine/dailyTape";
@@ -160,6 +162,8 @@ export interface GameActions extends BlindActions, BoardroomActions, DailyTapeAc
   dismissPlaybookNudge(): void;
   /** Playbook quick-start: open a scenario at a checkpoint and difficulty with a fresh run. */
   quickStart(scenarioId: string, checkpointId: string, difficulty: Difficulty): void;
+  /** GS-805: boots a ?blind=<alias>&role=<roleId> invite straight into Blind Chair; null (and no change) when it names no dossier. */
+  launchBlindLink(search: string): BlindLinkTarget | null;
   /** GS-601: lock a 0-100% survival forecast before the first turn of the run resolves. */
   lockForecast(pct: number): void;
   skipForecast(): void;
@@ -514,6 +518,14 @@ export function createGameStore(storage?: KeyValueStore, clock: () => Date = () 
       if (!entry.scenario || !entry.scenario.checkpoints.some((c) => c.id === checkpointId)) return;
       state = { ...state, scenarioId, checkpointId, difficulty };
       actions.startRun();
+    },
+    launchBlindLink(search) {
+      const target = resolveBlindLink(search, blindDossiers());
+      if (!target) return null;
+      actions.setBlindMode(true);
+      if (target.roleId) actions.selectRole(target.roleId);
+      actions.openScenario(target.caseId);
+      return target;
     },
     lockForecast(pct) {
       const v = clampPct(pct);

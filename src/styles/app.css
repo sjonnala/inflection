@@ -488,3 +488,34 @@ img.vportrait { border-radius: var(--gs-radius-sm); object-fit: cover; }
   .trust__fill { transition: none; }
   .delta-pill { animation: none; }
 }
+
+/* GS-805 Blind Chair Pack #2: dossier cards hold two sibling controls (open, copy invite), never nested interactives. */
+.card--dossier { cursor: default; min-width: 0; }
+.card--dossier:active:not([aria-disabled="true"]) { transform: none; }
+.dossier-open { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gs-space-3); cursor: pointer; min-width: 0; border-radius: var(--gs-radius-sm); transition: transform var(--gs-press-ms) var(--gs-ease-out); }
+.dossier-open:active { transform: scale(var(--gs-press-scale)); }
+.dossier-open:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 4px; }
+.dossier-open h3 { margin: 0; }
+.blind-invite { gap: var(--gs-space-2); min-width: 0; }
+.blind-invite__url { font-size: var(--gs-text-xs); color: var(--gs-text-muted); overflow-wrap: anywhere; }
+.reveal-share__actions { min-width: 0; }
+
+/* GS-805 Static Cohort Brier Compare drawer. */
+.drawer--cohort { max-width: 100vw; width: min(100vw, 640px); }
+.drawer--cohort .row { min-width: 0; }
+.cohort-input { box-sizing: border-box; width: 100%; min-height: 9rem; resize: vertical; background: var(--gs-bunker); color: var(--gs-text); border: 1px solid var(--gs-hairline-strong); border-radius: var(--gs-radius-sm); padding: var(--gs-space-3); font-size: var(--gs-text-sm); }
+.cohort-input:focus-visible { outline: 2px solid var(--gs-text-strong); outline-offset: 2px; }
+.cohort-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--gs-space-3); }
+.cohort-stats__cell { gap: var(--gs-space-1); padding: var(--gs-space-3); border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); }
+.cohort-strip { position: relative; height: 44px; margin: 0 var(--gs-space-3); }
+.cohort-strip__axis { position: absolute; left: 0; right: 0; top: 14px; border-top: 1px solid var(--gs-hairline-strong); }
+.cohort-strip__mean { position: absolute; top: 4px; height: 20px; border-left: 2px dashed var(--gs-text-muted); }
+.cohort-strip__dot { position: absolute; top: 8px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--gs-text-muted); border: 1px solid var(--gs-surface); }
+.cohort-strip__dot--best { background: var(--gs-sage); }
+.cohort-strip__label { position: absolute; top: 26px; font-size: var(--gs-text-xs); color: var(--gs-text-muted); }
+.cohort-strip__label--lo { left: 0; }
+.cohort-strip__label--hi { right: 0; }
+.cohort-table { width: 100%; border-collapse: collapse; }
+.cohort-table td.num, .cohort-table td .num { white-space: nowrap; }
+.cohort-table__case { font-size: var(--gs-text-xs); }
+.cohort-rejected { margin: 0; padding-left: var(--gs-space-5); font-size: var(--gs-text-sm); }

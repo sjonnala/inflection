@@ -1,0 +1,570 @@
+{
+  "caseId": "airbnb",
+  "codename": "Waypoint Stays Marketplace",
+  "disguisedIndustry": "Two-sided travel marketplace",
+  "disguisedSubtitle": "A home-stay marketplace whose bookings collapse overnight in a global pandemic",
+  "relativeSpan": "Y0-Y1",
+  "scaleK": 0.2291,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "Q1 2020",
+      "masked": "Y0 Q1"
+    },
+    {
+      "turn": 2,
+      "real": "Q2 2020",
+      "masked": "Y0 Q2"
+    },
+    {
+      "turn": 3,
+      "real": "Q3 2020",
+      "masked": "Y0 Q3"
+    },
+    {
+      "turn": 4,
+      "real": "Q4 2020",
+      "masked": "Y0 Q4"
+    },
+    {
+      "turn": 5,
+      "real": "Q1 2021",
+      "masked": "Y1 Q1"
+    },
+    {
+      "turn": 6,
+      "real": "Q2 2021",
+      "masked": "Y1 Q2"
+    },
+    {
+      "turn": 7,
+      "real": "Q3 2021",
+      "masked": "Y1 Q3"
+    },
+    {
+      "turn": 8,
+      "real": "Q4 2021",
+      "masked": "Y1 Q4"
+    }
+  ],
+  "tellInventory": [
+    "Airbnb",
+    "Brian Chesky",
+    "Chesky",
+    "Joe Gebbia",
+    "Gebbia",
+    "Nathan Blecharczyk",
+    "Blecharczyk",
+    "Superhost",
+    "I'm Flexible",
+    "Airbnb Experiences",
+    "Airbnb Luxe",
+    "HotelTonight",
+    "Silver Lake",
+    "Sixth Street",
+    "Booking.com",
+    "Expedia",
+    "Vrbo",
+    "HomeAway",
+    "Marriott",
+    "Hilton",
+    "San Francisco",
+    "Morgan Stanley",
+    "Goldman Sachs",
+    "Lyft",
+    "Chegg",
+    "Duolingo",
+    "Netflix",
+    "Tesla",
+    "Amazon",
+    "Apple",
+    "Blockbuster",
+    "Nokia",
+    "FedEx",
+    "Uber",
+    "Quibi"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Waypoint Stays Marketplace",
+      "real": "Airbnb",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Two-sided travel marketplace",
+      "real": "Short-term rental and experiences marketplace",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.2291)",
+      "real": "USD millions x 0.2291",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2020",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 Q1 is January to March 2020; fiscal years end in December."
+    },
+    {
+      "masked": "the pandemic",
+      "real": "COVID-19 (WHO pandemic declaration, 11 March 2020)",
+      "kind": "fact"
+    },
+    {
+      "masked": "two investment firms",
+      "real": "Silver Lake and Sixth Street Partners",
+      "kind": "fact"
+    },
+    {
+      "masked": "flexible-date search",
+      "real": "I'm Flexible (24 May 2021 product release)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-2 to FY Y1",
+      "real": "Approximate figures for fiscal 2018 to 2021 (years ended December)",
+      "kind": "disguised",
+      "note": "Revenue and net income are anchored to reported totals; balance sheet lines are design calibration. FY Y1 books are read at the year-end review. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-cuts-2020": {
+      "title": "The central bank cuts its policy rate to 1.00-1.25% and then 0-0.25% within two weeks",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-pandemic": {
+      "title": "The world health body characterizes a new respiratory disease as a pandemic; bookings collapse",
+      "source": "World health body briefing and the company's listing prospectus (verified fact, source named after the reveal)"
+    },
+    "I-host-revolt": {
+      "title": "Hosts protest refunds that leave them unpaid",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-q2-trough": {
+      "title": "April gross nights booked fall 72% from a year earlier, to 8.7M",
+      "source": "Company listing prospectus (verified fact, source named after the reveal)"
+    },
+    "I-city-crackdown": {
+      "title": "Cities tighten short-term rental rules after party incidents",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-q3-profit": {
+      "title": "Y0 Q3 returns to a net profit of {{usd:219.3}} as nearby stays recover",
+      "source": "Company listing prospectus (verified fact, source named after the reveal)"
+    },
+    "L-winter-wave": {
+      "title": "A winter infection wave slows the travel recovery (design pressure)",
+      "source": "Design pressure (not a sourced event)"
+    },
+    "L-vaccines": {
+      "title": "The drug regulator authorizes a first vaccine for emergency use in mid-December; vaccinations spread",
+      "source": "Drug regulator authorization letter (verified fact, source named after the reveal)"
+    },
+    "I-ota-push": {
+      "title": "Online travel agencies pour money into vacation rentals",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-q3-2021": {
+      "title": "Y1 Q3: revenue of {{usd:2237.4}} and net income of {{usd:833.9}}",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "L-omicron": {
+      "title": "The world health body names a new variant of concern late in Y1",
+      "source": "World health body classification (verified fact, source named after the reveal)"
+    },
+    "L-street-review": {
+      "title": "Full-year Y1 results: the Street's verdict on the newly listed company",
+      "source": "Design calibration (the review date is the scenario's horizon)"
+    }
+  },
+  "moves": {
+    "H1": "Cut the non-core bets (hotels, transport, studios, luxury) to refocus on hosts",
+    "H2": "Take {{usd:2000}} of expensive rescue capital now, before the cash runs out",
+    "H3": "Fund host relief and run a humane, transparent restructuring",
+    "H4": "Rebuild search and merchandising around nearby trips and month-long stays",
+    "H5": "Refund guests in full under an extenuating-circumstances policy",
+    "H6": "Cut performance marketing to near zero and lean on direct traffic",
+    "H7": "Cut a quarter of the workforce with generous severance",
+    "H8": "Launch online experiences hosted over video",
+    "H9": "List the shares in the Y0 year-end window",
+    "H10": "Set an enhanced cleaning standard hosts must follow",
+    "H11": "Ship flexible-date search and a redesigned app for open-ended travel",
+    "H12": "Keep every bet and every team; wait for travel to return",
+    "H13": "Spend heavily on brand and paid ads to win back demand fast",
+    "H14": "Side with hosts: refuse pandemic refunds beyond each host's own policy"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The bookings collapse",
+      "briefing": "The world health body characterized a new respiratory disease as a pandemic in mid-March and travel stopped. Gross nights and experiences booked fell 42% from a year earlier in March. The central bank cut to 1.00-1.25% early in the month and to 0-0.25% two weeks later. At month end the company told hosts it would let guests cancel many bookings for a full refund or credit, and set up a {{usd:250}} fund to pay hosts 25% of what they would have received under their own cancellation policies, plus a {{usd:10}} relief fund for its top-rated hosts.",
+      "weakSignals": [
+        "Hosts are angry that guests get refunds while they lose income.",
+        "Many bookings that remain are for stays close to home."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Cash runway",
+          "prompt": "Revenue has nearly stopped. Do we take expensive rescue capital now, before we need it, or wait for better terms?"
+        },
+        {
+          "from": "Head of Community",
+          "subject": "Hosts are revolting",
+          "prompt": "Hosts say the refund policy breaks their trust. How do we support them without breaking guest trust?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Rescue capital and a hard cut",
+      "briefing": "In early April the company announced {{usd:1000}} of debt and equity from two investment firms, then a second {{usd:1000}} term loan; its listing prospectus shows {{usd:2000}} of term loans taken in April. Gross nights and experiences booked fell 72% in April to 8.7 million. In early May the chief executive announced the company would cut nearly 1,900 of about 7,500 staff, about 25%, pause transportation and studios, and reduce hotels and luxury. The prospectus later gives about 1,800.",
+      "weakSignals": [
+        "Bookings recover first for stays within driving distance.",
+        "Longer stays rise as offices close."
+      ],
+      "inbox": [
+        {
+          "from": "Chief executive",
+          "subject": "The cut",
+          "prompt": "We have to cut about a quarter of the company. How do we do it so that those who stay still trust us?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Profit returns",
+      "briefing": "Nearby stays recovered over the summer and the company returned to a net profit of {{usd:219.3}} in the third quarter. For the first nine months of Y0 revenue was {{usd:2520}}, down 32%, with a net loss of {{usd:696.9}}. The company filed to go public in mid-November.",
+      "weakSignals": [
+        "Cities tighten short-term rental rules after party incidents.",
+        "The listing window is open for growth companies."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Listing timing",
+          "prompt": "We could list in December. Investors are hungry, but the pandemic is not over. Go now or wait?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "The listing",
+      "briefing": "The company priced its listing in early December, selling 51.3 million shares for about {{usd:3400}} gross. On its first trading day the shares closed about 113% above the offer price. A winter infection wave slows the recovery. Fourth-quarter revenue was {{usd:859.3}}; full-year Y0 revenue was {{usd:3378.2}}, down 30%, and the net loss was {{usd:4584.7}}, mostly from listing-related stock compensation and warrant charges.",
+      "weakSignals": [
+        "The drug regulator authorizes a first vaccine for emergency use in mid-December.",
+        "Online travel agencies spend to win vacation rentals."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Product",
+          "subject": "What to build next",
+          "prompt": "Guests do not know where they want to go, only that they want to get away. Do we rebuild search around flexibility?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Vaccines and pent-up demand",
+      "briefing": "Vaccinations spread after the first emergency authorization in mid-December. First-quarter revenue was {{usd:887}}. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Searches for summer stays climb.",
+        "Hosts who left during Y0 are slow to return."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Supply",
+          "subject": "Not enough hosts",
+          "prompt": "Demand is coming back faster than hosts. How do we bring hosts back?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Flexible search",
+      "briefing": "The company shipped flexible-date search in its spring product release in late May. Second-quarter revenue was {{usd:1335}}.",
+      "weakSignals": [
+        "Online travel agencies push into vacation rentals.",
+        "Long stays are now a lasting share of nights."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Marketing",
+          "subject": "Paid ads or brand?",
+          "prompt": "Competitors are spending on search ads. Do we spend to match them, or keep leaning on brand and direct traffic?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Record quarter",
+      "briefing": "Third-quarter revenue was {{usd:2237.4}} and net income {{usd:833.9}}, a record. More than 40% of gross nights were within 300 miles of guests' homes, up from 32% two years earlier, and stays of 28 nights or more were 20% of nights, up from 14%.",
+      "weakSignals": [
+        "A new variant is about to appear.",
+        "Investors ask whether the pandemic patterns will last."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "What lasts?",
+          "prompt": "Nearby and long stays drove the recovery. Do we keep building around them as travel returns to normal?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "The Street's review",
+      "briefing": "Fourth-quarter revenue was {{usd:1532.2}} and stays of 28 nights or more were 22% of nights. Full-year Y1 revenue was {{usd:5991.8}} and the net loss {{usd:352}}. The world health body named a new variant of concern in late November. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Investors compare the company with online travel agencies on margin.",
+        "Rate rises are expected next year."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The verdict",
+          "prompt": "The market will judge the restructuring and the product bets on Y1. What is the case that they worked?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "H1": {
+      "assumptions": [
+        "Focus on the core business recovers faster than spreading thin.",
+        "Paused bets can restart later if they still make sense."
+      ],
+      "pattern": "In the Y0 restructuring the company paused transportation and studios and reduced hotels and luxury."
+    },
+    "H2": {
+      "assumptions": [
+        "Expensive capital now beats running out of cash later.",
+        "Lenders will not offer better terms if things get worse."
+      ],
+      "pattern": "The company took {{usd:2000}} of term loans in April of Y0."
+    },
+    "H3": {
+      "assumptions": [
+        "Hosts and staff who are treated fairly come back.",
+        "A transparent cut keeps the trust of those who stay."
+      ],
+      "pattern": "A {{usd:250}} host fund and severance terms set out in the chief executive's memo."
+    },
+    "H4": {
+      "assumptions": [
+        "Guests will travel close to home and stay longer.",
+        "Search that matches how people travel now wins bookings."
+      ],
+      "pattern": "Stays of 28 nights or more rose to 20% of Y1 Q3 nights from 14% two years earlier."
+    },
+    "H5": {
+      "assumptions": [
+        "Guests who get refunds trust the platform later.",
+        "Hosts can be compensated separately."
+      ],
+      "pattern": "Full refunds or credits for many cancelled bookings, with a {{usd:250}} host fund."
+    },
+    "H6": {
+      "assumptions": [
+        "Brand and direct traffic hold up without paid ads.",
+        "Marketing spend buys little when nobody can travel."
+      ],
+      "pattern": "Consumer brands that rely on direct traffic can cut paid ads with less loss of demand."
+    },
+    "H7": {
+      "assumptions": [
+        "A single deep cut is better than repeated small ones.",
+        "Generous severance keeps the employer brand intact."
+      ],
+      "pattern": "Nearly 1,900 of about 7,500 staff, about 25%, per the memo; the prospectus gives about 1,800."
+    },
+    "H8": {
+      "assumptions": [
+        "Guests stuck at home will pay for live experiences online.",
+        "Hosts can earn without travel."
+      ],
+      "pattern": "A virtual version of hosted activities, tested while travel was shut."
+    },
+    "H9": {
+      "assumptions": [
+        "Public investors will reward the recovery story.",
+        "An open window may close."
+      ],
+      "pattern": "The Y0 listing closed its first day about 113% above the offer price."
+    },
+    "H10": {
+      "assumptions": [
+        "Guests need proof that a stay is safe.",
+        "Hosts will follow a clear standard."
+      ],
+      "pattern": "Hotel chains published cleaning standards to reassure guests during the pandemic."
+    },
+    "H11": {
+      "assumptions": [
+        "Guests who do not know where to go still want to book.",
+        "Flexible search spreads demand across more hosts."
+      ],
+      "pattern": "Flexible-date search shipped in the Y1 spring product release."
+    },
+    "H12": {
+      "assumptions": [
+        "Travel will come back soon.",
+        "Keeping the team avoids rehiring costs."
+      ],
+      "pattern": "A short-form streaming start-up kept spending while demand failed to appear."
+    },
+    "H13": {
+      "assumptions": [
+        "Paid ads can restart demand.",
+        "Competitors will cut first."
+      ],
+      "pattern": "Ride-hailing firms spent heavily on marketing to buy growth."
+    },
+    "H14": {
+      "assumptions": [
+        "Hosts are the scarce side of the market.",
+        "Guests will accept the hosts' policies."
+      ],
+      "pattern": "A marketplace that sides with one side in a crisis risks losing the other."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 1,
+      "prompt": "Refunds help guests while hosts lose income; what each side is promised matters."
+    },
+    {
+      "turn": 3,
+      "prompt": "A listing is prepared while the pandemic is not over; how the recovery is described to investors matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-2",
+      "realLabel": "FY2018",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 3651.6,
+        "cogs": 892,
+        "sga": 2698.6,
+        "depreciation": 80,
+        "ebit": -19,
+        "netIncome": -16.9,
+        "cfo": 595.6,
+        "receivables": 2100,
+        "inventory": 0.0,
+        "currentAssets": 7600,
+        "ppe": 330,
+        "securities": 300,
+        "totalAssets": 8500,
+        "payables": 90,
+        "currentLiabilities": 5300,
+        "longTermDebt": 0,
+        "totalLiabilities": 5550,
+        "equity": 2950,
+        "retainedEarnings": -1250,
+        "marketValueEquity": 31000,
+        "shares": 550
+      }
+    },
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2019",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 4805.2,
+        "cogs": 1196.1,
+        "sga": 3992.1,
+        "depreciation": 114,
+        "ebit": -497,
+        "netIncome": -674.3,
+        "cfo": 227.4,
+        "receivables": 2500,
+        "inventory": 0.0,
+        "currentAssets": 9000,
+        "ppe": 450,
+        "securities": 400,
+        "totalAssets": 10500,
+        "payables": 80,
+        "currentLiabilities": 6800,
+        "longTermDebt": 0,
+        "totalLiabilities": 7200,
+        "equity": 3300,
+        "retainedEarnings": -1925,
+        "marketValueEquity": 26000,
+        "shares": 590
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2020",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 3378.2,
+        "cogs": 876,
+        "sga": 5954.2,
+        "depreciation": 138,
+        "ebit": -3590,
+        "netIncome": -4584.7,
+        "cfo": -630.6,
+        "receivables": 1300,
+        "inventory": 0.0,
+        "currentAssets": 8800,
+        "ppe": 400,
+        "securities": 300,
+        "totalAssets": 10491.1,
+        "payables": 80,
+        "currentLiabilities": 5300,
+        "longTermDebt": 1800,
+        "totalLiabilities": 7589.1,
+        "equity": 2902,
+        "retainedEarnings": -6500,
+        "marketValueEquity": 88000,
+        "shares": 600
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2021",
+      "availableFromTurn": 8,
+      "lines": {
+        "revenue": 5991.8,
+        "cogs": 1155.6,
+        "sga": 4269.2,
+        "depreciation": 138,
+        "ebit": 429,
+        "netIncome": -352,
+        "cfo": 1595.5,
+        "receivables": 2700,
+        "inventory": 0.0,
+        "currentAssets": 11500,
+        "ppe": 380,
+        "securities": 2300,
+        "totalAssets": 13708,
+        "payables": 120,
+        "currentLiabilities": 7500,
+        "longTermDebt": 1983,
+        "totalLiabilities": 9931,
+        "equity": 3777,
+        "retainedEarnings": -6900,
+        "marketValueEquity": 106000,
+        "shares": 630
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Airbnb",
+    "realYears": "2020-2021",
+    "realOutcome": 1,
+    "outcomeNote": "Airbnb took $2 billion of rescue loans, cut a quarter of its staff, refocused on hosts, listed in December 2020 and posted record results in 2021 as nearby and long stays drove the recovery.",
+    "sources": [
+      "Airbnb, Inc. Form S-1 and prospectus, 2020 (sec.gov); Airbnb shareholder letters, 2021",
+      "WHO media briefing, 2020-03-11; FDA Pfizer-BioNTech EUA, 2020-12-11; WHO Omicron classification, 2021-11-26",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}
