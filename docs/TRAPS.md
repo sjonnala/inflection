@@ -87,3 +87,13 @@ Real defects that cost fix rounds in PRs #1 to #4, plus the rule that keeps each
 
 - **What happened:** GS-803 added two cases and 20 tests in 10 files failed on literal 13s (track pill labels, result counts, Act counters, the Dev Jump Bar, the Daily Tape pool, the stress and persona bots).
 - **Rule:** a new case touches `campaign`, `domain`, `wave4`, `ui`, `studio.ui`, `campaign.ui`, `panelAndDaily`, `playtest-bot`, `rpg-stress` (add its LOCKED fingerprint) and `stakeholders` tests. Grep `src/test` for the old count before running the suite, and add the case to an Act in `src/domain/campaign.ts`, or the Acts no longer cover the library.
+
+## Short tells match inside ordinary words
+
+- **What happened:** GS-805's Chegg dossier said "sign-ups", and the cross-case gate flagged it because `findLeaks` is whole-word and the hyphen makes "UPS" (a FedEx tell) a word. The same gate reads "#2026" in a Daily Tape sample as a hex color, and words like "federal", "jobs", "prime" or "windows" hit other overlays' tells.
+- **Rule:** run every new overlay and sample string against the union of every registry name and every overlay's `tellInventory` (`ALL_TELLS` in `blindPack2AndCohort.test.ts`), not only its own tells. Reword rather than widen an exception, and build a "#" plus digits literal from a constant so the hex gate never sees it.
+
+## Launching a ?blind= link twice
+
+- **What happened:** an invite opens its dossier from an effect on mount; React StrictMode runs effects twice and a remount runs them again, which would reopen the dossier over a run already in progress.
+- **Rule:** `useBlindLinkLaunch` in `src/app/App.tsx` launches once per store (a WeakSet of store actions). Resolve links only through `resolveBlindLink`, which accepts a codename slug and never a real case id, so a URL can never carry the company.

@@ -102,7 +102,7 @@ export function recordOf(r: BlindReport, caseId: BlindOverlay["caseId"], toolsRu
 const signed = (v: number): string => `${v > 0 ? "+" : ""}${Math.round(v)}`;
 
 /**
- * The spoiler-free share card: codename, bracket, REAL Brier, belief delta, tools run and role. It reads only report
+ * The spoiler-free share card: codename, bracket, REAL Brier, belief delta, tools run, role and identity bet result. It reads only report
  * fields (never overlay.reveal), so the real company name cannot reach it.
  */
 export function shareCard(r: BlindReport, roleTitle: string | null): string {
@@ -115,6 +115,8 @@ export function shareCard(r: BlindReport, roleTitle: string | null): string {
     `REAL Brier ${r.realBrier.toFixed(3)} · belief ${Math.round(r.stancePct)}% to ${Math.round(r.finalPct)}% (${signed(r.beliefDelta)})`,
     `Forensic tools ${grid} ${tools} of 5`,
     `Ethics flags ${r.ethics.count}`,
+    // GS-805: right or wrong only, never the guess itself, so the card stays spoiler-free for the Cohort Compare drawer.
+    `Identity bet ${r.identity.correct === null ? "none" : r.identity.correct ? "correct" : "missed"}`,
   ].join("\n");
 }
 

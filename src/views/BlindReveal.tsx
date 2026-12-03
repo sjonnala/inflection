@@ -4,8 +4,10 @@ import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { BRACKET_LABEL } from "../domain/blindChair";
 import { postureLabel, type BlindReport } from "../engine/blindScoring";
-import { identityOptions, revealView, type RevealView } from "../state/blindSelectors";
+import { blindDossiers, currentBlindAlias, identityOptions, revealView, type RevealView } from "../state/blindSelectors";
+import { CopyInviteButton } from "./BlindInvite";
 import { LedgerReveal } from "./BoardroomPanels";
+import { CohortCompareButton } from "./CohortCompareModal";
 
 const b3 = (v: number): string => v.toFixed(3);
 
@@ -105,13 +107,21 @@ function Percentile({ r, v }: { r: BlindReport; v: RevealView }) {
 }
 
 function Share({ v }: { v: RevealView }) {
+  const s = useGameState();
   const [copied, setCopied] = useState(false);
+  const alias = currentBlindAlias(s);
+  const codename = blindDossiers().find((d) => d.caseId === s.blind?.caseId)?.codename ?? "this dossier";
   return (
     <div className="stack" data-testid="reveal-share">
       <pre className="json share-card" data-testid="share-card">{v.shareText}</pre>
-      <Button size="sm" onClick={() => { void navigator.clipboard?.writeText(v.shareText).then(() => setCopied(true), () => setCopied(false)); }}>
-        {copied ? "Copied" : "Copy share card"}
-      </Button>
+      <div className="row reveal-share__actions">
+        <Button size="sm" onClick={() => { void navigator.clipboard?.writeText(v.shareText).then(() => setCopied(true), () => setCopied(false)); }}>
+          {copied ? "Copied" : "Copy share card"}
+        </Button>
+        {alias && <CopyInviteButton alias={alias} roleId={s.profile.roleId} codename={codename} testId="reveal-invite" />}
+        <CohortCompareButton testId="reveal-cohort" />
+      </div>
+      <p className="muted">The invite link and the share card name only the codename, so a classmate can play the same case blind.</p>
     </div>
   );
 }

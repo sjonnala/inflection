@@ -15,7 +15,7 @@ import { CROSS_EXAM_IDS, CROSS_EXAM_LABEL, INCENTIVE_CARDS, MAX_CROSS_EXAM_PER_T
 import { ACCRUAL_OPTION_IDS, ACCRUAL_OPTIONS, ledgerFilings, ledgerTrustDeltas, pressureEvents, reversalDrag, type AccrualOptionId } from "../engine/accrualLedger";
 import { parseCommand } from "../engine/commandLog";
 import {
-  buildDaily, challengeStrings, dailyBrier, dailyShareCard, liveStreak, previousDate, recordPlay, REAL_OUTCOME, tapePeriods,
+  buildDaily, challengeStrings, dailyBrier, dailyShareCard, liveStreak, previousDate, recordPlay, realOutcomeOf, tapePeriods,
 } from "../engine/dailyTape";
 import { beneishM } from "../engine/forensics";
 import { findLeaks } from "../engine/masking";
@@ -302,7 +302,7 @@ describe("GS-802 Daily Tape", () => {
   });
 
   it("answers by track, in agreement with every Blind Chair overlay's real outcome", () => {
-    for (const id of BLIND_CASE_IDS) expect(REAL_OUTCOME[getScenario(id).archetype]).toBe(BLIND_OVERLAYS[id].reveal.realOutcome);
+    for (const id of BLIND_CASE_IDS) expect(realOutcomeOf(id, getScenario(id).archetype)).toBe(BLIND_OVERLAYS[id].reveal.realOutcome);
   });
 
   it("scores a REAL Brier and shares a spoiler-free card", () => {
