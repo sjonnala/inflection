@@ -1,6 +1,7 @@
 // Field-level parsers for persisted records, and the GS-702 profile slot. Pure: no storage, no clock, never throws.
 // Each parser keeps a valid record and drops a malformed one, so one bad entry never costs the rest of a save.
 import { MAX_FORECASTS, type ForecastEntry } from "../domain/calibration";
+import { blindChairOf, type BlindChairProgress } from "../domain/blindSession";
 import { campaignOf, type CampaignProgress } from "../domain/campaign";
 import { defaultProfile, profileOf, type PlayerProfile } from "../domain/character";
 import { KB_IDS } from "../domain/kb";
@@ -47,6 +48,11 @@ export interface SlotData {
    * every v3 save, golden saves included, loads and round-trips byte-for-byte with no schema bump.
    */
   campaign?: CampaignProgress;
+  /**
+   * GS-801 Blind Chair runs (bracketed calibration records) and Identifying Industries progress. Optional and absent
+   * until first used, exactly like campaign, so SAVE_SCHEMA_VERSION stays 3 and every golden save round-trips unchanged.
+   */
+  blindChair?: BlindChairProgress;
 }
 
 export function emptySlot(slotId: SlotId): SlotData {
@@ -120,5 +126,6 @@ export function slotOf(v: unknown, slotId: SlotId): SlotData {
     calibrationHistory: forecastsOf(v.calibrationHistory),
     drillCounters: countersOf(v.drillCounters),
     ...(isObj(v.campaign) ? { campaign: campaignOf(v.campaign) } : {}),
+    ...(isObj(v.blindChair) ? { blindChair: blindChairOf(v.blindChair) } : {}),
   };
 }

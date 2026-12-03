@@ -343,3 +343,47 @@ pre.json { background: var(--gs-bg); border: 1px solid var(--gs-hairline); borde
 @media (max-width: 639px) {
   .nav { flex-wrap: wrap; justify-content: flex-start; row-gap: var(--gs-space-2); }
 }
+
+/* GS-801 Blind Chair, Forensic Bench and Identifying Industries. Tokens only; every wide table scrolls inside its own
+   wrapper so the page keeps 0px horizontal overflow at 390px. */
+.prose-panel p { margin: 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); }
+.blind-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--gs-space-3); }
+.blind-stats__cell { padding: var(--gs-space-3); background: var(--gs-surface-raised); border-radius: var(--gs-radius-sm); font-size: var(--gs-text-sm); }
+.blind-gate { border-left: 2px solid var(--gs-radical); }
+.blind-gate h3 { margin: 0; }
+.blind-gate__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gs-space-3); }
+.blind-gate__choice { border-radius: var(--gs-radius-sm); display: flex; flex-direction: column; align-items: flex-start; gap: var(--gs-space-1); height: auto; padding: var(--gs-space-3); text-align: left; white-space: normal; }
+.blind-pct { flex-wrap: wrap; }
+.blind-pct input[type="range"] { flex: 1 1 140px; min-width: 120px; min-height: var(--gs-tap); accent-color: var(--gs-ok); }
+.blind-pct__num { width: 7ch; min-width: 0; }
+.blind-trajectory { list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.bench__tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gs-space-3); }
+.bench__tool { min-width: 0; }
+.bench__note { font-size: var(--gs-text-xs); }
+.bench__results { list-style: none; margin: 0; padding: 0; }
+.bench__result { padding: var(--gs-space-2) var(--gs-space-3); border-left: 2px solid var(--gs-ok); background: var(--gs-surface-raised); border-radius: var(--gs-radius-sm); font-size: var(--gs-text-xs); overflow-wrap: anywhere; }
+.filing { border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); padding: var(--gs-space-2) var(--gs-space-3); font-size: var(--gs-text-sm); }
+.filing summary { cursor: pointer; overflow-wrap: anywhere; }
+.filing__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gs-space-3); margin-top: var(--gs-space-3); }
+.filing__list { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.filing__row { display: flex; justify-content: space-between; gap: var(--gs-space-2); font-size: var(--gs-text-xs); }
+.filing__row dt, .filing__row dd { margin: 0; min-width: 0; }
+.reveal__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--gs-space-2); }
+.reveal__step { padding: var(--gs-space-1) var(--gs-space-2); border: 1px solid var(--gs-hairline); border-radius: var(--gs-radius-sm); color: var(--gs-text-muted); font-size: var(--gs-text-xs); }
+.reveal__step--done { color: var(--gs-text-strong); border-color: var(--gs-ok); }
+.reveal__step[aria-current="step"] { background: var(--gs-surface-raised); }
+.reveal h3 { margin: 0; }
+.reveal-sources { margin: 0; padding-left: var(--gs-space-4); font-size: var(--gs-text-xs); overflow-wrap: anywhere; }
+.identity-bet { flex-wrap: wrap; }
+.identity-bet select { min-width: 0; max-width: 100%; }
+.share-card { white-space: pre-wrap; overflow-wrap: anywhere; }
+.translation, .lineup { border-collapse: collapse; width: 100%; font-size: var(--gs-text-xs); }
+.translation th, .translation td, .lineup th, .lineup td { padding: var(--gs-space-1) var(--gs-space-2); border-bottom: 1px solid var(--gs-hairline); text-align: left; vertical-align: top; }
+.translation td { min-width: 12ch; }
+.lineup td { text-align: right; white-space: nowrap; }
+.lineup th[scope="row"] { min-width: 18ch; color: var(--gs-text-muted); font-weight: 400; }
+.lineup__section th[scope="row"] { color: var(--gs-text-strong); font-weight: 500; padding-top: var(--gs-space-3); }
+.lineup__select { min-width: 12ch; max-width: 18ch; font-size: var(--gs-text-xs); }
+.lineup__locked { color: var(--gs-ok); white-space: normal; display: inline-block; min-width: 12ch; text-align: right; }
+.lineup__status { flex-wrap: wrap; }

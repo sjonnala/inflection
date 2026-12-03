@@ -1,0 +1,661 @@
+{
+  "caseId": "nokia",
+  "codename": "Nordic Telecom Systems",
+  "disguisedIndustry": "Mobile handset maker",
+  "disguisedSubtitle": "The unit-share leader in handsets, built on keypads and its own operating system",
+  "relativeSpan": "Y0-Y6",
+  "scaleK": 1.3742,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "2007 (iPhone introduced Jan, on sale Jun)",
+      "masked": "Y0"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2008",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2008 (App Store, first Android phone, GFC)",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2009",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2009",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2010",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 7,
+      "real": "H2 2010 (new CEO)",
+      "masked": "Y3 H2"
+    },
+    {
+      "turn": 8,
+      "real": "H1 2011 (Windows Phone partnership)",
+      "masked": "Y4 H1"
+    },
+    {
+      "turn": 9,
+      "real": "H2 2011",
+      "masked": "Y4 H2"
+    },
+    {
+      "turn": 10,
+      "real": "H1 2012",
+      "masked": "Y5 H1"
+    },
+    {
+      "turn": 11,
+      "real": "H2 2012",
+      "masked": "Y5 H2"
+    },
+    {
+      "turn": 12,
+      "real": "2013 (sale of Devices & Services to Microsoft, Sep 2013)",
+      "masked": "Y6"
+    }
+  ],
+  "tellInventory": [
+    "Nokia",
+    "Apple",
+    "iPhone",
+    "iOS",
+    "Symbian",
+    "S60",
+    "Android",
+    "Google",
+    "Microsoft",
+    "Windows",
+    "Lumia",
+    "MeeGo",
+    "Maemo",
+    "Elop",
+    "Kallasvuo",
+    "Ollila",
+    "Samsung",
+    "Bada",
+    "HTC",
+    "T-Mobile",
+    "G1",
+    "App Store",
+    "Bing",
+    "Ovi",
+    "Espoo",
+    "Finland",
+    "Finnish",
+    "N-series",
+    "EUR",
+    "Blackberry",
+    "RIM"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Nordic Telecom Systems",
+      "real": "Nokia (mobile phones, later Devices & Services)",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Mobile handset maker",
+      "real": "Mobile handset maker",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 1.3742)",
+      "real": "EUR millions x 1.3742",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2007",
+      "kind": "fact",
+      "note": "Relative calendar; the rate sequence is exact."
+    },
+    {
+      "masked": "the touch-screen phone from a computer maker",
+      "real": "Apple iPhone",
+      "kind": "fact"
+    },
+    {
+      "masked": "the search giant's open OS",
+      "real": "Android (Google)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the in-house OS",
+      "real": "Symbian (S60)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the software giant's phone OS",
+      "real": "Windows Phone (Microsoft)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the new flagship line",
+      "real": "Lumia",
+      "kind": "fact"
+    },
+    {
+      "masked": "the in-house touch OS projects",
+      "real": "Maemo and MeeGo",
+      "kind": "fact"
+    },
+    {
+      "masked": "the new CEO from a software company",
+      "real": "Stephen Elop, previously head of Microsoft's Business Division",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-2 to FY Y4",
+      "real": "Approximate group figures for fiscal 2005, 2006, 2009 and 2011",
+      "kind": "disguised",
+      "note": "Design calibration grounded in the company's reported structure (cash-rich, high receivables, R&D in operating costs); verify before reuse."
+    }
+  ],
+  "events": {
+    "L-iphone": {
+      "title": "A computer maker introduces a premium touch-screen phone; it goes on sale mid-year",
+      "source": "Rival's newsroom, Y0 (verified fact, source named after the reveal; effect size is design)"
+    },
+    "L-fed-cuts-2007": {
+      "title": "Rate-setting committee cuts from 5.25% to 4.75%, then 4.50%, then 4.25% across the autumn",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-2008-h1": {
+      "title": "Rate-setting committee cuts to 3.50%, 3.00%, 2.25% and 2.00% in four steps",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-app-store": {
+      "title": "The touch-phone maker's app marketplace passes 10 million downloads in its first weekend with 800+ apps",
+      "source": "Rival's newsroom, Y1 (verified fact, source named after the reveal; effect size is design)"
+    },
+    "L-android-g1": {
+      "title": "The first phone on the search giant's open OS ships on contract with its own app market",
+      "source": "Carrier newsroom, Y1 (verified fact, source named after the reveal; effect size is design)"
+    },
+    "L-gfc-zirp": {
+      "title": "Rate-setting committee cuts to 1.50%, 1.00% and 0-0.25%; handset demand falls in the crisis",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal); demand effect is design"
+    },
+    "L-symbian-acquired": {
+      "title": "The company completes its acquisition of the in-house OS developer; its staff join early next year",
+      "source": "Company newsroom, Y1 (verified fact, source named after the reveal; headcount effect is design)"
+    },
+    "L-zero-rates": {
+      "title": "Rates held at 0-0.25% for years to come",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "I-developer-flight": {
+      "title": "Developers ship for the two rival platforms first; in-house OS apps lag",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    "L-new-ceo": {
+      "title": "Board appoints a new CEO from a large software company's business division",
+      "source": "Company announcement, Y3 (verified fact, source named after the reveal)"
+    },
+    "L-windows-phone": {
+      "title": "Partnership: a software giant's phone OS becomes the company's principal smartphone strategy",
+      "source": "Joint announcement, Y4 (verified fact, source named after the reveal; demand effect is design)"
+    },
+    "I-symbian-cliff": {
+      "title": "In-house OS volumes fall faster than the new partner-OS line can ramp",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    "L-q2-2012": {
+      "title": "Second quarter: net sales {{usd:7500}}; handset operating loss {{usd:474}}; 4 million new-flagship units; smart devices 10.2 million units (-39% y/y)",
+      "source": "Company interim report, Y5 Q2 (verified fact, source named after the reveal; effect size is design)"
+    },
+    "I-android-price-war": {
+      "title": "Open-OS phone makers undercut the mid-range on price",
+      "source": "design calibration (fiction; effect sizes are tuned, not historical)"
+    },
+    "L-microsoft-deal": {
+      "title": "The partner agrees to buy the handset business: {{usd:3790}} plus a {{usd:1650}} patent licence, {{usd:5440}} in total; about 32,000 staff",
+      "source": "Buyer's announcement, Y6 (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "N1": "Ship the search giant's open OS alongside the in-house OS: a dual-OS smartphone line",
+    "N2": "Open one developer ecosystem: single SDK, one store, 70/30 revenue share",
+    "N3": "Reset culture and incentives: reward software, ecosystem and touch-UX metrics over carrier hardware margin",
+    "N4": "Stage-gate a touch-first OS track with explicit kill lines",
+    "N5": "Rebalance the sales mix toward touch smartphones (CVP by segment)",
+    "N6": "Cut overlapping device SKUs and platform teams; redeploy the people",
+    "N7": "Bottom-line-up-front board review with smartphone share and developer metrics",
+    "N8": "Customer discovery on touch-screen jobs to be done",
+    "N9": "Position for premium buyers in the largest carrier market with carrier co-marketing",
+    "N10": "Defend volume with cheaper feature phones in emerging markets",
+    "N11": "Incremental in-house OS upgrades to defend the installed base",
+    "N12": "Global flagship marketing blitz for the premium line",
+    "N13": "Buy an OS start-up or rival handset maker at a premium",
+    "N14": "Go exclusive on the partner OS and phase out the in-house OS"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The touch screen arrives",
+      "briefing": "A computer maker introduces a touch-screen phone early in the year and puts it on sale mid-year at a premium price. The company closes the year with a 40% device market share in the fourth quarter, net sales of {{usd:51100}} and operating profit of {{usd:8000}}. The rate-setting committee cuts from 5.25% to 4.25% across the autumn.",
+      "weakSignals": [
+        "The company ships 18.8 million of about 40.1 million converged devices in the fourth quarter, a lead built on keypads and its in-house OS.",
+        "The touch phone has no third-party app marketplace at launch, so the threat reads as a niche premium phone."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Smartphones",
+          "subject": "Respond to the touch phone?",
+          "prompt": "Our share is at a high. Do we treat touch as a feature for the premium line, or as a new platform?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Rates fall, share holds",
+      "briefing": "The committee cuts four times in the first half, from 4.25% to 2.00%. The company's lead in units holds, but carriers in the largest market are lining up behind touch phones and a search giant's open OS.",
+      "weakSignals": [
+        "Developers ask for one SDK and one store across the company's device families."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Developer Relations",
+          "subject": "Store plan",
+          "prompt": "Developers want one place to sell apps. Do we unify our stores now or after the next in-house OS release?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Apps, an open OS and a crash",
+      "briefing": "The touch-phone maker's app marketplace passes 10 million downloads in its first weekend with more than 800 apps. The first phone on the search giant's open OS ships on contract with its own app market. The committee cuts to 0-0.25% by year end. The company completes its acquisition of the developer of its in-house OS.",
+      "weakSignals": [
+        "The battle is shifting from devices to app catalogues and developer revenue.",
+        "The OS developer's staff join early next year, adding headcount before any new product ships."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Financial Officer",
+          "subject": "Demand shock",
+          "prompt": "Handset demand is falling with the crisis. Do we protect margin or invest in a new platform?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Zero rates, rising rivals",
+      "briefing": "Rates stay at 0-0.25%. Open-OS makers ship more models each quarter, and the touch-phone maker's developers keep compounding its app catalogue. The company's smartphone share is still large but its premium mix is softening.",
+      "weakSignals": [
+        "Mid-range buyers start comparing app counts, not hardware specifications."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Strategy",
+          "subject": "Platform choice",
+          "prompt": "Do we keep one OS, add a second, or license someone else's?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "The touch gap widens",
+      "briefing": "Rates are unchanged at 0-0.25% and will stay there for years. Competitors' touch phones set the user experience bar; the company's touch devices on its in-house OS draw weak reviews.",
+      "weakSignals": [
+        "Carrier partners in the largest market ask for flagship touch devices with marketing support."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Carrier Sales",
+          "subject": "Carrier ask",
+          "prompt": "A major carrier wants an exclusive flagship. Do we commit engineers to a market-specific device?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Developers vote with their time",
+      "briefing": "App developers prioritise the two rival platforms. The next in-house OS release slips, and each delay makes the catalogue gap larger.",
+      "weakSignals": [
+        "Internal teams compete for the same platform roles across three in-house OS projects."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Technology Officer",
+          "subject": "Release slip",
+          "prompt": "The next in-house OS release is late. Do we ship it as is, delay again, or redirect the team?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "A new CEO",
+      "briefing": "The board names a new President and CEO, who previously led a large software company's business division. The organisation braces for a platform decision.",
+      "weakSignals": [
+        "Staff morale tracks rumours of an outside OS partner."
+      ],
+      "inbox": [
+        {
+          "from": "Board Chair",
+          "subject": "First 100 days",
+          "prompt": "The new CEO asks for a clear platform recommendation within months. What do you put in front of the board?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "The partner-OS pivot",
+      "briefing": "The company announces that a software giant's phone OS will be its principal smartphone strategy, with the partner's search and the company's maps at the core of the deal. The joint open letter says the battle is moving from devices to ecosystems.",
+      "weakSignals": [
+        "Buyers and carriers hear that the in-house OS has an end date before the replacement ships."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Sales",
+          "subject": "In-house OS buyers",
+          "prompt": "Carriers are cutting orders for in-house OS phones after the announcement. How do we hold volume until the new line ships?"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "title": "Bridging the gap",
+      "briefing": "The partner-OS line is still ramping. In-house OS volumes fall, and the company must decide how much to spend defending a platform it has already announced it will leave.",
+      "weakSignals": [
+        "Emerging-market feature phones still carry most of the unit volume."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Mobile Phones",
+          "subject": "Feature phone price",
+          "prompt": "Low-cost open-OS phones are reaching our feature-phone price points. Do we cut price or hold margin?"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "title": "Losses widen",
+      "briefing": "Second quarter: group net sales of {{usd:7500}}, a handset operating loss of {{usd:474}}, 4 million new-flagship units and 10.2 million smart-device units, down 39% year on year. Gross cash is {{usd:9400}} and net cash {{usd:4200}}. Handset restructuring charges are expected to reach about {{usd:1800}} by the end of next year.",
+      "weakSignals": [
+        "Basic phones still ship 73.5 million units a quarter, at low prices."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Financial Officer",
+          "subject": "Cash runway",
+          "prompt": "Net cash is {{usd:4200}} and falling. Which programmes do we stop?"
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "title": "Price pressure",
+      "briefing": "Open-OS makers undercut the mid-range. The partner-OS app catalogue lags both rival platforms, and new-flagship volumes depend on price promotions.",
+      "weakSignals": [
+        "Partners ask whether the company will remain an independent handset maker."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Corporate Development",
+          "subject": "Strategic options",
+          "prompt": "The board wants options: stay the course, partner deeper, or sell the devices business. What do you recommend?"
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "title": "The final review",
+      "briefing": "The company sold 7.4 million new-flagship and 53.7 million basic phones in the second quarter. The partner is studying an offer for the handset business, and the board must judge whether an independent plan is still credible.",
+      "weakSignals": [
+        "Any sale would need regulatory approvals and would take months to close."
+      ],
+      "inbox": [
+        {
+          "from": "Board Chair",
+          "subject": "Final review",
+          "prompt": "This is the last board review before a decision on the handset business. Is there a credible independent plan?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "N1": {
+      "assumptions": [
+        "A second OS can ship within two half-years without killing in-house OS revenue.",
+        "Carriers will promote an open-OS model alongside the in-house models."
+      ],
+      "pattern": "A rival handset maker kept its own OS while letting the open OS carry its volume."
+    },
+    "N2": {
+      "assumptions": [
+        "Developers follow reach plus one simple store, not device count alone.",
+        "A single SDK across device families cuts porting cost enough to matter."
+      ],
+      "pattern": "A single app marketplace passed 10 million downloads in its first weekend with more than 800 apps."
+    },
+    "N3": {
+      "assumptions": [
+        "Teams paid on hardware margin will not prioritise software and ecosystem metrics.",
+        "A visible incentive change shifts behaviour within a year."
+      ],
+      "pattern": "Large software firms that re-centred incentives on new services moved their culture within a few years."
+    },
+    "N4": {
+      "assumptions": [
+        "A separate touch-OS track can be killed cleanly if it misses its gates."
+      ],
+      "pattern": "An in-house touch phone that shipped after the platform decision arrived too late to change it."
+    },
+    "N5": {
+      "assumptions": [
+        "Touch smartphones carry higher contribution margin per unit than the feature-phone mix.",
+        "The sales force can shift mix without losing carrier shelf space."
+      ],
+      "pattern": "The leader shipped nearly half of all converged devices on keypads just as touch arrived."
+    },
+    "N6": {
+      "assumptions": [
+        "Overlapping SKUs and platform teams cost more than the volume they protect."
+      ],
+      "pattern": "Late restructuring charges ran into the billions once overlapping teams were finally cut."
+    },
+    "N7": {
+      "assumptions": [
+        "The board acts faster on share and developer metrics than on unit volume."
+      ],
+      "pattern": "Leaders who framed the shift from devices to ecosystems early got earlier board decisions."
+    },
+    "N8": {
+      "assumptions": [
+        "Buyers want touch-first browsing, maps and apps more than keypad speed.",
+        "Discovery can change the roadmap within one product cycle."
+      ],
+      "pattern": "A first touch phone sold at a premium with no app marketplace and still reset buyer expectations."
+    },
+    "N9": {
+      "assumptions": [
+        "Carriers in the largest market decide which phones premium buyers see first."
+      ],
+      "pattern": "The first open-OS phone launched through a single carrier on a two-year contract."
+    },
+    "N10": {
+      "assumptions": [
+        "Emerging-market buyers are price sensitive enough that a cut protects volume."
+      ],
+      "pattern": "Basic phones kept huge unit volumes at falling prices while smart devices shrank."
+    },
+    "N11": {
+      "assumptions": [
+        "The installed base will wait for incremental upgrades instead of switching."
+      ],
+      "pattern": "Smart-device volumes fell by more than a third in a year once the platform aged."
+    },
+    "N12": {
+      "assumptions": [
+        "Marketing can close an app-catalogue gap."
+      ],
+      "pattern": "Heavy promotion moved a few million flagship units a quarter, not tens of millions."
+    },
+    "N13": {
+      "assumptions": [
+        "Buying a platform is faster than building one, and integration risk is manageable."
+      ],
+      "pattern": "Large handset acquisitions later carried billions in write-downs."
+    },
+    "N14": {
+      "assumptions": [
+        "A partner OS can reach third place in ecosystems before in-house volume collapses."
+      ],
+      "pattern": "Announcing an end date for the old platform before the new one shipped cut orders immediately."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 7,
+      "prompt": "Staff and partners hear rumours of a platform switch before the board has decided."
+    },
+    {
+      "turn": 8,
+      "prompt": "Carriers and buyers learn the old platform has an end date while it is still being sold."
+    },
+    {
+      "turn": 10,
+      "prompt": "Restructuring charges and cash burn must be reported to investors while options are still open."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-2",
+      "realLabel": "FY2005",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 34191.0,
+        "cogs": 22209.0,
+        "sga": 6631.0,
+        "depreciation": 712.0,
+        "ebit": 4639.0,
+        "netIncome": 3616.0,
+        "cfo": 4144.0,
+        "receivables": 5374.0,
+        "inventory": 1668.0,
+        "currentAssets": 20145.0,
+        "ppe": 1585.0,
+        "securities": 538.0,
+        "totalAssets": 22452.0,
+        "payables": 3494.0,
+        "currentLiabilities": 9670.0,
+        "longTermDebt": 21.0,
+        "totalLiabilities": 10092.0,
+        "equity": 12155.0,
+        "retainedEarnings": 13154.0,
+        "marketValueEquity": 63470.0,
+        "shares": 4095.0
+      }
+    },
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2006",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 41121.0,
+        "cogs": 27742.0,
+        "sga": 7179.0,
+        "depreciation": 712.0,
+        "ebit": 5488.0,
+        "netIncome": 4306.0,
+        "cfo": 4478.0,
+        "receivables": 5888.0,
+        "inventory": 1554.0,
+        "currentAssets": 22048.0,
+        "ppe": 1602.0,
+        "securities": 288.0,
+        "totalAssets": 22617.0,
+        "payables": 3732.0,
+        "currentLiabilities": 10400.0,
+        "longTermDebt": 69.0,
+        "totalLiabilities": 10557.0,
+        "equity": 12060.0,
+        "retainedEarnings": 11123.0,
+        "marketValueEquity": 63044.0,
+        "shares": 3965.0
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2009",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 40984.0,
+        "cogs": 27720.0,
+        "sga": 10283.0,
+        "depreciation": 1784.0,
+        "ebit": 1197.0,
+        "netIncome": 260.0,
+        "cfo": 3247.0,
+        "receivables": 7981.0,
+        "inventory": 1865.0,
+        "currentAssets": 23613.0,
+        "ppe": 1867.0,
+        "securities": 554.0,
+        "totalAssets": 35738.0,
+        "payables": 4950.0,
+        "currentLiabilities": 15188.0,
+        "longTermDebt": 4432.0,
+        "totalLiabilities": 20989.0,
+        "equity": 13088.0,
+        "retainedEarnings": 10132.0,
+        "marketValueEquity": 33001.0,
+        "shares": 3708.0
+      }
+    },
+    {
+      "label": "FY Y4",
+      "realLabel": "FY2011",
+      "availableFromTurn": 10,
+      "lines": {
+        "revenue": 38659.0,
+        "cogs": 27300.0,
+        "sga": 10870.0,
+        "depreciation": 1562.0,
+        "ebit": -1073.0,
+        "netIncome": -1164.0,
+        "cfo": 1137.0,
+        "receivables": 7181.0,
+        "inventory": 2330.0,
+        "currentAssets": 24999.0,
+        "ppe": 1842.0,
+        "securities": 1012.0,
+        "totalAssets": 36205.0,
+        "payables": 5532.0,
+        "currentLiabilities": 17018.0,
+        "longTermDebt": 3969.0,
+        "totalLiabilities": 22289.0,
+        "equity": 11873.0,
+        "retainedEarnings": 7836.0,
+        "marketValueEquity": 14098.0,
+        "shares": 3710.0
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Nokia Mobile",
+    "realYears": "2007-2013",
+    "realOutcome": 0,
+    "outcomeNote": "On 3 September 2013 Microsoft agreed to buy Nokia's Devices & Services business for EUR 5.44B including a patent licence; the mobile business did not survive as part of an independent Nokia.",
+    "sources": [
+      "Nokia Form 6-K interim reports and annual reports, 2007-2013 (sec.gov)",
+      "news.microsoft.com, 2011-02-11 and 2013-09-03",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

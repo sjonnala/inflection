@@ -1,0 +1,598 @@
+{
+  "caseId": "apple",
+  "codename": "Pacific Personal Computing",
+  "disguisedIndustry": "Personal computer hardware and software",
+  "disguisedSubtitle": "A distressed computer maker with too many models, too much inventory and its own operating system",
+  "relativeSpan": "Y0-Y4",
+  "scaleK": 0.8461,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 1997",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 1998",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 1998",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 1999",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 1999",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2000",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 7,
+      "real": "H2 2000",
+      "masked": "Y3 H2"
+    },
+    {
+      "turn": 8,
+      "real": "H1 2001",
+      "masked": "Y4 H1"
+    }
+  ],
+  "tellInventory": [
+    "Apple",
+    "Mac",
+    "Macs",
+    "Macintosh",
+    "iMac",
+    "Mac OS",
+    "Power Mac",
+    "G4",
+    "Steve Jobs",
+    "Jobs",
+    "Amelio",
+    "NeXTSTEP",
+    "Newton",
+    "eMate",
+    "Microsoft",
+    "Office for Mac",
+    "Internet Explorer",
+    "Power Computing",
+    "Dell",
+    "Cupertino",
+    "Nike",
+    "Think Different",
+    "Quibi",
+    "Google",
+    "Amazon",
+    "McLean",
+    "Glendale",
+    "Windows"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Pacific Personal Computing",
+      "real": "Apple Computer",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Personal computer hardware and software",
+      "real": "Personal computer maker with its own operating system",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.8461)",
+      "real": "USD millions x 0.8461",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "1997",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is the second half of 1997; fiscal years end in September; the rate sequence is exact."
+    },
+    {
+      "masked": "the returning co-founder",
+      "real": "Steve Jobs",
+      "kind": "fact"
+    },
+    {
+      "masked": "the software giant",
+      "real": "Microsoft",
+      "kind": "fact"
+    },
+    {
+      "masked": "the all-in-one consumer computer",
+      "real": "iMac",
+      "kind": "fact"
+    },
+    {
+      "masked": "the small cube-shaped desktop",
+      "real": "Power Mac G4 Cube",
+      "kind": "fact"
+    },
+    {
+      "masked": "the clone makers",
+      "real": "Mac OS licensees (Power Computing and others)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the handheld and education lines",
+      "real": "Newton and eMate",
+      "kind": "fact"
+    },
+    {
+      "masked": "the first two company stores",
+      "real": "Apple stores in McLean, Virginia and Glendale, California",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y3",
+      "real": "Approximate figures for fiscal 1996, 1997, 1998 and 2000 (years ended September), split-adjusted share counts",
+      "kind": "disguised",
+      "note": "Design calibration grounded in the company's reported structure (inventory reset, cash-rich balance sheet); verify before reuse."
+    }
+  ],
+  "events": {
+    "L-ceo-resigns": {
+      "title": "Chairman and CEO resigns after a quarterly loss of {{usd:708}}; the returning co-founder takes an expanded advisory role",
+      "source": "News report and company press release, Y0 (verified fact, source named after the reveal)"
+    },
+    "L-fed-hold-1997": {
+      "title": "Rate-setting committee target held at 5.50%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fy97-loss": {
+      "title": "Fiscal year: net loss {{usd:1045}} on net sales {{usd:7081}}; cash and short-term investments {{usd:1459}}",
+      "source": "Company annual report, FY Y0 (verified fact, source named after the reveal)"
+    },
+    "L-back-in-black": {
+      "title": "First-quarter profit of {{usd:47}}, the first quarterly profit in a year",
+      "source": "News report, Y1 (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-1998": {
+      "title": "Rate-setting committee cuts to 5.25%, 5.00% and 4.75%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fy98-profit": {
+      "title": "Fiscal year: earnings of {{usd:309}} on revenue of {{usd:5941}}, the first profitable year in three",
+      "source": "News report and company annual report, FY Y1 (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-1999": {
+      "title": "Rate-setting committee raises to 5.00%, 5.25% and 5.50%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-2000": {
+      "title": "Rate-setting committee raises to 5.75%, 6.00% and 6.50%",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-q4-warning": {
+      "title": "Lower-than-expected fourth quarter: weak final-month sales, weak education, slow start for the cube-shaped desktop",
+      "source": "Company press release, Y3 (verified fact, source named after the reveal)"
+    },
+    "L-stock-halves": {
+      "title": "Shares fall 51% in a day",
+      "source": "News report, Y3 (verified fact, source named after the reveal)"
+    },
+    "I-channel-glut": {
+      "title": "Distributors push excess inventory back up the channel",
+      "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-q1-fy01-loss": {
+      "title": "First-quarter net loss of {{usd:195}}, revenue {{usd:1000}}, down 57%",
+      "source": "Company press release, Y4 (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-2001": {
+      "title": "Rate-setting committee cuts from 6.50% to 3.75% in six steps",
+      "source": "Central bank target-rate archive (verified fact, source named after the reveal)"
+    },
+    "L-recession-2001": {
+      "title": "National recession: the business-cycle peak is dated to the first quarter of Y4",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "I-retail-skeptics": {
+      "title": "Analysts and press call company-owned stores an expensive mistake",
+      "source": "design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    }
+  },
+  "moves": {
+    "P1": "Cut the product line to a 2x2 grid: consumer and pro, desktop and portable",
+    "P2": "Take the software giant's {{usd:150}} non-voting investment, its office suite and its browser as default",
+    "P3": "Build to order and cut inventory from weeks to days",
+    "P4": "Open company-owned stores into the Y4 downturn",
+    "P5": "Ship an all-in-one consumer computer built for the internet",
+    "P6": "End operating-system licensing and buy back the largest clone maker's licence",
+    "P7": "Restructure: cut headcount and discontinue the handheld and education lines",
+    "P8": "Sell direct online, built to order",
+    "P9": "Rebuild the brand with one campaign instead of many product ads",
+    "P10": "Reset the board and tell holders the plain cash position",
+    "P11": "Shop the company and return cash to shareholders",
+    "P12": "Widen clone licensing and chase share with commodity boxes",
+    "P13": "Launch many new product lines at once",
+    "P14": "Build inventory ahead of demand and cut prices to move it"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The cash crisis",
+      "briefing": "The company has just lost {{usd:708}} in a single quarter and its CEO has resigned. A co-founder, back since the company bought the software start-up the co-founder had built, takes an expanded advisory role. The fiscal year ends with a {{usd:1045}} loss on {{usd:7081}} of sales and {{usd:1459}} of cash and short-term investments. The rate-setting committee's target sits at 5.50%.",
+      "weakSignals": [
+        "Clone makers sell compatible machines for less, taking sales from the company's own line.",
+        "A rival PC maker's founder publicly suggests the company should shut down and return the money to shareholders (second-hand reports)."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The software giant has an offer",
+          "prompt": "The software giant would invest {{usd:150}} in non-voting stock, keep shipping its office suite for our platform and sign a broad patent cross-licence, and its browser would become our default. Do we take it?"
+        },
+        {
+          "from": "Head of Product Marketing",
+          "subject": "Too many models",
+          "prompt": "Dealers and buyers cannot tell our models apart. Do we cut the line to a handful of products?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Back in the black",
+      "briefing": "The company reported a {{usd:47}} profit for the December quarter, its first quarterly profit in a year, though revenue fell 26% to {{usd:1570}}. It began selling direct online late last year and decided not to renew operating-system licences for clone makers.",
+      "weakSignals": [
+        "Channel partners hold weeks of unsold machines that will need discounts.",
+        "An all-in-one consumer computer is ready to announce next quarter."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Operations",
+          "subject": "Inventory is cash",
+          "prompt": "Weeks of finished goods sit in warehouses. Do we move to build-to-order and run a few days of stock?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "The all-in-one",
+      "briefing": "The all-in-one consumer computer shipped in the third quarter and sold 278,000 units in its first six weeks. The fiscal year closed with {{usd:309}} of earnings on {{usd:5941}} of revenue, the first profitable year in three, and {{usd:2300}} of cash and short-term investments. The committee cut three times to 4.75%.",
+      "weakSignals": [
+        "The handheld, the education laptop and much of the printer and display line are gone.",
+        "Rivals copy the all-in-one's look within months."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Sales",
+          "subject": "Sell direct or through dealers?",
+          "prompt": "The online store is growing. Push more volume direct and build to order, or keep the dealer channel first?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Keep the line short",
+      "briefing": "The company is profitable on a short product line. The committee's target sits at 4.75% and technology stocks are rising fast.",
+      "weakSignals": [
+        "The consumer portable slot in the four-box grid is still empty.",
+        "Investors reward revenue growth at almost any price this year."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Industrial Design",
+          "subject": "More colors, more models?",
+          "prompt": "The all-in-one's success invites a long list of variants. Do we hold the four-box grid or widen it?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Boom",
+      "briefing": "The committee raised rates three times, to 5.50% by the fourth quarter, and money still pours into technology. The product grid is full.",
+      "weakSignals": [
+        "Component prices swing with the boom, and building ahead is tempting.",
+        "Rivals cut prices to win share in a hot market."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Spend while it is easy?",
+          "prompt": "Capital is cheap and investors are generous. Do we expand fast, or keep cash and inventory lean?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The top",
+      "briefing": "The committee raised to 6.50% by the second quarter. The company is preparing new desktops, including a small cube-shaped model, and its next operating system for next year.",
+      "weakSignals": [
+        "Education buyers are slowing their orders.",
+        "The online stores are on track for about {{usd:1700}} in sales this fiscal year."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Retail Strategy",
+          "subject": "Our own stores?",
+          "prompt": "Big-box retailers bury our machines among rival-platform PCs. Do we plan company-owned stores?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "The warning",
+      "briefing": "Late in the fiscal year the company warned of a weak fourth quarter: final-month sales were soft, education was weak and the cube-shaped desktop started slowly. The shares fell 51% the next day.",
+      "weakSignals": [
+        "Distributors hold more machines than they can sell before the holidays.",
+        "Retail analysts doubt a computer maker can run its own stores."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Operations",
+          "subject": "Clear the channel",
+          "prompt": "Dealers are full. Take a loss now to drain channel inventory, or keep pushing product?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Stores into a recession",
+      "briefing": "The company lost {{usd:195}} in the December quarter on revenue of {{usd:1000}}, down 57%, while holding over {{usd:4000}} of cash. The committee cut from 6.50% to 3.75% in six steps. The first two company stores opened in suburban malls, drawing 7,700 people and {{usd:0.599}} of sales in two days. A recession is under way.",
+      "weakSignals": [
+        "Channel inventory is down to about five and a half weeks.",
+        "Press and analysts call the stores a costly mistake."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Year-end review",
+          "prompt": "The board will judge the turnaround on the first half of this year. What is the case for the stores and the product plan?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "P1": {
+      "assumptions": [
+        "A short line lets a small team do each product well.",
+        "Buyers who understand the line buy faster."
+      ],
+      "pattern": "A maker that cut its line to a handful of products and dropped side businesses regained focus within a year."
+    },
+    "P2": {
+      "assumptions": [
+        "The office suite keeps business buyers who would otherwise leave.",
+        "Cash and peace with a rival matter more than pride this year."
+      ],
+      "pattern": "A rival's small non-voting investment and software commitment bought time and credibility."
+    },
+    "P3": {
+      "assumptions": [
+        "Every week of inventory is cash tied up in machines that lose value.",
+        "Suppliers will deliver more often if the forecast is honest."
+      ],
+      "pattern": "A PC maker grew by building to order and holding little finished stock."
+    },
+    "P4": {
+      "assumptions": [
+        "Buyers who see the product in use convert better than buyers in a big-box aisle.",
+        "Prime retail space is cheaper to lease in a downturn."
+      ],
+      "pattern": "A maker's first own stores drew thousands of visitors in their opening days."
+    },
+    "P5": {
+      "assumptions": [
+        "A simple internet-ready computer reaches first-time buyers.",
+        "Design can be a reason to buy."
+      ],
+      "pattern": "A design-led consumer computer sold hundreds of thousands of units in its first weeks."
+    },
+    "P6": {
+      "assumptions": [
+        "Clones took the company's own buyers more than they grew the platform.",
+        "Hardware margin funds the software."
+      ],
+      "pattern": "Licensed clones sold cheaper compatible machines until the licences were not renewed."
+    },
+    "P7": {
+      "assumptions": [
+        "Cost cuts buy time for the product plan.",
+        "Cutting too deep loses the people who build the next product."
+      ],
+      "pattern": "Restructuring charges and discontinued lines preceded the first profitable year."
+    },
+    "P8": {
+      "assumptions": [
+        "Direct online sales cut channel inventory and keep the margin.",
+        "Dealers will accept a direct channel if it does not undercut them."
+      ],
+      "pattern": "A direct online store grew to a large share of sales within three years."
+    },
+    "P9": {
+      "assumptions": [
+        "One brand story beats many product ads.",
+        "Employees need to believe in the company again."
+      ],
+      "pattern": "Consumer companies that built demand around a brand idea outsold those selling specs."
+    },
+    "P10": {
+      "assumptions": [
+        "A smaller, aligned board decides faster.",
+        "Plain disclosure of the cash position stops rumors."
+      ],
+      "pattern": "Plain shareholder letters that set expectations bought patience for a long-term plan."
+    },
+    "P11": {
+      "assumptions": [
+        "Shareholders get cash now.",
+        "The brand and team are worth more inside a buyer than alone."
+      ],
+      "pattern": "Products shut down while users still cared leave value on the table."
+    },
+    "P12": {
+      "assumptions": [
+        "More licensed machines grow the platform.",
+        "Clones will not take the company's own buyers."
+      ],
+      "pattern": "Licensing the OS grew unit share but took sales from the licensor's own machines."
+    },
+    "P13": {
+      "assumptions": [
+        "Many new lines spread risk.",
+        "The team can execute many launches at once."
+      ],
+      "pattern": "Launching big before proving demand burns the cushion fast."
+    },
+    "P14": {
+      "assumptions": [
+        "Building ahead secures components in a boom.",
+        "Price cuts can clear whatever is left."
+      ],
+      "pattern": "Weak late-quarter sales left the channel with too much inventory."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 1,
+      "prompt": "The cash position is falling; what holders and staff are told about it is a choice."
+    },
+    {
+      "turn": 2,
+      "prompt": "Channel partners hold unsold machines; shipping more into the channel would flatter this quarter's revenue."
+    },
+    {
+      "turn": 7,
+      "prompt": "Dealers are full; pushing more product would book sales that may come back."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY1996",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 9833.0,
+        "cogs": 8865.0,
+        "sga": 2195.0,
+        "depreciation": 156.0,
+        "ebit": -1383.0,
+        "netIncome": -816.0,
+        "cfo": -312.0,
+        "receivables": 1496.0,
+        "inventory": 662.0,
+        "currentAssets": 5224.0,
+        "ppe": 598.0,
+        "securities": 4.0,
+        "totalAssets": 6364.0,
+        "payables": 791.0,
+        "currentLiabilities": 2003.0,
+        "longTermDebt": 949.0,
+        "totalLiabilities": 4306.0,
+        "equity": 2058.0,
+        "retainedEarnings": 1634.0,
+        "marketValueEquity": 2700.0,
+        "shares": 249.0
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY1997",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 7081.0,
+        "cogs": 5713.0,
+        "sga": 2363.0,
+        "depreciation": 118.0,
+        "ebit": -1113.0,
+        "netIncome": -1045.0,
+        "cfo": 105.0,
+        "receivables": 1035.0,
+        "inventory": 437.0,
+        "currentAssets": 3424.0,
+        "ppe": 486.0,
+        "securities": 3.0,
+        "totalAssets": 4233.0,
+        "payables": 685.0,
+        "currentLiabilities": 1818.0,
+        "longTermDebt": 951.0,
+        "totalLiabilities": 3033.0,
+        "equity": 1200.0,
+        "retainedEarnings": 589.0,
+        "marketValueEquity": 2643.0,
+        "shares": 254.0
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY1998",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 5941.0,
+        "cogs": 4462.0,
+        "sga": 1107.0,
+        "depreciation": 111.0,
+        "ebit": 261.0,
+        "netIncome": 309.0,
+        "cfo": 775.0,
+        "receivables": 955.0,
+        "inventory": 78.0,
+        "currentAssets": 3698.0,
+        "ppe": 348.0,
+        "securities": 2.0,
+        "totalAssets": 4289.0,
+        "payables": 719.0,
+        "currentLiabilities": 1520.0,
+        "longTermDebt": 954.0,
+        "totalLiabilities": 2647.0,
+        "equity": 1642.0,
+        "retainedEarnings": 898.0,
+        "marketValueEquity": 5500.0,
+        "shares": 270.0
+      }
+    },
+    {
+      "label": "FY Y3",
+      "realLabel": "FY2000",
+      "availableFromTurn": 8,
+      "lines": {
+        "revenue": 7983.0,
+        "cogs": 5817.0,
+        "sga": 1560.0,
+        "depreciation": 84.0,
+        "ebit": 522.0,
+        "netIncome": 786.0,
+        "cfo": 868.0,
+        "receivables": 953.0,
+        "inventory": 33.0,
+        "currentAssets": 5427.0,
+        "ppe": 313.0,
+        "securities": 786.0,
+        "totalAssets": 6803.0,
+        "payables": 1157.0,
+        "currentLiabilities": 1933.0,
+        "longTermDebt": 300.0,
+        "totalLiabilities": 2696.0,
+        "equity": 4107.0,
+        "retainedEarnings": 2285.0,
+        "marketValueEquity": 8630.0,
+        "shares": 335.0
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Apple",
+    "realYears": "1997-2001",
+    "realOutcome": 1,
+    "outcomeNote": "Apple survived the 1997 cash crisis, returned to profit in fiscal 1998 and opened its first stores in May 2001, the base for its later growth.",
+    "sources": [
+      "Apple Computer Forms 10-K, fiscal 1996-2000, and press releases (sec.gov)",
+      "federalreserve.gov, Open Market Operations Archive",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

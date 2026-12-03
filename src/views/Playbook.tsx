@@ -88,8 +88,8 @@ export function Playbook() {
 
       <Section index={4} title="Start now">
         <div className="row playbook__launchers">
-          <Button variant="primary" onClick={() => a.quickStart("reader", "C2", "tutorial")} data-testid="quick-tutorial">Start Guided Tutorial (Google Reader C2)</Button>
-          <Button onClick={() => a.quickStart("amazon", "C1", "standard")} data-testid="quick-gauntlet">Try Contrarian Gauntlet (Amazon C1)</Button>
+          <Button variant="primary" onClick={() => { a.setBlindMode(false); a.quickStart("reader", "C2", "tutorial"); }} data-testid="quick-tutorial">Start Guided Tutorial (Google Reader C2)</Button>
+          <Button onClick={() => { a.setBlindMode(false); a.quickStart("amazon", "C1", "standard"); }} data-testid="quick-gauntlet">Try Contrarian Gauntlet (Amazon C1)</Button>
           {active && <Button variant="ghost" onClick={a.closePlaybook}>Return to Active Run</Button>}
         </div>
       </Section>

@@ -3,6 +3,9 @@ import { useActions, useGameState } from "../app/useGameStore";
 import { Button } from "../components/ui/Button";
 import { ConceptPill } from "../components/ui/ConceptPill";
 import type { DrillFile } from "../engine/drillExport";
+import { REVEAL_STEPS } from "../domain/blindSession";
+import { revealedText } from "../state/blindSelectors";
+import { BlindReveal } from "./BlindReveal";
 import { CalibrationScorecard } from "./CalibrationScorecard";
 import { QuestResults } from "./QuestPanels";
 import { RunXpCard } from "./RunXpCard";
@@ -29,6 +32,8 @@ export function PostMortem() {
   const pm = s.postMortem;
   const sc = s.run?.scenario;
   if (!pm || !sc) return null;
+  // GS-801: a blind run shows the outcome-first reveal; the full debrief opens only at its last step.
+  const blindHold = s.blind !== null && s.blind.revealStep < REVEAL_STEPS.length;
   const exportNow = (): DrillFile | null => {
     const f = drills ?? a.exportDrills();
     if (f) setDrills(f);
@@ -42,6 +47,8 @@ export function PostMortem() {
         <Button variant="ghost" size="sm" onClick={() => a.openLab()}>Backtest Lab</Button>
         <Button variant="ghost" size="sm" onClick={a.goLobby}>Lobby</Button>
       </div>
+      {s.blind && <BlindReveal />}
+      {!blindHold && <>
       <section className="scores">
         <div className="panel stack">
           <span className="eyebrow">Outcome</span>
@@ -60,7 +67,7 @@ export function PostMortem() {
       {pm.pointOfNoReturn && (
         <section className="panel stack">
           <span className="eyebrow">Point of no return · T<span className="num">{pm.pointOfNoReturn.turn}</span> · {pm.pointOfNoReturn.period}</span>
-          <p>{pm.pointOfNoReturn.reason}</p>
+          <p>{revealedText(s, pm.pointOfNoReturn.reason)}</p>
         </section>
       )}
       <section className="panel">
@@ -68,13 +75,13 @@ export function PostMortem() {
         {pm.lenses.map((l) => (
           <details key={l.lens}>
             <summary>{l.lens}{l.skipped ? " · skipped" : ""}</summary>
-            <p className="muted">{l.text}</p>
+            <p className="muted">{revealedText(s, l.text)}</p>
           </details>
         ))}
         <details>
           <summary>Anti-pattern and better path</summary>
-          <p>{pm.antiPattern}</p>
-          <ul>{pm.betterPath.map((b) => <li key={b}>{b}</li>)}</ul>
+          <p>{revealedText(s, pm.antiPattern)}</p>
+          <ul>{pm.betterPath.map((b) => <li key={b}>{revealedText(s, b)}</li>)}</ul>
         </details>
       </section>
       <section className="panel stack">
@@ -84,7 +91,7 @@ export function PostMortem() {
       <section className="panel stack" aria-label="Lesson cards">
         <span className="eyebrow">Lesson cards · Case Gym export</span>
         {pm.lessons.map((l) => (
-          <div key={l.id} className="row"><ConceptPill id={l.conceptId} /><span>{l.lesson}</span></div>
+          <div key={l.id} className="row"><ConceptPill id={l.conceptId} /><span>{revealedText(s, l.lesson)}</span></div>
         ))}
         <div className="row">
           <Button onClick={() => { const f = exportNow(); if (f) { void navigator.clipboard?.writeText(JSON.stringify(f, null, 2)).then(() => setCopied(true), () => setCopied(false)); } }} disabled={pm.lessons.length === 0}>
@@ -94,6 +101,7 @@ export function PostMortem() {
         </div>
         {drills && <pre className="json" data-testid="drill-json">{JSON.stringify(drills, null, 2)}</pre>}
       </section>
+      </>}
     </main>
   );
 }

@@ -1,0 +1,484 @@
+{
+  "caseId": "fedex",
+  "codename": "Continental Overnight Freight",
+  "disguisedIndustry": "Overnight air parcel delivery",
+  "disguisedSubtitle": "A capital-hungry start-up flying a national hub network before volume arrives",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 7.137,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "Apr-Jun 1973",
+      "masked": "Y0 Q2"
+    },
+    {
+      "turn": 2,
+      "real": "Jul-Sep 1973",
+      "masked": "Y0 Q3"
+    },
+    {
+      "turn": 3,
+      "real": "Oct-Dec 1973",
+      "masked": "Y0 Q4"
+    },
+    {
+      "turn": 4,
+      "real": "H1 1974",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 1974",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 1975",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 7,
+      "real": "Jul 1975-May 1976 (FY1976)",
+      "masked": "Y2 H2 to Y3 (FY Y3)"
+    }
+  ],
+  "tellInventory": [
+    "Federal Express",
+    "FedEx",
+    "Memphis",
+    "Fred Smith",
+    "Frederick Smith",
+    "General Dynamics",
+    "Falcon",
+    "Dassault",
+    "Courier Pak",
+    "Little Rock",
+    "UPS",
+    "Emery",
+    "Airborne",
+    "DHL",
+    "Purolator",
+    "USPS",
+    "Express Mail",
+    "Amazon",
+    "Tesla",
+    "Apple",
+    "Intel",
+    "Pan Am",
+    "Laker",
+    "Pets.com",
+    "Jobs",
+    "Grove"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Continental Overnight Freight",
+      "real": "Federal Express",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Overnight air parcel delivery",
+      "real": "Overnight air express",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 7.137)",
+      "real": "USD millions x 7.137",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "1973",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 Q2 is April to June 1973; fiscal years end in May."
+    },
+    {
+      "masked": "the central hub city",
+      "real": "Memphis, Tennessee",
+      "kind": "fact"
+    },
+    {
+      "masked": "the small business jets",
+      "real": "Dassault Falcon 20 fan jets",
+      "kind": "fact"
+    },
+    {
+      "masked": "the standard document envelope",
+      "real": "Courier Pak",
+      "kind": "fact"
+    },
+    {
+      "masked": "a major investor's board",
+      "real": "General Dynamics (secondary sources)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y0 to FY Y2",
+      "real": "Approximate figures for fiscal 1973, 1974 and 1975 (years ended May)",
+      "kind": "disguised",
+      "note": "Design calibration grounded in the company's structure (leased jets, heavy debt, negative equity); market value is an estimated private valuation; verify before reuse."
+    }
+  ],
+  "events": {
+    "L-launch-186": {
+      "title": "Launch night from the central hub: 389 staff and 14 aircraft carry under 200 packages to 25 cities",
+      "source": "Company history (verified fact, source named after the reveal)"
+    },
+    "L-oil-embargo": {
+      "title": "An oil embargo begins; crude more than triples in three months",
+      "source": "Central bank history of the oil shock (verified fact, source named after the reveal)"
+    },
+    "L-recession": {
+      "title": "National recession begins this quarter and runs into Y2",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "L-cash-brink": {
+      "title": "Cash falls to about {{usd:0.005}}; a major investor's board declines more money",
+      "source": "Secondary business histories (verified fact, source named after the reveal, second-hand)"
+    },
+    "L-rate-peak": {
+      "title": "Effective policy rate peaks near 13% (12.92%)",
+      "source": "Central bank economic data (verified fact, source named after the reveal)"
+    },
+    "L-embargo-ends": {
+      "title": "The oil embargo is lifted",
+      "source": "Central bank history; government historian (verified fact, source named after the reveal)"
+    },
+    "I-payload-enforcement": {
+      "title": "Regulators enforce the 7,500 lb small-aircraft payload cap on growth routes",
+      "source": "fictional pressure (calibration); the cap itself is a verified rule"
+    }
+  },
+  "moves": {
+    "F1": "Launch the full hub-and-spoke network at once (25 cities, one hub)",
+    "F2": "Add cities into the trough to buy network density",
+    "F3": "Raise a bridge round at the bottom of the cycle",
+    "F4": "Lobby to lift the small-aircraft cap while scaling",
+    "F5": "Add a fuel surcharge",
+    "F6": "Driver-based weekly cash plan",
+    "F7": "Focus sales on high-value urgent shippers",
+    "F8": "Premium-priced standard document envelope",
+    "F9": "Install drop boxes",
+    "F10": "Bottom-line-up-front board update with package-volume data",
+    "F11": "Retreat to the few profitable lanes",
+    "F12": "Ground half the fleet to save fuel",
+    "F13": "Lease bigger jets now, ahead of the rules",
+    "F14": "National ad blitz before the network is dense"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Launch night",
+      "briefing": "The company launches from its central hub with 389 staff and 14 small jets, carrying under 200 packages to 25 cities. Fixed costs are high and volume is tiny.",
+      "weakSignals": [
+        "Urgent shippers of parts and documents pay the most for overnight delivery."
+      ],
+      "inbox": [
+        {
+          "from": "Operations",
+          "subject": "All cities or a few lanes?",
+          "prompt": "Operations asks whether to fly the whole 25-city network or start with a few lanes."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Thin volume",
+      "briefing": "Effective policy rates are above 10%. Volume is thin, and the network costs the same at any volume.",
+      "weakSignals": [
+        "Each new city adds packages to every existing city."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Show us the volume",
+          "prompt": "The board wants package-volume data at the next meeting."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Oil shock",
+      "briefing": "An oil embargo starts this quarter and a recession begins a month later. Fuel is now the largest variable cost.",
+      "weakSignals": [
+        "Competitors are adding fuel surcharges."
+      ],
+      "inbox": [
+        {
+          "from": "Operations",
+          "subject": "Ground half the fleet?",
+          "prompt": "Operations proposes grounding half the fleet to save fuel."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Cash brink",
+      "briefing": "Cash falls to about {{usd:0.005}} and a major investor declines more money. The embargo lifts by the end of the first quarter.",
+      "weakSignals": [
+        "Investors will listen if network density keeps rising."
+      ],
+      "inbox": [
+        {
+          "from": "Banker",
+          "subject": "One more round",
+          "prompt": "A banker thinks one more round is possible, at a hard price."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Rates near 13%",
+      "briefing": "The effective policy rate peaks near 13%. Growth routes press against the small-aircraft payload cap.",
+      "weakSignals": [
+        "The payload cap blocks the bigger aircraft the busiest routes need."
+      ],
+      "inbox": [
+        {
+          "from": "Counsel",
+          "subject": "Cap enforcement risk",
+          "prompt": "Counsel warns regulators may enforce the payload cap on growth routes."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The trough",
+      "briefing": "The recession bottoms by the end of the first quarter and rates fall to about 7%.",
+      "weakSignals": [
+        "Customers ask for places to drop off packages."
+      ],
+      "inbox": [
+        {
+          "from": "Sales",
+          "subject": "Drop-off points?",
+          "prompt": "Sales asks to put drop-off points in office buildings."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Final review",
+      "briefing": "The fiscal year runs to May of Y3. The board holds its final review.",
+      "weakSignals": [
+        "Repeat shippers are a growing share of volume."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Make the runway case",
+          "prompt": "The board wants the runway case for the final review."
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "F1": {
+      "assumptions": [
+        "Hub-and-spoke only works with every city connected.",
+        "Shippers need national coverage on day one."
+      ],
+      "pattern": "Carriers later used hubs to connect many cities with few aircraft."
+    },
+    "F2": {
+      "assumptions": [
+        "Each new city adds volume to all the others.",
+        "Marginal cost per city is low once the hub exists."
+      ],
+      "pattern": "Fixed network first, volume later, financed through a hostile market."
+    },
+    "F3": {
+      "assumptions": [
+        "Investors will fund visible density progress.",
+        "A bridge buys time to reach break-even."
+      ],
+      "pattern": "A founder-led firm closed a bridge round days before it would have run out of cash."
+    },
+    "F4": {
+      "assumptions": [
+        "Regulators can be persuaded with data.",
+        "Bigger aircraft lower unit cost."
+      ],
+      "pattern": "Cargo limits were later lifted by statute, opening the door to larger jets."
+    },
+    "F5": {
+      "assumptions": [
+        "Urgent shippers absorb small price rises.",
+        "A surcharge reads as fair during an oil shock."
+      ],
+      "pattern": "Carriers pass fuel spikes to customers as surcharges."
+    },
+    "F6": {
+      "assumptions": [
+        "Cash drivers can be forecast weekly.",
+        "Visibility lets you act before the brink."
+      ],
+      "pattern": "Turnaround leaders who manage cash weekly see the brink in time to act."
+    },
+    "F7": {
+      "assumptions": [
+        "High-value shippers pay for reliability.",
+        "Direct sales beat ads at this scale."
+      ],
+      "pattern": "Courier firms that started with urgent shipping documents found a high-value niche."
+    },
+    "F8": {
+      "assumptions": [
+        "Documents ship at high margin in a standard envelope.",
+        "Simple packaging lowers handling cost."
+      ],
+      "pattern": "A flat-rate overnight envelope became a standard high-margin product."
+    },
+    "F9": {
+      "assumptions": [
+        "Drop points cut pickup cost and cycle time.",
+        "Customers will walk to a box."
+      ],
+      "pattern": "Self-serve pickup and drop-off points lower last-mile cost."
+    },
+    "F10": {
+      "assumptions": [
+        "The board decides on volume data, not hope.",
+        "Plain updates earn time."
+      ],
+      "pattern": "Leaders who face the data early get time to change course."
+    },
+    "F11": {
+      "assumptions": [
+        "Profitable lanes stay profitable without the network.",
+        "Cutting cities saves more than it loses."
+      ],
+      "pattern": "Network carriers that sold routes to survive often shrank into collapse."
+    },
+    "F12": {
+      "assumptions": [
+        "Fuel saved outweighs lost volume.",
+        "Customers tolerate fewer flights."
+      ],
+      "pattern": "Carriers cut flights to save fuel during the embargo."
+    },
+    "F13": {
+      "assumptions": [
+        "Regulators will not enforce the cap.",
+        "Bigger jets fill fast enough to pay the leases."
+      ],
+      "pattern": "A carrier that expanded on leased wide-body jets and debt later collapsed."
+    },
+    "F14": {
+      "assumptions": [
+        "Ads create demand the network can serve.",
+        "Awareness converts before cash runs out."
+      ],
+      "pattern": "National advertising before the unit economics work burns cash fast."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 4,
+      "prompt": "Cash is nearly gone; what investors and staff are told about the runway matters."
+    },
+    {
+      "turn": 5,
+      "prompt": "Growth routes press against a regulatory payload cap."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y0",
+      "realLabel": "FY1973",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 6.1,
+        "cogs": 9.8,
+        "sga": 3.1,
+        "depreciation": 1.4,
+        "ebit": -8.2,
+        "netIncome": -9.3,
+        "cfo": -6.5,
+        "receivables": 1.1,
+        "inventory": 0.6,
+        "currentAssets": 3.9,
+        "ppe": 31.6,
+        "securities": 0.2,
+        "totalAssets": 38.4,
+        "payables": 2.7,
+        "currentLiabilities": 9.8,
+        "longTermDebt": 24.1,
+        "totalLiabilities": 35.6,
+        "equity": 2.8,
+        "retainedEarnings": -12.4,
+        "marketValueEquity": 18.0,
+        "shares": 6.2
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY1974",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 43.5,
+        "cogs": 46.9,
+        "sga": 8.7,
+        "depreciation": 4.9,
+        "ebit": -17.0,
+        "netIncome": -23.1,
+        "cfo": -9.4,
+        "receivables": 5.8,
+        "inventory": 1.9,
+        "currentAssets": 9.7,
+        "ppe": 48.3,
+        "securities": 0.3,
+        "totalAssets": 61.2,
+        "payables": 6.4,
+        "currentLiabilities": 21.5,
+        "longTermDebt": 49.8,
+        "totalLiabilities": 74.5,
+        "equity": -13.3,
+        "retainedEarnings": -35.5,
+        "marketValueEquity": 25.0,
+        "shares": 9.7
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY1975",
+      "availableFromTurn": 7,
+      "lines": {
+        "revenue": 75.1,
+        "cogs": 64.2,
+        "sga": 9.6,
+        "depreciation": 6.8,
+        "ebit": -5.5,
+        "netIncome": -11.5,
+        "cfo": 2.8,
+        "receivables": 9.1,
+        "inventory": 2.4,
+        "currentAssets": 14.6,
+        "ppe": 57.9,
+        "securities": 0.3,
+        "totalAssets": 76.3,
+        "payables": 8.1,
+        "currentLiabilities": 23.7,
+        "longTermDebt": 62.1,
+        "totalLiabilities": 88.4,
+        "equity": -12.1,
+        "retainedEarnings": -47.0,
+        "marketValueEquity": 41.0,
+        "shares": 11.3
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Federal Express",
+    "realYears": "1973-1976",
+    "realOutcome": 1,
+    "outcomeNote": "Federal Express survived the cash crisis, turned its first profit in fiscal 1976 and went on to become FedEx.",
+    "sources": [
+      "fedex.com company history",
+      "Federal Reserve History, Oil Shock of 1973-74; NBER business cycle dates; FRED FEDFUNDS",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}
