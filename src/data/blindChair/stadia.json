@@ -1,0 +1,561 @@
+{
+  "caseId": "stadia",
+  "codename": "Stratos Cloud Gaming",
+  "disguisedIndustry": "Cloud compute entertainment",
+  "disguisedSubtitle": "A search-and-ads giant streams console-class games from its data centres, with no box under the television",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 1.2847,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H1 2019",
+      "masked": "Y0 H1"
+    },
+    {
+      "turn": 2,
+      "real": "H2 2019",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 3,
+      "real": "H1 2020",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 4,
+      "real": "H2 2020",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 5,
+      "real": "H1 2021",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 6,
+      "real": "H2 2021",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 7,
+      "real": "H1 2022",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 8,
+      "real": "H2 2022 (shutdown Sep 2022, servers off Jan 2023)",
+      "masked": "Y3 H2"
+    }
+  ],
+  "tellInventory": [
+    "Stadia",
+    "Stadia Pro",
+    "Stadia Base",
+    "Founder's Edition",
+    "Premiere Edition",
+    "GDC",
+    "Game Pass",
+    "Game Pass Ultimate",
+    "Xbox",
+    "xCloud",
+    "YouTube",
+    "Phil Harrison",
+    "Jade Raymond",
+    "SG&E",
+    "Stadia Games and Entertainment",
+    "Alphabet",
+    "PlayStation",
+    "PlayStation Now",
+    "Sony",
+    "Nvidia",
+    "GeForce Now",
+    "OnLive",
+    "Immersive Stream",
+    "Crowd Play",
+    "State Share",
+    "Google Play",
+    "Chromecast",
+    "Google",
+    "Ubisoft",
+    "Cyberpunk",
+    "Typhoon Studios",
+    "Montreal"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Stratos Cloud Gaming",
+      "real": "Google Stadia",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Cloud compute entertainment",
+      "real": "Cloud game streaming",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 1.2847)",
+      "real": "USD millions x 1.2847",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2019",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H1 is January to June 2019; fiscal years end in December."
+    },
+    {
+      "masked": "the parent",
+      "real": "Google, inside Alphabet",
+      "kind": "fact"
+    },
+    {
+      "masked": "the industry developer conference",
+      "real": "Game Developers Conference (GDC), San Francisco, 19 March 2019",
+      "kind": "fact"
+    },
+    {
+      "masked": "the parent's video platform",
+      "real": "YouTube",
+      "kind": "fact"
+    },
+    {
+      "masked": "a console maker's bundled library",
+      "real": "Xbox Game Pass Ultimate with cloud gaming (formerly Project xCloud)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the in-house studio group",
+      "real": "Stadia Games and Entertainment (SG&E)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Unit-level books for 2018 to 2021, as if the service were a standalone unit",
+      "kind": "disguised",
+      "note": "The parent never reported this service separately, so every line, including revenue, is design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-gdc-reveal": {
+      "title": "The service is revealed at the industry developer conference: high-resolution, high-frame-rate streaming, with the parent's video platform cited as hundreds of millions of daily game viewers",
+      "source": "Parent company product blog (verified fact, source named after the reveal)"
+    },
+    "L-founders-pricing": {
+      "title": "Pricing set: a premium launch hardware bundle, a monthly subscription tier, and games bought separately; launch in November in 14 countries, free tier promised for next year",
+      "source": "Parent company product blog (verified fact, source named after the reveal)"
+    },
+    "L-fed-cuts-2019": {
+      "title": "The central bank cuts three times to 1.50-1.75%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-launch-reception": {
+      "title": "Launch window: a thin catalogue and early-adopter friction weigh on engagement",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-covid-cuts": {
+      "title": "Emergency cuts to 1.00-1.25% and then 0-0.25%; stay-at-home demand lifts play time",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "I-publisher-holdback": {
+      "title": "Publishers hold back ports until the install base grows",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-xcloud-gamepass": {
+      "title": "A console maker adds cloud play to its bundled game library at no extra cost: 150+ games in 22 countries",
+      "source": "Console maker's news site (verified fact, source named after the reveal)"
+    },
+    "L-zero-rates-2021": {
+      "title": "Rates held at 0-0.25% all year",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-2022-h1": {
+      "title": "The central bank hikes three times to 1.50-1.75%; large technology budgets come under scrutiny",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "I-cost-review": {
+      "title": "A parent-wide efficiency review targets low-traction bets",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fed-hikes-2022-h2": {
+      "title": "The central bank hikes four more times to 4.25-4.50%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "S1": "Price as an all-you-can-play subscription library instead of full-price purchases",
+    "S2": "Open a free tier at launch so no hardware purchase is needed",
+    "S3": "Model serving cost per play hour and set a payback target before scaling",
+    "S4": "Stage-gate the spend against active players, with a named kill line",
+    "S5": "Wind down in-house exclusives and become a platform for partners' catalogues",
+    "S6": "Sell the streaming stack to partners as white-label infrastructure",
+    "S7": "Bundle the service into an existing paid subscription the parent already bills",
+    "S8": "Let viewers on the parent's video platform jump into a game in one click",
+    "S9": "Offer publishers a better revenue share to buy catalogue early",
+    "S10": "Report residual income to the sponsor early, with the bad news first",
+    "S11": "Spend heavily on timed exclusives to pull players onto the platform",
+    "S12": "Build a large in-house studio group to make first-party hits",
+    "S13": "Lead with a premium launch hardware bundle for early adopters",
+    "S14": "Pre-install on smart televisions and partner with carriers for distribution"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The reveal",
+      "briefing": "The parent reveals the service at the industry developer conference: games streamed from its data centres at high resolution and frame rate, with no console needed. Months later it sets pricing: a premium launch hardware bundle, a monthly subscription tier, and games bought separately.",
+      "weakSignals": [
+        "The free tier is deferred to next year, so day-one players must buy the hardware bundle and full-price games."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Business Development",
+          "subject": "Pricing sign-off",
+          "prompt": "Publishers want full-price sales. Players expect a library. Which model do we launch with?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Launch",
+      "briefing": "The service launches in November in 14 countries. The central bank cuts three times this year, to 1.50-1.75%.",
+      "weakSignals": [
+        "Engagement per early adopter is below plan; reviewers focus on catalogue size."
+      ],
+      "inbox": [
+        {
+          "from": "Video platform partnerships lead",
+          "subject": "Click-to-play",
+          "prompt": "We can let viewers jump from a game video into the game. Prioritise it over new exclusives?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Lockdown demand",
+      "briefing": "Rates go to 0-0.25% in March. In April the service opens a free tier with two free months of the paid tier.",
+      "weakSignals": [
+        "Publishers ask for install-base numbers before committing ports."
+      ],
+      "inbox": [
+        {
+          "from": "In-house studio head",
+          "subject": "Studio budget",
+          "prompt": "Our first exclusives need multi-year funding. Commit now or rethink?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "A rival bundles cloud play",
+      "briefing": "In September a console maker adds cloud play to its bundled game library at no extra cost: 150+ games in 22 countries.",
+      "weakSignals": [
+        "A bundled library is now the reference price for cloud play."
+      ],
+      "inbox": [
+        {
+          "from": "Cloud partnerships lead",
+          "subject": "Partner interest",
+          "prompt": "Two partners asked whether they can run their own branded streaming on our stack."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Platform pivot",
+      "briefing": "In February the parent stops investing in exclusive first-party content, citing costs it calls exponentially rising, and refocuses the service as a platform for partners.",
+      "weakSignals": [
+        "Studio closure costs goodwill with players who bought into exclusives."
+      ],
+      "inbox": [
+        {
+          "from": "Finance partner",
+          "subject": "Residual income",
+          "prompt": "Leadership wants residual income by the next review: serving cost, capital charge and partner revenue."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Prove the stack",
+      "briefing": "Rates stay near zero all year. Partners are evaluating the streaming technology for their own products.",
+      "weakSignals": [
+        "Consumer growth is flat; business-to-business conversations are where momentum is."
+      ],
+      "inbox": [
+        {
+          "from": "Developer relations",
+          "subject": "Revenue share",
+          "prompt": "A better revenue share could bring two publishers' back catalogues. Approve?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "The cost of money returns",
+      "briefing": "The central bank starts hiking: 0.25-0.50% in March, 1.50-1.75% by June. Large technology budgets tighten.",
+      "weakSignals": [
+        "Low-traction bets are being listed for review across the parent."
+      ],
+      "inbox": [
+        {
+          "from": "Parent finance",
+          "subject": "Efficiency review",
+          "prompt": "The service is on the review list. Defend with data, or accept the cut?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "The final review",
+      "briefing": "Rates reach 4.25-4.50% by December. This turn ends in the sponsor's final review of the service.",
+      "weakSignals": [
+        "The parent says the streaming technology could serve its other products and industry partners."
+      ],
+      "inbox": [
+        {
+          "from": "General manager",
+          "subject": "Final review deck",
+          "prompt": "Lead with the consumer service, or with the business-to-business streaming offer?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "S1": {
+      "assumptions": [
+        "Players compare total cost of play, not the monthly fee: a fee plus full-price games loses to a bundled library.",
+        "Library breadth matters more than resolution for casual adopters."
+      ],
+      "pattern": "A console maker streamed a 150-game library at no extra cost inside an existing subscription."
+    },
+    "S2": {
+      "assumptions": [
+        "Every free player is a buyer publishers can sell to; install base unlocks catalogue.",
+        "Free play removes the hardware hurdle."
+      ],
+      "pattern": "Free tiers that arrive months after launch reach a market that has already formed its first impression."
+    },
+    "S3": {
+      "assumptions": [
+        "Each concurrent player holds a server-class GPU; cost scales with play hours, not with users.",
+        "Pricing and catalogue must clear serving cost plus acquisition cost within a set payback period."
+      ],
+      "pattern": "Streaming services that price before they know cost per hour often discover that heavy users lose money."
+    },
+    "S4": {
+      "assumptions": [
+        "Commit spend in tranches tied to active players and retention.",
+        "A named kill line set early avoids a late, costly shutdown with refunds."
+      ],
+      "pattern": "Consumer services shut down late often refund hardware and purchases, turning a write-off into a goodwill cost."
+    },
+    "S5": {
+      "assumptions": [
+        "Top-tier game development takes many years and its cost keeps rising.",
+        "Platform value comes from partners' catalogues, not one studio."
+      ],
+      "pattern": "A platform owner closed its studios before they shipped and leaned on partners' games."
+    },
+    "S6": {
+      "assumptions": [
+        "The streaming technology is worth more as infrastructure sold to many partners than as one consumer brand.",
+        "Business revenue does not need a consumer install base."
+      ],
+      "pattern": "Infrastructure built for one consumer product is often relicensed to industry partners once the product ends."
+    },
+    "S7": {
+      "assumptions": [
+        "Bundling moves a new service onto an existing billing relationship (counter-positioning and scale).",
+        "Bundled users engage less per head but raise install base fast."
+      ],
+      "pattern": "A console maker bundled cloud play into an existing subscription at no extra cost."
+    },
+    "S8": {
+      "assumptions": [
+        "Turn the parent's game viewers into players in one click.",
+        "Discovery is the top of the funnel; streaming removes download friction."
+      ],
+      "pattern": "The service's own launch thesis cited the hundreds of millions who watch game videos every day."
+    },
+    "S9": {
+      "assumptions": [
+        "Publishers port when expected revenue per port beats the porting cost.",
+        "A better share is a cheap way to buy catalogue before the install base exists."
+      ],
+      "pattern": "Design comparable from the knowledge base card on competitive dynamics; real share terms were not public."
+    },
+    "S10": {
+      "assumptions": [
+        "Sponsors fund a bet longer when they hear bad news early with a plan.",
+        "Show residual income, not vanity metrics."
+      ],
+      "pattern": "Library case: a loved product killed when its sponsor saw no strategic value."
+    },
+    "S11": {
+      "assumptions": [
+        "Exclusives drive console adoption.",
+        "Cloud players buy convenience, not exclusives, and the spend is sunk."
+      ],
+      "pattern": "The parent itself cited rising content costs when it stopped funding exclusive content."
+    },
+    "S12": {
+      "assumptions": [
+        "In-house hits make a platform.",
+        "Games take years to ship; headcount raises the capital charge immediately."
+      ],
+      "pattern": "An in-house studio group was built and wound down before shipping its exclusive slate."
+    },
+    "S13": {
+      "assumptions": [
+        "Hardware bundles signal commitment and seed early adopters.",
+        "A premium entry price narrows the funnel for a service meant to need no hardware."
+      ],
+      "pattern": "Launch bundles that pair a controller with a streaming device ask buyers to pay before they can play for free."
+    },
+    "S14": {
+      "assumptions": [
+        "Pre-installed apps reach players who never buy a console.",
+        "Carriers market streaming to sell bandwidth."
+      ],
+      "pattern": "Design comparable; specific television and carrier deals were not verified."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 5,
+      "prompt": "Closing the studios affects players who bought into promised exclusives; what is told to them, and when, matters."
+    },
+    {
+      "turn": 8,
+      "prompt": "A final review wants a clear story; how flat consumer numbers are framed against the business pipeline matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2018 (design calibration; no reported segment)",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 1.5,
+        "cogs": 12,
+        "sga": 60,
+        "depreciation": 8.5,
+        "ebit": -79,
+        "netIncome": -79,
+        "cfo": -70,
+        "receivables": 0.2,
+        "inventory": 0.5,
+        "currentAssets": 40,
+        "ppe": 120,
+        "securities": 0,
+        "totalAssets": 180,
+        "payables": 6,
+        "currentLiabilities": 18,
+        "longTermDebt": 0,
+        "totalLiabilities": 22,
+        "equity": 158,
+        "retainedEarnings": -110,
+        "marketValueEquity": 900,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2019 (design calibration; no reported segment)",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 32,
+        "cogs": 58,
+        "sga": 140,
+        "depreciation": 22,
+        "ebit": -188,
+        "netIncome": -188,
+        "cfo": -165,
+        "receivables": 3.5,
+        "inventory": 9,
+        "currentAssets": 70,
+        "ppe": 260,
+        "securities": 0,
+        "totalAssets": 365,
+        "payables": 14,
+        "currentLiabilities": 40,
+        "longTermDebt": 0,
+        "totalLiabilities": 48,
+        "equity": 317,
+        "retainedEarnings": -298,
+        "marketValueEquity": 1100,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2020 (design calibration; no reported segment)",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 68,
+        "cogs": 96,
+        "sga": 210,
+        "depreciation": 41,
+        "ebit": -279,
+        "netIncome": -279,
+        "cfo": -240,
+        "receivables": 7,
+        "inventory": 6,
+        "currentAssets": 85,
+        "ppe": 340,
+        "securities": 0,
+        "totalAssets": 470,
+        "payables": 20,
+        "currentLiabilities": 58,
+        "longTermDebt": 0,
+        "totalLiabilities": 70,
+        "equity": 400,
+        "retainedEarnings": -577,
+        "marketValueEquity": 700,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2021 (design calibration; no reported segment)",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 84,
+        "cogs": 102,
+        "sga": 150,
+        "depreciation": 52,
+        "ebit": -220,
+        "netIncome": -220,
+        "cfo": -175,
+        "receivables": 8,
+        "inventory": 3,
+        "currentAssets": 70,
+        "ppe": 320,
+        "securities": 0,
+        "totalAssets": 430,
+        "payables": 18,
+        "currentLiabilities": 55,
+        "longTermDebt": 0,
+        "totalLiabilities": 66,
+        "equity": 364,
+        "retainedEarnings": -797,
+        "marketValueEquity": 300,
+        "shares": 10
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Google Stadia",
+    "realYears": "2019-2022",
+    "realOutcome": 0,
+    "outcomeNote": "On 2022-09-29 Google announced Stadia would wind down, with play available until 2023-01-18 and full refunds of hardware and game purchases. Google said the streaming technology would go to YouTube, Google Play, AR and industry partners.",
+    "sources": [
+      "blog.google, 'Stadia: a new way to play', 2019-03-19; blog.google, Stadia pricing and Founder's Edition post, 2019-06-06",
+      "blog.google, 'Focusing on Stadia's future as a platform, and winding down SG&E', 2021-02-01; 'A message about Stadia and our long term streaming strategy', 2022-09-29",
+      "news.xbox.com, Xbox Game Pass Ultimate cloud gaming launch, 2020-09-15",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; no reported segment; verify before reuse"
+    ]
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "caseId": "glass",
+  "codename": "OpticSpan Wearables",
+  "disguisedIndustry": "Heads-up consumer optics",
+  "disguisedSubtitle": "A face-worn camera and display from a moonshot lab, revealed before anyone knows who it is for",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 0.7362,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H1 2012 (I/O reveal, 2012-06-27)",
+      "masked": "Y0 H1"
+    },
+    {
+      "turn": 2,
+      "real": "H2 2012",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 3,
+      "real": "H1 2013 (Explorer units ship)",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 4,
+      "real": "H2 2013",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 5,
+      "real": "H1 2014",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 6,
+      "real": "H2 2014",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 7,
+      "real": "H1 2015 (Explorer program closes, January 2015)",
+      "masked": "Y3 H1"
+    }
+  ],
+  "tellInventory": [
+    "Google Glass",
+    "Glass",
+    "Glassware",
+    "Project Glass",
+    "Explorer Edition",
+    "Glass Explorer",
+    "Explorer Program",
+    "Glass at Work",
+    "Glass Enterprise Edition",
+    "Google",
+    "Google X",
+    "Google[x]",
+    "Google I/O",
+    "Hangouts",
+    "Sergey Brin",
+    "Brin",
+    "Babak Parviz",
+    "Parviz",
+    "Astro Teller",
+    "Snapchat",
+    "Snap Spectacles",
+    "HoloLens",
+    "Magic Leap",
+    "Oculus",
+    "Vuzix",
+    "AGCO",
+    "Sutter Health",
+    "H.B. Fuller",
+    "Privacy Caucus"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "OpticSpan Wearables",
+      "real": "Google Glass",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Heads-up consumer optics",
+      "real": "Head-mounted display and camera (smart glasses)",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.7362)",
+      "real": "USD millions x 0.7362",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2012",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H1 is January to June 2012; fiscal years end in December."
+    },
+    {
+      "masked": "the moonshot lab",
+      "real": "Google X (Google[x])",
+      "kind": "fact"
+    },
+    {
+      "masked": "the developer conference reveal",
+      "real": "Google I/O, 27 June 2012, with skydivers streaming over Hangouts",
+      "kind": "fact"
+    },
+    {
+      "masked": "the early-access developer program",
+      "real": "Glass Explorer Program and Explorer Edition",
+      "kind": "fact"
+    },
+    {
+      "masked": "a bipartisan group of lawmakers",
+      "real": "Eight members of the Congressional Bi-partisan Privacy Caucus (secondary report)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Unit-level books for 2011 to 2014, as if the product were a standalone unit",
+      "kind": "disguised",
+      "note": "The parent never reported this product separately, so every line, including revenue, is design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-io-demo": {
+      "title": "The device is demoed live at the parent's developer conference, streaming video from skydivers in mid-air (27 Jun)",
+      "source": "Parent company product blog (verified fact, source named after the reveal)"
+    },
+    "L-zero-rates": {
+      "title": "The policy rate is held at 0-0.25%, with no target changes for years",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "I-ship-slip": {
+      "title": "Early-access units slip; developers wait for hardware",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-privacy-backlash": {
+      "title": "Public privacy backlash: venue bans and questions from lawmakers about recording and face recognition",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-explorer-swap": {
+      "title": "The maker offers a hardware exchange for early-access units bought before 28 Oct",
+      "source": "Maker's support page (verified fact, source named after the reveal)"
+    },
+    "I-battery-heat": {
+      "title": "Battery life and heat limit daily wear",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-x-review": {
+      "title": "The moonshot lab reviews its portfolio of consumer hardware bets",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-explorer-closes": {
+      "title": "The early-access program closes and the product leaves the moonshot lab; 19 Jan is the last day to buy",
+      "source": "Maker's post as quoted by a technology writer (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "G1": "Pivot early to enterprise: surgeons, factories and logistics",
+    "G2": "Privacy by design: visible recording light, capture off by default, no face recognition",
+    "G3": "Stage-gate the hardware: retire battery and heat risk before any consumer push",
+    "G4": "Price for enterprise return with a per-seat software licence",
+    "G5": "Partner with enterprise workflow software makers",
+    "G6": "Customer discovery with frontline workers",
+    "G7": "Bottom-line-up-front review to lab leadership with pilot and unit-cost data",
+    "G8": "Shrink the consumer team and keep a small enterprise core",
+    "G9": "Publish a public etiquette and recording policy with venues",
+    "G10": "Fashion-led consumer push: designer frames and celebrity seeding",
+    "G11": "Widen the premium early-access program and open public sales",
+    "G12": "Scale manufacturing for a mass consumer launch",
+    "G13": "Fund consumer app bounties to seed a third-party app marketplace",
+    "G14": "Add face recognition and always-on capture as headline features"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The skydiving reveal",
+      "briefing": "At the parent's developer conference on 27 June, the device is demoed live, streaming video from skydivers, mountain bikers and rappellers. A secondary report says an early-access developer edition is open for preorder at {{usd:0.0015}} a unit, shipping early next year to attendees in one country. Rates sit at 0-0.25%.",
+      "weakSignals": [
+        "The demo shows what the device can film, not what wearers need it for every day."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Product",
+          "subject": "Who is it for?",
+          "prompt": "The reveal drew huge attention. Do we define a first customer now or let early-access developers show us?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Waiting for hardware",
+      "briefing": "Early-access units are promised for early next year. Developers who paid for preorders have no hardware yet and no clear store or revenue model for apps.",
+      "weakSignals": [
+        "Early testers report short battery life during video capture."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Engineering",
+          "subject": "Ship date",
+          "prompt": "Hardware is close but battery and heat are not where we want them. Ship on time or slip?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Early access in public",
+      "briefing": "Early-access units reach buyers. Eight members of a bipartisan group of lawmakers send the maker eight questions about the device, with replies requested by 14 June (secondary report). Some venues begin turning wearers away.",
+      "weakSignals": [
+        "Bystanders cannot tell when the device is recording."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Policy",
+          "subject": "Privacy letter",
+          "prompt": "Lawmakers want answers on recording and face recognition. What do we commit to?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Hardware exchange",
+      "briefing": "The maker offers early-access buyers who bought before 28 October an exchange for updated hardware, with registration open until 5 February. Units delivered after 2 December are the new version.",
+      "weakSignals": [
+        "Daily wear still runs into battery and heat limits."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Operations",
+          "subject": "Exchange cost",
+          "prompt": "The swap is expensive. Do we fund a wider rollout, or hold volume until the hardware is ready?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Etiquette and enterprise",
+      "briefing": "The maker publishes a list of do's and don'ts for early-access wearers (secondary report). A program for business developers begins in April (secondary report).",
+      "weakSignals": [
+        "Hospitals, factories and warehouses ask for hands-free instructions, not cameras."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Partnerships",
+          "subject": "Enterprise pilots",
+          "prompt": "Enterprise software firms want certified partners. Do we prioritise them over consumer apps?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Portfolio review",
+      "briefing": "The moonshot lab reviews its hardware bets. The consumer launch has no date, and the team must show either a path to a market or a smaller, cheaper plan.",
+      "weakSignals": [
+        "Leadership asks for unit cost, pilot results and a named customer segment."
+      ],
+      "inbox": [
+        {
+          "from": "Head of the moonshot lab",
+          "subject": "Keep, cut or move?",
+          "prompt": "What evidence lets the device survive the review?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Early access closes",
+      "briefing": "On 15 January the maker says the device is graduating from the moonshot lab and closing the early-access program; 19 January is the last day to buy the developer edition (secondary reports quoting the maker's post).",
+      "weakSignals": [
+        "Enterprise customers keep using the device for hands-free work."
+      ],
+      "inbox": [
+        {
+          "from": "Head of the device team",
+          "subject": "What survives?",
+          "prompt": "The consumer program is closing. What do we carry into the next team?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "G1": {
+      "assumptions": [
+        "Frontline workers will pay for hands-free instructions where consumers will not.",
+        "Enterprise buyers accept a camera device inside controlled sites."
+      ],
+      "pattern": "Smart-eyewear makers later named farm equipment, logistics and hospital customers for hands-free work instructions."
+    },
+    "G2": {
+      "assumptions": [
+        "Visible recording cues reduce bystander objections enough to keep venues open.",
+        "Defaults decide behaviour more than written policies do."
+      ],
+      "pattern": "A messaging company's camera glasses showed an outward light whenever they recorded."
+    },
+    "G3": {
+      "assumptions": [
+        "Battery and heat risk can be retired with one more hardware revision."
+      ],
+      "pattern": "Early-access hardware programs often swap first units for a revised build once field data comes in."
+    },
+    "G4": {
+      "assumptions": [
+        "A per-seat licence ties price to measured productivity gains."
+      ],
+      "pattern": "Enterprise wearable vendors pitch faster production times, better quality and lower costs, priced per seat."
+    },
+    "G5": {
+      "assumptions": [
+        "Enterprise workflow vendors can bring customers faster than a direct sales team can."
+      ],
+      "pattern": "Hardware platforms often reach business buyers through certified software partners who own the workflow."
+    },
+    "G6": {
+      "assumptions": [
+        "Frontline workers will name a repeated task worth automating."
+      ],
+      "pattern": "An agricultural equipment maker found hands-free assembly checklists cut errors on its lines."
+    },
+    "G7": {
+      "assumptions": [
+        "Leadership funds bets that show pilots and unit cost, not demos."
+      ],
+      "pattern": "Moonshot units that survive tend to move into the parent's core business once they show paying customers."
+    },
+    "G8": {
+      "assumptions": [
+        "A small enterprise core costs less than the consumer team and keeps the option alive."
+      ],
+      "pattern": "Consumer hardware programs are often closed while a small business edition carries on."
+    },
+    "G9": {
+      "assumptions": [
+        "Clear public rules make venues and bystanders more tolerant."
+      ],
+      "pattern": "Device makers publish etiquette guides when their product unsettles people nearby."
+    },
+    "G10": {
+      "assumptions": [
+        "Fashion and celebrity can make a face-worn camera socially acceptable."
+      ],
+      "pattern": "A messaging company launched low-priced consumer camera glasses with a fashion-led campaign; demand faded after launch."
+    },
+    "G11": {
+      "assumptions": [
+        "Early adopters at a premium price represent a market that will scale."
+      ],
+      "pattern": "Premium developer editions sell to enthusiasts who rarely predict mass demand."
+    },
+    "G12": {
+      "assumptions": [
+        "Consumer demand will absorb mass-produced units at a viable price."
+      ],
+      "pattern": "Head-worn display makers have repeatedly ended sales after mass consumer demand did not arrive."
+    },
+    "G13": {
+      "assumptions": [
+        "Paid bounties create a self-sustaining app marketplace."
+      ],
+      "pattern": "Platforms that pay for early apps often find the apps stop when the payments stop."
+    },
+    "G14": {
+      "assumptions": [
+        "Capture features drive adoption faster than privacy concerns slow it."
+      ],
+      "pattern": "Lawmakers sent a maker of camera eyewear a public list of privacy questions within months of launch."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 3,
+      "prompt": "Lawmakers ask about recording and face recognition; what is committed to bystanders, and what is left unsaid, matters."
+    },
+    {
+      "turn": 6,
+      "prompt": "A portfolio review wants a path to market; how early-access results are presented to leadership matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2011 (design calibration; no reported segment)",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 0.9,
+        "cogs": 1.4,
+        "sga": 6.5,
+        "depreciation": 0.6,
+        "ebit": -7.6,
+        "netIncome": -7.6,
+        "cfo": -6.8,
+        "receivables": 0.1,
+        "inventory": 0.6,
+        "currentAssets": 9.0,
+        "ppe": 4.0,
+        "securities": 0,
+        "totalAssets": 14.5,
+        "payables": 0.8,
+        "currentLiabilities": 2.0,
+        "longTermDebt": 0,
+        "totalLiabilities": 2.6,
+        "equity": 11.9,
+        "retainedEarnings": -12.0,
+        "marketValueEquity": 120,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2012 (design calibration; no reported segment)",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 3.2,
+        "cogs": 4.9,
+        "sga": 14.0,
+        "depreciation": 1.1,
+        "ebit": -16.8,
+        "netIncome": -16.8,
+        "cfo": -15.0,
+        "receivables": 0.4,
+        "inventory": 2.8,
+        "currentAssets": 16.0,
+        "ppe": 7.5,
+        "securities": 0,
+        "totalAssets": 26.0,
+        "payables": 2.1,
+        "currentLiabilities": 4.5,
+        "longTermDebt": 0,
+        "totalLiabilities": 5.5,
+        "equity": 20.5,
+        "retainedEarnings": -28.8,
+        "marketValueEquity": 240,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2013 (design calibration; no reported segment)",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 14.5,
+        "cogs": 16.0,
+        "sga": 22.0,
+        "depreciation": 1.9,
+        "ebit": -25.4,
+        "netIncome": -25.4,
+        "cfo": -21.0,
+        "receivables": 1.8,
+        "inventory": 6.5,
+        "currentAssets": 22.0,
+        "ppe": 9.0,
+        "securities": 0,
+        "totalAssets": 34.0,
+        "payables": 3.8,
+        "currentLiabilities": 8.0,
+        "longTermDebt": 0,
+        "totalLiabilities": 9.5,
+        "equity": 24.5,
+        "retainedEarnings": -54.2,
+        "marketValueEquity": 180,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2014 (design calibration; no reported segment)",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 18.0,
+        "cogs": 17.5,
+        "sga": 24.5,
+        "depreciation": 2.6,
+        "ebit": -26.6,
+        "netIncome": -26.6,
+        "cfo": -24.0,
+        "receivables": 2.6,
+        "inventory": 8.4,
+        "currentAssets": 19.0,
+        "ppe": 8.0,
+        "securities": 0,
+        "totalAssets": 30.0,
+        "payables": 3.5,
+        "currentLiabilities": 8.5,
+        "longTermDebt": 0,
+        "totalLiabilities": 10.0,
+        "equity": 20.0,
+        "retainedEarnings": -80.8,
+        "marketValueEquity": 60,
+        "shares": 10
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Google Glass",
+    "realYears": "2012-2015",
+    "realOutcome": 0,
+    "outcomeNote": "Google closed the Glass Explorer Program in January 2015 and moved Glass out of Google X. The consumer product never launched; an enterprise edition carried on until Google ended its sales on 2023-03-15. Scoring the case as not surviving follows the consumer bet the case is about, and is flagged for the Director.",
+    "sources": [
+      "blog.google, 'Project Glass demo: Hangouts IN Air', 2012-06-27; support.google.com/glass/answer/3501111",
+      "Google Glass post of 2015-01-15 as quoted on daringfireball.net; blog.google, 'Glass Enterprise Edition 2', 2019-05-20",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; no reported segment; verify before reuse"
+    ]
+  }
+}

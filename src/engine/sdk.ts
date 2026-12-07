@@ -6,7 +6,8 @@
 // This is the one engine module that imports src/state: the SDK sits on top of the store, nothing below imports it.
 // GS-801 adds three namespaces on the same store: blindChair, forensics and industries. GS-802 adds panel (C-Suite
 // Panel v2 cross-examination), accruals (the Accrual Reversal Ledger) and dailyTape, plus an injectable clock. GS-805 adds
-// cohort (share-card parsing and Brier ranking) and blindChair.openLink / inviteUrl for ?blind= invites.
+// cohort (share-card parsing and Brier ranking) and blindChair.openLink / inviteUrl for ?blind= invites. GS-806 adds
+// cohort.exportCsv / csvFromText and blindChair.studentHandout / facultyDebrief (Professor Pilot Kit print sheets).
 import { SCENARIO_REGISTRY, type ScenarioMeta } from "../data/registry";
 import {
   AVATAR_CATALOG, ROLE_CATALOG, type AvatarDef, type AvatarId, type PlayerProfile, type RoleDef, type RoleId, type SimulationMode,
@@ -30,7 +31,8 @@ import type { MasterySummary } from "../domain/mastery";
 import type { BlindCaseId, EthicsReason, FilingLines, Posture, Recognition } from "../domain/blindChair";
 import type { BlindSession } from "../domain/blindSession";
 import { blindInviteUrl, type BlindLinkTarget } from "../domain/blindLink";
-import { compareCohort, parseShareCards, SAMPLE_COHORT_TEXT, type CohortParse, type CohortSummary } from "../domain/cohortCompare";
+import { cohortCsvFromText, compareCohort, exportCohortCsv, parseShareCards, SAMPLE_COHORT_TEXT, type CohortEntry, type CohortParse, type CohortSummary } from "../domain/cohortCompare";
+import { facultyDebrief, studentHandout, type FacultyDebrief, type StudentHandout } from "../state/pilotKit";
 import { COLUMN_IDS, type ColumnId, type IndustryId } from "../domain/industryLineup";
 import {
   blindAliasOfCase, blindDossiers, blindStatsOf, filingsView, hoursView, lineupView, revealView, toolCards,
@@ -132,6 +134,10 @@ export interface BlindChairApi {
   openLink(search: string): BlindLinkTarget | null;
   /** GS-805: the spoiler-free invite for a blind-ready case: pageUrl with ?blind=<codename slug>[&role=<roleId>]. */
   inviteUrl(caseId: BlindCaseId, pageUrl: string, roleId?: RoleId | null): string;
+  /** GS-806: the spoiler-free Student Handout for the live blind run (null once the company is named or with no run). */
+  studentHandout(): StudentHandout | null;
+  /** GS-806: the Faculty Debrief answer key, from reveal step 4 (sealed incentives open) onward; null before. */
+  facultyDebrief(): FacultyDebrief | null;
 }
 
 /** GS-801 Forensic Bench: the live run's masked filings and the five tools, paid in Analyst Hours. */
@@ -186,6 +192,10 @@ export interface CohortApi {
   compare(text: string): CohortSummary;
   /** The fictional four-student classroom paste behind the drawer's sample button. */
   sampleText(): string;
+  /** GS-806 Professor Pilot Kit: the cohort as an RFC 4180, formula-safe CSV (header plus one row per valid card). */
+  exportCsv(entries: readonly CohortEntry[], summary: CohortSummary): string;
+  /** Parse, rank and export a paste in one call. */
+  csvFromText(text: string): string;
 }
 
 /** GS-802 Daily Tape: one date-seeded weak-signal call per local calendar day. */
@@ -271,6 +281,8 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
     };
   };
   const blindChair: BlindChairApi = {
+    studentHandout: () => studentHandout(s()),
+    facultyDebrief: () => facultyDebrief(s()),
     listDossiers: () => blindDossiers(),
     startRun(o) {
       if (o.seed !== undefined) actions.setSeed(o.seed);
@@ -349,6 +361,8 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
     parse: (text) => parseShareCards(text),
     compare: (text) => compareCohort(text),
     sampleText: () => SAMPLE_COHORT_TEXT,
+    exportCsv: (entries, summary) => exportCohortCsv(entries, summary),
+    csvFromText: (text) => cohortCsvFromText(text),
   };
   return {
     store,

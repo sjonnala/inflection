@@ -57,16 +57,17 @@ function enterBlind(store: GameStore, id: BlindCaseId): void {
 afterEach(() => cleanup());
 
 describe("GS-801 Lobby", () => {
-  it("badges the ten blind-ready cases and swaps the grid for ten disguised dossiers with no real names (GS-805)", () => {
+  it("badges all fifteen blind-ready cases and swaps the grid for fifteen disguised dossiers with no real names (GS-806)", () => {
     mountApp();
     fireEvent.click(screen.getByTestId("lobby-view-archive"));
     for (const id of BLIND_CASE_IDS) expect(within(screen.getByTestId(`scenario-${id}`)).getByText("BLIND-READY")).toBeTruthy();
-    expect(within(screen.getByTestId("scenario-uber")).queryByText("BLIND-READY")).toBeNull();
+    // GS-806: Pack #3 closes the set, so every archive case now carries the badge (uber was the last unbadged case).
+    expect(within(screen.getByTestId("scenario-uber")).getByText("BLIND-READY")).toBeTruthy();
     fireEvent.click(screen.getByTestId("blind-toggle"));
     expect(screen.getByTestId("blind-toggle").getAttribute("aria-pressed")).toBe("true");
     const grid = screen.getByLabelText("Blind dossiers");
     expect(within(grid).getAllByText("BLIND-READY")).toHaveLength(BLIND_CASE_IDS.length);
-    expect(BLIND_CASE_IDS).toHaveLength(10);
+    expect(BLIND_CASE_IDS).toHaveLength(15);
     for (const n of realNames) expect(grid.textContent).not.toContain(n);
     expect(screen.queryByTestId("scenario-uber")).toBeNull();
     expect(screen.getByTestId("blind-stats-blind").textContent).toContain("runs 0");

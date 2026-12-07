@@ -1,0 +1,83 @@
+/* GS-806 Professor Pilot Kit: the Student Handout and the Faculty Debrief. A sheet is mounted only after its print
+   button is pressed (html.gs-print), hidden on screen, and is the only thing on the page in print preview. Colors,
+   fonts and sizes come from tokens.css. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: var(--gs-print-margin);
+  }
+  html.gs-print,
+  html.gs-print body {
+    background: var(--gs-print-paper);
+    color: var(--gs-print-ink);
+  }
+  html.gs-print body > :not(.print-sheet) {
+    display: none !important;
+  }
+  html.gs-print .print-sheet {
+    display: block;
+    font-family: var(--gs-font-sans);
+    font-size: var(--gs-print-text);
+    line-height: 1.4;
+    color: var(--gs-print-ink);
+    background: var(--gs-print-paper);
+  }
+  .print-sheet h1 {
+    font-size: var(--gs-print-title);
+    margin: 0 0 var(--gs-space-1);
+  }
+  .print-sheet h2 {
+    font-size: var(--gs-print-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: var(--gs-space-4) 0 var(--gs-space-2);
+    border-bottom: 1px solid var(--gs-print-rule);
+    padding-bottom: var(--gs-space-1);
+    break-after: avoid;
+  }
+  .print-sheet p,
+  .print-sheet li {
+    max-width: 65ch;
+  }
+  .print-sheet .print-sheet__meta,
+  .print-sheet .print-sheet__note {
+    color: var(--gs-print-muted);
+    font-size: var(--gs-print-small);
+  }
+  .print-sheet .print-sheet__flag {
+    color: var(--gs-print-accent);
+    font-weight: 600;
+  }
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--gs-print-small);
+    break-inside: auto;
+  }
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    text-align: left;
+    padding: 2pt 4pt;
+    border-bottom: 1px solid var(--gs-print-rule);
+    vertical-align: top;
+  }
+  .print-sheet .num {
+    font-family: var(--gs-font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .print-sheet .print-sheet__keep {
+    break-inside: avoid;
+  }
+  .print-sheet .print-sheet__answer {
+    min-height: 18mm;
+    border-bottom: 1px dashed var(--gs-print-rule);
+  }
+}

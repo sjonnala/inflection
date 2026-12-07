@@ -127,7 +127,7 @@ describe("GS-805 Copy blind invite link", () => {
     fireEvent.click(screen.getByTestId("blind-toggle"));
     const grid = screen.getByLabelText("Blind dossiers");
     const cards = grid.querySelectorAll(".card--dossier");
-    expect(cards).toHaveLength(10);
+    expect(cards).toHaveLength(BLIND_CASE_IDS.length);
     for (const c of Array.from(cards)) {
       expect(c.tagName).toBe("ARTICLE");
       expect(c.querySelectorAll("button button, button a, a button")).toHaveLength(0);

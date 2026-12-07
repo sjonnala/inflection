@@ -253,3 +253,70 @@ export const SAMPLE_COHORT_TEXT = [
   `Inflection · Daily Tape #${SAMPLE_TAPE_DATE} · Brier 0.16 · Streak 4`,
   "Skill [########--]",
 ].join("\n");
+
+// ---------- GS-806 Professor Pilot Kit: cohort CSV export ----------
+
+/** The CSV header row, in column order. */
+export const COHORT_CSV_COLUMNS = [
+  "rank", "participant", "card", "case", "bracket", "real_brier", "vs_cohort_mean", "identity_bet", "forensic_tools", "daily_streak",
+] as const;
+
+/** A text cell a spreadsheet would read as a formula (=, +, -, @, or a leading tab or carriage return). */
+const FORMULA_START = /^[=+\-@\t\r]/;
+
+/**
+ * Makes one free-text cell safe: a leading formula character gets a single quote in front, so a spreadsheet shows the
+ * text instead of running it (OWASP CSV injection guidance). Only text cells pass through here; numbers this module
+ * writes itself are never prefixed, so a negative vs-mean stays a number.
+ */
+export const neutralizeFormula = (text: string): string => (FORMULA_START.test(text) ? `'${text}` : text);
+
+/** RFC 4180 quoting: a cell holding a comma, a double quote, CR or LF is wrapped in quotes, inner quotes doubled. */
+export const csvCell = (value: string): string => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
+
+const textCell = (v: string): string => csvCell(neutralizeFormula(v));
+const numCell = (v: number | null, dp = 3): string => (v === null || !Number.isFinite(v) ? "" : v.toFixed(dp));
+
+function bracketCell(e: CohortEntry): string {
+  if (e.kind === "daily_tape") return "";
+  return e.bracket ?? "";
+}
+
+function betCell(e: CohortEntry): string {
+  if (e.kind === "daily_tape" || e.identityBet === null) return "";
+  return e.identityBet ? "correct" : "missed";
+}
+
+/**
+ * The cohort as an RFC 4180 CSV for a gradebook: one header row, then one row per valid card in leaderboard order
+ * (rank, then paste order). Rows end in CRLF, including the last. Rejected lines are not exported. Pure and total:
+ * an empty cohort gives the header row alone.
+ */
+export function exportCohortCsv(entries: readonly CohortEntry[], summary: CohortSummary): string {
+  const rankOf = new Map(summary.ranked.map((r) => [r.index, r] as const));
+  const rows = [...entries]
+    .map((e) => ({ e, r: rankOf.get(e.index) ?? null }))
+    .sort((a, b) => (a.r?.rank ?? Number.MAX_SAFE_INTEGER) - (b.r?.rank ?? Number.MAX_SAFE_INTEGER) || a.e.index - b.e.index);
+  const lines = [COHORT_CSV_COLUMNS.join(",")];
+  for (const { e, r } of rows) {
+    lines.push([
+      r === null ? "" : String(r.rank),
+      textCell(e.participant),
+      e.kind,
+      textCell(e.caseLabel),
+      bracketCell(e),
+      numCell(e.realBrier),
+      r === null ? "" : numCell(r.vsMean),
+      betCell(e),
+      e.toolsRun === null ? "" : String(e.toolsRun),
+      e.streak === null ? "" : String(e.streak),
+    ].join(","));
+  }
+  return lines.map((l) => `${l}\r\n`).join("");
+}
+
+/** Parse, rank and export in one call. */
+export function cohortCsvFromText(text: string): string {
+  const parsed = parseShareCards(text);
+  return exportCohortCsv(parsed.entries, summarizeCohort(parsed));
+}

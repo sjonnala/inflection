@@ -1,0 +1,738 @@
+{
+  "caseId": "reader",
+  "codename": "Clearwire Feed Labs",
+  "disguisedIndustry": "Syndication and reader infrastructure",
+  "disguisedSubtitle": "A loved feed-reading product inside a large internet platform's experimental incubator",
+  "relativeSpan": "Y0-Y8",
+  "scaleK": 3.4719,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2005",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2006",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2006",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2007",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2007",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2008",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 7,
+      "real": "H2 2008",
+      "masked": "Y3 H2"
+    },
+    {
+      "turn": 8,
+      "real": "H1 2009",
+      "masked": "Y4 H1"
+    },
+    {
+      "turn": 9,
+      "real": "H2 2009",
+      "masked": "Y4 H2"
+    },
+    {
+      "turn": 10,
+      "real": "H1 2010",
+      "masked": "Y5 H1"
+    },
+    {
+      "turn": 11,
+      "real": "H2 2010",
+      "masked": "Y5 H2"
+    },
+    {
+      "turn": 12,
+      "real": "H1 2011",
+      "masked": "Y6 H1"
+    },
+    {
+      "turn": 13,
+      "real": "H2 2011",
+      "masked": "Y6 H2"
+    },
+    {
+      "turn": 14,
+      "real": "H1 2012",
+      "masked": "Y7 H1"
+    },
+    {
+      "turn": 15,
+      "real": "H2 2012",
+      "masked": "Y7 H2"
+    },
+    {
+      "turn": 16,
+      "real": "H1 2013",
+      "masked": "Y8 H1"
+    }
+  ],
+  "tellInventory": [
+    "Google Reader",
+    "Google",
+    "Google Labs",
+    "Google Buzz",
+    "Google+",
+    "Google Plus",
+    "Gmail",
+    "FeedBurner",
+    "AdSense",
+    "AdSense for Feeds",
+    "OpenSocial",
+    "Bloglines",
+    "NewsGator",
+    "Feedly",
+    "Digg",
+    "Twitter",
+    "Facebook",
+    "News Feed",
+    "iPhone",
+    "App Store",
+    "Apple",
+    "Mountain View",
+    "Larry Page",
+    "Brian Shih",
+    "Mihai Parparita",
+    "Chris Wetherell",
+    "Google Takeout",
+    "Flickr",
+    "Pinterest",
+    "Flipboard"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Clearwire Feed Labs",
+      "real": "Google Reader",
+      "kind": "disguised",
+      "note": "The codename borrows the name of a real, unrelated wireless carrier; it is a fictional label here."
+    },
+    {
+      "masked": "Syndication and reader infrastructure",
+      "real": "Web feed (RSS and Atom) reader",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 3.4719)",
+      "real": "USD millions x 3.4719",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2005",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2005; fiscal years end in December."
+    },
+    {
+      "masked": "the parent platform",
+      "real": "Google",
+      "kind": "fact"
+    },
+    {
+      "masked": "the experimental incubator",
+      "real": "Google Labs",
+      "kind": "fact"
+    },
+    {
+      "masked": "a large social network's ranked social stream",
+      "real": "Facebook News Feed, launched 5 September 2006",
+      "kind": "fact"
+    },
+    {
+      "masked": "a feed-analytics and feed-advertising company",
+      "real": "FeedBurner, acquired by Google in June 2007",
+      "kind": "fact"
+    },
+    {
+      "masked": "a touch-screen smartphone with a full browser",
+      "real": "Apple iPhone, on sale 29 June 2007",
+      "kind": "fact"
+    },
+    {
+      "masked": "the social layer inside the webmail product",
+      "real": "Google Buzz in Gmail, launched 9 February 2010",
+      "kind": "fact"
+    },
+    {
+      "masked": "the best-known rival feed reader",
+      "real": "Bloglines (shutdown announced 10 September 2010)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the company-wide social network",
+      "real": "Google+ (field trial from 28 June 2011)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Unit-level books for 2004 to 2007, as if the product were a standalone unit",
+      "kind": "disguised",
+      "note": "The parent never reported this product separately, so every line, including revenue, is design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-newsfeed": {
+      "title": "A large social network puts a ranked social stream on every member's home page (5 Sep)",
+      "source": "Business press report (verified fact, source named after the reveal)"
+    },
+    "L-feedburner": {
+      "title": "The parent platform acquires a feed-analytics and feed-advertising company",
+      "source": "Acquired company's own records (verified fact, source named after the reveal)"
+    },
+    "L-iphone": {
+      "title": "A touch-screen smartphone with a full web browser goes on sale at the end of June",
+      "source": "Device maker's newsroom (verified fact, source named after the reveal)"
+    },
+    "L-appstore": {
+      "title": "The leading touch-screen phone opens a third-party app marketplace (10 Jul)",
+      "source": "Device maker's newsroom (verified fact, source named after the reveal)"
+    },
+    "L-gfc": {
+      "title": "The central bank cuts its policy rate to 0-0.25% in December; the online ad market contracts",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-buzz": {
+      "title": "The parent launches a social sharing layer inside its webmail product (9 Feb)",
+      "source": "Parent company product blog (verified fact, source named after the reveal)"
+    },
+    "L-bloglines": {
+      "title": "The best-known rival feed reader announces it will shut down (10 Sep)",
+      "source": "Technology press report (verified fact, source named after the reveal)"
+    },
+    "L-gplus": {
+      "title": "The parent starts a field trial of a company-wide social network (28 Jun)",
+      "source": "Technology press report (verified fact, source named after the reveal)"
+    },
+    "L-fewer-arrows": {
+      "title": "The parent says it will back fewer products and closes its experimental incubator",
+      "source": "Search industry press report (verified fact, source named after the reveal)"
+    },
+    "L-afs-end": {
+      "title": "The parent ends its feed advertising program for publishers (3 Dec)",
+      "source": "Acquired company's own records (verified fact, source named after the reveal)"
+    },
+    "I-opensocial": {
+      "title": "Pull engineers to a cross-company social apps standard",
+      "source": "Former product manager's account (verified fact, source named after the reveal)"
+    },
+    "I-buzz": {
+      "title": "Pull engineers to the webmail social layer",
+      "source": "Former product manager's account (verified fact, source named after the reveal)"
+    },
+    "I-gplus-pull": {
+      "title": "Pull the team to build the company-wide social network",
+      "source": "Former product manager's account (verified fact, source named after the reveal)"
+    },
+    "I-sharing": {
+      "title": "Replace native sharing with the company-wide social network's sharing",
+      "source": "Technology press report (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "M1": "Official API and developer program",
+    "M2": "A premium tier for power users",
+    "M3": "Publisher revenue share through the parent's feed advertising program",
+    "M4": "Value instrumentation: report the traffic the reader sends to the parent's other products",
+    "M5": "Interest-graph pitch",
+    "M7": "Offer the reader as a social pilot",
+    "M8": "Mobile-first push",
+    "M9": "Power-user and publisher council",
+    "M10": "Opt-in social defaults",
+    "M11": "Product-market fit and retention study",
+    "M12": "Staged bet with its own kill switch",
+    "M13": "Exit option: spin-out, sale or open handoff",
+    "M14": "Graceful shutdown plan"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Incubator launch",
+      "briefing": "The feed reader is a small product inside the parent platform's experimental incubator. Feed reading is a power-user habit, and every incubator bet will be asked what it is worth to the parent.",
+      "weakSignals": [
+        "Your most active users star and share far more than casual readers: an interest graph is forming."
+      ],
+      "inbox": [
+        {
+          "from": "Incubator program review",
+          "subject": "What is the reader worth?",
+          "prompt": "Leadership wants a one-page answer on the reader's value to the parent before the next planning cycle."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Power users arrive",
+      "briefing": "Usage grows by word of mouth among bloggers and publishers. Outside developers start building on the reader's undocumented endpoints.",
+      "weakSignals": [
+        "Requests from third-party apps are hitting endpoints you never published."
+      ],
+      "inbox": [
+        {
+          "from": "Developer community",
+          "subject": "Can we get an official API?",
+          "prompt": "Several app makers ask for a supported API and say they will build on the reader either way."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Feeds go social",
+      "briefing": "On 5 September a large social network puts a ranked social stream in front of millions. The idea of a feed is going mainstream.",
+      "weakSignals": [
+        "Users ask to see what their friends are reading."
+      ],
+      "inbox": [
+        {
+          "from": "Product council",
+          "subject": "Should the reader chase social?",
+          "prompt": "The council asks whether the reader should add social features or stay a reading tool."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Distribution shifts",
+      "briefing": "In June the parent acquires a feed-analytics and feed-advertising company, and a touch-screen smartphone with a full browser goes on sale at the end of the month. Feeds now have a publisher business and a new screen.",
+      "weakSignals": [
+        "Mobile sessions are small but rising every month."
+      ],
+      "inbox": [
+        {
+          "from": "Feed advertising team",
+          "subject": "Joint publisher tools?",
+          "prompt": "The newly acquired feed advertising team proposes joint tools that show publishers their reader audience."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "A revenue question",
+      "briefing": "The central bank starts cutting rates and markets wobble. Planning wants every product to show a line it contributes.",
+      "weakSignals": [
+        "Publishers keep asking how many subscribers the reader gives them."
+      ],
+      "inbox": [
+        {
+          "from": "Finance partner",
+          "subject": "Where is the revenue line?",
+          "prompt": "Finance asks what revenue or measurable value the reader produces for the parent."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The social pull",
+      "briefing": "Credit markets are under stress and the policy rate is at 2.25%. Leadership is hunting for social bets and eyeing your engineers.",
+      "weakSignals": [
+        "Your strongest engineers are being recruited by internal social projects."
+      ],
+      "inbox": [
+        {
+          "from": "Engineering director",
+          "subject": "Lend two engineers to a social standard",
+          "prompt": "A director wants two of the reader's engineers for a cross-company social apps standard this half."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Crisis and the app marketplace",
+      "briefing": "The leading touch-screen phone opens a third-party app marketplace on 10 July. In December the central bank cuts to 0-0.25% and the ad market contracts.",
+      "weakSignals": [
+        "Third-party phone feed readers sync through the reader's servers."
+      ],
+      "inbox": [
+        {
+          "from": "Budget review",
+          "subject": "Justify every head",
+          "prompt": "The recession budget review asks you to defend each role on the team."
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Pull to a new social product",
+      "briefing": "The recession deepens. A new social product inside the parent's webmail wants experienced engineers, and the reader's team is a target.",
+      "weakSignals": [
+        "Shared-item activity keeps rising even with a thin team."
+      ],
+      "inbox": [
+        {
+          "from": "Social team",
+          "subject": "Request for the reader's engineers",
+          "prompt": "The team building the webmail social product asks for the reader's engineers."
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "title": "Recovery, thin team",
+      "briefing": "Markets start to recover but the reader runs on a skeleton crew. A headcount review is on the calendar.",
+      "weakSignals": [
+        "Your logs show the reader sending steady traffic into the parent's search and other products."
+      ],
+      "inbox": [
+        {
+          "from": "Planning",
+          "subject": "Headcount review scheduled",
+          "prompt": "Planning will review the reader's headcount next quarter and wants the case in writing."
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "title": "The webmail social layer launches",
+      "briefing": "On 9 February the parent launches a social sharing layer inside its webmail product. Social is now a company priority.",
+      "weakSignals": [
+        "The social layer draws privacy complaints about its default sharing settings."
+      ],
+      "inbox": [
+        {
+          "from": "Social layer team",
+          "subject": "Pipe shared items into the social layer",
+          "prompt": "The social layer team asks the reader to feed shared items into it by default."
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "title": "A rival exits",
+      "briefing": "On 10 September the best-known rival feed reader announces it will shut down, and its users look for a new home. Leadership wants a team for a new company-wide social network.",
+      "weakSignals": [
+        "Sign-ins from the rival's former users spike."
+      ],
+      "inbox": [
+        {
+          "from": "Social network staffing",
+          "subject": "Move the team",
+          "prompt": "Leadership asks to move most of the reader's engineers to the company-wide social network."
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "title": "The social network's field trial",
+      "briefing": "The company-wide social network starts its field trial on 28 June. Executive metrics now count social actions.",
+      "weakSignals": [
+        "The reader's power users debate what the new network means for sharing."
+      ],
+      "inbox": [
+        {
+          "from": "Executive sponsor",
+          "subject": "Adopt the network's buttons",
+          "prompt": "An executive asks the reader to adopt the network's endorse button and friend circles."
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "title": "Fewer bets",
+      "briefing": "In July the parent says it will back fewer products and closes its experimental incubator. Native sharing is slated to move to the company-wide social network.",
+      "weakSignals": [
+        "Power-user forums organise against losing native sharing."
+      ],
+      "inbox": [
+        {
+          "from": "Product lead",
+          "subject": "Sharing moves to the network",
+          "prompt": "Product leadership plans to replace native sharing with the company-wide network's sharing this autumn."
+        }
+      ]
+    },
+    {
+      "turn": 14,
+      "title": "Maintenance mode",
+      "briefing": "The reader runs in maintenance mode with a minimal team. Usage is still large but slowly falling.",
+      "weakSignals": [
+        "Usage declines slowly but remains in the millions."
+      ],
+      "inbox": [
+        {
+          "from": "Planning",
+          "subject": "End-state plan",
+          "prompt": "Planning asks what the reader's end state is: grow, sell, hand off or retire."
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "title": "Feed advertising ends",
+      "briefing": "On 3 December the parent ends its feed advertising program for publishers. The last publisher money path tied to feeds is gone.",
+      "weakSignals": [
+        "Publishers ask where feed monetisation goes next."
+      ],
+      "inbox": [
+        {
+          "from": "Finance partner",
+          "subject": "No revenue line left",
+          "prompt": "Finance notes that the reader no longer has any revenue line attached."
+        }
+      ]
+    },
+    {
+      "turn": 16,
+      "title": "Spring review",
+      "briefing": "The annual review of which products to keep is here. This is the final check on the reader's future.",
+      "weakSignals": [
+        "No executive sponsor has defended the reader in a review this year."
+      ],
+      "inbox": [
+        {
+          "from": "Vice president",
+          "subject": "Make the case or plan the exit",
+          "prompt": "A vice president asks for either a funded case to keep the reader or a clean exit plan."
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "M1": {
+      "assumptions": [
+        "Developers already build on unofficial endpoints, so demand exists.",
+        "An official API grows reach without growing your headcount."
+      ],
+      "pattern": "A microblogging network's open API grew its ecosystem fast; tighter rules years later pushed many developers away."
+    },
+    "M2": {
+      "assumptions": [
+        "A small share of heavy users will pay for power features.",
+        "The parent will let a free product charge a premium."
+      ],
+      "pattern": "A photo-sharing community kept its heaviest users funded with a paid tier on a free product."
+    },
+    "M3": {
+      "assumptions": [
+        "Publishers value subscriber counts and feed ad revenue.",
+        "A revenue line survives headcount reviews better than usage does."
+      ],
+      "pattern": "A feed advertising program did pay publishers for years, then its owner ended it."
+    },
+    "M4": {
+      "assumptions": [
+        "The reader's traffic into the parent's other products can be measured.",
+        "Leadership funds what it can see in its own metrics."
+      ],
+      "pattern": "A popular feed reader with no measured value to its owner was shut down."
+    },
+    "M5": {
+      "assumptions": [
+        "The shared-items graph signals real interest, not just friendship.",
+        "A sponsor backs a staged plan more readily than a vision."
+      ],
+      "pattern": "A visual bookmarking network built a large business on what people collect rather than who they know."
+    },
+    "M7": {
+      "assumptions": [
+        "Leadership wants social proof points.",
+        "The reader's sharers are a ready test cohort."
+      ],
+      "pattern": "A social layer bolted onto a webmail product with untested defaults drew a privacy backlash within days."
+    },
+    "M8": {
+      "assumptions": [
+        "Mobile reading will grow with touch-screen phones and app marketplaces.",
+        "A small team can ship a good mobile client."
+      ],
+      "pattern": "A tablet magazine app turned feeds into a mobile-first reading product and grew fast."
+    },
+    "M9": {
+      "assumptions": [
+        "Your loudest users predict what the wider base will want.",
+        "Publishers will help with features that raise their subscribers."
+      ],
+      "pattern": "A link-voting site's redesign ignored its power users and drove many of them to a rival."
+    },
+    "M10": {
+      "assumptions": [
+        "Users trust products that ask before they share.",
+        "Opt-in lowers reach early but cuts backlash risk."
+      ],
+      "pattern": "A social network's opt-out sharing of members' purchases caused a backlash and the feature was withdrawn."
+    },
+    "M11": {
+      "assumptions": [
+        "Retention of heavy users proves need better than total sign-ins do.",
+        "Evidence moves a sponsor more than anecdote."
+      ],
+      "pattern": "A survey asking how disappointed users would be without a product became a standard fit signal for startups."
+    },
+    "M12": {
+      "assumptions": [
+        "Success lines set in advance keep the sponsor's trust.",
+        "Owning the kill decision buys time to hit them."
+      ],
+      "pattern": "A retailer's smartphone launched at full scale without staged gates and ended in a large write-down."
+    },
+    "M13": {
+      "assumptions": [
+        "Someone outside the parent values the reader's users.",
+        "A handoff costs less trust than a hard shutdown."
+      ],
+      "pattern": "A web portal sold its social bookmarking service to new owners instead of shutting it down."
+    },
+    "M14": {
+      "assumptions": [
+        "Data export and notice protect the parent's trust.",
+        "A clean exit keeps the lessons and the people."
+      ],
+      "pattern": "Self-serve data export made a platform's later product shutdowns less damaging."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 10,
+      "prompt": "A social layer wants shared items piped in by default; what users are told about who sees their reading matters."
+    },
+    {
+      "turn": 16,
+      "prompt": "A shutdown is weighed for a product millions still use; how much notice and data export users get matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2004 (design calibration; no reported segment)",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 1.6,
+        "cogs": 0.9,
+        "sga": 2.4,
+        "depreciation": 0.3,
+        "ebit": -2.0,
+        "netIncome": -2.0,
+        "cfo": -1.6,
+        "receivables": 0.3,
+        "inventory": 0,
+        "currentAssets": 1.2,
+        "ppe": 1.1,
+        "securities": 0,
+        "totalAssets": 3.0,
+        "payables": 0.2,
+        "currentLiabilities": 0.6,
+        "longTermDebt": 0,
+        "totalLiabilities": 0.9,
+        "equity": 2.1,
+        "retainedEarnings": -2.6,
+        "marketValueEquity": 12,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2005 (design calibration; no reported segment)",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 4.1,
+        "cogs": 1.9,
+        "sga": 4.6,
+        "depreciation": 0.5,
+        "ebit": -2.9,
+        "netIncome": -2.9,
+        "cfo": -2.2,
+        "receivables": 0.7,
+        "inventory": 0,
+        "currentAssets": 2.0,
+        "ppe": 1.8,
+        "securities": 0,
+        "totalAssets": 4.6,
+        "payables": 0.3,
+        "currentLiabilities": 0.9,
+        "longTermDebt": 0,
+        "totalLiabilities": 1.3,
+        "equity": 3.3,
+        "retainedEarnings": -5.5,
+        "marketValueEquity": 30,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2006 (design calibration; no reported segment)",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 9.7,
+        "cogs": 3.6,
+        "sga": 6.8,
+        "depreciation": 0.8,
+        "ebit": -1.5,
+        "netIncome": -1.5,
+        "cfo": -0.6,
+        "receivables": 1.6,
+        "inventory": 0,
+        "currentAssets": 3.4,
+        "ppe": 2.6,
+        "securities": 0,
+        "totalAssets": 7.0,
+        "payables": 0.5,
+        "currentLiabilities": 1.4,
+        "longTermDebt": 0,
+        "totalLiabilities": 1.9,
+        "equity": 5.1,
+        "retainedEarnings": -7.0,
+        "marketValueEquity": 55,
+        "shares": 10
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2007 (design calibration; no reported segment)",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 15.2,
+        "cogs": 5.1,
+        "sga": 8.4,
+        "depreciation": 1.1,
+        "ebit": 0.6,
+        "netIncome": 0.4,
+        "cfo": 1.5,
+        "receivables": 2.6,
+        "inventory": 0,
+        "currentAssets": 4.8,
+        "ppe": 3.2,
+        "securities": 0,
+        "totalAssets": 9.1,
+        "payables": 0.7,
+        "currentLiabilities": 1.9,
+        "longTermDebt": 0,
+        "totalLiabilities": 2.4,
+        "equity": 6.7,
+        "retainedEarnings": -6.6,
+        "marketValueEquity": 70,
+        "shares": 10
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Google Reader",
+    "realYears": "2005-2013",
+    "realOutcome": 0,
+    "outcomeNote": "Google announced in March 2013 that it would retire Google Reader, citing declining usage and a focus on fewer products, and switched it off on 1 July 2013. The product never had its own revenue line or an executive sponsor in the end.",
+    "sources": [
+      "Official Google Blog, 'A second spring of cleaning', 2013-03-13",
+      "The Next Web, 2013-03-14 (former product manager's account); TechCrunch 2011-06-28 and 2011-10-20",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; no reported segment; verify before reuse"
+    ]
+  }
+}

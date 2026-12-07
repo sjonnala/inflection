@@ -40,6 +40,16 @@
   --gs-avatar-steel: var(--gs-muted);
   --gs-avatar-vermilion: var(--gs-vermilion);
   --gs-avatar-paper: var(--gs-paper);
+  /* Print (GS-806 Professor Pilot Kit): dark ink on white paper, so a handout costs no toner on backgrounds. */
+  --gs-print-paper: #FFFFFF;
+  --gs-print-ink: var(--gs-obsidian);
+  --gs-print-muted: var(--gs-ash);
+  --gs-print-rule: var(--gs-muted);
+  --gs-print-accent: var(--gs-vermilion);
+  --gs-print-text: 10pt;
+  --gs-print-small: 8.5pt;
+  --gs-print-title: 16pt;
+  --gs-print-margin: 14mm;
 
   /* Type: Geist + Geist Mono, tabular numbers everywhere */
   --gs-font-sans: "Geist", "Geist Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
