@@ -1,0 +1,623 @@
+{
+  "caseId": "tesla",
+  "codename": "Voltline Automotive Inc.",
+  "disguisedIndustry": "Electric mobility manufacturing",
+  "disguisedSubtitle": "A cash-starved electric car start-up trying to reach a mass-market sedan through a financial crisis",
+  "relativeSpan": "Y0-Y5",
+  "scaleK": 11.83,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2008",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2009",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2009",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2010",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2010",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2011",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 7,
+      "real": "H2 2011",
+      "masked": "Y3 H2"
+    },
+    {
+      "turn": 8,
+      "real": "H1 2012",
+      "masked": "Y4 H1"
+    },
+    {
+      "turn": 9,
+      "real": "H2 2012",
+      "masked": "Y4 H2"
+    },
+    {
+      "turn": 10,
+      "real": "H1 2013",
+      "masked": "Y5 H1"
+    }
+  ],
+  "tellInventory": [
+    "Tesla",
+    "Tesla Motors",
+    "Elon Musk",
+    "Musk",
+    "Martin Eberhard",
+    "Eberhard",
+    "JB Straubel",
+    "Straubel",
+    "Ze'ev Drori",
+    "Roadster",
+    "Model S",
+    "Model X",
+    "Supercharger",
+    "Superchargers",
+    "Fremont",
+    "NUMMI",
+    "Palo Alto",
+    "Daimler",
+    "Toyota",
+    "Panasonic",
+    "Aabar",
+    "Abu Dhabi",
+    "Solyndra",
+    "Department of Energy",
+    "Detroit",
+    "General Motors",
+    "Chrysler",
+    "SolarCity",
+    "SpaceX",
+    "Chegg",
+    "Duolingo",
+    "Netflix",
+    "Airbnb",
+    "Amazon",
+    "Apple",
+    "Blockbuster",
+    "Nokia",
+    "FedEx",
+    "Uber",
+    "Quibi",
+    "Google Reader"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Voltline Automotive Inc.",
+      "real": "Tesla Motors",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Electric mobility manufacturing",
+      "real": "Electric vehicle manufacturing",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 11.83)",
+      "real": "USD millions x 11.83",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2008",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2008; fiscal years end in December."
+    },
+    {
+      "masked": "the launch sports car",
+      "real": "Tesla Roadster",
+      "kind": "fact"
+    },
+    {
+      "masked": "the sedan",
+      "real": "Model S",
+      "kind": "fact"
+    },
+    {
+      "masked": "the idle joint-venture plant",
+      "real": "NUMMI, Fremont, California",
+      "kind": "fact"
+    },
+    {
+      "masked": "the government energy loan",
+      "real": "U.S. Department of Energy ATVM loan, about $465 million",
+      "kind": "fact"
+    },
+    {
+      "masked": "the free fast chargers",
+      "real": "Supercharger network (first six stations, 24 September 2012)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Approximate figures for fiscal 2007 to 2010 (years ended December)",
+      "kind": "disguised",
+      "note": "Revenue and net loss are anchored to reported totals where public; the private-era books (FY Y-1 to FY Y1) are a design calibration of internal accounts, and market value is an estimated private valuation. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-cuts-2008": {
+      "title": "The central bank cuts its policy rate from 2.00% to 1.50% and 1.00%, then to a 0-0.25% range",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-gfc": {
+      "title": "Recession: the business-cycle dating committee announces that the expansion peaked last winter",
+      "source": "Business-cycle dating committee (verified fact, source named after the reveal)"
+    },
+    "I-supplier-squeeze": {
+      "title": "Suppliers demand cash up front as the auto sector wobbles",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-auto-bankruptcies": {
+      "title": "Two of the three big domestic automakers file for bankruptcy protection",
+      "source": "Regulatory filings and treasury testimony (verified fact, source named after the reveal)"
+    },
+    "I-battery-recall": {
+      "title": "Quality fixes and battery-cost overruns hit the launch sports car (design pressure)",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-nummi-closes": {
+      "title": "The nearby joint-venture auto plant ends vehicle production",
+      "source": "Automaker press release (verified fact, source named after the reveal)"
+    },
+    "I-short-attack": {
+      "title": "Short sellers bet against the stock ahead of the sedan launch",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-solar-loan-failure": {
+      "title": "A solar maker with a government energy loan guarantee ceases operations and files for bankruptcy; congressional hearings on the loan follow",
+      "source": "Inspector general report and hearing record (verified fact, source named after the reveal)"
+    },
+    "L-sedan-deliveries": {
+      "title": "The first sedans are delivered at the company's own factory",
+      "source": "Company press release (verified fact, source named after the reveal)"
+    },
+    "I-dealer-suits": {
+      "title": "Auto dealer associations sue to stop company-owned stores",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-cash-crunch": {
+      "title": "A slow production ramp burns cash faster than the plan",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-street-review": {
+      "title": "Y5 Q1 results: the Street's verdict on the sedan and the loan",
+      "source": "Design calibration (the review date is the scenario's horizon)"
+    }
+  },
+  "moves": {
+    "T1": "Buy the idle joint-venture auto plant, with a large foreign automaker as partner",
+    "T2": "Sell direct through company stores and build a free fast-charging network",
+    "T3": "Stage the risk: fund the sedan from sports-car sales and drivetrain contracts, freeze its scope",
+    "T4": "Close the {{usd:465}} government energy loan and match it with private equity",
+    "T5": "Close an insider-led bridge round before year end",
+    "T6": "Sell a minority stake to a foreign automaker with a battery supply deal",
+    "T7": "Cut burn: layoffs, close a satellite office, defer non-core work",
+    "T8": "List the shares in the Y2 window",
+    "T9": "Sell battery packs and drivetrains to other automakers",
+    "T10": "Take refundable sedan reservations as a demand test and working capital",
+    "T11": "Sell the company to an incumbent automaker",
+    "T12": "Sign franchise dealers instead of opening company stores",
+    "T13": "Build a greenfield factory and launch three models at once",
+    "T14": "Cut prices below cost to chase volume before battery costs fall"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Crisis and a new chief executive",
+      "briefing": "The company shipped its first sports car early in the year. In mid-autumn it changed chief executive, cut about 60 staff, closed a satellite engineering office and pushed back the sedan. Weeks later it announced a {{usd:40}} convertible financing commitment from major investors. The central bank cut from 2.00% to 1.50% and 1.00% in the autumn, then to a 0-0.25% range in December. The company lost {{usd:82.8}} in Y0.",
+      "weakSignals": [
+        "Suppliers ask for cash up front as the auto sector wobbles.",
+        "Each sports car still costs more to build than planned."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Weeks of cash",
+          "prompt": "Cash covers only a few months. Do we close an insider bridge before year end, cut harder, or both?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Incumbents fall, a partner arrives",
+      "briefing": "Two of the three big domestic automakers filed for bankruptcy protection in the spring. The company unveiled its sedan in March at a price of about {{usd:0.0499}} after a {{usd:0.0075}} tax credit. In May a foreign automaker bought a stake of nearly 10% with a board seat. In June the national energy department announced a loan of about {{usd:465}}, about {{usd:365}} for the sedan and about {{usd:100}} for a powertrain plant.",
+      "weakSignals": [
+        "Reservations for the sedan are coming in before the car exists.",
+        "The government loan needs matching private money before it can be drawn."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Business Development",
+          "subject": "Loan terms",
+          "prompt": "The government loan is announced but not signed. Do we commit to the matching equity and the milestones it demands?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Sports cars out the door",
+      "briefing": "A Gulf sovereign investment firm bought 40% of the foreign automaker's stake in July. The company sold 937 sports cars by the end of Y1 and lost {{usd:55.7}} for the year, less than in Y0. Cash was {{usd:106.5}} at the end of Q3.",
+      "weakSignals": [
+        "Other automakers want battery packs and drivetrains for their own electric pilots.",
+        "Battery cost overruns still squeeze sports-car margins."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Powertrain",
+          "subject": "Sell our drivetrain?",
+          "prompt": "Two automakers want our battery packs. Selling to them earns cash and credibility, but takes engineers off the sedan."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "The loan and a factory",
+      "briefing": "The government loan was signed in January. The nearby joint-venture plant built its last car in April. By the end of Q1 the company had sold 1,063 sports cars in 22 countries, but cash was down to {{usd:61.5}}. In May it announced that a large foreign automaker would buy {{usd:50}} of its stock at the listing and that it would buy part of the idle plant site. It priced its listing in late June, raising {{usd:226.1}} gross; the shares closed their first day about 41% above the offer price.",
+      "weakSignals": [
+        "Building in an existing plant could save years and capital.",
+        "Some investors doubt a small automaker can ever earn a profit."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The factory",
+          "prompt": "We can buy part of the idle plant cheaply with a partner. Do we take it, or build somewhere new?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "The plant is ours",
+      "briefing": "The company completed the purchase of part of the plant site, about 210 acres for about {{usd:42}}, in October. The sedan is planned to start production there. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Company-owned stores are drawing visitors in malls rather than on auto rows.",
+        "Dealers watch how a direct-sales automaker fares."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Sales",
+          "subject": "Stores or dealers?",
+          "prompt": "Franchise dealers would cost us nothing up front. Our own stores cost more but control the experience. Which way?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Tooling up",
+      "briefing": "The sedan is in development at the new plant. The company funds tooling from its listing proceeds, the government loan and revenue from sports cars and drivetrain contracts. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Short sellers bet against the shares ahead of the sedan launch.",
+        "Suppliers for a new sedan need volume commitments."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Manufacturing",
+          "subject": "Ramp plan",
+          "prompt": "A faster ramp brings revenue sooner and risks quality. A slower one burns cash for longer. Which do we plan for?"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Government loans under attack",
+      "briefing": "A solar maker with a government energy loan guarantee ceased operations and filed for bankruptcy in September, and a congressional committee held hearings on the loan. The sedan's launch is set for the middle of Y4. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Critics lump every government-backed company together.",
+        "Reservation holders want a delivery date."
+      ],
+      "inbox": [
+        {
+          "from": "General Counsel",
+          "subject": "Loan covenants",
+          "prompt": "The government loan's covenants are tight against the launch timing. Do we ask to amend them now or later?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "First sedans",
+      "briefing": "The company delivered its first sedans at its own plant in late June. The central bank's policy range stays at 0-0.25%.",
+      "weakSignals": [
+        "Early reviews praise the car; production is slow.",
+        "Every week of a slow ramp burns cash."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Charging",
+          "subject": "A charging network",
+          "prompt": "Long trips need fast chargers along highways. Do we build our own network and make it free for owners?"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "title": "Chargers, a raise and dealer suits",
+      "briefing": "In late September the company opened its first six free fast-charging stations in its home state, and the government loan was amended the same day. It sold about 6.93 million shares in a follow-on offering of about {{usd:195.7}}. Dealer associations sued in two states over company-owned stores. The company built about 2,650 sedans in Y4 and lost {{usd:396.2}} for the year.",
+      "weakSignals": [
+        "Year-end cash is {{usd:201.9}}.",
+        "The production ramp is slower than the plan."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Cash before profit",
+          "prompt": "We may need cash before the first profitable quarter. Raise again now, or squeeze the ramp?"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "title": "The Street's review",
+      "briefing": "In early May the company reported a first-quarter net profit of {{usd:11.2}} on revenue of {{usd:561.8}} and about 4,900 sedan deliveries, helped by about {{usd:68}} of emissions credits. In May it raised about {{usd:313}} in stock and {{usd:600}} in convertible notes, and later that month it repaid the remaining {{usd:451.8}} of the government loan.",
+      "weakSignals": [
+        "Much of the quarter's profit came from selling emissions credits.",
+        "Short sellers now face a profitable quarter."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "The verdict",
+          "prompt": "The market will judge the sedan, the stores and the loan on this quarter. What is the case that the strategy worked?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "T1": {
+      "assumptions": [
+        "An existing plant saves years of construction.",
+        "A partner's stake makes suppliers take a small automaker seriously."
+      ],
+      "pattern": "The company bought about 210 acres of the former joint-venture plant for about {{usd:42}} in Y2."
+    },
+    "T2": {
+      "assumptions": [
+        "Owning the store lets the company explain an unfamiliar product.",
+        "Free fast charging removes the biggest objection to long trips."
+      ],
+      "pattern": "The first six free fast-charging stations opened in late Y4."
+    },
+    "T3": {
+      "assumptions": [
+        "Each stage proves a risk before the next spends money.",
+        "A frozen scope ships sooner."
+      ],
+      "pattern": "The company sold 937 sports cars by the end of Y1 while developing the sedan."
+    },
+    "T4": {
+      "assumptions": [
+        "A low-cost government loan funds a factory no private lender would.",
+        "Matching equity shows the lender others believe in the plan."
+      ],
+      "pattern": "About {{usd:465}} was announced in Y1 and signed early in Y2."
+    },
+    "T5": {
+      "assumptions": [
+        "Insiders will put in more to protect what they own.",
+        "A bridge buys time for the next real round."
+      ],
+      "pattern": "In Y0 the company secured a {{usd:40}} convertible financing commitment from major investors."
+    },
+    "T6": {
+      "assumptions": [
+        "A strategic investor adds credibility as well as cash.",
+        "A battery supply deal earns revenue from the same engineering."
+      ],
+      "pattern": "A foreign automaker bought a stake of nearly 10% with a board seat in Y1."
+    },
+    "T7": {
+      "assumptions": [
+        "Cutting non-core work extends runway without hurting the sedan.",
+        "The team will accept cuts if the plan is clear."
+      ],
+      "pattern": "In Y0 the company cut about 60 staff and closed a satellite engineering office."
+    },
+    "T8": {
+      "assumptions": [
+        "Public investors will fund growth before profit.",
+        "A listing gives suppliers and partners confidence."
+      ],
+      "pattern": "The Y2 listing raised {{usd:226.1}} gross and closed its first day about 41% above the offer price."
+    },
+    "T9": {
+      "assumptions": [
+        "Selling packs and drivetrains earns cash and proves the technology.",
+        "Partners will not become competitors."
+      ],
+      "pattern": "Other automakers bought battery packs and drivetrains for electric pilots in Y1 and Y2."
+    },
+    "T10": {
+      "assumptions": [
+        "Customers will put down deposits for a car they cannot yet drive.",
+        "Deposits are a demand signal investors will believe."
+      ],
+      "pattern": "The sedan was unveiled in Y1 and took refundable reservations long before production."
+    },
+    "T11": {
+      "assumptions": [
+        "An incumbent will keep the brand and team.",
+        "Cash now beats an uncertain future."
+      ],
+      "pattern": "An internet giant shut down a product while its users still cared."
+    },
+    "T12": {
+      "assumptions": [
+        "Dealers bring a network at no up-front cost.",
+        "Dealers will sell an electric car with enthusiasm."
+      ],
+      "pattern": "Franchise dealers earn much of their profit from service, which electric cars need less."
+    },
+    "T13": {
+      "assumptions": [
+        "Scale lowers cost per car fast enough to pay for itself.",
+        "The team can launch three vehicles at once."
+      ],
+      "pattern": "A short-form streaming start-up launched big before proving demand."
+    },
+    "T14": {
+      "assumptions": [
+        "Volume now will drive battery costs down later.",
+        "Buyers will stay when prices rise."
+      ],
+      "pattern": "Ride-hailing firms subsidised prices to win share and struggled to raise them later."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 1,
+      "prompt": "Cash covers a few months while customers hold deposits; what depositors are told about the runway matters."
+    },
+    {
+      "turn": 7,
+      "prompt": "Loan covenants tighten against the launch date; what the lender is told about the timeline matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2007",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 0.1,
+        "cogs": 0.3,
+        "sga": 79.8,
+        "depreciation": 1.5,
+        "ebit": -81.5,
+        "netIncome": -78.2,
+        "cfo": -55,
+        "receivables": 0.1,
+        "inventory": 8,
+        "currentAssets": 45,
+        "ppe": 12,
+        "securities": 0.0,
+        "totalAssets": 60,
+        "payables": 15,
+        "currentLiabilities": 40,
+        "longTermDebt": 0,
+        "totalLiabilities": 45,
+        "equity": 15,
+        "retainedEarnings": -170,
+        "marketValueEquity": 400,
+        "shares": 60
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2008",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 14.7,
+        "cogs": 17.1,
+        "sga": 77.3,
+        "depreciation": 3,
+        "ebit": -82.7,
+        "netIncome": -82.8,
+        "cfo": -60,
+        "receivables": 0.5,
+        "inventory": 21.4,
+        "currentAssets": 40,
+        "ppe": 18,
+        "securities": 0.0,
+        "totalAssets": 52,
+        "payables": 25,
+        "currentLiabilities": 70,
+        "longTermDebt": 0,
+        "totalLiabilities": 90,
+        "equity": -38,
+        "retainedEarnings": -250,
+        "marketValueEquity": 300,
+        "shares": 70
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2009",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 111.9,
+        "cogs": 95.4,
+        "sga": 61.5,
+        "depreciation": 6.9,
+        "ebit": -51.9,
+        "netIncome": -55.7,
+        "cfo": -64,
+        "receivables": 3.2,
+        "inventory": 23.2,
+        "currentAssets": 100,
+        "ppe": 23.5,
+        "securities": 0.0,
+        "totalAssets": 130.4,
+        "payables": 28.5,
+        "currentLiabilities": 70,
+        "longTermDebt": 0,
+        "totalLiabilities": 80.4,
+        "equity": 50,
+        "retainedEarnings": -260,
+        "marketValueEquity": 600,
+        "shares": 80
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2010",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 116.7,
+        "cogs": 75.3,
+        "sga": 177.6,
+        "depreciation": 10.6,
+        "ebit": -146.8,
+        "netIncome": -154.3,
+        "cfo": -127.8,
+        "receivables": 6.7,
+        "inventory": 45.2,
+        "currentAssets": 235.9,
+        "ppe": 114.6,
+        "securities": 0.0,
+        "totalAssets": 386.1,
+        "payables": 28.9,
+        "currentLiabilities": 85.6,
+        "longTermDebt": 71.8,
+        "totalLiabilities": 179.1,
+        "equity": 207,
+        "retainedEarnings": -414,
+        "marketValueEquity": 2530,
+        "shares": 95
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Tesla Motors",
+    "realYears": "2008-2013",
+    "realOutcome": 1,
+    "outcomeNote": "Tesla survived the 2008 cash crisis, took the DOE loan, bought part of the NUMMI plant, listed in 2010, delivered the Model S in 2012 and repaid the loan in May 2013 after its first profitable quarter.",
+    "sources": [
+      "Tesla press releases and Form S-1 (2010), 10-K filings 2010 to 2012 (sec.gov)",
+      "DOE Office of Inspector General Special Report 11-0078-I; House hearing CHRG-112hhrg74404 (govinfo.gov)",
+      "federalreserve.gov, FOMC target range history; NBER business cycle dates",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

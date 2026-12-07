@@ -8,6 +8,7 @@ import { Button } from "../components/ui/Button";
 import { ConceptPill } from "../components/ui/ConceptPill";
 import { dailyView } from "../state/dailyTapeSlice";
 import { PctInput } from "./BlindChairPanels";
+import { CohortCompareButton } from "./CohortCompareModal";
 
 export function DailyTape() {
   const s = useGameState();
@@ -64,6 +65,7 @@ export function DailyTape() {
                   <Button size="sm" onClick={() => { const t = v.shareCard ?? ""; void navigator.clipboard?.writeText(t).then(() => setCopied(true), () => setCopied(false)); }} data-testid="daily-copy">
                     {copied ? "Copied" : "Copy share card"}
                   </Button>
+                  <CohortCompareButton testId="daily-cohort" />
                   <span className="muted">Best streak <span className="num">{v.bestStreak}</span> · next tape tomorrow.</span>
                 </div>
               </>

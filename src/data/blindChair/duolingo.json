@@ -1,0 +1,530 @@
+{
+  "caseId": "duolingo",
+  "codename": "Polyglot Pulse Inc.",
+  "disguisedIndustry": "Consumer learning platform",
+  "disguisedSubtitle": "A gamified freemium learning app betting that AI is a moat, not a margin leak",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 2.6181,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2022",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2023",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2023",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2024",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2024",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2025",
+      "masked": "Y3 H1"
+    }
+  ],
+  "tellInventory": [
+    "Duolingo",
+    "Duolingo Max",
+    "Super Duolingo",
+    "Duolingo English Test",
+    "Explain My Answer",
+    "Luis von Ahn",
+    "von Ahn",
+    "Severin Hacker",
+    "Pittsburgh",
+    "ChatGPT",
+    "OpenAI",
+    "GPT-4",
+    "Babbel",
+    "Rosetta Stone",
+    "Busuu",
+    "Memrise",
+    "Booking.com",
+    "Spotify",
+    "MoviePass",
+    "Pearson",
+    "Pixar",
+    "Disney",
+    "IBM",
+    "Chegg",
+    "Netflix",
+    "Tesla",
+    "Airbnb",
+    "Amazon",
+    "Apple",
+    "Blockbuster",
+    "Nokia",
+    "FedEx"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Polyglot Pulse Inc.",
+      "real": "Duolingo",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Consumer learning platform",
+      "real": "Freemium mobile language learning",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 2.6181)",
+      "real": "USD millions x 2.6181",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2022",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2022; fiscal years end in December."
+    },
+    {
+      "masked": "the premium AI tier",
+      "real": "Duolingo Max (announced 14 March 2023, built on GPT-4)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the paid tier",
+      "real": "Super Duolingo",
+      "kind": "fact"
+    },
+    {
+      "masked": "the live character call",
+      "real": "Video Call (Q3 2024)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the public backlash",
+      "real": "Invented for this case: no Director dossier sourced it",
+      "kind": "disguised",
+      "note": "Fictional pressure, flagged in docs/DECISIONS.md."
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Approximate figures for fiscal 2021 to 2024 (years ended December)",
+      "kind": "disguised",
+      "note": "Revenue and net income are anchored to reported totals; every other line is a design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-hikes-2022": {
+      "title": "The central bank lifts its policy rate to 4.25-4.50% by year end, up from 0.25-0.50% in the spring",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-chatgpt-launch": {
+      "title": "A general-purpose AI chatbot is released free to the public late in the year",
+      "source": "Developer announcement (verified fact, source named after the reveal)"
+    },
+    "L-q4-2022-results": {
+      "title": "Y0 Q4: 16.3M daily active users (up 62%), 4.2M paid subscribers, revenue {{usd:103.8}}, net loss {{usd:13.9}}; a Y1 guide of a 10-12% adjusted EBITDA margin",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "I-ai-tutor-fear": {
+      "title": "Investors price in free chatbots as language tutors and mark down learning apps",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-chatbot-practice": {
+      "title": "Casual learners try general chatbots for conversation practice and drift away",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-inference-costs": {
+      "title": "Model inference costs per learner run well above plan",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fy2023-profit": {
+      "title": "FY Y1 net income of {{usd:16.1}}, after a {{usd:59.6}} net loss in FY Y0",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "I-rival-ai-tutor": {
+      "title": "A well-funded rival launches a free AI conversation tutor",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-ai-native-rivals": {
+      "title": "AI-native language apps undercut on price with unlimited tutoring",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fed-cuts-2024": {
+      "title": "The central bank cuts its policy rate to 4.25-4.50% by year end, from 5.25-5.50%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-q4-2024-results": {
+      "title": "Y2 Q4: 40.5M daily active users (up 51%), 9.5M paid subscribers; FY Y2 revenue {{usd:748}} and net income {{usd:88.6}}; Q4 gross margin 71.9%, down about 120 basis points on generative AI costs",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "I-ai-first-backlash": {
+      "title": "A public backlash over AI replacing human contributors spreads on social media",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-board-review": {
+      "title": "The market's verdict on the AI-first plan",
+      "source": "Design calibration (the review date is the scenario's horizon)"
+    }
+  },
+  "moves": {
+    "W1": "Ship a premium tier on the strongest available model, above the paid tier, priced to cover inference",
+    "W2": "Real-time AI video calls with a character tutor",
+    "W3": "Go AI-first on content: models draft courses, humans review",
+    "W4": "Expand from languages into math and music on the same habit engine",
+    "W5": "Tune streaks and leagues with A/B tests",
+    "W6": "Guide investors to margin expansion while funding AI",
+    "W7": "Route easy tasks to cheaper models to hold gross margin",
+    "W8": "Family plan and annual pricing to lift conversion",
+    "W9": "Give every AI feature away free to grow daily users",
+    "W10": "Pause AI work until model costs fall",
+    "W11": "Buy back stock instead of funding AI",
+    "W12": "Publish learning-outcome research mapped to proficiency standards",
+    "W13": "Put human reviewers back in the loop and say so publicly",
+    "W14": "Acquire an animation studio to build AI characters faster"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The fear trade",
+      "briefing": "The company ends the year with 16.3 million daily active users, up 62%, and 4.2 million paid subscribers, up 67%. FY Y0 revenue is {{usd:369.5}} with a {{usd:59.6}} net loss and a 4.2% adjusted EBITDA margin. Late in the year a free general-purpose AI chatbot is released; many investors read it as a free language tutor. The central bank has lifted rates to 4.25-4.50%.",
+      "weakSignals": [
+        "The habit loop (streaks, leagues, reminders) is the product, more than any single lesson.",
+        "Gross margin was 73.1% in Y0; AI features carry a variable cost per use."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Product Officer",
+          "subject": "A tier above the paid plan",
+          "prompt": "We have early access to a much stronger model. Do we ship a premium tier with AI features now, and price it to cover inference?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "The premium AI tier",
+      "briefing": "In the spring the company announces a subscription tier above its paid plan, built on a frontier lab's strongest model, with answer explanations and role-play conversations, first on one mobile platform in its home market and a few others. It guides to a 10-12% adjusted EBITDA margin for Y1. Investor fear that chatbots replace language apps is shown here as a fictional pressure sized for play.",
+      "weakSignals": [
+        "The new tier's price is not in the launch release; treat any price you have heard as verify before reuse.",
+        "Generative content can multiply course output if humans still review it."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Learning Content",
+          "subject": "Models draft, humans review",
+          "prompt": "Models can draft course content far faster than our contributors. Do we go AI-first on content, and how do we tell the people who built the courses?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "The cost of every answer",
+      "briefing": "Rates peak at 5.25-5.50% in mid-year. In this case file, casual learners trying chatbots for practice and inference costs running above plan are fictional pressures sized for play, not reported figures.",
+      "weakSignals": [
+        "Each AI conversation has a cost that a flat subscription does not adjust for.",
+        "Cheaper models can serve the easy turns of a lesson."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Financial Officer",
+          "subject": "Inference bill",
+          "prompt": "The AI bill per premium subscriber is running above plan. Do we route easy tasks to cheaper models, or hold quality and absorb the margin hit?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Proof of profit",
+      "briefing": "The company reports FY Y1 net income of {{usd:16.1}} after a {{usd:59.6}} net loss in FY Y0. A rival's free AI conversation tutor is a fictional pressure in this case file.",
+      "weakSignals": [
+        "Profitability makes the AI spend a choice, not a necessity.",
+        "Speaking practice is the job learners say apps do worst."
+      ],
+      "inbox": [
+        {
+          "from": "Head of AI",
+          "subject": "A call with a character",
+          "prompt": "We can let learners hold a real-time video call with a character tutor. It is our most expensive feature per minute. Do we ship it?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "The live character call",
+      "briefing": "The company introduces a real-time conversation feature with a character tutor in Y2 Q3; it later calls the feature a key driver of premium-tier adoption. The central bank cuts from 5.25-5.50% to 4.25-4.50% by year end. AI-native rivals undercutting on price are a fictional pressure.",
+      "weakSignals": [
+        "The premium tier reached 5% of paid subscribers by the end of Y2.",
+        "Y2 Q4 gross margin fell about 120 basis points, which the company attributed to generative AI costs."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Communications Officer",
+          "subject": "Humans in the loop",
+          "prompt": "Contributors and learners are asking whether AI replaced the people behind the courses. Do we put human reviewers back in the loop and say so?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The verdict",
+      "briefing": "Y2 Q4: 40.5 million daily active users, up 51%, and 9.5 million paid subscribers. FY Y2 revenue is {{usd:748}} and net income {{usd:88.6}}, with a 25.7% adjusted EBITDA margin. The company says it will expand margins at a more measured pace because of AI investment and the live call's variable costs. A public backlash over AI replacing human contributors is a fictional pressure in this case file.",
+      "weakSignals": [
+        "The Y3 guide is a 27-28% adjusted EBITDA margin.",
+        "Growth now comes with a variable AI cost that rises with engagement."
+      ],
+      "inbox": [
+        {
+          "from": "Board Chair",
+          "subject": "Year-end review",
+          "prompt": "Investors will ask whether AI is a moat or a margin leak. What evidence do we show?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "W1": {
+      "assumptions": [
+        "Some learners will pay a premium for AI explanations and practice.",
+        "Pricing above the paid tier keeps inference costs covered."
+      ],
+      "pattern": "The premium tier was announced in Y1 as a tier above the paid plan; it reached 5% of paid subscribers by the end of Y2."
+    },
+    "W2": {
+      "assumptions": [
+        "Speaking practice is the job learners most want and apps do worst.",
+        "Engagement gains outweigh the per-minute cost."
+      ],
+      "pattern": "The live character call arrived in Y2 Q3 and was described by the company as a key driver of premium-tier adoption."
+    },
+    "W3": {
+      "assumptions": [
+        "Models can draft courses far faster than people.",
+        "Human review keeps quality and trust."
+      ],
+      "pattern": "Translation vendors moved to machine drafts with human post-editing, cutting cost and turnaround while editors raised quality concerns."
+    },
+    "W4": {
+      "assumptions": [
+        "The habit engine transfers to other subjects.",
+        "New subjects widen the daily reason to open the app."
+      ],
+      "pattern": "An online retailer extended a single habit and its infrastructure from one product category into many."
+    },
+    "W5": {
+      "assumptions": [
+        "Small tested changes to streaks and leagues compound.",
+        "Engagement drives conversion."
+      ],
+      "pattern": "Large travel booking sites run thousands of controlled experiments a year to tune their product."
+    },
+    "W6": {
+      "assumptions": [
+        "A clear margin path lets investors fund the AI bet.",
+        "Guidance builds credibility if met."
+      ],
+      "pattern": "The Y0 Q4 letter guided to a 10-12% adjusted EBITDA margin for Y1, up from about 4% in Y0."
+    },
+    "W7": {
+      "assumptions": [
+        "Most lesson turns do not need the strongest model.",
+        "Learners will not notice the routing."
+      ],
+      "pattern": "Software companies route workloads to cheaper compute tiers to protect gross margin."
+    },
+    "W8": {
+      "assumptions": [
+        "Annual and family plans lift conversion and lower churn.",
+        "Price discrimination fits a freemium base."
+      ],
+      "pattern": "Music streaming services used family and student plans to widen paid subscriptions."
+    },
+    "W9": {
+      "assumptions": [
+        "Free AI features grow users fast enough to pay back later.",
+        "Inference costs will fall soon."
+      ],
+      "pattern": "A cinema subscription start-up subsidised unlimited use below cost and ran out of money."
+    },
+    "W10": {
+      "assumptions": [
+        "Model costs will fall if we wait.",
+        "Rivals will not move first."
+      ],
+      "pattern": "A handset leader waited on a platform shift while rivals built ecosystems."
+    },
+    "W11": {
+      "assumptions": [
+        "Cash is better returned than invested in AI.",
+        "The core will hold without AI."
+      ],
+      "pattern": "A legacy computing giant spent heavily on buybacks during years when its revenue declined."
+    },
+    "W12": {
+      "assumptions": [
+        "Published outcome studies build trust with learners and schools.",
+        "Evidence beats marketing claims."
+      ],
+      "pattern": "Education publishers publish efficacy research on their learning products."
+    },
+    "W13": {
+      "assumptions": [
+        "Showing humans in the loop repairs trust.",
+        "Review adds cost but protects the brand."
+      ],
+      "pattern": "Large platforms combine automated filters with human reviewers to keep public trust."
+    },
+    "W14": {
+      "assumptions": [
+        "Buying a studio is faster than building animation in house.",
+        "Characters raise engagement."
+      ],
+      "pattern": "A family entertainment giant bought a computer-animation studio to bring that capability in house."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 2,
+      "prompt": "Contributors who built the courses ask what AI-first content means for them; what they are told matters."
+    },
+    {
+      "turn": 5,
+      "prompt": "Gross margin is slipping on AI costs while guidance promises expansion; how the slip is disclosed matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2021",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 250.8,
+        "cogs": 68.7,
+        "sga": 236.1,
+        "depreciation": 9,
+        "ebit": -63,
+        "netIncome": -60.1,
+        "cfo": 34.6,
+        "receivables": 30,
+        "inventory": 0.0,
+        "currentAssets": 760,
+        "ppe": 15,
+        "securities": 0.0,
+        "totalAssets": 860,
+        "payables": 4,
+        "currentLiabilities": 210,
+        "longTermDebt": 0,
+        "totalLiabilities": 260,
+        "equity": 600,
+        "retainedEarnings": -270,
+        "marketValueEquity": 4190,
+        "shares": 39.5
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2022",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 369.5,
+        "cogs": 99.4,
+        "sga": 327.1,
+        "depreciation": 13,
+        "ebit": -70,
+        "netIncome": -59.6,
+        "cfo": 76,
+        "receivables": 60,
+        "inventory": 0.0,
+        "currentAssets": 830,
+        "ppe": 30,
+        "securities": 0.0,
+        "totalAssets": 1050,
+        "payables": 10,
+        "currentLiabilities": 300,
+        "longTermDebt": 0,
+        "totalLiabilities": 360,
+        "equity": 690,
+        "retainedEarnings": -330,
+        "marketValueEquity": 2880,
+        "shares": 40.5
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2023",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 531.1,
+        "cogs": 144,
+        "sga": 377.1,
+        "depreciation": 18,
+        "ebit": -8,
+        "netIncome": 16.1,
+        "cfo": 168,
+        "receivables": 70,
+        "inventory": 0.0,
+        "currentAssets": 1100,
+        "ppe": 40,
+        "securities": 100,
+        "totalAssets": 1420,
+        "payables": 7,
+        "currentLiabilities": 420,
+        "longTermDebt": 0,
+        "totalLiabilities": 470,
+        "equity": 950,
+        "retainedEarnings": -314,
+        "marketValueEquity": 9640,
+        "shares": 42.5
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2024",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 748,
+        "cogs": 206.4,
+        "sga": 464.6,
+        "depreciation": 22,
+        "ebit": 55,
+        "netIncome": 88.6,
+        "cfo": 287,
+        "receivables": 110,
+        "inventory": 0.0,
+        "currentAssets": 1450,
+        "ppe": 50,
+        "securities": 200,
+        "totalAssets": 1950,
+        "payables": 10,
+        "currentLiabilities": 550,
+        "longTermDebt": 0,
+        "totalLiabilities": 650,
+        "equity": 1300,
+        "retainedEarnings": -225,
+        "marketValueEquity": 14500,
+        "shares": 44.8
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Duolingo",
+    "realYears": "2022-2025",
+    "realOutcome": 1,
+    "outcomeNote": "Duolingo stayed independent, turned profitable in 2023 and grew daily users and subscribers through 2024 while funding its AI features. Filing figures are approximate; the backlash pressure is invented.",
+    "sources": [
+      "Duolingo shareholder letters, Q4 2022 and Q4 2024 (sec.gov)",
+      "Duolingo, Introducing Duolingo Max, 2023-03-14; OpenAI, Introducing ChatGPT, 2022-11-30",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

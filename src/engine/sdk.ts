@@ -5,7 +5,8 @@
 // Zero React, DOM, CSS or window coupling (src/test/architecture.test.ts); storage is injected and defaults to memory.
 // This is the one engine module that imports src/state: the SDK sits on top of the store, nothing below imports it.
 // GS-801 adds three namespaces on the same store: blindChair, forensics and industries. GS-802 adds panel (C-Suite
-// Panel v2 cross-examination), accruals (the Accrual Reversal Ledger) and dailyTape, plus an injectable clock.
+// Panel v2 cross-examination), accruals (the Accrual Reversal Ledger) and dailyTape, plus an injectable clock. GS-805 adds
+// cohort (share-card parsing and Brier ranking) and blindChair.openLink / inviteUrl for ?blind= invites.
 import { SCENARIO_REGISTRY, type ScenarioMeta } from "../data/registry";
 import {
   AVATAR_CATALOG, ROLE_CATALOG, type AvatarDef, type AvatarId, type PlayerProfile, type RoleDef, type RoleId, type SimulationMode,
@@ -28,9 +29,11 @@ import { runStandings, trustTrack } from "./stakeholders";
 import type { MasterySummary } from "../domain/mastery";
 import type { BlindCaseId, EthicsReason, FilingLines, Posture, Recognition } from "../domain/blindChair";
 import type { BlindSession } from "../domain/blindSession";
+import { blindInviteUrl, type BlindLinkTarget } from "../domain/blindLink";
+import { compareCohort, parseShareCards, SAMPLE_COHORT_TEXT, type CohortParse, type CohortSummary } from "../domain/cohortCompare";
 import { COLUMN_IDS, type ColumnId, type IndustryId } from "../domain/industryLineup";
 import {
-  blindDossiers, blindStatsOf, filingsView, hoursView, lineupView, revealView, toolCards,
+  blindAliasOfCase, blindDossiers, blindStatsOf, filingsView, hoursView, lineupView, revealView, toolCards,
   type BlindDossier, type HoursView, type LineupView, type RevealView, type ToolCard,
 } from "../state/blindSelectors";
 import type { BlindReport, BlindStats } from "./blindScoring";
@@ -125,6 +128,10 @@ export interface BlindChairApi {
   /** Moves the reveal one step (the company is named at step 3) and returns the new view. */
   advanceReveal(): RevealView | null;
   getStats(): BlindStats;
+  /** GS-805: boots a ?blind=<alias>&role=<roleId> query string straight into a disguised run; null when it names no dossier. */
+  openLink(search: string): BlindLinkTarget | null;
+  /** GS-805: the spoiler-free invite for a blind-ready case: pageUrl with ?blind=<codename slug>[&role=<roleId>]. */
+  inviteUrl(caseId: BlindCaseId, pageUrl: string, roleId?: RoleId | null): string;
 }
 
 /** GS-801 Forensic Bench: the live run's masked filings and the five tools, paid in Analyst Hours. */
@@ -171,6 +178,14 @@ export interface AccrualsApi {
   getTrustHistory(): TrustMap[] | null;
   /** Reveal step 4 ledger summary (beat, drag, M-Score shift). */
   getReveal(): LedgerRevealView | null;
+}
+
+/** GS-805 Static Cohort Brier Compare: pasted Blind Chair and Daily Tape share cards, ranked by REAL Brier. Pure, no store. */
+export interface CohortApi {
+  parse(text: string): CohortParse;
+  compare(text: string): CohortSummary;
+  /** The fictional four-student classroom paste behind the drawer's sample button. */
+  sampleText(): string;
 }
 
 /** GS-802 Daily Tape: one date-seeded weak-signal call per local calendar day. */
@@ -237,6 +252,8 @@ export interface InflectionEngine {
   readonly panel: PanelApi;
   readonly accruals: AccrualsApi;
   readonly dailyTape: DailyTapeApi;
+  // GS-805.
+  readonly cohort: CohortApi;
 }
 
 export function createInflectionEngine(options: InflectionEngineOptions = {}): InflectionEngine {
@@ -276,6 +293,8 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
       return revealView(s());
     },
     getStats: () => blindStatsOf(s()),
+    openLink: (search) => actions.launchBlindLink(search),
+    inviteUrl: (caseId, pageUrl, roleId = null) => blindInviteUrl(pageUrl, blindAliasOfCase(caseId), roleId),
   };
   const forensics: ForensicsApi = {
     listTools: () => Object.values(FORENSIC_TOOLS),
@@ -326,6 +345,11 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
     },
     getProgress: () => slotDailyTape(activeSlot(s().save)),
   };
+  const cohort: CohortApi = {
+    parse: (text) => parseShareCards(text),
+    compare: (text) => compareCohort(text),
+    sampleText: () => SAMPLE_COHORT_TEXT,
+  };
   return {
     store,
     getState: s,
@@ -335,6 +359,7 @@ export function createInflectionEngine(options: InflectionEngineOptions = {}): I
     panel,
     accruals,
     dailyTape,
+    cohort,
     getProfile: () => ({ ...s().profile }),
     listAvatars: () => AVATAR_CATALOG,
     listRoles: () => ROLE_CATALOG,

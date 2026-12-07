@@ -3,7 +3,8 @@
 // and the real company appears only once the reveal reaches the company step. No React.
 import { BLIND_OVERLAYS, getOverlay } from "../data/blindChair";
 import { getEntry, getScenario, SCENARIO_REGISTRY } from "../data/registry";
-import { BLIND_CASE_IDS, type BlindCaseId, type BlindOverlay } from "../domain/blindChair";
+import { BLIND_CASE_IDS, isBlindCaseId, type BlindCaseId, type BlindOverlay } from "../domain/blindChair";
+import { blindAlias } from "../domain/blindLink";
 import { REVEAL_LABEL, REVEAL_STEPS, type RevealStep, type ToolRun } from "../domain/blindSession";
 import { getRole } from "../domain/character";
 import {
@@ -96,6 +97,15 @@ export function blindDossiers(): BlindDossier[] {
   return BLIND_CASE_IDS.map((id) => BLIND_OVERLAYS[id])
     .map((o) => ({ caseId: o.caseId, codename: o.codename, industry: o.disguisedIndustry, subtitle: o.disguisedSubtitle, span: o.relativeSpan }))
     .sort((a, b) => a.codename.localeCompare(b.codename));
+}
+
+/** GS-805: the URL alias of a blind-ready case, the slug of its codename (never its real id). */
+export const blindAliasOfCase = (id: BlindCaseId): string => blindAlias(getOverlay(id).codename);
+
+/** GS-805: the dossier slug for the case being played (blind runs only), so Reveal can offer the same invite. */
+export function currentBlindAlias(s: GameState): string | null {
+  const id = s.blind?.caseId ?? null;
+  return id && isBlindCaseId(id) ? blindAliasOfCase(id) : null;
 }
 
 // ---------- War Room ----------

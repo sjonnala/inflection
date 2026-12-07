@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { GameActions } from "../state/store";
 import { useActions, useGameState } from "./useGameStore";
 import { Playbook } from "../views/Playbook";
 import { BacktestLab } from "../views/BacktestLab";
@@ -19,9 +20,23 @@ function devEnabled(): boolean {
   return typeof window !== "undefined" && isDevMode(window.location.search);
 }
 
+/**
+ * GS-805: a ?blind=<alias>&role=<roleId> invite boots straight into Blind Chair once per store, so StrictMode's second
+ * effect run (and any remount) never reopens the dossier over a run already in progress.
+ */
+const launchedStores = new WeakSet<GameActions>();
+function useBlindLinkLaunch(a: GameActions): void {
+  useEffect(() => {
+    if (typeof window === "undefined" || launchedStores.has(a)) return;
+    launchedStores.add(a);
+    a.launchBlindLink(window.location.search);
+  }, [a]);
+}
+
 export function App() {
   const s = useGameState();
   const a = useActions();
+  useBlindLinkLaunch(a);
   const inPlaybook = s.screen === "playbook";
   const inDrill = s.screen === "drill";
   const inTape = s.screen === "tape";

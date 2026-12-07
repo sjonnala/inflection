@@ -13,6 +13,7 @@ import { TrackRecord } from "./CalibrationScorecard";
 import { isBlindCaseId } from "../domain/blindChair";
 import { BlindLobby, BlindToggle } from "./BlindChairLobby";
 import { CampaignJourney } from "./CampaignJourney";
+import { CohortCompareButton } from "./CohortCompareModal";
 import { LobbyProfileBadge, OnboardingPanel } from "./ProfilePicker";
 import { dailyBadge } from "../state/dailyTapeSlice";
 
@@ -112,6 +113,7 @@ export function Lobby() {
           <div className="row daily-cta">
             <Button variant="primary" onClick={openDailyTape} data-testid="lobby-daily">{tape.played ? "Today's tape is in" : "Daily Tape · 60-second blind forecast"}</Button>
             <span className="muted daily-cta__note" data-testid="lobby-daily-note">{tape.played ? "Come back tomorrow for a new tape." : "One masked checkpoint, one weak signal, one sealed call, scored by REAL Brier."}{tape.streak > 0 ? <> Streak <span className="num">{tape.streak}</span>.</> : ""}</span>
+            <CohortCompareButton testId="lobby-cohort" />
           </div>
           <ViewSwitch />
           {!campaign && !blind && <>

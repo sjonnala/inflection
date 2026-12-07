@@ -1,0 +1,519 @@
+{
+  "caseId": "chegg",
+  "codename": "Summit Study Systems",
+  "disguisedIndustry": "Online academic services",
+  "disguisedSubtitle": "A subscription homework-help leader whose core answer suddenly becomes free",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 1.9473,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2022",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2023",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2023",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2024",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2024",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2025",
+      "masked": "Y3 H1"
+    }
+  ],
+  "tellInventory": [
+    "Chegg",
+    "Chegg Study",
+    "CheggMate",
+    "Rosensweig",
+    "Dan Rosensweig",
+    "Nathan Schultz",
+    "Santa Clara",
+    "ChatGPT",
+    "OpenAI",
+    "GPT-4",
+    "Busuu",
+    "Thinkful",
+    "Mathway",
+    "Course Hero",
+    "Quizlet",
+    "Brainly",
+    "Khan Academy",
+    "Coursera",
+    "Britannica",
+    "Encarta",
+    "Stack Overflow",
+    "Google",
+    "Duolingo",
+    "Netflix",
+    "Tesla",
+    "Airbnb",
+    "Amazon",
+    "Apple",
+    "Blockbuster",
+    "Nokia",
+    "FedEx"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Summit Study Systems",
+      "real": "Chegg",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Online academic services",
+      "real": "Online homework help and study subscriptions",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 1.9473)",
+      "real": "USD millions x 1.9473",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2022",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2022; fiscal years end in December."
+    },
+    {
+      "masked": "a free general-purpose AI chatbot",
+      "real": "ChatGPT (OpenAI), released 30 November 2022",
+      "kind": "fact"
+    },
+    {
+      "masked": "a frontier model lab",
+      "real": "OpenAI",
+      "kind": "fact"
+    },
+    {
+      "masked": "a search engine",
+      "real": "Google",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Approximate figures for fiscal 2021 to 2024 (years ended December)",
+      "kind": "disguised",
+      "note": "Revenue, net income and the FY Y2 impairment are anchored to reported totals; every other line is a design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-hikes-2022": {
+      "title": "The central bank lifts its policy rate to 4.25-4.50% by year end, up from 0.25-0.50% in the spring",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-chatgpt-launch": {
+      "title": "A general-purpose AI chatbot is released free to the public late in the year",
+      "source": "Developer announcement (verified fact, source named after the reveal)"
+    },
+    "L-fy2022-results": {
+      "title": "FY Y0: revenue {{usd:766.9}} (down 1%), 8.2M subscribers over the year, cash and investments of {{usd:1300}}",
+      "source": "Company results release (verified fact, source named after the reveal)"
+    },
+    "L-q1-2023-ai-impact": {
+      "title": "Y1 Q1: revenue {{usd:187.6}} (down 7%), 5.1M subscribers (down 5%); management says student interest in a free chatbot is hurting new customer growth",
+      "source": "Company results release (verified fact, source named after the reveal)"
+    },
+    "L-stock-48pct": {
+      "title": "The shares fall about 48% intraday the next day",
+      "source": "Financial press report (verified fact, source named after the reveal)"
+    },
+    "I-free-homework-answers": {
+      "title": "Free AI chatbots answer homework questions outright, step by step",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-ceo-transition": {
+      "title": "A new chief executive takes over at mid-year",
+      "source": "Company results release (verified fact, source named after the reveal)"
+    },
+    "I-search-answers": {
+      "title": "Search engines answer study queries on the results page and send less traffic onward",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-q2-2024-impairment": {
+      "title": "Y2 Q2: revenue {{usd:163.1}} (down 11%), 4.4M subscribers (down 9%), net loss {{usd:616.9}} including {{usd:481.5}} of non-cash impairment",
+      "source": "Company results release (verified fact, source named after the reveal)"
+    },
+    "I-convert-holders": {
+      "title": "Convertible noteholders press for early repayment as the share price falls",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-strategic-review": {
+      "title": "Y2 Q4: revenue {{usd:143.5}} (down 24%), 3.6M subscribers (down 21%); a strategic review opens and a complaint is filed against a search engine",
+      "source": "Company results release (verified fact, source named after the reveal)"
+    },
+    "L-board-review": {
+      "title": "The board weighs a sale, a take-private or standing alone",
+      "source": "Design calibration (the review date is the scenario's horizon)"
+    }
+  },
+  "moves": {
+    "K1": "Rebuild the core product AI-native: a study assistant grounded in the verified Q&A library",
+    "K2": "Retire convertible debt early at a discount while cash is plentiful",
+    "K3": "Shrink to a profitable core: cut the cost base by a third before revenue forces it",
+    "K4": "Price for the AI era: a cheaper tier plus pay-per-use expert help",
+    "K5": "Partner with a frontier model lab on an AI study assistant",
+    "K6": "Tell investors plainly what AI is doing to new subscriber growth and guide one quarter at a time",
+    "K7": "Buy back stock with spare cash to support the share price",
+    "K8": "Defend the legacy answer library: more expert answers, more search pages",
+    "K9": "Write down goodwill and reset the story in one clean quarter",
+    "K10": "Prove with learning-outcome data that guided study beats a free chatbot",
+    "K11": "License the verified Q&A library to model developers",
+    "K12": "Cut marketing and product spend to protect the quarter's margin",
+    "K13": "Pivot toward skills and career learning for adults on the same platform",
+    "K14": "Sue over search answers built on publishers' content"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The subscription peak",
+      "briefing": "The company closes the year with 8.2 million subscribers over the year and {{usd:1300}} in cash and investments, but total revenue is slipping about 1% a year. Late in the year a free general-purpose AI chatbot is released to the public. The central bank has lifted rates to 4.25-4.50% since the spring.",
+      "weakSignals": [
+        "Most revenue is a single job: an answer to a specific homework question, delivered fast.",
+        "Convertible notes carried at about {{usd:1190}} sit against the cash pile."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Product Officer",
+          "subject": "The chatbot demo",
+          "prompt": "Students are pasting our questions into a free chatbot and getting a worked answer. Do we rebuild the product around AI now, or wait for evidence it is more than a novelty?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "A spike in chatbot use",
+      "briefing": "The company reports Y1 Q1 revenue of {{usd:187.6}}, down 7%, and 5.1 million subscribers, down 5%. Management says student interest in the free chatbot since the start of the spring term is hurting new customer growth, announces an AI assistant built with a frontier model lab, and stops giving full-year guidance. The next day the shares trade down about 48%.",
+      "weakSignals": [
+        "New subscribers move first; renewals hide the damage for a semester or two.",
+        "The market now prices the company as a melting asset, which makes equity a costly currency."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Financial Officer",
+          "subject": "Guidance and the cost base",
+          "prompt": "We can guide one quarter at a time and cut a third of the cost base now, or protect spend and hope the AI product wins back new subscribers. Which story do we tell?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Answers become free",
+      "briefing": "Free AI chatbots keep improving at step-by-step explanations, the job the company's library was built for. Rates peak at 5.25-5.50% in mid-year. In this case file the second half of the year is shown as a fictional pressure: the size of the subscriber loss is tuned for play, not reported.",
+      "weakSignals": [
+        "Students who never subscribed are the first to stop arriving.",
+        "A verified answer library may be worth more to model builders than to students."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Partnerships",
+          "subject": "A licensing approach",
+          "prompt": "A model developer wants to license our verified question-and-answer library. Do we sell the asset our product is built on?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "New hands at the top",
+      "briefing": "A new chief executive takes over at mid-year; the Y2 Q2 release speaks of the new chief having held the role for 65 days. Search results pages begin answering study questions directly, a fictional pressure in this case file sized for play.",
+      "weakSignals": [
+        "Organic search traffic is the top of the funnel for a homework-help business.",
+        "Leadership transitions buy a window to reset the plan, not unlimited time."
+      ],
+      "inbox": [
+        {
+          "from": "Chief Executive Officer (new)",
+          "subject": "First hundred days",
+          "prompt": "Do we pivot toward adult skills and career learning on the same platform, or double down on students?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "The write-down",
+      "briefing": "Y2 Q2 revenue is {{usd:163.1}}, down 11%, with 4.4 million subscribers, down 9%. The net loss is {{usd:616.9}}, including {{usd:481.5}} of non-cash impairment. Restructuring is expected to save {{usd:40}} to {{usd:50}} of non-GAAP expense next year. The central bank starts cutting in the autumn.",
+      "weakSignals": [
+        "Goodwill written down is the accounting admission that the acquired growth will not come back.",
+        "Noteholders watch the cash line, not the story."
+      ],
+      "inbox": [
+        {
+          "from": "General Counsel",
+          "subject": "Search answers built on our content",
+          "prompt": "We believe search answers draw on publishers' content and divert our traffic. Do we sue, knowing it will not restore traffic this year?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The strategic review",
+      "briefing": "Y2 Q4 revenue is {{usd:143.5}}, down 24%, with 3.6 million subscribers, down 21%. The FY Y2 net loss is {{usd:837.1}}. Early in Y3 the company opens a strategic review covering a sale, a take-private or staying public, and files a complaint against a search engine; it says non-subscriber traffic fell 49% in the first month of Y3. Cash and investments stand at {{usd:528}}, net cash {{usd:42}}.",
+      "weakSignals": [
+        "More than 700 employees were laid off across two restructurings in Y2.",
+        "A review that lists every option tells the market no option is yet preferred."
+      ],
+      "inbox": [
+        {
+          "from": "Board Chair",
+          "subject": "The review",
+          "prompt": "The board will weigh a sale, a take-private or standing alone. What do we bring to that meeting that shows the core product has a future?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "K1": {
+      "assumptions": [
+        "Students will pay for answers that are verified and tied to their course, even when a free chatbot answers fast.",
+        "The library is a grounding asset, not only a content archive."
+      ],
+      "pattern": "A print reference publisher ended its print edition and moved to subscriptions and education services after free online reference took the general reader."
+    },
+    "K2": {
+      "assumptions": [
+        "Buying back notes below par turns a cash pile into lower future obligations.",
+        "A strong balance sheet buys time for the product rebuild."
+      ],
+      "pattern": "Issuers with large cash piles have retired convertible notes below par after their share price fell, cutting future obligations."
+    },
+    "K3": {
+      "assumptions": [
+        "Revenue will keep falling for several quarters whatever the product does.",
+        "Cutting before the market forces it keeps morale and options intact."
+      ],
+      "pattern": "A once-dominant web portal cut costs repeatedly while its core lost relevance, and was sold rather than rebuilt."
+    },
+    "K4": {
+      "assumptions": [
+        "A lower price point wins back price-sensitive students now using free tools.",
+        "Pay-per-use expert help captures the hard questions a chatbot gets wrong."
+      ],
+      "pattern": "A paid digital encyclopedia could not price against a free substitute and was discontinued."
+    },
+    "K5": {
+      "assumptions": [
+        "A frontier model partner gets a product to market faster than an in-house build.",
+        "The partner's model may also serve students directly."
+      ],
+      "pattern": "The company announced an AI study assistant built with a frontier lab in its Y1 Q1 release; its results are left open in this case."
+    },
+    "K6": {
+      "assumptions": [
+        "Plain disclosure limits the next surprise.",
+        "Quarter-only guidance signals uncertainty but keeps credibility."
+      ],
+      "pattern": "A subscription media company reversed an unpopular plan split within weeks and explained the decision plainly to members."
+    },
+    "K7": {
+      "assumptions": [
+        "The share price is below intrinsic value.",
+        "Buybacks signal confidence."
+      ],
+      "pattern": "A home-goods retailer spent heavily on buybacks while its core business weakened, then filed for bankruptcy."
+    },
+    "K8": {
+      "assumptions": [
+        "More pages and more expert answers keep search traffic.",
+        "The substitute is a fad."
+      ],
+      "pattern": "A rental chain defended its store business while a new way of serving the same need grew."
+    },
+    "K9": {
+      "assumptions": [
+        "A single clean write-down resets expectations.",
+        "Investors reward candour more than a slow drip of charges."
+      ],
+      "pattern": "The company reported {{usd:481.5}} of non-cash impairment charges in a single quarter of Y2."
+    },
+    "K10": {
+      "assumptions": [
+        "Outcome data can show guided study beats a free answer.",
+        "Schools and parents pay for proof, not for answers."
+      ],
+      "pattern": "A free learning nonprofit later built an AI tutor positioned around learning rather than answer-giving."
+    },
+    "K11": {
+      "assumptions": [
+        "Model developers will pay for verified, structured data.",
+        "Licensing does not hollow out the student product."
+      ],
+      "pattern": "A programming question-and-answer site signed data-licensing arrangements with AI developers as its question traffic fell."
+    },
+    "K12": {
+      "assumptions": [
+        "Margin now matters more than growth.",
+        "Cuts to marketing will not reach the product."
+      ],
+      "pattern": "A film photography leader protected margins on film while digital imaging took the market."
+    },
+    "K13": {
+      "assumptions": [
+        "Adult learners pay more and churn less than students.",
+        "The platform and brand carry over to a new segment."
+      ],
+      "pattern": "Online course platforms built paid businesses on career and skills credentials for adult learners."
+    },
+    "K14": {
+      "assumptions": [
+        "Litigation can change the terms on which search uses publishers' content.",
+        "A suit signals resolve to the market."
+      ],
+      "pattern": "News publishers have repeatedly fought search engines over the use of their content, with mixed results over many years."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 2,
+      "prompt": "Guidance is withdrawn while new subscriptions fall; what investors are told about the chatbot's effect matters."
+    },
+    {
+      "turn": 5,
+      "prompt": "A large write-down lands while noteholders press for cash; how candidly the loss is explained matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2021",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 776.3,
+        "cogs": 199,
+        "sga": 457.3,
+        "depreciation": 105,
+        "ebit": 15,
+        "netIncome": -1.5,
+        "cfo": 263,
+        "receivables": 18,
+        "inventory": 0.0,
+        "currentAssets": 1900,
+        "ppe": 186,
+        "securities": 900,
+        "totalAssets": 3250,
+        "payables": 13,
+        "currentLiabilities": 220,
+        "longTermDebt": 1960,
+        "totalLiabilities": 2250,
+        "equity": 1000,
+        "retainedEarnings": -500,
+        "marketValueEquity": 4330,
+        "shares": 141
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2022",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 766.9,
+        "cogs": 195,
+        "sga": 447.9,
+        "depreciation": 115,
+        "ebit": 9,
+        "netIncome": 266.6,
+        "cfo": 285,
+        "receivables": 25,
+        "inventory": 0.0,
+        "currentAssets": 1000,
+        "ppe": 210,
+        "securities": 500,
+        "totalAssets": 2500,
+        "payables": 10,
+        "currentLiabilities": 200,
+        "longTermDebt": 1190,
+        "totalLiabilities": 1450,
+        "equity": 1050,
+        "retainedEarnings": -230,
+        "marketValueEquity": 3210,
+        "shares": 127
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2023",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 716.3,
+        "cogs": 220,
+        "sga": 358.3,
+        "depreciation": 130,
+        "ebit": 8,
+        "netIncome": 18.2,
+        "cfo": 263,
+        "receivables": 30,
+        "inventory": 0.0,
+        "currentAssets": 800,
+        "ppe": 220,
+        "securities": 300,
+        "totalAssets": 1780,
+        "payables": 15,
+        "currentLiabilities": 200,
+        "longTermDebt": 600,
+        "totalLiabilities": 830,
+        "equity": 950,
+        "retainedEarnings": -210,
+        "marketValueEquity": 1170,
+        "shares": 103
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2024",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 617.6,
+        "cogs": 187.6,
+        "sga": 270,
+        "depreciation": 140,
+        "ebit": -660,
+        "netIncome": -837.1,
+        "cfo": 116,
+        "receivables": 25,
+        "inventory": 0.0,
+        "currentAssets": 500,
+        "ppe": 200,
+        "securities": 50,
+        "totalAssets": 900,
+        "payables": 12,
+        "currentLiabilities": 180,
+        "longTermDebt": 360,
+        "totalLiabilities": 560,
+        "equity": 340,
+        "retainedEarnings": -1050,
+        "marketValueEquity": 170,
+        "shares": 105
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Chegg",
+    "realYears": "2022-2025",
+    "realOutcome": 1,
+    "outcomeNote": "Chegg was still independent and listed at the case horizon in early 2025, much smaller and with a strategic review open; the Daily Tape counts it the same way. Whether that is survival is a judgment call, flagged for the Director.",
+    "sources": [
+      "Chegg results releases, Form 8-K Ex. 99.1, FY2022 to FY2024 (sec.gov)",
+      "CNBC, 2023-05-02; OpenAI, Introducing ChatGPT, 2022-11-30",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}

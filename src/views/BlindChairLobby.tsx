@@ -1,7 +1,9 @@
 import { useActions, useGameState } from "../app/useGameStore";
 import { Badge } from "../components/ui/Badge";
 import { BRACKET_LABEL, type Bracket } from "../domain/blindChair";
+import { blindAlias } from "../domain/blindLink";
 import { blindDossiers, blindStatsOf } from "../state/blindSelectors";
+import { CopyInviteButton } from "./BlindInvite";
 
 const slug = (codename: string): string => codename.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const fmt = (v: number | null): string => (v === null ? "—" : v.toFixed(3));
@@ -44,9 +46,13 @@ function BlindStatsPanel() {
   );
 }
 
-/** The five disguised dossiers. Codename, disguised industry and a relative calendar only: no names, no years. */
+/**
+ * The disguised dossiers. Codename, disguised industry and a relative calendar only: no names, no years. Each card is a
+ * container with two sibling controls (open the dossier, copy a ?blind= invite), never a button inside a button.
+ */
 export function BlindLobby() {
   const { openScenario } = useActions();
+  const s = useGameState();
   const dossiers = blindDossiers();
   return (
     <>
@@ -55,25 +61,26 @@ export function BlindLobby() {
         <p className="prose">
           Each dossier is a real turning point with the company disguised: a codename, money in CU, a relative calendar and
           filings you can read with the Forensic Bench. Seal a private survival forecast before the Council speaks, then see
-          the real outcome scored before the company is named.
+          the real outcome scored before the company is named. Copy an invite link to send a classmate the same disguised case.
         </p>
       </section>
       <section className="lobby-grid" aria-label="Blind dossiers">
         {dossiers.map((d, i) => (
-          <button
-            key={d.caseId}
-            type="button"
-            className="card enter"
-            style={{ animationDelay: `calc(var(--gs-stagger-ms) * ${i})` }}
-            data-testid={`blind-dossier-${slug(d.codename)}`}
-            onClick={() => openScenario(d.caseId)}
-          >
-            <span className="row"><Badge tone="ok">BLIND-READY</Badge><Badge>{d.industry}</Badge></span>
-            <h3>{d.codename} <span className="num muted">{d.span}</span></h3>
-            <span className="lesson">{d.subtitle}</span>
+          <article key={d.caseId} className="card card--dossier enter" style={{ animationDelay: `calc(var(--gs-stagger-ms) * ${i})` }}>
+            <button
+              type="button"
+              className="dossier-open"
+              data-testid={`blind-dossier-${slug(d.codename)}`}
+              onClick={() => openScenario(d.caseId)}
+            >
+              <span className="row"><Badge tone="ok">BLIND-READY</Badge><Badge>{d.industry}</Badge></span>
+              <h3>{d.codename} <span className="num muted">{d.span}</span></h3>
+              <span className="lesson">{d.subtitle}</span>
+              <span className="eyebrow">Disguised dossier</span>
+            </button>
             <span className="spacer" />
-            <span className="eyebrow">Disguised dossier</span>
-          </button>
+            <CopyInviteButton alias={blindAlias(d.codename)} roleId={s.profile.roleId} codename={d.codename} testId={`blind-invite-${slug(d.codename)}`} />
+          </article>
         ))}
       </section>
       <BlindStatsPanel />

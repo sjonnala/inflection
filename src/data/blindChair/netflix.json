@@ -1,0 +1,587 @@
+{
+  "caseId": "netflix",
+  "codename": "Harborlight Media Corp.",
+  "disguisedIndustry": "Subscription entertainment",
+  "disguisedSubtitle": "A disc-by-mail subscription giant betting the company on streaming and its own shows",
+  "relativeSpan": "Y0-Y3",
+  "scaleK": 0.4127,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H1 2011",
+      "masked": "Y0 H1"
+    },
+    {
+      "turn": 2,
+      "real": "H2 2011",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 3,
+      "real": "H1 2012",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 4,
+      "real": "H2 2012",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 5,
+      "real": "H1 2013",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 6,
+      "real": "H2 2013",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 7,
+      "real": "H1 2014",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 8,
+      "real": "H2 2014",
+      "masked": "Y3 H2"
+    }
+  ],
+  "tellInventory": [
+    "Netflix",
+    "Reed Hastings",
+    "Hastings",
+    "Ted Sarandos",
+    "Sarandos",
+    "Qwikster",
+    "House of Cards",
+    "Lilyhammer",
+    "Hemlock Grove",
+    "Arrested Development",
+    "Orange Is the New Black",
+    "Kevin Spacey",
+    "David Fincher",
+    "Los Gatos",
+    "Open Connect",
+    "HBO",
+    "Hulu",
+    "Starz",
+    "Epix",
+    "Redbox",
+    "Comcast",
+    "Verizon",
+    "Coca-Cola",
+    "Icahn",
+    "Chegg",
+    "Duolingo",
+    "Tesla",
+    "Airbnb",
+    "Amazon",
+    "Apple",
+    "Blockbuster",
+    "Nokia",
+    "FedEx",
+    "Uber",
+    "Quibi"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "Harborlight Media Corp.",
+      "real": "Netflix",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Subscription entertainment",
+      "real": "DVD-by-mail and streaming subscriptions",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.4127)",
+      "real": "USD millions x 0.4127",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2011",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H1 is January to June 2011; fiscal years end in December."
+    },
+    {
+      "masked": "the separately branded disc company",
+      "real": "Qwikster (announced and dropped in 2011)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the first big-budget original drama",
+      "real": "House of Cards (released 1 February 2013)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the first original series",
+      "real": "Lilyhammer (February 2012)",
+      "kind": "fact"
+    },
+    {
+      "masked": "a revived cult comedy and a prison drama",
+      "real": "Arrested Development season four and Orange Is the New Black",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "Approximate figures for fiscal 2010 to 2013 (years ended December)",
+      "kind": "disguised",
+      "note": "Revenue, operating income and net income are anchored to reported totals; balance sheet lines are design calibration. Unverified: verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-zirp-2011": {
+      "title": "The central bank holds its policy rate at 0-0.25%, where it has sat for over two years",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-price-split": {
+      "title": "Disc and streaming split into separate plans: the combined plan rises by up to 60%",
+      "source": "Company release and press coverage (verified fact, source named after the reveal)"
+    },
+    "L-qwikster": {
+      "title": "Disc rentals are to move to a separately branded company",
+      "source": "Press coverage (verified fact, source named after the reveal)"
+    },
+    "L-q3-2011-sub-loss": {
+      "title": "Y0 Q3 letter: unique home-market subscribers fall by about 810,000 to 23.8 million",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "L-stock-crash": {
+      "title": "The shares lose more than half their value from the mid-year high",
+      "source": "Press coverage (verified fact, source named after the reveal)"
+    },
+    "L-latam-launch": {
+      "title": "Streaming launches in 43 countries across one southern region",
+      "source": "Company release (verified fact, source named after the reveal)"
+    },
+    "L-uk-ireland": {
+      "title": "Streaming launches in two island markets in a large European region",
+      "source": "Company release (verified fact, source named after the reveal)"
+    },
+    "I-studio-renewals": {
+      "title": "Studios reprice streaming renewals sharply upward",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "I-activist-stake": {
+      "title": "An activist investor builds a stake and pushes for a sale of the company",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-nordics": {
+      "title": "Streaming launches in four northern European markets in Y1 Q4",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "L-hoc-release": {
+      "title": "All 13 episodes of the first big-budget original drama are released at once in every market",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "L-44m-members": {
+      "title": "End of Y2: over 44 million members; major television award recognition for the originals",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "L-europe-2014": {
+      "title": "Streaming launches in six more continental European markets in Y3 Q3",
+      "source": "Company shareholder letter (verified fact, source named after the reveal)"
+    },
+    "I-isp-congestion": {
+      "title": "Peering disputes congest streaming on large internet providers",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-street-review": {
+      "title": "Full-year Y3 results: the Street's verdict on the streaming-first company",
+      "source": "Design calibration (the review date is the scenario's horizon)"
+    }
+  },
+  "moves": {
+    "N1": "Commit up front to two seasons (26 episodes) of a big-budget political drama before an episode is shot",
+    "N2": "Kill the separate disc brand within weeks: one site, one account, one password",
+    "N3": "Expand streaming abroad ahead of profits (northern Europe, then the continent)",
+    "N4": "Raise the price for new members and grandfather existing ones",
+    "N5": "Raise about {{usd:400}} in stock and convertible notes while the window is open",
+    "N6": "Chief executive apology and a plain explanation of the price change to members",
+    "N7": "Build an own content-delivery network and place servers inside internet providers",
+    "N8": "Use viewing data to choose, price and promote originals",
+    "N9": "Run disc-by-mail as a declining cash generator, not a growth line",
+    "N10": "Widen the originals slate beyond one show",
+    "N11": "Buy back stock near the top with spare cash",
+    "N12": "Cut streaming content spend to show margin",
+    "N13": "Spin the disc business out under its own brand, site, account and billing",
+    "N14": "Outbid pay-TV for every studio output deal"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Streaming at scale",
+      "briefing": "The company ends Y0 Q2 with over 25 million subscribers, 24.6 million of them in its home market, and nearly 1 million in a neighbouring market after ten months. Money is cheap: the central bank's policy rate has sat at 0-0.25% for over two years.",
+      "weakSignals": [
+        "Streaming content liabilities jumped by {{usd:420}} in one quarter as licence deals stack up.",
+        "Studios now see the company as a buyer to be priced like pay-TV, not a rerun outlet."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Content",
+          "subject": "Two seasons, sight unseen",
+          "prompt": "A star director and lead want a straight-to-series order for a political drama. Do we commit to 26 episodes before a single one is shot?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "The split and the backlash",
+      "briefing": "Mid-year the company split disc and streaming into separate plans, so the combined plan rose by up to 60%. Two months later it announced a separately branded disc company, then dropped it within weeks. Unique home-market subscribers fell by about 810,000 in Q3, and the shares lost more than half their value from their mid-year high.",
+      "weakSignals": [
+        "Members say they could live with the price; two websites and two bills are what they cannot stand.",
+        "Streaming launched in 43 countries across one southern region, so the losses abroad grow just as the home market stalls."
+      ],
+      "inbox": [
+        {
+          "from": "Board member",
+          "subject": "Is the plan still right?",
+          "prompt": "The price change and the brand split have cost trust and market value. Do we hold the course, reverse the split, or both?"
+        },
+        {
+          "from": "CFO",
+          "subject": "Raise while we still can",
+          "prompt": "Two long-term investors would put up {{usd:400}} in stock and convertible notes. It dilutes holders at a low price, but it buys runway."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Pause and rebuild",
+      "briefing": "Streaming opened in two island markets early in the year, and the company said it would pause new markets after that. Its first original series debuted the following month. A quarterly net loss is expected while international spend outruns revenue.",
+      "weakSignals": [
+        "Disc members keep falling, but each one still pays for streaming licences.",
+        "Content liabilities rose {{usd:1500}} in Y0, and they are payments due whether or not members return."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Network Engineering",
+          "subject": "Video is jamming the providers",
+          "prompt": "Our traffic share is large enough that internet providers talk about charging us. Build our own delivery network inside their networks, or keep renting delivery networks?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Northern Europe and the first big original",
+      "briefing": "The company launched in four northern European markets in Q4, reached over 27 million home-market members and over 6 million abroad, and lost {{usd:105}} in international contribution in the quarter. Its first big-budget original drama is set to release every episode at once in all markets.",
+      "weakSignals": [
+        "Viewing data shows which directors, actors and genres overlap in members' histories.",
+        "Disc memberships fell to 8.2 million, more slowly than planned."
+      ],
+      "inbox": [
+        {
+          "from": "Investor relations",
+          "subject": "A large holder wants a sale",
+          "prompt": "A big outside investor is pressing the board to sell the company while streaming is still unproven. How do we answer?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Every episode at once",
+      "briefing": "All 13 episodes of the drama went live on the first day of the second month in every market. A revived cult comedy followed in the late spring, with a prison drama also on the slate. In the spring the company added a higher-priced plan with four simultaneous streams to test tiering.",
+      "weakSignals": [
+        "Members binge whole seasons in days, so the release-week press is about the service, not one show.",
+        "Original series give members a reason to stay that no rival can license away."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Original Programming",
+          "subject": "One show or a slate?",
+          "prompt": "The drama worked. Do we commit to a slate of originals now, before we know whether lightning strikes twice?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Award season",
+      "briefing": "The company launched in one more northern European market in Q3 and ended Y2 with over 44 million members. Its originals drew major television award recognition. It raised {{usd:500}} of debt during the year.",
+      "weakSignals": [
+        "International contribution loss is narrowing quarter by quarter.",
+        "Pay-TV networks now bid against the company for the same writers and stars."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "How fast into Europe?",
+          "prompt": "Expansion markets for Y3 are on the table. Every launch costs a year or two of losses before it pays."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "Testing pricing power",
+      "briefing": "Early in the year the company raised the price for new members in one European market by about 14% and gave existing members two years of grandfathering. It said any home-market change would treat existing members the same way. It is raising another {{usd:400}} of debt, and the drama's second season came out the following month.",
+      "weakSignals": [
+        "The Y0 backlash was about plan structure, not only price.",
+        "Peering disputes with large internet providers are slowing streams at peak hours."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Product",
+          "subject": "Raise the home-market price?",
+          "prompt": "A small rise for new members only, with existing members grandfathered. Do we do it, knowing the Y0 backlash is still in members' memory?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Europe and the verdict",
+      "briefing": "The company launched in six continental European markets in Q3 and added a record 13 million members in Y3, ending at 57.4 million. Known streaming content obligations reached {{usd:9500}}, and it plans to raise at least {{usd:1000}} more of debt.",
+      "weakSignals": [
+        "The drama's lead actor won a major acting award; the originals now win awards, not only subscribers.",
+        "Home-market net additions slowed after the spring price change, and the company judges most of that slowdown was not caused by price."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Year-end review",
+          "prompt": "The board will judge the streaming-first strategy on full-year Y3. What is the case for staying the course?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "N1": {
+      "assumptions": [
+        "A two-season commitment draws talent that a pilot-first network cannot.",
+        "Viewing data narrows the risk of an expensive drama before it is made."
+      ],
+      "pattern": "A premium cable network used originals to give members a reason to stay, not only a reason to join."
+    },
+    "N2": {
+      "assumptions": [
+        "Members forgive a price change sooner than they forgive extra friction.",
+        "Admitting the mistake fast costs less than defending it for a year."
+      ],
+      "pattern": "A soft-drink maker brought back its original formula within three months of replacing it after a consumer backlash."
+    },
+    "N3": {
+      "assumptions": [
+        "Each market loses money for a year or two, then streaming's fixed content cost spreads over more members.",
+        "Being first in a country sets the default before local rivals form."
+      ],
+      "pattern": "Ride-hailing firms expanded city by city abroad ahead of profits."
+    },
+    "N4": {
+      "assumptions": [
+        "Members who already pay feel protected, so churn stays low.",
+        "New members judge the price against the library they see today."
+      ],
+      "pattern": "The company raised one European market's new-member price by about 14% and grandfathered existing members for two years, early in Y3."
+    },
+    "N5": {
+      "assumptions": [
+        "Cash on hand ends the debate about survival and lets strategy run.",
+        "Long-term holders will hold through a bad year."
+      ],
+      "pattern": "In Y0 Q4 the company sold {{usd:200}} of stock and {{usd:200}} of zero-coupon convertible notes to two long-term oriented shareholders."
+    },
+    "N6": {
+      "assumptions": [
+        "Members respond to a plain explanation and an apology.",
+        "Silence reads as arrogance."
+      ],
+      "pattern": "In Y0 the company kept one site for streaming and discs and said so publicly."
+    },
+    "N7": {
+      "assumptions": [
+        "Placing servers inside provider networks cuts delivery cost and improves picture quality.",
+        "Owning delivery reduces dependence on third-party networks."
+      ],
+      "pattern": "Large internet companies built their own infrastructure first, then turned it into an advantage."
+    },
+    "N8": {
+      "assumptions": [
+        "Viewing data shows which shows to make and which members to show them to.",
+        "Data improves the odds; it does not guarantee a hit."
+      ],
+      "pattern": "The service already used viewing history to recommend titles to each member."
+    },
+    "N9": {
+      "assumptions": [
+        "Disc members still pay monthly at a low marginal cost.",
+        "Milking a declining line funds the growing one."
+      ],
+      "pattern": "5.8 million home-market members still used the disc service at the end of Y3."
+    },
+    "N10": {
+      "assumptions": [
+        "A slate spreads hit risk across many shows.",
+        "Exclusive originals cannot be licensed away by a rival."
+      ],
+      "pattern": "The company's Y2 slate of four originals all drew award nominations."
+    },
+    "N11": {
+      "assumptions": [
+        "Buying back stock near the top returns cash at a high price.",
+        "Spare cash looks safe until the business needs it."
+      ],
+      "pattern": "The company spent {{usd:51.4}} in Y0 Q2 and {{usd:39.6}} in Y0 Q3 repurchasing shares, then raised {{usd:400}} in Q4."
+    },
+    "N12": {
+      "assumptions": [
+        "Cutting content shows margin at once.",
+        "A thinner library gives members a reason to leave."
+      ],
+      "pattern": "A rental chain defended its existing business while a streaming rival grew."
+    },
+    "N13": {
+      "assumptions": [
+        "Separate brands let each business be valued on its own.",
+        "Members will tolerate two sites and two bills."
+      ],
+      "pattern": "The separate disc brand was announced in Y0 and dropped weeks later after member backlash."
+    },
+    "N14": {
+      "assumptions": [
+        "Paying pay-TV prices for every output deal buys a full library.",
+        "Studios will keep raising prices as long as the company keeps paying."
+      ],
+      "pattern": "A short-form streaming start-up spent heavily on content before proving demand."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 2,
+      "prompt": "A price rise and a brand split land on members at once; how plainly the change is explained matters."
+    },
+    {
+      "turn": 7,
+      "prompt": "A new price is tested on new members only; what existing members are promised matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2010",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 2162.6,
+        "cogs": 1313.3,
+        "sga": 527.7,
+        "depreciation": 38,
+        "ebit": 283.6,
+        "netIncome": 160.9,
+        "cfo": 276.4,
+        "receivables": 10,
+        "inventory": 0.0,
+        "currentAssets": 640.7,
+        "ppe": 128.6,
+        "securities": 155.9,
+        "totalAssets": 982.1,
+        "payables": 222.8,
+        "currentLiabilities": 388.6,
+        "longTermDebt": 200,
+        "totalLiabilities": 691.9,
+        "equity": 290.2,
+        "retainedEarnings": 250,
+        "marketValueEquity": 9280,
+        "shares": 52.8
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2011",
+      "availableFromTurn": 3,
+      "lines": {
+        "revenue": 3204.6,
+        "cogs": 2005.3,
+        "sga": 779.5,
+        "depreciation": 43.7,
+        "ebit": 376.1,
+        "netIncome": 226.1,
+        "cfo": 317.7,
+        "receivables": 15,
+        "inventory": 0.0,
+        "currentAssets": 1830.4,
+        "ppe": 136.4,
+        "securities": 289.8,
+        "totalAssets": 3069.2,
+        "payables": 194.5,
+        "currentLiabilities": 1225.2,
+        "longTermDebt": 400,
+        "totalLiabilities": 2426.4,
+        "equity": 642.8,
+        "retainedEarnings": 450,
+        "marketValueEquity": 3839,
+        "shares": 55.4
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2012",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 3609.3,
+        "cogs": 2580.4,
+        "sga": 933.4,
+        "depreciation": 45.5,
+        "ebit": 50,
+        "netIncome": 17.2,
+        "cfo": 21.6,
+        "receivables": 20,
+        "inventory": 0.0,
+        "currentAssets": 2468.5,
+        "ppe": 131.7,
+        "securities": 456.1,
+        "totalAssets": 3967.9,
+        "payables": 257.5,
+        "currentLiabilities": 1435.6,
+        "longTermDebt": 400,
+        "totalLiabilities": 3223.2,
+        "equity": 744.7,
+        "retainedEarnings": 467,
+        "marketValueEquity": 5150,
+        "shares": 55.6
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2013",
+      "availableFromTurn": 7,
+      "lines": {
+        "revenue": 4374.6,
+        "cogs": 3035.6,
+        "sga": 1062.3,
+        "depreciation": 48.4,
+        "ebit": 228.3,
+        "netIncome": 112.4,
+        "cfo": 97.8,
+        "receivables": 25,
+        "inventory": 0.0,
+        "currentAssets": 3121.6,
+        "ppe": 133.6,
+        "securities": 595.4,
+        "totalAssets": 5412.6,
+        "payables": 312,
+        "currentLiabilities": 1955.9,
+        "longTermDebt": 500,
+        "totalLiabilities": 4079.0,
+        "equity": 1333.6,
+        "retainedEarnings": 580,
+        "marketValueEquity": 22040,
+        "shares": 59.9
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Netflix",
+    "realYears": "2011-2014",
+    "realOutcome": 1,
+    "outcomeNote": "Netflix reversed the Qwikster split, kept raising capital, bet on House of Cards and international streaming, and ended 2014 with 57.4 million members as an independent company.",
+    "sources": [
+      "Netflix letters to shareholders, Q3 2011 to Q4 2014, Form 8-K Ex. 99.1 (sec.gov)",
+      "CNNMoney 2011-07-12; NPR 2011-09-19 and 2011-10-10; TechCrunch 2011-09-20",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: design calibration, approximate; verify before reuse"
+    ]
+  }
+}
