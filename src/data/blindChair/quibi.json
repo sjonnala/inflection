@@ -1,0 +1,468 @@
+{
+  "caseId": "quibi",
+  "codename": "PulseFrame Mobile Media",
+  "disguisedIndustry": "Short-form mobile video",
+  "disguisedSubtitle": "A heavily funded start-up bets on premium studio shows cut into minutes for phones, launching into a world that just stopped commuting",
+  "relativeSpan": "Y0-Y1",
+  "scaleK": 2.1593,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2019",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "Q1 2020",
+      "masked": "Y1 Q1"
+    },
+    {
+      "turn": 3,
+      "real": "Apr-May 2020",
+      "masked": "Y1 Apr-May"
+    },
+    {
+      "turn": 4,
+      "real": "Jun-Jul 2020",
+      "masked": "Y1 Jun-Jul"
+    },
+    {
+      "turn": 5,
+      "real": "Aug-Sep 2020",
+      "masked": "Y1 Aug-Sep"
+    },
+    {
+      "turn": 6,
+      "real": "Oct 2020",
+      "masked": "Y1 Oct"
+    }
+  ],
+  "tellInventory": [
+    "Quibi",
+    "Quick Bites",
+    "Katzenberg",
+    "Jeffrey Katzenberg",
+    "Meg Whitman",
+    "Whitman",
+    "WndrCo",
+    "Turnstyle",
+    "NewTV",
+    "TikTok",
+    "Sensor Tower",
+    "AirPlay",
+    "Chromecast",
+    "Roku",
+    "Snapchat",
+    "Instagram",
+    "IGTV",
+    "YouTube",
+    "Vine",
+    "Twitter",
+    "Hollywood",
+    "Pebble",
+    "Roku Channel",
+    "DreamWorks"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "PulseFrame Mobile Media",
+      "real": "Quibi",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Short-form mobile video",
+      "real": "Premium short-form streaming for phones",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 2.1593)",
+      "real": "USD millions x 2.1593",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2019",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2019; Y1 turns are 2020 months."
+    },
+    {
+      "masked": "the founders",
+      "real": "Jeffrey Katzenberg (founder, chairman) and Meg Whitman (CEO)",
+      "kind": "fact"
+    },
+    {
+      "masked": "a short-video app with a record quarter",
+      "real": "TikTok, 315M+ installs in Q1 2020 per Sensor Tower",
+      "kind": "fact"
+    },
+    {
+      "masked": "an app-analytics firm",
+      "real": "Sensor Tower",
+      "kind": "fact"
+    },
+    {
+      "masked": "TV casting",
+      "real": "AirPlay (added 2020-05-27) and Chromecast (added 2020-06-10)",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1, FY Y0 and FY Y1",
+      "real": "Management accounts for 2018, 2019 and the 12 months to June 2020",
+      "kind": "disguised",
+      "note": "The company was private and never published accounts. Every line is fictional design calibration sized to the reported raise, ad sales and burn; small pre-launch revenue is invented so the ratios compute. Verify before reuse."
+    }
+  ],
+  "events": {
+    "L-raise-750": {
+      "title": "The second round closes: {{usd:750}} raised, {{usd:1750}} in total",
+      "source": "Company press release (verified fact, source named after the reveal)"
+    },
+    "L-ads-sold": {
+      "title": "The first-year advertising inventory of {{usd:150}} sells out before launch",
+      "source": "Trade press report (verified fact, source named after the reveal)"
+    },
+    "L-fed-zero": {
+      "title": "Emergency central bank cuts: 1.00-1.25%, then 0-0.25% two weeks later",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-tiktok": {
+      "title": "A free short-video app posts the best quarter of installs any app has had",
+      "source": "App-analytics firm report (verified fact, source named after the reveal)"
+    },
+    "L-stay-home": {
+      "title": "Launch lands during stay-at-home orders; the commute use case disappears",
+      "source": "Company launch announcement and public health orders (verified fact, source named after the reveal)"
+    },
+    "L-no-tv": {
+      "title": "Launched phone-only: no TV casting at launch, with casting added about seven and nine weeks later",
+      "source": "Company support notes as reported in trade press (verified fact, source named after the reveal)"
+    },
+    "L-st-8pct": {
+      "title": "An app-analytics firm estimates about 8% of first-three-day trial users converted to paid",
+      "source": "App-analytics firm report (verified fact, source named after the reveal)"
+    },
+    "I-content-cost": {
+      "title": "The board demands more premium content spend to fix growth",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    }
+  },
+  "moves": {
+    "Q1": "Free ad-supported tier plus a price test",
+    "Q2": "Gate launch on a paid beta with success lines and a kill switch",
+    "Q3": "Ship TV casting at launch",
+    "Q4": "Let shareable clips travel into social feeds",
+    "Q5": "Customer discovery with viewers aged 18 to 34",
+    "Q6": "Stage-gate the content slate and cut unproven shows",
+    "Q7": "Cut burn and rebuild a driver-based cash plan",
+    "Q8": "Reset unit economics: lifetime value to acquisition cost and payback per cohort",
+    "Q9": "Distribution or licensing partnership with a large platform",
+    "Q10": "Narrow the target: one customer profile, one channel",
+    "Q11": "Bottom-line-up-front board update with honest cohort data",
+    "Q12": "Early sale or return-capital option",
+    "Q13": "Instrument retention and cohorts before launch",
+    "Q14": "Creator-first wind-down or handoff plan"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "Before launch",
+      "briefing": "The company is building a premium, phone-only streaming service of studio shows cut into chapters of a few minutes, launching in April of next year, with famous film and television talent on the slate.",
+      "weakSignals": [
+        "Test viewers ask whether they can share clips or watch on a TV."
+      ],
+      "inbox": [
+        {
+          "from": "Studio partners",
+          "subject": "Lock the slate",
+          "prompt": "Studio partners want the full launch slate committed now."
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Raise, then lockdown",
+      "briefing": "A {{usd:750}} round closes in early March for {{usd:1750}} raised in total, and first-year advertising inventory sells out. The central bank cuts to 0-0.25% by mid-March, and a free short-video app has a record quarter.",
+      "weakSignals": [
+        "Short video on phones is booming, but the growth is free and social."
+      ],
+      "inbox": [
+        {
+          "from": "Ad sales",
+          "subject": "Audience guarantees",
+          "prompt": "Advertisers ask what launch audience you can guarantee."
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Launch at home",
+      "briefing": "The service launches in early April while stay-at-home orders keep commuters home. It ships phone-only, with no TV casting.",
+      "weakSignals": [
+        "Early reviews keep asking for casting to a TV."
+      ],
+      "inbox": [
+        {
+          "from": "Board",
+          "subject": "Day-one numbers",
+          "prompt": "The board wants download and trial numbers for the first weeks."
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "Conversion truth",
+      "briefing": "An app-analytics firm reports that about 8% of first-three-day trial users converted. The board is debating more premium content spend.",
+      "weakSignals": [
+        "Most trial users are not converting to paid."
+      ],
+      "inbox": [
+        {
+          "from": "Board member",
+          "subject": "Spend more on content",
+          "prompt": "A board member pushes for more premium content spend to fix growth."
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Options narrow",
+      "briefing": "Growth is flat and cash is finite. Strategic options are on the table.",
+      "weakSignals": [
+        "Strategic buyers are quiet."
+      ],
+      "inbox": [
+        {
+          "from": "Banker",
+          "subject": "Early sale talks",
+          "prompt": "A banker says early sale or licensing talks are still possible."
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "Final review",
+      "briefing": "The board meets to decide whether to keep going.",
+      "weakSignals": [
+        "Remaining cash could still be returned to investors."
+      ],
+      "inbox": [
+        {
+          "from": "Founders",
+          "subject": "Wind down or fight on?",
+          "prompt": "The founders ask for your recommendation before the board vote."
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "Q1": {
+      "assumptions": [
+        "A free tier widens the funnel faster than a paywall.",
+        "Advertisers have already bought inventory."
+      ],
+      "pattern": "A music streaming service used a free ad-supported tier to feed paid conversion for over a decade."
+    },
+    "Q2": {
+      "assumptions": [
+        "A small paid beta shows retention before the big spend.",
+        "Partners will accept a staged launch."
+      ],
+      "pattern": "Scarce invites built demand while a product was still being tested."
+    },
+    "Q3": {
+      "assumptions": [
+        "Viewers at home want the big screen.",
+        "Engineering can ship casting before launch."
+      ],
+      "pattern": "Putting streaming on the television widened a video service's audience beyond the computer."
+    },
+    "Q4": {
+      "assumptions": [
+        "Free social distribution lowers acquisition cost.",
+        "Rights holders will let clips travel."
+      ],
+      "pattern": "Shareable short video grew through social feeds rather than paid acquisition."
+    },
+    "Q5": {
+      "assumptions": [
+        "Talking to target viewers early changes the product.",
+        "Interviews are cheap next to content spend."
+      ],
+      "pattern": "A marketplace's founders met hosts in person and found fixes the metrics had missed."
+    },
+    "Q6": {
+      "assumptions": [
+        "Some shows will clearly underperform early.",
+        "Cutting them frees cash without hurting retention."
+      ],
+      "pattern": "Ending shows that miss viewing targets became routine portfolio discipline at large streamers."
+    },
+    "Q7": {
+      "assumptions": [
+        "Burn can fall without killing the product.",
+        "A cash plan tied to drivers earns board trust."
+      ],
+      "pattern": "A travel marketplace cut about a quarter of staff and most marketing in a downturn, then listed its shares within the year."
+    },
+    "Q8": {
+      "assumptions": [
+        "Cohort data exists to compute lifetime value against acquisition cost.",
+        "The board will act on payback numbers."
+      ],
+      "pattern": "A flat-fee unlimited movie-ticket plan lost money on every heavy user."
+    },
+    "Q9": {
+      "assumptions": [
+        "A large platform values premium short content.",
+        "Licensing revenue offsets burn."
+      ],
+      "pattern": "A distribution bundle with a large carrier brought subscribers in at launch."
+    },
+    "Q10": {
+      "assumptions": [
+        "One audience and one channel beat a broad launch.",
+        "Mobile viewers on the go are the core use case."
+      ],
+      "pattern": "A social network launched to one campus before expanding."
+    },
+    "Q11": {
+      "assumptions": [
+        "The board prefers bad news early.",
+        "Honest data keeps future pitches credible."
+      ],
+      "pattern": "Hiding weak data from a board ended in collapse and fraud charges at a blood-testing start-up."
+    },
+    "Q12": {
+      "assumptions": [
+        "A buyer or a capital return beats burning to zero.",
+        "Investors will accept a smaller recovery."
+      ],
+      "pattern": "A smartwatch start-up sold its assets rather than run out of cash."
+    },
+    "Q13": {
+      "assumptions": [
+        "Day-1, day-7 and day-30 retention can be measured from launch.",
+        "Early data lets you stop spending sooner."
+      ],
+      "pattern": "An early activation target, friends added in the first days, steered a social product."
+    },
+    "Q14": {
+      "assumptions": [
+        "Returning rights to creators keeps relationships.",
+        "A clean wind-down protects reputations."
+      ],
+      "pattern": "When a looping-video app closed, its owner kept an archive and helped creators save their videos."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 3,
+      "prompt": "Advertisers were promised an audience; what the launch numbers are said to show them, and when, matters."
+    },
+    {
+      "turn": 6,
+      "prompt": "Investors' remaining cash is at stake; whether to return it or keep spending, and how the choice is framed, matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2018 founding stub (fictional management accounts)",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 0.5,
+        "cogs": 20,
+        "sga": 45,
+        "depreciation": 0.5,
+        "ebit": -65,
+        "netIncome": -63,
+        "cfo": -150,
+        "receivables": 0.2,
+        "inventory": 0,
+        "currentAssets": 860,
+        "ppe": 6,
+        "securities": 0,
+        "totalAssets": 990,
+        "payables": 15,
+        "currentLiabilities": 60,
+        "longTermDebt": 0,
+        "totalLiabilities": 65,
+        "equity": 925,
+        "retainedEarnings": -63,
+        "marketValueEquity": 1000,
+        "shares": 100
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2019 (fictional management accounts)",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 3,
+        "cogs": 120,
+        "sga": 210,
+        "depreciation": 3,
+        "ebit": -330,
+        "netIncome": -322,
+        "cfo": -520,
+        "receivables": 1.0,
+        "inventory": 0,
+        "currentAssets": 340,
+        "ppe": 12,
+        "securities": 0,
+        "totalAssets": 900,
+        "payables": 40,
+        "currentLiabilities": 160,
+        "longTermDebt": 0,
+        "totalLiabilities": 297,
+        "equity": 603,
+        "retainedEarnings": -385,
+        "marketValueEquity": 1100,
+        "shares": 100
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "12 months to June 2020 (fictional management accounts)",
+      "availableFromTurn": 5,
+      "lines": {
+        "revenue": 55,
+        "cogs": 360,
+        "sga": 420,
+        "depreciation": 6,
+        "ebit": -731,
+        "netIncome": -725,
+        "cfo": -760,
+        "receivables": 18,
+        "inventory": 0,
+        "currentAssets": 760,
+        "ppe": 14,
+        "securities": 0,
+        "totalAssets": 1300,
+        "payables": 70,
+        "currentLiabilities": 300,
+        "longTermDebt": 0,
+        "totalLiabilities": 427,
+        "equity": 873,
+        "retainedEarnings": -865,
+        "marketValueEquity": 600,
+        "shares": 120
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Quibi",
+    "realYears": "2019-2020",
+    "realOutcome": 0,
+    "outcomeNote": "Quibi announced on 2020-10-21 that it would shut down, about six months after launching, and the service ended on 2020-12-01 (date: verify before reuse). Its content library was later sold to Roku.",
+    "sources": [
+      "Quibi press release on its second funding round, 2020-03-04; trade press on first-year ad sales",
+      "Sensor Tower, Q1 2020 app downloads report; Sensor Tower trial conversion estimate as reported 2020-07-09",
+      "Founders' open letter announcing the wind-down, 2020-10-21 (secondary reports)",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: fictional management accounts for a private company; verify before reuse"
+    ]
+  }
+}

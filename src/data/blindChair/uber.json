@@ -1,0 +1,621 @@
+{
+  "caseId": "uber",
+  "codename": "MetroGrid Mobility Inc.",
+  "disguisedIndustry": "Urban ride-hailing marketplace",
+  "disguisedSubtitle": "A venture-backed app matches riders and drivers city by city, buying density with subsidies while its governance frays",
+  "relativeSpan": "Y0-Y5",
+  "scaleK": 0.3381,
+  "currencyUnit": "CU",
+  "relativeCalendar": [
+    {
+      "turn": 1,
+      "real": "H2 2014",
+      "masked": "Y0 H2"
+    },
+    {
+      "turn": 2,
+      "real": "H1 2015",
+      "masked": "Y1 H1"
+    },
+    {
+      "turn": 3,
+      "real": "H2 2015",
+      "masked": "Y1 H2"
+    },
+    {
+      "turn": 4,
+      "real": "H1 2016",
+      "masked": "Y2 H1"
+    },
+    {
+      "turn": 5,
+      "real": "H2 2016",
+      "masked": "Y2 H2"
+    },
+    {
+      "turn": 6,
+      "real": "H1 2017",
+      "masked": "Y3 H1"
+    },
+    {
+      "turn": 7,
+      "real": "H2 2017",
+      "masked": "Y3 H2"
+    },
+    {
+      "turn": 8,
+      "real": "H1 2018",
+      "masked": "Y4 H1"
+    },
+    {
+      "turn": 9,
+      "real": "H2 2018",
+      "masked": "Y4 H2"
+    },
+    {
+      "turn": 10,
+      "real": "H1 2019 (IPO May 2019)",
+      "masked": "Y5 H1"
+    }
+  ],
+  "tellInventory": [
+    "Uber",
+    "UberX",
+    "UberPOOL",
+    "UberEATS",
+    "Uber Eats",
+    "Uber China",
+    "Didi",
+    "Didi Chuxing",
+    "Grab Holdings",
+    "GrabTaxi",
+    "Kalanick",
+    "Travis Kalanick",
+    "Khosrowshahi",
+    "Dara Khosrowshahi",
+    "Eric Holder",
+    "Holder report",
+    "Susan Fowler",
+    "Garrett Camp",
+    "Toronto",
+    "Southeast Asia",
+    "China",
+    "Chinese",
+    "Waymo",
+    "Otto",
+    "SoftBank",
+    "Benchmark Capital",
+    "Postmates",
+    "Careem",
+    "Yandex",
+    "Expedia"
+  ],
+  "disguiseLedger": [
+    {
+      "masked": "MetroGrid Mobility Inc.",
+      "real": "Uber Technologies, Inc.",
+      "kind": "disguised"
+    },
+    {
+      "masked": "Urban ride-hailing marketplace",
+      "real": "Ride-hailing and delivery platform",
+      "kind": "fact"
+    },
+    {
+      "masked": "CU (scaleK 0.3381)",
+      "real": "USD millions x 0.3381",
+      "kind": "disguised",
+      "note": "Every money figure is scaled by the same constant, so every ratio is unchanged."
+    },
+    {
+      "masked": "Y0",
+      "real": "2014",
+      "kind": "fact",
+      "note": "Relative calendar: Y0 H2 is July to December 2014; fiscal years end in December."
+    },
+    {
+      "masked": "the founder-CEO",
+      "real": "Travis Kalanick",
+      "kind": "fact"
+    },
+    {
+      "masked": "the new CEO",
+      "real": "Dara Khosrowshahi (from September 2017)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the largest overseas market",
+      "real": "China (Uber China, merged into Didi Chuxing in 2016)",
+      "kind": "fact"
+    },
+    {
+      "masked": "the domestic champion",
+      "real": "Didi Chuxing",
+      "kind": "fact"
+    },
+    {
+      "masked": "the regional business sold for a stake",
+      "real": "Southeast Asia, sold to Grab for 27.5% of the combined company",
+      "kind": "fact"
+    },
+    {
+      "masked": "the food delivery line",
+      "real": "UberEATS, launched as a standalone app in Toronto on 2015-12-09",
+      "kind": "fact"
+    },
+    {
+      "masked": "an outside investigation by a former attorney general",
+      "real": "The Eric Holder (Covington & Burling) report",
+      "kind": "fact"
+    },
+    {
+      "masked": "annual filings FY Y-1 to FY Y2",
+      "real": "FY2013 to FY2016",
+      "kind": "disguised",
+      "note": "Only FY Y2 revenue and loss from operations are anchored to the later S-1; every other line, and all earlier years when the company was private, are design calibration sized to press-reported orders of magnitude. Verify before reuse."
+    }
+  ],
+  "events": {
+    "L-fed-liftoff-2015": {
+      "title": "The central bank lifts its target range for the first time in years, to 0.25-0.50%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-fed-hike-2016": {
+      "title": "The central bank raises the range to 0.50-0.75%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-culture-crisis": {
+      "title": "A workplace culture and reputation crisis breaks into public view",
+      "source": "Company's later listing prospectus (verified fact, source named after the reveal)"
+    },
+    "L-holder-report": {
+      "title": "The board votes unanimously to adopt every recommendation of an outside investigation into workplace culture",
+      "source": "Company statement (verified fact, source named after the reveal)"
+    },
+    "L-founder-steps-aside": {
+      "title": "The founder-CEO steps aside after a shareholder revolt led by five investors",
+      "source": "Press reports of the investors' letter (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-2017": {
+      "title": "The central bank raises twice, to 1.00-1.25%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "I-investor-revolt": {
+      "title": "An investor faction escalates into a public board fight over control",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-new-ceo": {
+      "title": "A new CEO is hired from outside",
+      "source": "Company statement (verified fact, source named after the reveal)"
+    },
+    "L-breach-disclosed": {
+      "title": "The new CEO discloses a concealed data breach from the year before: tens of millions of user records and hundreds of thousands of drivers' licence numbers; regulators were not notified",
+      "source": "CEO's own post (verified fact, source named after the reveal)"
+    },
+    "L-fed-hike-2017-12": {
+      "title": "The central bank raises to 1.25-1.50%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-fed-hikes-2018-h1": {
+      "title": "The central bank raises twice, to 1.75-2.00%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "I-city-caps": {
+      "title": "City regulators move to cap ride-hail licences in key markets",
+      "source": "Design calibration (fictional pressure; effect sizes are tuned, not historical)"
+    },
+    "L-fed-hikes-2018-h2": {
+      "title": "The central bank raises twice, to 2.25-2.50%",
+      "source": "Central bank rate history (verified fact, source named after the reveal)"
+    },
+    "L-ipo-priced": {
+      "title": "The public listing prices at the low end of its range and trades from the next day",
+      "source": "Listing prospectus and exchange notice (verified fact, source named after the reveal)"
+    }
+  },
+  "moves": {
+    "U1": "Two-sided liquidity blitz: subsidise riders and drivers city by city",
+    "U2": "Merge the largest overseas unit into the domestic champion in exchange for an equity stake",
+    "U3": "Launch food delivery on the existing driver network",
+    "U4": "Governance and culture reset: adopt the investigation's recommendations, add independent directors, hand over to a new CEO",
+    "U5": "Raise a mega-round from late-stage and sovereign investors",
+    "U6": "Strategic block investment with governance reforms attached",
+    "U7": "Launch pooled rides to raise utilisation per driver hour",
+    "U8": "Sell a regional business to a local rival for a 27.5% stake",
+    "U9": "Own the crisis publicly: a plain bottom-line-up-front account and a fix plan",
+    "U10": "Driver-side reset: in-app tipping and pay transparency",
+    "U11": "Dynamic surge pricing with clear price communication",
+    "U12": "Retreat: exit international markets to protect the home core",
+    "U13": "Cut driver and rider incentives to show margin early",
+    "U14": "Fight the overseas subsidy war to the finish"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "title": "The land grab",
+      "briefing": "Ride-hailing is spreading city by city and capital is cheap: the central bank's target range has sat at 0-0.25% for six years. Every city is a two-sided market that tips to whoever reaches density first.",
+      "weakSignals": [
+        "Rivals copy each launch within weeks; first-mover advantage is local, not global."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Growth",
+          "subject": "Rival subsidies in three cities",
+          "prompt": "A competitor just doubled rider credits in three of our top cities. Do we match, or hold price?"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "title": "Utilisation or subsidy?",
+      "briefing": "Growth is real but every new city burns cash. Investors still want growth, and late-stage rounds are oversubscribed.",
+      "weakSignals": [
+        "Driver hours sit idle between morning and evening peaks."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Burn review",
+          "prompt": "At this burn rate we have under two turns of runway without a raise. Which lever first: capital, utilisation, or cuts?"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "title": "Rates lift off",
+      "briefing": "The central bank raises rates in December for the first time in years. In one city, a standalone food delivery app launches on the same driver network with over a hundred restaurants.",
+      "weakSignals": [
+        "Lunch and dinner demand curves sit in the troughs of ride demand."
+      ],
+      "inbox": [
+        {
+          "from": "City general manager",
+          "subject": "Food delivery pilot",
+          "prompt": "Our food pilot is running on the same drivers. Scale it, or keep the focus on rides?"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "title": "The overseas war",
+      "briefing": "In the largest overseas market, the company and the domestic champion are each investing heavily and neither has turned a profit; the company's unit there runs well over a hundred million trips a month.",
+      "weakSignals": [
+        "Local regulators and capital markets favour the domestic champion."
+      ],
+      "inbox": [
+        {
+          "from": "Board member",
+          "subject": "Overseas exposure",
+          "prompt": "The overseas burn now dominates our loss line. What is the end game?"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "title": "Trade or fight",
+      "briefing": "In August the founder-CEO announces the intention to merge the overseas unit into the domestic champion. The central bank raises again in December, to 0.50-0.75%.",
+      "weakSignals": [
+        "Employee complaints about workplace culture are rising internally."
+      ],
+      "inbox": [
+        {
+          "from": "Chief People Officer (acting)",
+          "subject": "HR escalations",
+          "prompt": "Three escalations this month involve senior managers. Investigate formally now, or handle quietly?"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "title": "The governance crisis",
+      "briefing": "Culture and reputation problems go public. In June the board adopts every recommendation of an outside investigation; a week later the founder-CEO steps aside after a shareholder revolt.",
+      "weakSignals": [
+        "Board confidence, not runway, is now the binding constraint."
+      ],
+      "inbox": [
+        {
+          "from": "Lead independent director",
+          "subject": "Board meeting Sunday",
+          "prompt": "Investors want controls on spending and HR, and a leadership plan, before they will fund again."
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "title": "New CEO, old liabilities",
+      "briefing": "A new CEO arrives in September. In November the new CEO discloses a breach from the year before, concealed at the time, affecting tens of millions of users.",
+      "weakSignals": [
+        "Drivers are the network's other customer; their churn is rising."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Driver Operations",
+          "subject": "Driver churn",
+          "prompt": "Driver churn is up. Tipping and clearer earnings would cost little. Ship it?"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "title": "Trim the map",
+      "briefing": "In March the company agrees to sell a regional business to a local rival for a 27.5% stake in the combined company. The central bank keeps hiking, to 1.75-2.00% by June.",
+      "weakSignals": [
+        "City licence caps are being debated in several key markets."
+      ],
+      "inbox": [
+        {
+          "from": "Head of Policy",
+          "subject": "Licence caps",
+          "prompt": "A licence cap vote is coming. Spend political capital to fight it, or absorb it?"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "title": "Scale without profit",
+      "briefing": "Gross bookings for the year reach {{usd:49800}} and revenue {{usd:11300}}, but the loss from operations is still {{usd:3000}}. The central bank reaches 2.25-2.50% in December.",
+      "weakSignals": [
+        "Public-market investors will price losses harder than private rounds did."
+      ],
+      "inbox": [
+        {
+          "from": "CFO",
+          "subject": "Listing readiness",
+          "prompt": "Banks want a cleaner story: one platform, rides plus food, and a path to margin."
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "title": "The listing review",
+      "briefing": "The company files its listing prospectus in April, reporting tens of millions of monthly active consumers, and prices its shares in May. This turn ends in the listing review.",
+      "weakSignals": [
+        "The prospectus warns that the company has incurred significant losses since inception and may not achieve profitability."
+      ],
+      "inbox": [
+        {
+          "from": "General Counsel",
+          "subject": "Roadshow risk factors",
+          "prompt": "Do we lead the roadshow with the culture reset, or keep it in the risk factors?"
+        }
+      ]
+    }
+  ],
+  "moveNotes": {
+    "U1": {
+      "assumptions": [
+        "Density compounds: shorter waits pull riders, riders pull drivers, until a city tips.",
+        "Subsidies are a time-boxed investment with a city-level payback line, not a permanent price."
+      ],
+      "pattern": "Two rivals in one overseas market each invested heavily and neither turned a profit there, by the founder-CEO's own account."
+    },
+    "U2": {
+      "assumptions": [
+        "A minority stake in the local winner is worth more than a share of a subsidy war you cannot win.",
+        "Freed cash and management attention are redeployed into markets where you can tip density."
+      ],
+      "pattern": "The same playbook two years later: a 27.5% stake in the combined company after heavy investment in the region."
+    },
+    "U3": {
+      "assumptions": [
+        "Meal demand peaks at lunch and dinner, filling idle driver hours between ride peaks (pooling variability).",
+        "The same app, payments and driver supply lower the marginal cost of a second marketplace."
+      ],
+      "pattern": "A one-city app with over a hundred restaurants grew within three years to hundreds of cities and a large share of the company's bookings."
+    },
+    "U4": {
+      "assumptions": [
+        "The board's confidence is now the binding constraint, not the product.",
+        "Credible controls on spending and HR are a precondition for the next capital raise and any listing."
+      ],
+      "pattern": "A board adopted every recommendation of an outside investigation, then hired an outside CEO within months."
+    },
+    "U5": {
+      "assumptions": [
+        "Late-stage capital is available while the venture climate is hot; the window can close.",
+        "Dilution and tighter terms are the price of runway."
+      ],
+      "pattern": "Young firms that raised at the peak, just before credit closed, outlasted those that waited."
+    },
+    "U6": {
+      "assumptions": [
+        "A large investor will pay for a block if governance is fixed at the same time.",
+        "Fresh primary capital extends runway to a listing window."
+      ],
+      "pattern": "A large block investment paired with governance changes was widely reported; amount and terms were not verified from a primary page."
+    },
+    "U7": {
+      "assumptions": [
+        "Matching two riders on one trip raises revenue per driver hour more than it cuts price per rider.",
+        "Throughput rises if pickup detours stay short (Little's Law on wait time)."
+      ],
+      "pattern": "At more than a billion trips a quarter, pooling is one lever on cost per trip."
+    },
+    "U8": {
+      "assumptions": [
+        "Exit a market you cannot win, keep the upside as equity.",
+        "Redeploy the team and cash to core markets."
+      ],
+      "pattern": "A seller took 27.5% of the combined company and about 500 staff moved to the buyer."
+    },
+    "U9": {
+      "assumptions": [
+        "Trust recovers faster when the company names the failure itself, before regulators or press do.",
+        "A specific plan with owners and dates is believed; generic contrition is not."
+      ],
+      "pattern": "A new CEO disclosed a concealed breach, and the failure to notify regulators, in a personal post."
+    },
+    "U10": {
+      "assumptions": [
+        "Supply-side morale is the hidden constraint on a two-sided network.",
+        "Small defaults, such as tipping prompts and clear earnings, change behaviour at scale."
+      ],
+      "pattern": "Design comparable; listing prospectuses in this industry name driver supply and incentives among key operating risks."
+    },
+    "U11": {
+      "assumptions": [
+        "Price signals pull more drivers onto the road at peak demand.",
+        "Riders accept surges they understand before booking; surprise surges cost trust."
+      ],
+      "pattern": "Design comparable from the knowledge base card: pricing that signals scarcity must be communicated before purchase."
+    },
+    "U12": {
+      "assumptions": [
+        "Concentrating cash on the home market extends runway.",
+        "Competitors take the abandoned markets and the global network effect weakens."
+      ],
+      "pattern": "Library pattern: timid defence starves survival in network businesses."
+    },
+    "U13": {
+      "assumptions": [
+        "Investors reward early margin.",
+        "Subsidy cuts before a city tips hand density to the rival."
+      ],
+      "pattern": "Library case: a premium content bet without validated demand; margin optics did not save it."
+    },
+    "U14": {
+      "assumptions": [
+        "Outspend the local champion until it folds.",
+        "The champion has deeper local capital and regulatory goodwill."
+      ],
+      "pattern": "Neither side was profitable while both invested heavily; the entrant chose to merge instead."
+    }
+  },
+  "ethicsPressures": [
+    {
+      "turn": 5,
+      "prompt": "Escalations involve senior managers; whether to investigate formally or handle quietly, and who is told, matters."
+    },
+    {
+      "turn": 10,
+      "prompt": "Roadshow investors will price the culture reset; what is said up front and what sits in the risk factors matters."
+    }
+  ],
+  "filings": [
+    {
+      "label": "FY Y-1",
+      "realLabel": "FY2013 (design calibration; private company)",
+      "availableFromTurn": 1,
+      "lines": {
+        "revenue": 125,
+        "cogs": 55,
+        "sga": 120,
+        "depreciation": 5,
+        "ebit": -55,
+        "netIncome": -57,
+        "cfo": -40,
+        "receivables": 20,
+        "inventory": 0,
+        "currentAssets": 420,
+        "ppe": 30,
+        "securities": 0,
+        "totalAssets": 520,
+        "payables": 25,
+        "currentLiabilities": 110,
+        "longTermDebt": 0,
+        "totalLiabilities": 140,
+        "equity": 380,
+        "retainedEarnings": -150,
+        "marketValueEquity": 3500,
+        "shares": 1000
+      }
+    },
+    {
+      "label": "FY Y0",
+      "realLabel": "FY2014 (design calibration; private company)",
+      "availableFromTurn": 2,
+      "lines": {
+        "revenue": 495,
+        "cogs": 380,
+        "sga": 750,
+        "depreciation": 35,
+        "ebit": -670,
+        "netIncome": -671,
+        "cfo": -500,
+        "receivables": 90,
+        "inventory": 0,
+        "currentAssets": 2900,
+        "ppe": 150,
+        "securities": 0,
+        "totalAssets": 3400,
+        "payables": 110,
+        "currentLiabilities": 450,
+        "longTermDebt": 0,
+        "totalLiabilities": 520,
+        "equity": 2880,
+        "retainedEarnings": -821,
+        "marketValueEquity": 41200,
+        "shares": 1100
+      }
+    },
+    {
+      "label": "FY Y1",
+      "realLabel": "FY2015 (design calibration; private company)",
+      "availableFromTurn": 4,
+      "lines": {
+        "revenue": 1500,
+        "cogs": 1350,
+        "sga": 2050,
+        "depreciation": 95,
+        "ebit": -1995,
+        "netIncome": -2000,
+        "cfo": -1500,
+        "receivables": 260,
+        "inventory": 0,
+        "currentAssets": 6400,
+        "ppe": 420,
+        "securities": 0,
+        "totalAssets": 7800,
+        "payables": 300,
+        "currentLiabilities": 1300,
+        "longTermDebt": 1600,
+        "totalLiabilities": 3200,
+        "equity": 4600,
+        "retainedEarnings": -2821,
+        "marketValueEquity": 62500,
+        "shares": 1250
+      }
+    },
+    {
+      "label": "FY Y2",
+      "realLabel": "FY2016 (revenue and operating loss per S-1; other lines design calibration)",
+      "availableFromTurn": 6,
+      "lines": {
+        "revenue": 3845,
+        "cogs": 3000,
+        "sga": 3600,
+        "depreciation": 268,
+        "ebit": -3023,
+        "netIncome": -370,
+        "cfo": -2900,
+        "receivables": 700,
+        "inventory": 0,
+        "currentAssets": 9800,
+        "ppe": 1600,
+        "securities": 6000,
+        "totalAssets": 21000,
+        "payables": 450,
+        "currentLiabilities": 3000,
+        "longTermDebt": 4400,
+        "totalLiabilities": 8000,
+        "equity": 13000,
+        "retainedEarnings": -3191,
+        "marketValueEquity": 68000,
+        "shares": 1350
+      }
+    }
+  ],
+  "reveal": {
+    "realName": "Uber Technologies",
+    "realYears": "2014-2019",
+    "realOutcome": 1,
+    "outcomeNote": "Uber priced its IPO at $45.00 a share on 2019-05-09 and began trading on the NYSE on 2019-05-10. It survived the governance crisis, the China exit and the Southeast Asia sale as a public company, though still loss-making at listing.",
+    "sources": [
+      "Uber Technologies, Form S-1, 2019-04-11, and IPO pricing release, 2019-05-09",
+      "Uber newsroom: 'Uber and Didi Chuxing' (Travis Kalanick, 2016-08-01); 2016 data security incident post (Dara Khosrowshahi, 2017-11-21)",
+      "Uber board statement adopting the Holder recommendations, 2017-06-12; Grab and Uber joint announcement, 2018-03-25",
+      "federalreserve.gov, FOMC target range history",
+      "Filing figures: FY Y2 revenue and operating loss from the S-1; all other lines design calibration; verify before reuse"
+    ]
+  }
+}

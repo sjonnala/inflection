@@ -10,10 +10,11 @@ Inflection is an executive backtesting simulator. You take the chair at a real c
 ## Try it in 60 seconds
 
 1. **Daily Tape:** press *Daily Tape · 60-second blind forecast* on the Lobby. You get one masked checkpoint and one weak signal, you seal a probability, and a REAL Brier score tells you how calibrated you were. One tape per day, with a streak.
-2. **Blind Chair and the Forensic Bench:** turn on *Blind Chair* in the Archive, pick one of 10 disguised dossiers and say whether you recognise it. Then spend Analyst Hours on Altman Z, Piotroski F and Beneish M before you commit. The company is revealed only at the end.
+2. **Blind Chair and the Forensic Bench:** turn on *Blind Chair* in the Archive, pick one of 15 disguised dossiers (all 15 cases are BLIND-READY) and say whether you recognise it. Then spend Analyst Hours on Altman Z, Piotroski F and Beneish M before you commit. The company is revealed only at the end.
 3. **Send a classmate the same blind case:** press *Copy blind invite link* on a dossier (or on the reveal). The link names only the codename, for example [https://sjonnala.github.io/inflection/?blind=summit-study-systems](https://sjonnala.github.io/inflection/?blind=summit-study-systems), and opens straight into that disguised case; add `&role=turnaround_cfo` to preselect a role.
-4. **Classroom Cohort Compare:** press *Cohort Compare* on the Lobby, the reveal or the Daily Tape, paste two or more share cards (or press *Load sample 4-student classroom cohort*) and see a live leaderboard ranked by REAL Brier, with the cohort mean and spread. No server: everything stays in the browser.
-5. **Identifying Industries drill:** press *Forensic Drill* in the top bar and match nine unlabelled common-size statements to their industries (+150 XP the first time you clear it).
+4. **Classroom Cohort Compare:** press *Cohort Compare* on the Lobby, the reveal or the Daily Tape, paste two or more share cards (or press *Load sample 4-student classroom cohort*) and see a live leaderboard ranked by REAL Brier, with the cohort mean and spread. *Download CSV* exports it for a gradebook (RFC 4180, formula-safe). No server: everything stays in the browser.
+5. **Professor Pilot Kit:** in a blind run, *Print student handout* (after the stance is sealed) prints a spoiler-free sheet with the codename, the CU filings table, the move ids and four discussion questions. On the reveal, *Print faculty debrief* opens at step 4 and prints the real identity, outcome, sealed incentive cards, Altman Z / Piotroski F / Beneish M, the REAL Brier and the cited KB concepts.
+6. **Identifying Industries drill:** press *Forensic Drill* in the top bar and match nine unlabelled common-size statements to their industries (+150 XP the first time you clear it).
 
 ## What's inside
 
@@ -24,10 +25,10 @@ Inflection is an executive backtesting simulator. You take the chair at a real c
 | Executive profile | 5 Roles, 6 Avatars, RPG mode with bounded modifiers or Pure Benchmark with exact historical parity |
 | Campaign | Acts I to III, a Board Legend Capstone, 3 quests per run, the Framework Codex and per-slot Free Play |
 | Boardroom | Four stakeholders with derived trust, a three-memo Council, the C-Suite Panel v2 with sealed incentive cards |
-| Forensics | Blind Chair with 10 BLIND-READY disguised cases, the Forensic Bench, the Accrual Reversal Ledger, REAL vs MODEL Brier |
-| Classroom | Spoiler-free `?blind=<codename>` invite links and a static Cohort Compare leaderboard built from pasted share cards |
+| Forensics | Blind Chair with 15 of 15 cases BLIND-READY, the Forensic Bench, the Accrual Reversal Ledger, REAL vs MODEL Brier |
+| Classroom | Spoiler-free `?blind=<codename>` invite links, a static Cohort Compare leaderboard with CSV export, and a printable Student Handout and Faculty Debrief |
 | Persistence | 3 save slots with versioned schemas, golden-save migration tests and portable JSON export |
-| Proof | 810+ Vitest tests, 15 locked Monte Carlo fingerprints, a 15 x 4 persona playtest bot and a 90-run Node stress bot through the headless SDK |
+| Proof | 920+ Vitest tests, 15 locked Monte Carlo fingerprints, a 15 x 4 persona playtest bot and a 90-run Node stress bot through the headless SDK |
 
 ## Scenarios
 

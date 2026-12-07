@@ -8,6 +8,7 @@ import { blindDossiers, currentBlindAlias, identityOptions, revealView, type Rev
 import { CopyInviteButton } from "./BlindInvite";
 import { LedgerReveal } from "./BoardroomPanels";
 import { CohortCompareButton } from "./CohortCompareModal";
+import { PrintDebriefButton } from "./PilotKit";
 
 const b3 = (v: number): string => v.toFixed(3);
 
@@ -136,6 +137,7 @@ export function BlindReveal() {
   const last = v.step >= v.steps.length;
   return (
     <section className="panel stack reveal" aria-label="Blind Chair reveal" data-testid="blind-reveal" data-step={v.step}>
+      <div className="row reveal__print"><PrintDebriefButton /></div>
       <ol className="reveal__steps" aria-label="Reveal steps">
         {v.steps.map((st, i) => (
           <li key={st.key} className={st.done ? "reveal__step reveal__step--done" : "reveal__step"} aria-current={i + 1 === v.step ? "step" : undefined}>

@@ -1,12 +1,13 @@
 // GS-805 Static Cohort Brier Compare: a drawer where a class pastes two or more spoiler-free Blind Chair or Daily Tape
 // share cards and sees a live calibration leaderboard ranked by REAL Brier, the cohort mean and the spread. Zero
-// backend: parsing and ranking are the pure src/domain/cohortCompare.ts; nothing leaves the browser.
+// backend: parsing and ranking are the pure src/domain/cohortCompare.ts; nothing leaves the browser. GS-806 adds a
+// Download CSV button (RFC 4180, formula-safe) once at least one card parses.
 import { useMemo, useState } from "react";
 import { Badge } from "../components/ui/Badge";
 import { Button } from "../components/ui/Button";
 import { Drawer } from "../components/ui/Overlay";
 import { BRACKET_LABEL } from "../domain/blindChair";
-import { compareCohort, MIN_COHORT, SAMPLE_COHORT_TEXT, type RankedEntry } from "../domain/cohortCompare";
+import { cohortCsvFromText, compareCohort, MIN_COHORT, SAMPLE_COHORT_TEXT, type RankedEntry } from "../domain/cohortCompare";
 
 const b3 = (v: number | null): string => (v === null ? "—" : v.toFixed(3));
 const signed = (v: number): string => `${v > 0 ? "+" : ""}${v.toFixed(3)}`;
@@ -19,6 +20,22 @@ function bracketOf(e: RankedEntry): string {
 function betOf(e: RankedEntry): string {
   if (e.kind === "daily_tape") return "n/a";
   return e.identityBet === null ? "none" : e.identityBet ? "correct" : "missed";
+}
+
+export const COHORT_CSV_FILENAME = "inflection-cohort-brier.csv";
+
+/**
+ * GS-806: hands the browser a CSV download built entirely in the page (a data: URL on a throwaway link), so nothing
+ * leaves the machine. A byte-order mark lets spreadsheet apps read the file as UTF-8.
+ */
+export function downloadCsv(csv: string, filename: string): void {
+  const a = document.createElement("a");
+  a.href = `data:text/csv;charset=utf-8,${encodeURIComponent(`\uFEFF${csv}`)}`;
+  a.download = filename;
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
 /** One dot per participant on a 0 (perfect) to 1 Brier line, with the cohort mean marked. */
@@ -64,6 +81,8 @@ export function CohortCompareModal({ onClose }: { onClose: () => void }) {
       <div className="row cohort-actions">
         <Button size="sm" variant="primary" onClick={() => setText(SAMPLE_COHORT_TEXT)} data-testid="cohort-sample">Load sample 4-student classroom cohort</Button>
         <Button size="sm" variant="ghost" onClick={() => setText("")} disabled={text === ""} data-testid="cohort-clear">Clear</Button>
+        <Button size="sm" variant="ghost" onClick={() => downloadCsv(cohortCsvFromText(text), COHORT_CSV_FILENAME)} disabled={ranked.length === 0}
+          title="One row per valid card, ranked by REAL Brier, for a gradebook" data-testid="cohort-csv">Download CSV</Button>
       </div>
       <p className="muted" aria-live="polite" data-testid="cohort-status">
         {ranked.length} valid card{ranked.length === 1 ? "" : "s"}

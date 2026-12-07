@@ -7,6 +7,7 @@ import {
 } from "../domain/blindChair";
 import { ethicsPrompt, reforecastOpen, trajectoryOf } from "../state/blindSelectors";
 import { QuarterEndPressure } from "./BoardroomPanels";
+import { PrintHandoutButton } from "./PilotKit";
 
 const GATE: readonly { id: Recognition; label: string; note: string }[] = [
   { id: "no", label: "No, it is new to me", note: "Scored in the Blind Bracket." },
@@ -133,6 +134,7 @@ export function BlindDesk() {
   if (!b.recognition) return <RecognitionGate />;
   return (
     <div className="stack" data-testid="blind-desk">
+      <div className="row blind-desk__print"><PrintHandoutButton /></div>
       <StancePanel />
       <ReforecastPanel />
       {b.stance && <QuarterEndPressure />}

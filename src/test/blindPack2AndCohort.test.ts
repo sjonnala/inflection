@@ -46,15 +46,15 @@ function playBlind(id: BlindCaseId, bet: string | null = null): InflectionEngine
 }
 
 describe("GS-805 Blind Chair Pack #2: ten BLIND-READY overlays", () => {
-  it("ships exactly ten disguised dossiers, the five originals plus the five Pack #2 codenames", () => {
-    expect(BLIND_CASE_IDS).toHaveLength(10);
+  it("ships the five originals plus the five Pack #2 codenames (GS-806 Pack #3 adds five more, fifteen in all)", () => {
+    expect(BLIND_CASE_IDS).toHaveLength(15);
     expect(BLIND_CASE_IDS.slice(0, 5)).toEqual(["blockbuster", "nokia", "fedex", "amazon", "apple"]);
     for (const id of PACK2) {
       expect(BLIND_CASE_IDS).toContain(id);
       expect(BLIND_OVERLAYS[id].codename).toBe(PACK2_CODENAMES[id]);
     }
-    expect(new Set(BLIND_CASE_IDS.map((id) => BLIND_OVERLAYS[id].codename)).size).toBe(10);
-    expect(blindDossiers()).toHaveLength(10);
+    expect(new Set(BLIND_CASE_IDS.map((id) => BLIND_OVERLAYS[id].codename)).size).toBe(15);
+    expect(blindDossiers()).toHaveLength(15);
   });
 
   it.each(PACK2)("%s carries a multi-year CU filing run every bench tool can read", (id) => {
